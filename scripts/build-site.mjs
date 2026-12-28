@@ -3,6 +3,8 @@ import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
 import {dirname} from "node:path";
 import {explain} from "../content/explain.mjs";
 import {comparePage} from "../content/compare.mjs";
+import {prints} from "../content/prints.mjs";
+import {brandGuide} from "../content/brand.mjs";
 import {landing} from "../content/landing.mjs";
 import {scenarios} from "../site/scenarios.js";
 import {renderBenchmarks} from "../content/benchmarks.mjs";
@@ -57,13 +59,15 @@ function build(lang) {
     const {prefix,go}=routes(path);
     const name=title+" | "+t(brand,"Xuye");
     const canonical=url(lang,path);
-    const image=base+t("social-zh.png","social.png");
+    const scene=scenarios.find(item=>path===casePath(item));
+    const image=base+(scene?`brand/social/${scene.id}-${lang}.png`:t("social-zh.png","social.png"));
+    const imageAlt=brand+" · "+(scene?scene[lang].name+" · "+prints[scene.id][lang].slice(0,2).join(t(""," ")):t("AI Agent 长期记忆","Long-term AI agent memory"));
     const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"Xuye",alternateName:["续页","Xuye Memory","Here Evidence Memory"],url:base,image:base+"brand/icon-512.png",
       programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.5.0/LICENSE",
       softwareVersion:"0.5.0",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
       runtimePlatform:["Node.js 20+","Web browsers supporting ES2022"]};
     const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["Xuye","续页","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
-      {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,
+      {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
         isPartOf:{"@id":base+"#project"},about:{"@id":base+"#sdk"},...extra.fields}];
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("续页检索与长对话测试汇总","Xuye retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"Xuye contributors",url:github},
@@ -95,10 +99,11 @@ function build(lang) {
   <meta property="og:description" content="${e(description)}">
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${brand} · ${t("AI Agent 长期记忆","Long-term AI agent memory")}">
+  <meta property="og:image:alt" content="${e(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${e(name)}"><meta name="twitter:description" content="${e(description)}">
   <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${e(imageAlt)}">
   <link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${prefix}brand/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,7 +121,7 @@ function build(lang) {
 <div class="external"><a class="lang" lang="${t("en","zh-Hans")}" href="${prefix+addr(other,path)}">${t("English","中文")}</a><a href="${github}" aria-label="GitHub">${read("github.svg")}<span class="github-word">GitHub</span></a></div>
 </div></header>
 <main id="main">${main}</main>
-<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(prefix+"brand/xuye-brand.zip",t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.5.0/LICENSE","MIT")}${link(release,"v0.5.0")}${link(github,"GitHub")}</nav></div></footer>
+<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(go("brand/"),t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.5.0/LICENSE","MIT")}${link(release,"v0.5.0")}${link(github,"GitHub")}</nav></div></footer>
 </body></html>`;
     put(addr(lang,path)+"index.html",body);
     all.push({path,lang,title,description,canonical});
@@ -236,12 +241,13 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
       t("不会。删除最新一条，或撤销提供这条更正的产品后，其他来源仍获授权的早期说法可能重新出现。核实账号后，服务端可用 <code>memory.forgetTopic(owner, factKey)</code> 删除本空间里所有带同一编号的记录。未标记的原话、缓存、日志与备份还要另外处理。","No. If you delete the latest record or revoke its source, an earlier version from another authorized source can become current again. A verified owner can use <code>memory.forgetTopic(owner, factKey)</code> to remove all entries with that key in this space. Review untagged references separately. Address the host’s caches, logs and backups separately."),"");
     shell(path,title,desc,hero+old+`<div class="wrap">${follow}${manual}${queue}${erase}</div>`);
   }
+  brandGuide({lang,t,shell,...routes("brand/"),scenarios,casePath,link,e});
   renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go:routes("benchmarks/").go,github,link});
 }
 build("zh");
 build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
-const published="2026-12-28T16:30:00Z";
+const published="2026-12-28T17:12:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path})=>`  <url>

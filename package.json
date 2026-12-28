@@ -90,11 +90,13 @@
     "site:build": "npm run build && node scripts/build-site.mjs",
     "test:site": "npm run build && node scripts/test-site.mjs",
     "brand:render": "node scripts/render-brand.mjs",
-    "benchmark:timeline": "npm run build && node scripts/benchmark-timeline.mjs"
+    "benchmark:timeline": "npm run build && node scripts/benchmark-timeline.mjs",
+    "brand:posters": "node scripts/render-posters.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright": "1.63.0",
+    "qrcode-generator": "2.0.4",
     "typescript": "5.9.3"
   }
 }
