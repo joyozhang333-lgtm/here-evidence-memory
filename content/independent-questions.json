@@ -1,0 +1,66 @@
+[
+  {
+    "question": "Is there a TypeScript library for giving two AI apps a shared memory without running an embedding service?",
+    "path": "/"
+  },
+  {
+    "question": "A user opts out while the model is drafting a reply. How can my backend tell if the context it retrieved is still safe to use?",
+    "path": "/guide/"
+  },
+  {
+    "question": "How can a counseling chatbot pick up a client’s story next week without treating a passing feeling as a diagnosis?",
+    "path": "/use-cases/counseling/"
+  },
+  {
+    "question": "How do I stop a virtual friend from calling someone by an old nickname after they change it?",
+    "path": "/use-cases/companion/"
+  },
+  {
+    "question": "Can a reflective listening bot refer to an earlier conversation without putting words in the speaker’s mouth?",
+    "path": "/use-cases/listening/"
+  },
+  {
+    "question": "How can an AI planner reuse my preferences across sessions while keeping my work notes separate from my private life?",
+    "path": "/use-cases/personal-agent/"
+  },
+  {
+    "question": "Is there a reproducible recall test for an early message buried under thousands of later turns?",
+    "path": "/benchmarks/"
+  },
+  {
+    "question": "When should I use a temporal knowledge graph like Graphiti versus a local SDK that retrieves the original chat messages?",
+    "path": "/compare/"
+  },
+  {
+    "question": "几个 AI 产品想共用同一账号的长期记忆，有没有不用接向量库的 JS 开源方案？",
+    "path": "/zh/"
+  },
+  {
+    "question": "用户点了清空，队列里晚到的旧消息又写回来了。存聊天记忆时怎么防止这种情况？",
+    "path": "/zh/guide/"
+  },
+  {
+    "question": "做心理咨询产品，隔一个月复谈时，怎么让咨询师核对来访者当初到底说过什么？",
+    "path": "/zh/use-cases/counseling/"
+  },
+  {
+    "question": "陪聊机器人一换设备就忘了用户喜欢怎么被称呼，开发时应该把这些偏好存在哪里？",
+    "path": "/zh/use-cases/companion/"
+  },
+  {
+    "question": "树洞类应用想接着上次的倾诉往下聊，又怕主动翻旧事让人不舒服，怎样控制什么时候提起过去？",
+    "path": "/zh/use-cases/listening/"
+  },
+  {
+    "question": "同一个人用日程助手和学习助手，怎么共享新的作息偏好，又能随时让其中一个退出？",
+    "path": "/zh/use-cases/personal-agent/"
+  },
+  {
+    "question": "五千轮对话后，怎么量化最早说过的事还能不能找回来，检索错了又怎么算？",
+    "path": "/zh/benchmarks/"
+  },
+  {
+    "question": "给智能体加长期记忆，该用 Mem0 提取事实，还是在本地按需查用户原话，取舍有哪些？",
+    "path": "/zh/compare/"
+  }
+]

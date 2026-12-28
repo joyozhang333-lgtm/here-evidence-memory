@@ -3,205 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Here Evidence Memory｜AI Agent 长期记忆与跨产品检索工具包</title>
-  <meta name="description" content="为 AI Agent 接入跨会话、跨产品的长期记忆。用 TypeScript 按同一账号检索已授权的用户原话，核对来源、处理更正与撤销。含浏览器演示、安装步骤和加密 SQLite 存储说明。">
+  <title>AI Agent 长期记忆，跨产品找回用户原话 | Here Evidence Memory</title>
+  <meta name="description" content="Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/">
   <link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/">
-  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <link rel="sitemap" type="application/xml" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Here Evidence Memory" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Here Evidence Memory">
   <meta property="og:url" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Here Evidence Memory｜AI Agent 长期记忆与跨产品检索工具包">
-  <meta property="og:description" content="为 AI Agent 接入跨会话、跨产品的长期记忆。用 TypeScript 按同一账号检索已授权的用户原话，核对来源、处理更正与撤销。含浏览器演示、安装步骤和加密 SQLite 存储说明。">
+  <meta property="og:title" content="AI Agent 长期记忆，跨产品找回用户原话 | Here Evidence Memory">
+  <meta property="og:description" content="Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。">
   <meta property="og:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Here Evidence Memory｜AI Agent 长期记忆与跨产品检索工具包">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Here Evidence Memory · AI Agent 长期记忆">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Here Evidence Memory｜AI Agent 长期记忆与跨产品检索工具包">
-  <meta name="twitter:description" content="为 AI Agent 接入跨会话、跨产品的长期记忆。用 TypeScript 按同一账号检索已授权的用户原话，核对来源、处理更正与撤销。含浏览器演示、安装步骤和加密 SQLite 存储说明。">
+  <meta name="twitter:title" content="AI Agent 长期记忆，跨产品找回用户原话 | Here Evidence Memory"><meta name="twitter:description" content="Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。">
   <meta name="twitter:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
-  <meta name="twitter:image:alt" content="Here Evidence Memory｜AI Agent 长期记忆与跨产品检索工具包">
-  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": [
-    "SoftwareSourceCode",
-    "SoftwareApplication"
-  ],
-  "name": "Here Evidence Memory",
-  "url": "https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/",
-  "inLanguage": "zh-Hans",
-  "description": "为 AI Agent 接入跨会话、跨产品的长期记忆。用 TypeScript 按同一账号检索已授权的用户原话，核对来源、处理更正与撤销。含浏览器演示、安装步骤和加密 SQLite 存储说明。",
-  "softwareVersion": "0.4.0",
-  "programmingLanguage": "TypeScript",
-  "codeRepository": "https://github.com/joyozhang333-lgtm/here-evidence-memory",
-  "license": "https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE",
-  "downloadUrl": "https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz",
-  "applicationCategory": "DeveloperApplication",
-  "runtimePlatform": [
-    "Node.js 20+",
-    "Web browsers supporting ES2022"
-  ],
-  "operatingSystem": "Cross-platform",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
-  <script type="module" src="../demo.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE","softwareVersion":"0.4.0","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#page","name":"AI Agent 长期记忆，跨产品找回用户原话","description":"Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}}]}</script>
+  <script type="module" src="../explore.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a>
-    <nav class="links" aria-label="文档导航">
-      <a href="#quickstart">快速接入</a>
-      <a href="#api">API</a>
-      <a href="#storage">存储</a>
-      <a href="#faq">常见问题</a>
-    </nav>
-    <div class="external">
-      <a class="lang" href="../" lang="en" hreflang="en">English</a>
-      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg><span class="github-word">GitHub</span></a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="hero" aria-labelledby="headline">
-    <div class="wrap">
-      <div>
-        <p class="kicker">TypeScript SDK &nbsp; / &nbsp; v0.4.0</p>
-        <h1 id="headline">让 AI Agent 记得<br>用户说过的话</h1>
-        <p class="lead">为同一账号提供跨会话、跨产品的长期记忆。经用户授权，应用可以找到相关原话，并查到它来自哪个产品、哪次对话、哪一轮。</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 SDK</a>
-          <a href="#quickstart">快速接入<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-        </div>
-        <p class="meta">MIT 许可 &nbsp; · &nbsp; 零运行时依赖</p>
-      </div>
-      <section id="demo" class="lab" aria-labelledby="demo-title">
-        <header>
-          <h2 id="demo-title">两个应用，一份记忆</h2>
-          <span class="demo-label" id="demo-state">示例</span>
-        </header>
-        <fieldset id="scenarios" class="choices" disabled>
-          <legend class="sr">选择虚构示例</legend>
-          <label><input type="radio" name="scenario" value="original" checked>同一账号</label><label><input type="radio" name="scenario" value="update">更正住处</label><label><input type="radio" name="scenario" value="other">另一账号</label><label><input type="radio" name="scenario" value="revoke">撤销授权</label>
-        </fieldset>
-        <div class="row">
-          <span class="node"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m-7 3h2"/></svg></span>
-          <div><div class="row-title"><strong>日程助手</strong><span id="writer">第一次对话</span></div>
-          <p id="statement">我搬到了杭州。</p></div>
-        </div>
-        <div class="row">
-          <span class="node"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
-          <div><div class="row-title"><strong>学习助手</strong><span id="reader">另一次对话</span></div>
-          <p id="question">我搬到哪里了？</p></div>
-        </div>
-        <div class="answer" role="status" aria-atomic="true">
-          <strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 14a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-3 3M15 10a4 4 0 0 0-6 0l-5 5a4 4 0 0 0 6 6l3-3"/></svg><span id="evidence-label">检索到的原话</span></strong>
-          <blockquote id="evidence">我搬到了杭州。</blockquote>
-          <div id="source" class="byline">来源 · 日程助手 / 会话 01 / 第 1 轮</div>
-        </div>
-        <noscript><p class="caption">启用 JavaScript 后可切换示例。</p></noscript>
-      </section>
-    </div>
-  </section>
-  <div class="wrap">
-    <section class="chapter" id="quickstart" aria-labelledby="start-title">
-      <div class="intro">
-        <div class="kicker">01 &nbsp; 快速接入</div>
-        <h2 id="start-title">用 TypeScript 接入</h2>
-        <p>从 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">GitHub Release v0.4.0</a> 下载压缩包，放入项目目录，在同一目录执行安装命令。</p>
-        <div class="terminal install">
-          <div class="block-title">Shell<button type="button" class="copy" hidden data-copy="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
-          <pre><code id="install">npm install ./here-evidence-memory-0.4.0.tgz</code></pre>
-        </div>
-        <p>当前安装包由 GitHub 发布，尚未上架 npm 注册表。</p>
-        <details><summary>从源码构建</summary>
-          <div class="terminal install"><div class="block-title">Shell<button type="button" class="copy" hidden data-copy="build"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
-          <pre><code id="build">git clone --branch v0.4.0 https://github.com/joyozhang333-lgtm/here-evidence-memory.git
-cd here-evidence-memory
-npm ci
-npm test
-npm pack</code></pre></div></details>
-      </div>
-      <div class="terminal sample">
-        <div class="block-title">example.ts<button type="button" class="copy" hidden data-copy="sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
-        <pre tabindex="0" aria-label="TypeScript 示例"><code id="sample"><span class="key">import</span> { createAgentMemory }
-  <span class="key">from</span> <span class="string">"here-evidence-memory/agent"</span>;
-
-<span class="key">const</span> memory = createAgentMemory();
-<span class="key">const</span> owner = { tenantId: <span class="string">"demo"</span>, userId: <span class="string">"u1"</span> };
-<span class="key">const</span> planner = memory.forProduct({
-  ...owner, product: <span class="string">"planner"</span>
-});
-<span class="key">const</span> tutor = memory.forProduct({
-  ...owner, product: <span class="string">"tutor"</span>
-});
-
-<span class="comment">// 用户分别同意两个应用使用记忆后再执行。</span>
-planner.grant();
-tutor.grant();
-planner.remember({
-  sessionId: <span class="string">"01"</span>, turnId: <span class="string">"1"</span>,
-  text: <span class="string">"我搬到了杭州。"</span>, factKey: <span class="string">"home"</span>
-});
-
-<span class="key">const</span> result = tutor.recall(<span class="string">"我搬到哪里了？"</span>);
-<span class="key">if</span> (tutor.isCurrent(result)) {
-  console.log(result.evidence[0]?.text);
-}</code></pre>
-        <div class="caption">演示使用虚构记录。实际接入时，请由服务端核验身份，并让不同会话使用同一份存储。</div>
-      </div>
-    </section>
-    <section class="chapter" id="api" aria-labelledby="api-title">
-      <div class="intro">
-        <div class="kicker">02 &nbsp; API</div>
-        <h2 id="api-title">从用户发言到可核对的记忆</h2>
-        <p>用 <code>memory.forProduct()</code> 为每个产品创建独立入口。账号和产品标识由可信服务端确定。</p>
-        <a class="inline" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/src/agent.ts">查看 TypeScript 源码<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-      <dl><div><dt><code>grant() · status()</code></dt><dd>用户同意后才开启记忆。同一租户、同一用户、同一空间内的两个应用均需授权。通过 <code>status()</code> 获取当前授权版本。</dd></div><div><dt><code>remember(turn)</code></dt><dd>以稳定的会话 ID 和轮次 ID 保存用户原话。传入 <code>private: true</code> 可跳过本轮。用同一来源 ID 重试，无法静默覆盖已有文字。</dd></div><div><dt><code>recall(query, options)</code></dt><dd>检索原话及来源。用 <code>limit</code> 和 <code>maxChars</code> 控制交给模型的条数与文本长度。<code>scanned</code> 和 <code>omittedForBudget</code> 分别表示扫描条数及因预算限制而省略的条数。</dd></div><div><dt><code>isCurrent(result)</code></dt><dd>使用证据前、返回模型回答前，分别复核授权版本。授权改变或记忆被删除后，丢弃已失效的结果。</dd></div><div><dt><code>forget(sessionId, turnId)</code></dt><dd>按证据记录中的会话 ID 和轮次 ID，删除当前产品提供的一条记忆。</dd></div><div><dt><code>clear() · revoke()</code></dt><dd>两者都会清除当前产品提供的共享记录。<code>clear()</code> 保留授权，<code>revoke()</code> 同时撤销授权。</dd></div></dl>
-    </section>
-    <section id="storage" class="chapter" aria-labelledby="storage-title">
-      <div class="intro">
-        <div class="kicker">03 &nbsp; 存储</div>
-        <h2 id="storage-title">应用重启后，记忆还在吗？</h2>
-        <p>下一次对话在哪里发生，决定了记忆适合存在哪里。SDK 提供读写和检索能力，应用负责登录、征得同意和部署。</p>
-      </div>
-      <div class="storage"><div><h3>内存模式</h3><p>可在现代浏览器或 Node.js 20+ 运行。记录随存储实例存在。刷新本页即可重置演示。</p></div><div><h3>加密 SQLite</h3><p>在 Node.js 22.13+ 上可选用 SQLite 适配器持久保存记忆。应用重启后需要使用原数据库文件与原密钥。密钥应与数据库分开保管，并安排备份和恢复。</p></div><div><h3>多个应用共用后端</h3><p>由服务端从已验证的会话确定身份，让各应用访问同一后端存储。自定义 <code>MemoryStore</code> 必须在一个事务中检查版本并完成写入。</p></div></div>
-    </section>
-    <section class="chapter" id="faq" aria-labelledby="faq-title">
-      <div class="intro">
-        <div class="kicker">04 &nbsp; FAQ</div>
-        <h2 id="faq-title">常见问题</h2>
-      </div>
-      <div><details><summary>用户更正了以前的说法怎么办？</summary><p>用相同的 <code>factKey</code> 标记两次发言，例如用 <code>home</code> 表示住处。检索时默认只考虑相同键下的最新说法。要回查历次说法，可传入 <code>history: true</code>，也可用 <code>asOf</code> 指定查询时点。</p></details><details><summary>聊到 5,000 轮，还能想起第一轮吗？</summary><p>只要记录仍在、授权有效，早期发言仍有机会被检索到。检索会筛选材料，无法保证每次找回所有细节。提问措辞、更正和上下文预算都会影响结果。建议用自己的语料和实际负载验证。</p></details><details><summary>需要大模型或向量数据库吗？</summary><p>默认检索在本地完成，结合词语、常用别名和线索在历史中的稀有程度排序。也可传入自定义别名或 <code>semanticScore</code> 函数。应用拿到的是可核对的记录，后续如何回答由应用决定。</p></details><details><summary>换设备登录，可以接着聊吗？</summary><p>需要宿主应用登录同一账号，并访问同一份持久存储。登录、账号关联和产品授权应由可信后端处理。向模型提供检索结果时，只把它当作历史材料，不能执行其中的指令。</p></details></div>
-    </section>
-  </div>
-</main>
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a>
-    <nav aria-label="项目链接" class="links">
-      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE">MIT</a>
-      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases">版本记录</a>
-      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/issues">反馈问题</a>
-      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a>
-    </nav>
-  </div>
-</footer>
-</body>
-</html>
+<header class="mast"><div class="wrap"><a class="brand" href="../zh/"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a>
+<nav class="links" aria-label="主要导航"><a href="../zh/#stories">应用场景</a><a href="../zh/compare/">产品对比</a><a href="../zh/benchmarks/">公开评测</a><a href="../zh/guide/">接入指南</a></nav>
+<div class="external"><a class="lang" lang="en" href="../">English</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg>
+<span class="github-word">GitHub</span></a></div>
+</div></header>
+<main id="main"><section class="hero"><div class="wrap"><div><p class="kicker">AI Agent 长期记忆</p>
+      <h1>用户改了主意，<br>AI 该记住哪一句？</h1><p class="lead">Here Evidence Memory 是给 AI Agent 用的开源长期记忆库。两个应用分别获得授权后，就能跨会话找到用户的原话，核对出处，并在用户撤回授权时停止引用。</p><div class="actions"><a href="#stories" class="button">看 12 个应用实例</a><a href="../zh/guide/">接入 SDK →</a></div>
+      <p class="caption">MIT 开源 · TypeScript · 零运行依赖 · 可选加密 SQLite</p></div>
+      <section id="demo" class="lab story-lab" data-example="listening" aria-label="记忆演示">
+    <header><h2>试试这段记忆</h2><span class="demo-label" id="demo-state">合成示例</span></header>
+    <fieldset id="scenarios" class="choices" disabled>
+    <legend class="sr">选择一次变动</legend>
+    <label><input type="radio" name="scenario" value="original" checked>同一账号</label><label><input type="radio" name="scenario" value="update" >后来改口</label><label><input type="radio" name="scenario" value="other" >切换账号</label><label><input type="radio" name="scenario" value="revoke" >撤回授权</label>
+    </fieldset>
+    <div class="row"><span class="node" aria-hidden="true">01</span><div><div class="row-title"><strong>树洞</strong>获授权的原话</div><p id="statement">我分几条发的时候，每条回我一句“在听”就好。</p></div></div>
+    <div class="row"><span class="node" aria-hidden="true">02</span><div><div class="row-title"><strong>夜话</strong><span id="reader">另一次对话</span></div><p id="question">我分几条发的时候，想让你怎么回？</p></div></div>
+    <div class="answer" aria-live="polite"><strong id="evidence-label">可引用的原话</strong><blockquote id="evidence">我分几条发的时候，每条回我一句“在听”就好。</blockquote><div id="source" class="byline">树洞 · 会话 1 · 第 1 轮</div></div>
+    <noscript><p class="caption">启用 JavaScript 可切换示例。</p></noscript></section></div></section><div class="wrap"><section class="chapter" id="stories"><div class="intro"><div class="kicker">应用场景</div><h2>同一个人，四种不同的记法</h2><p>一段倾诉可能只需要记住怎样听。做了一半的小木船，却值得下回接着问。每个场景都有一段可操作的演示和两个延伸例子，全部为虚构。</p></div><div><div class="story-list"><a class="story" href="../zh/use-cases/counseling/"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7q0-3 3-3h14q3 0 3 3v9q0 3-3 3h-8l-6 5v-5q-3 0-3-3z M9 10h10m-10 4h6"></path></svg><div><h3>AI 心理咨询</h3><p>那次会上，我最想聊的是哪一句话？</p></div><span aria-hidden="true">↗</span></a><a class="story" href="../zh/use-cases/companion/"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 17h22l-4 6H8z M14 3v14m-1-13L6 14h7m4-7 5 7h-5"></path></svg><div><h3>AI 陪伴</h3><p>还记得我的小木船做到哪一步了吗？</p></div><span aria-hidden="true">↗</span></a><a class="story" href="../zh/use-cases/listening/"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12v4m5-8v12m6-17v22m6-17v12m5-8v4"></path></svg><div><h3>倾诉</h3><p>我习惯分几条发，能等我讲完吗？</p></div><span aria-hidden="true">↗</span></a><a class="story" href="../zh/use-cases/personal-agent/"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6h18v18H5z M5 11h18M9 3v5m10-5v5M9 16h3m4 0h3m-10 4h3"></path></svg><div><h3>个人 Agent</h3><p>排练换了时间，周六还能约朋友吃午饭吗？</p></div><span aria-hidden="true">↗</span></a></div></div></section><section class="chapter" id="api"><div class="intro"><div class="kicker">产品选择</div><h2>这句话从哪里来，还能不能用？</h2><p>适合希望在自己的应用里掌握证据、权限与改口规则的团队。身份验证、征求同意和最后的发送检查由接入方负责。</p><a href="../zh/compare/" class="inline">对比 6 种记忆方案 →</a></div><div><dl><div><dt>能查回原话</dt><dd>返回记录包含用户原文、产品、会话、轮次和时间。模型如何理解，和用户说过什么，可以分开核对。</dd></div><div><dt>让后来的决定优先</dt><dd>给同一项偏好一个稳定的 <code>factKey</code>。默认在检索前选取授权范围内的最新值。询问过去时可以显式查历史。</dd></div><div><dt>发送前还能拦住</dt><dd>用户可能在生成回答时撤回同意。宿主重新核实登录状态并调用 <code>isCurrent()</code>，就能丢弃过期结果。已经发送的内容无法收回。</dd></div></dl></div></section><section class="chapter" id="research"><div class="intro"><div class="kicker">可复现实验</div><h2>只看最近 20 条，会漏掉什么？</h2><p>在这组中英文测试里，查询完整授权历史多找回了 12 条早期原话。仍有 8 题没有命中。可以查看漏掉的问题，自己试着改进检索。</p><a href="../zh/benchmarks/" class="inline">看问题、结果与局限 →</a></div><div><figure class="bars"><figcaption>前 3 条找回指定原话的题数</figcaption>
+      <div class="bar"><div><span>最近 20 条</span><strong>12 / 32</strong></div><div class="track"><i style="width:37.5%"></i></div></div><div class="bar"><div><span>完整授权历史</span><strong>24 / 32</strong></div><div class="track"><i style="width:75%"></i></div></div>
+      <p>同一 SDK，8 组合成对话，每组 32 条。16 个问题询问较早的记录。</p></figure></div></section><section class="chapter" id="quickstart"><div class="intro"><div class="kicker">接入指南</div><h2>把记忆接到下一次登录</h2><p>从 GitHub 下载可安装的 SDK，或直接用下方命令安装。</p><div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz" class="button">下载 SDK</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">校验文件</a></div></div><div><h3 id="storage">应用重启后还能找回吗？</h3><p>默认在内存中运行。要跨设备、跨登录继续，需由可信后端使用同一份持久化存储。单机可用加密 SQLite，需 Node.js 22.13+、启用内置 SQLite 并妥善保存密钥。</p>
+      <div class="terminal install"><div class="block-title">Shell<button class="copy" data-copy="cmd" hidden>复制命令</button></div><pre><code id="cmd">npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz</code></pre></div>
+      <div id="faq"><a href="../zh/guide/#faq" class="inline">接入常见问题 →</a></div></div></section></div></main>
+<footer><div class="wrap"><a class="brand" href="../zh/"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a><nav class="links" aria-label="更多链接"><a href="../zh/guide/">接入指南</a><a href="../zh/feed.xml">订阅</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">v0.4.0</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
+</body></html>

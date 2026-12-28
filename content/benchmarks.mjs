@@ -1,0 +1,48 @@
+export { renderBenchmarks };
+function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go,github,link}){
+  const title=t("AI 记忆评测，找回原话与撤销授权","Agent memory benchmarks for recall and revocation");
+  const desc=t("32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。","On 32 bilingual probes, full-history search found the target turn in the first three results 24 times. The last 20 entries yielded 12 hits. Explore and reproduce the misses.");
+  const {last20:a,full:b}=results;
+  if([a.first,a.top3,b.first,b.top3,b.older,b.recent,b.forbiddenChecks,b.forbiddenFailures.length,b.corrected,b.isolated,b.blockedInFlight,b.priorVisibleWithoutKey].join()!=="12,12,23,24,12,12,56,0,8,8,8,8") throw Error("Review benchmark changes before updating public figures.");
+  const docs=github+"/blob/codex/initial-release/";
+  const header=mast(t("实测 · SDK v0.4.0","Lab notes · SDK v0.4.0"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
+    `<div class="actions">${link("#paraphrase",t("重放一次漏检","Replay a miss"),"button")}${share()}</div>`);
+  const test=section("test",t("01　对照实验","01　Controlled test"),t("我们改变了可查的记录范围","Only the search window changed"),
+    t("同一款 SDK，两组都先按授权筛选，再使用同样的排序方法，最多返回 3 条。对照组只查最近 20 条。没有调用对话模型，也没有测试其他厂商。","Both runs use the same SDK, permissions, ranking and three-result limit. The control only sees the latest 20 authorized entries. We used no language model and tested no competing products."),
+    chart()+`<p>${t("8 组合成对话覆盖心理咨询中的沟通偏好、陪伴、倾诉和个人 Agent，每个场景各有中英文一组。每组分 4 次会话写入 32 条，再问 4 个问题，按原始记录身份计分。","Eight synthetic histories cover counseling preferences, companionship, venting and personal agents in English and Chinese. Each has four sessions, 32 entries and four questions. Scoring checks the identity of the source turn.")}</p>
+      <div class="table-wrap"><table><caption>${t("指定原话命中题数","Questions finding the target quote")}</caption><thead><tr><th>${t("判定","Measure")}</th><th>${t("最近 20 条","Last 20")}</th><th>${t("完整历史","Full")}</th></tr></thead><tbody>
+      ${[[t("排在首位","Top 1"),"first",32],[t("前 3 条","Top 3"),"top3",32],[t("早期问题 · 前 3 条","Older · top 3"),"older",16],[t("近期问题 · 前 3 条","Recent · top 3"),"recent",16]].map(([name,k,n])=>`<tr><th scope="row">${name}</th><td>${a[k]} / ${n}</td><td>${b[k]} / ${n}</td></tr>`).join("")}
+      </tbody></table></div><p>${t("多找回的 12 条都来自较早的记录。这组问题有一半特意询问早期内容。完整检索仍然漏了 4 个早期问题和 4 个近期问题。","All 12 additional hits came from older turns. The fixture deliberately asks about earlier material half the time. Full search still missed four older and four recent questions.")}</p>`);
+  const demo=section("paraphrase",t("02　检索实验","02　A missed paraphrase"),t("换个说法，为什么就找不到了？","Why can a paraphrase miss?"),
+    t("问题和原话没有足够的共同用词。试着为这个已知例子补一个同义词组，只重放这一条。这是有针对性的调整，不计入原评测。","The wording shares too few clues. Retry a single synthetic record using a hand-picked alias for this known miss. The original score stays unchanged."),
+    `<div class="alias-box"><h3>${t("原话与提问","Quote and question")}</h3><blockquote>${t("“我更习惯自己决定谈话方向。”","“I hum a tune while the kettle boils.”")}</blockquote>
+    <p>${t("由谁来选话题？","What is my tea ritual?")}</p>
+    <p class="caption">${t("补入词组　选话题 ↔ 决定谈话方向","Alias pair　tea ritual ↔ kettle boils")}</p>
+    <div id="alias-output" aria-live="polite">${t("未设置词表，未找到原话。","No aliases. No matching quote.")}</div>
+    <button class="try" id="alias-try" disabled>${t("补上词表再试","Add an alias and retry")}</button></div>
+    <details><summary>${t("查看漏掉的 8 个问题","See all eight missed questions")}</summary><ul>${b.misses.map(x=>`<li>${x.query}</li>`).join("")}</ul></details>`);
+  const privacy=section("controls",t("03　授权与更新","03　Consent and updates"),t("什么时候不该给出答案？","When should the app withhold a reply?"),
+    t("每种读取范围分别做了 56 项排除检查，均未发现应排除的记录被返回。两组共用写入端，不能把两列相加。","Each window passed 56 exclusion checks. The two arms share writes, so their counts overlap."),
+    `<div class="lessons">
+    <article><h3>${t("拒绝共享与删除","Opt-out and deletion")}</h3><p>${t("每个场景检查七件事，包括未开启读取、私密写入、口头拒绝、私密提问、排除某款产品、单条删除和撤回后重新开启。口头拒绝只验证了指定说法。","Each case checks a disabled reader, a private write, a spoken opt-out, a private query, an excluded product, a deleted turn and revoke-then-regrant. Natural language checks cover specific phrases only.")}</p></article>
+    <article><h3>${t("生成中的回答","Replies in progress")}</h3><p>${t("8 组里，换号后都没有读到前一个人的版本。先取回原话，再撤销来源授权，8 次旧结果都无法通过发送前的复核。已发出去的内容不能收回。","All eight account switches kept each person’s version separate. All eight pending results failed the host’s final check after withdrawal. Already delivered content cannot be recalled.")}</p></article>
+    <article><h3>${t("遗漏事实键的后果","What happens without a fact key?")}</h3><p>${t("指定同一 <code>factKey</code> 后，8 组更正都排在首位，普通检索未返回旧版本。去掉键后，8 组都还能查到旧偏好。接入方必须明确哪些值彼此替代。","With the same <code>factKey</code>, all eight updates ranked first and the old preferences stayed out of normal recall. Without a key, all eight older preferences remained retrievable. The host must identify replaceable fields.")}</p></article></div>`);
+  const size=section("scale",t("04　长对话","04　Long histories"),t("两万轮对话的记忆评测能说明什么？","What did 20,000 turns test?"),
+    t("另一个回归测试在数据库重开后，用另一款应用查找原始记录。题目带有明确线索，不能和上方的改述题混算。","A separate regression test reopens the store and queries from a different app. These questions contain explicit clues and use a different fixture from the paraphrase test."),
+    `<p>${t("1,000 轮时 9 题首条命中。5,000 轮和 20,000 轮时都是 14 题首条命中。最后一组沿用前面的 14 个问题，增加 15,000 条干扰。","The expected turn ranked first for 9 of 9 questions at 1,000 turns and 14 of 14 at both 5,000 and 20,000 turns. The final run kept the same 14 probes and added 15,000 distractors.")}</p>
+    <h3>${t("五千轮对话之后，怎么判断找回了最早的原话？","How do you score an early memory after 5,000 turns?")}</h3>
+    <p>${t("这组数据为每一轮分配了唯一编号。测试前先标出目标轮次，问早期问题时，核对第一条结果的编号。找到内容相似但出处不同的句子，首条命中就记为失败。","This fixture gives each turn a unique ID. Mark the target in advance and compare the first result to that ID. A similar sentence from a different source fails the top-one check.")}</p>
+    <p class="outcome">${t("另一次测试用 10 座城市和 10 种课程组合出 100 个主题，每个主题更正一次，问三种问法。300 次首条都命中更新后的出处。题目给出了城市和课程名，宿主提供了事实键。","Another test combines ten cities and ten classes. Each pair is corrected once and queried three ways. All 300 first results matched the updated source. Questions included both city and class, and the host supplied fact keys.")}</p>
+    <p class="caution">${t("以上结果衡量合成数据上的原话检索，不代表真实用户的回答准确率或心理咨询效果。","These synthetic tests measure source retrieval. They establish neither model answer accuracy nor counseling outcomes.")}</p>` + link(docs+"docs/benchmark.md",t("查看长对话脚本与结果 →","Long-history methods →"),"inline"));
+  const reproduce=section("reproduce",t("05　复现","05　Reproduce"),t("自己跑一遍","Run it yourself"),
+    t("用包含新评测的仓库默认分支，Node.js 22.13 及以上版本，启用内置 SQLite。两种存储都用同一组问题。","Use the default branch containing this benchmark with Node.js 22.13+ and built-in SQLite enabled. Both stores get the same questions."),
+    `<div class="terminal sample"><div class="block-title">Shell<button type="button" hidden class="copy" data-copy="replay">${t("复制命令","Copy commands")}</button></div><pre><code id="replay">git clone ${github}.git
+cd here-evidence-memory
+npm ci --ignore-scripts
+npm run build
+node scripts/benchmark-boundaries.mjs
+node scripts/benchmark-boundaries.mjs --sqlite
+node scripts/benchmark-corrections.mjs</code></pre></div>
+    <div class="sources">${link((lang==="zh"?"../../":"../")+"benchmarks/results.json",t("逐题结果 JSON","Results JSON"))}${link(docs+"scripts/benchmark-boundaries.mjs",t("全部题目与实现","Fixture and code"))}${link(docs+"docs/boundaries.md",t("方法说明","Method") )}</div>`);
+  shell("benchmarks/",title,desc,header+`<div class="wrap">${test}${demo}${privacy}${size}${reproduce}${more(go)}</div>`);
+}

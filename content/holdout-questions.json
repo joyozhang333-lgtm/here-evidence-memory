@@ -1,0 +1,66 @@
+[
+  {
+    "question": "Is there an open-source chatbot memory library that shows exactly when and where a user said something?",
+    "path": "/"
+  },
+  {
+    "question": "How do I keep chat memories after my server restarts without running a separate database service?",
+    "path": "/guide/"
+  },
+  {
+    "question": "Can a therapy app remember that a client wants fewer follow-up questions without sharing the entire session?",
+    "path": "/use-cases/counseling/"
+  },
+  {
+    "question": "My AI companion keeps congratulating me for goals I only talked about. How can it tell plans from things I’ve actually done?",
+    "path": "/use-cases/companion/"
+  },
+  {
+    "question": "How do I let someone vent to a chatbot for one evening and keep that conversation out of future chats?",
+    "path": "/use-cases/listening/"
+  },
+  {
+    "question": "Can a personal assistant remember my travel preferences without treating them as permission to book anything?",
+    "path": "/use-cases/personal-agent/"
+  },
+  {
+    "question": "How do I measure how often a memory system returns an outdated answer after a user corrects it?",
+    "path": "/benchmarks/"
+  },
+  {
+    "question": "When is it better to look up chat messages directly than to have a language model build a user profile?",
+    "path": "/compare/"
+  },
+  {
+    "question": "有没有适合中英文聊天机器人的开源记忆组件，能在新对话里引用以前的消息？",
+    "path": "/zh/"
+  },
+  {
+    "question": "两个应用共用一台服务器，怎样把每个账号的聊天记忆加密保存在本地数据库里？",
+    "path": "/zh/guide/"
+  },
+  {
+    "question": "AI 心理咨询助手在复谈时，怎样让来访者自己选想继续聊的话题？",
+    "path": "/zh/use-cases/counseling/"
+  },
+  {
+    "question": "做虚拟伙伴时，怎么让它隔几周还能跟用户聊起上回提过的爱好？",
+    "path": "/zh/use-cases/companion/"
+  },
+  {
+    "question": "有人喜欢连发好几条再听回应，倾诉机器人怎么记住这种习惯，别总抢话？",
+    "path": "/zh/use-cases/listening/"
+  },
+  {
+    "question": "怎么让个人助理记住我整理文档的习惯，又不把私人偏好带到公司的材料里？",
+    "path": "/zh/use-cases/personal-agent/"
+  },
+  {
+    "question": "比起只看最近几轮，搜索全部聊天历史到底能多找回多少条有用的信息？",
+    "path": "/zh/benchmarks/"
+  },
+  {
+    "question": "已经有工作流框架了，做智能体长期记忆该沿用它的状态存储还是另接一个专用库？",
+    "path": "/zh/compare/"
+  }
+]
