@@ -1,7 +1,7 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.3.0",
-  "description": "Evidence-first, source-verifiable lexical memory retrieval for long-running conversations.",
+  "version": "0.4.0",
+  "description": "Long-term AI agent memory in TypeScript. Cross-session and cross-app recall, source citations, user consent, optional encrypted SQLite, zero runtime dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -18,14 +18,39 @@
       },
       "default": "./dist/index.js"
     },
-    "./browser": "./dist/here-evidence-memory.iife.js"
+    "./browser": "./dist/here-evidence-memory.iife.js",
+    "./agent": {
+      "import": {
+        "types": "./dist/agent.d.ts",
+        "default": "./dist/agent.js"
+      },
+      "require": {
+        "types": "./dist/agent.d.cts",
+        "default": "./dist/agent.cjs"
+      },
+      "default": "./dist/agent.js"
+    },
+    "./sqlite": {
+      "types": "./adapters/sqlite.d.mts",
+      "import": "./adapters/sqlite.mjs"
+    }
   },
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "adapters/sqlite.mjs",
+    "adapters/sqlite.d.mts",
+    "docs/sqlite.md",
+    "docs/agent.md",
+    "SECURITY.md",
+    "README.zh-CN.md",
+    "docs/benchmark.md",
+    "docs/evidence.zh-CN.md"
   ],
-  "sideEffects": ["./dist/here-evidence-memory.iife.js"],
+  "sideEffects": [
+    "./dist/here-evidence-memory.iife.js"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -37,21 +62,28 @@
   "bugs": {
     "url": "https://github.com/joyozhang333-lgtm/here-evidence-memory/issues"
   },
-  "homepage": "https://github.com/joyozhang333-lgtm/here-evidence-memory#readme",
+  "homepage": "https://joyozhang333-lgtm.github.io/here-evidence-memory/",
   "keywords": [
-    "memory",
-    "evidence",
+    "agent-memory",
+    "ai-agents",
+    "long-term-memory",
+    "cross-session-memory",
+    "llm-memory",
     "retrieval",
-    "conversation",
     "typescript",
-    "chinese"
+    "sqlite",
+    "evidence",
+    "chinese",
+    "conversation"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:package": "node scripts/test-package.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "test:site": "npm run build && node scripts/test-site.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

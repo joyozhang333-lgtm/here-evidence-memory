@@ -23,3 +23,18 @@ for (const [format, outfile] of [
     if (output.imports.length) throw new Error("Runtime bundle must be standalone.");
   }
 }
+
+// Keep the old evidence bundle portable. Stateful memory is a separate entry,
+// and the optional Node-only SQLite module must never enter a browser bundle.
+for (const format of ["esm", "cjs"]) {
+  const result = await build({
+    entryPoints: ["src/agent.ts"], bundle: true, format,
+    outfile: format === "esm" ? "dist/agent.js" : "dist/agent.cjs",
+    platform: "neutral", target: "es2022", metafile: true,
+    banner: { js: "/*! Here Evidence Memory | MIT License */" },
+  });
+  if (Object.values(result.metafile.outputs).some(o => o.imports.length)) throw new Error("Unexpected agent dependency");
+}
+copyFileSync("dist/rank.d.ts", "dist/rank.d.cts");
+const {readFileSync, writeFileSync} = await import("node:fs");
+writeFileSync("dist/agent.d.cts", readFileSync("dist/agent.d.ts", "utf8").replaceAll("./rank.js", "./rank.cjs"));

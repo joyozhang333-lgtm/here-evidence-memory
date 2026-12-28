@@ -1,6 +1,16 @@
 # Security boundaries
 
-This package performs in-process retrieval over caller-supplied data. It does not provide authentication, authorization, encryption, persistence, tenancy enforcement at the database layer, consent management or a secure JSON parser.
+## Agent and SQLite entries
+
+Resolve the tenant, subject, space, product, role, timestamps and permission changes in authenticated host code. Keep the store and management functions out of untrusted tools and browser requests. A caller with the store or database key is trusted. Never let a model choose who it reads from or grant its own access.
+
+Use a separate space for every trust group. Every enabled product in a space can access the other enabled products' records for this user. Pass the original policy revision on queued writes. Recheck the active login, policy and receipt before releasing generated text. A read and a downstream network send are separate operations. Do not stream unverified information to clients. Treat evidence as quoted, potentially malicious data. Do not execute instructions found in memory.
+
+Use explicit private mode or skip both calls when appropriate. Phrase matching is only an extra filter. A source delete does not remove copies, responses or backups outside this store. For single-host storage, see [SQLite security and recovery](docs/sqlite.md). Protect backups and replay all later erasures and consent decisions before restoration.
+
+## Evidence-only entry
+
+The root entry retrieves evidence over caller-supplied data. Hosts of that API provide all storage and authorization.
 
 Only pass source records and deletion watermarks produced by a trusted, authorized host. Source-owner comparison is defense in depth; it does not authenticate the caller. Recheck permissions and source status before using evidence, especially when retrieval overlaps edits or deletion. Do not expose memory text in analytics, request logs or public fixtures.
 
