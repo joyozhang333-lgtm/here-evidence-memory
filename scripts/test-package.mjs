@@ -12,9 +12,10 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/sqlite.md", "docs/benchmark.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/sqlite.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/evidence.zh-CN.md",
     "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
+    "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
     "dist/index.d.cts", "dist/here-evidence-memory.iife.js",
   ].sort());
   const consumer = join(temporary, "consumer");
@@ -26,7 +27,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.4.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.5.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -40,6 +41,12 @@ const tutor = memory.forProduct({...owner, product:'tutor'});
 planner.grant(); tutor.grant();
 planner.remember({sessionId:'s',turnId:'t',text:'I brought the watercolor notebook.'});
 if (tutor.recall('watercolor').evidence[0]?.product !== 'planner') throw Error("Agent bundle failed");
+const sources=tutor.findSessions('watercolor');
+memory.confirmTopic(owner,sources,[0],'art');
+const brief=tutor.brief('watercolor',{topics:['art']});
+if (tutor.isCurrent(sources)||brief.threads.length!==1||!tutor.context(brief,'zh').includes('watercolor')) throw Error("Packed memory timeline failed");
+const erased=memory.forgetTopic(owner,'art',brief.revision);
+if (!erased||tutor.context(brief)!==''||tutor.trace('watercolor',{topic:'art'}).next!=='abstain')throw Error("Packed topic erasure failed");
 `;
   for (const [type, setup] of [
     ["module", "import {createAgentMemory} from 'here-evidence-memory/agent';"],
@@ -78,7 +85,17 @@ import {createAgentMemory, type AgentRecord, type MemoryStore} from 'here-eviden
 const mem=createAgentMemory();
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
-void response;
+const history=handle.trace("an earlier detail");
+const recalled=handle.findSessions("an earlier detail");
+const note=handle.context(history);
+const brief=handle.brief("an earlier detail",{topics:["topic"]});
+const thread=brief.threads[0]?.next;
+const semantic=handle.findSessionsAsync("an earlier detail",async ({passages})=>passages.map(()=>0.5),{batchSize:8});
+const decision=handle.review(recalled,({candidates})=>candidates.map(c=>c.index));
+const scopedOwner={tenantId:"team",userId:"u"};
+const link=()=>mem.confirmTopic(scopedOwner,recalled,[0],"topic");
+const forget=()=>mem.forgetTopic(scopedOwner,"topic",brief.revision);
+void [response,history,recalled,note,thread,semantic,decision,link,forget,handle.context(brief,"zh")];
 const boundary: HEM.MemoryBoundaryOptions = { ownerId: 'local-synthetic', memoryEnabled: true };
 const sessions: HEM.LocalSession[] = [{ id: 'session', createdAt: '2026-01-01', timeline: [{ id: 'entry', type: 'bubble', role: 'user', text: 'Synthetic work boundaries.' }] }];
 const adapted: HEM.SessionAdapterResult = HEM.adaptSessions(sessions, boundary);

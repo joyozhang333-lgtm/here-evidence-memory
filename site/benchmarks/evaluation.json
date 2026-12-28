@@ -1,0 +1,3266 @@
+{
+  "version": "0.5.0",
+  "method": "https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.5.0/docs/longmemeval.md",
+  "english": {
+    "split": "holdout",
+    "corpus": "en",
+    "language": "en",
+    "pairedAll5": {
+      "local": {
+        "gain": 31,
+        "loss": 5,
+        "bothHit": 286,
+        "bothMiss": 43
+      },
+      "hybrid": {
+        "gain": 33,
+        "loss": 4,
+        "bothHit": 287,
+        "bothMiss": 41
+      },
+      "fitted": {
+        "gain": 47,
+        "loss": 1,
+        "bothHit": 290,
+        "bothMiss": 27
+      },
+      "reviewed": {
+        "gain": 10,
+        "loss": 179,
+        "bothHit": 112,
+        "bothMiss": 64
+      }
+    },
+    "questions": 388,
+    "answerable": 365,
+    "abstention": 23,
+    "unavailable": 0,
+    "byType": {
+      "single-session-user": {
+        "previous": {
+          "queries": 46,
+          "top1": 41,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 31,
+          "withUserLabels": 46,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 46,
+          "top1": 43,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 32,
+          "withUserLabels": 46,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 46,
+          "top1": 43,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 33,
+          "withUserLabels": 46,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 46,
+          "top1": 46,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 34,
+          "withUserLabels": 46,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 46,
+          "top1": 38,
+          "any5": 38,
+          "all5": 38,
+          "turn5": 34,
+          "withUserLabels": 46,
+          "answerableEmpty": 7,
+          "abstentionEmpty": 4
+        }
+      },
+      "multi-session": {
+        "previous": {
+          "queries": 97,
+          "top1": 74,
+          "any5": 95,
+          "all5": 61,
+          "turn5": 72,
+          "withUserLabels": 97,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 97,
+          "top1": 91,
+          "any5": 96,
+          "all5": 77,
+          "turn5": 81,
+          "withUserLabels": 97,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 97,
+          "top1": 91,
+          "any5": 97,
+          "all5": 78,
+          "turn5": 86,
+          "withUserLabels": 97,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 97,
+          "top1": 94,
+          "any5": 97,
+          "all5": 88,
+          "turn5": 91,
+          "withUserLabels": 97,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 97,
+          "top1": 60,
+          "any5": 61,
+          "all5": 26,
+          "turn5": 55,
+          "withUserLabels": 97,
+          "answerableEmpty": 33,
+          "abstentionEmpty": 7
+        }
+      },
+      "single-session-preference": {
+        "previous": {
+          "queries": 23,
+          "top1": 7,
+          "any5": 15,
+          "all5": 15,
+          "turn5": 9,
+          "withUserLabels": 23,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 23,
+          "top1": 9,
+          "any5": 17,
+          "all5": 17,
+          "turn5": 12,
+          "withUserLabels": 23,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 23,
+          "top1": 9,
+          "any5": 18,
+          "all5": 18,
+          "turn5": 11,
+          "withUserLabels": 23,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 23,
+          "top1": 11,
+          "any5": 19,
+          "all5": 19,
+          "turn5": 10,
+          "withUserLabels": 23,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 23,
+          "top1": 9,
+          "any5": 9,
+          "all5": 9,
+          "turn5": 6,
+          "withUserLabels": 23,
+          "answerableEmpty": 8,
+          "abstentionEmpty": 0
+        }
+      },
+      "temporal-reasoning": {
+        "previous": {
+          "queries": 95,
+          "top1": 71,
+          "any5": 88,
+          "all5": 70,
+          "turn5": 70,
+          "withUserLabels": 95,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 95,
+          "top1": 82,
+          "any5": 90,
+          "all5": 76,
+          "turn5": 71,
+          "withUserLabels": 95,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 95,
+          "top1": 82,
+          "any5": 90,
+          "all5": 77,
+          "turn5": 72,
+          "withUserLabels": 95,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 95,
+          "top1": 82,
+          "any5": 92,
+          "all5": 83,
+          "turn5": 76,
+          "withUserLabels": 95,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 95,
+          "top1": 28,
+          "any5": 30,
+          "all5": 8,
+          "turn5": 20,
+          "withUserLabels": 95,
+          "answerableEmpty": 60,
+          "abstentionEmpty": 2
+        }
+      },
+      "knowledge-update": {
+        "previous": {
+          "queries": 56,
+          "top1": 54,
+          "any5": 56,
+          "all5": 53,
+          "turn5": 47,
+          "withUserLabels": 56,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 56,
+          "top1": 54,
+          "any5": 56,
+          "all5": 55,
+          "turn5": 51,
+          "withUserLabels": 56,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 56,
+          "top1": 53,
+          "any5": 56,
+          "all5": 55,
+          "turn5": 51,
+          "withUserLabels": 56,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 56,
+          "top1": 55,
+          "any5": 56,
+          "all5": 55,
+          "turn5": 51,
+          "withUserLabels": 56,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 56,
+          "top1": 53,
+          "any5": 54,
+          "all5": 37,
+          "turn5": 49,
+          "withUserLabels": 56,
+          "answerableEmpty": 1,
+          "abstentionEmpty": 2
+        }
+      },
+      "single-session-assistant": {
+        "previous": {
+          "queries": 48,
+          "top1": 41,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 48,
+          "top1": 45,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 48,
+          "top1": 45,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 48,
+          "top1": 45,
+          "any5": 46,
+          "all5": 46,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 48,
+          "top1": 4,
+          "any5": 4,
+          "all5": 4,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 41,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "systems": {
+      "previous": {
+        "queries": 365,
+        "top1": 288,
+        "any5": 346,
+        "all5": 291,
+        "turn5": 232,
+        "withUserLabels": 321,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      },
+      "local": {
+        "queries": 365,
+        "top1": 324,
+        "any5": 351,
+        "all5": 317,
+        "turn5": 250,
+        "withUserLabels": 321,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      },
+      "hybrid": {
+        "queries": 365,
+        "top1": 323,
+        "any5": 353,
+        "all5": 320,
+        "turn5": 256,
+        "withUserLabels": 321,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      },
+      "fitted": {
+        "queries": 365,
+        "top1": 333,
+        "any5": 356,
+        "all5": 337,
+        "turn5": 265,
+        "withUserLabels": 321,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      },
+      "reviewed": {
+        "queries": 365,
+        "top1": 192,
+        "any5": 196,
+        "all5": 122,
+        "turn5": 167,
+        "withUserLabels": 321,
+        "answerableEmpty": 150,
+        "abstentionEmpty": 15
+      }
+    }
+  },
+  "translated": {
+    "split": "holdout",
+    "corpus": "zh",
+    "language": "zh",
+    "pairedAll5": {
+      "local": {
+        "gain": 19,
+        "loss": 3,
+        "bothHit": 276,
+        "bothMiss": 44
+      },
+      "hybrid": {
+        "gain": 25,
+        "loss": 2,
+        "bothHit": 277,
+        "bothMiss": 38
+      },
+      "fitted": {
+        "gain": 37,
+        "loss": 0,
+        "bothHit": 279,
+        "bothMiss": 26
+      }
+    },
+    "questions": 364,
+    "answerable": 342,
+    "abstention": 22,
+    "unavailable": 0,
+    "byType": {
+      "single-session-user": {
+        "previous": {
+          "queries": 43,
+          "top1": 35,
+          "any5": 39,
+          "all5": 39,
+          "turn5": 30,
+          "withUserLabels": 43,
+          "answerableEmpty": 1,
+          "abstentionEmpty": 1
+        },
+        "local": {
+          "queries": 43,
+          "top1": 38,
+          "any5": 40,
+          "all5": 40,
+          "turn5": 32,
+          "withUserLabels": 43,
+          "answerableEmpty": 1,
+          "abstentionEmpty": 1
+        },
+        "hybrid": {
+          "queries": 43,
+          "top1": 39,
+          "any5": 43,
+          "all5": 43,
+          "turn5": 33,
+          "withUserLabels": 43,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 43,
+          "top1": 39,
+          "any5": 43,
+          "all5": 43,
+          "turn5": 32,
+          "withUserLabels": 43,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "multi-session": {
+        "previous": {
+          "queries": 96,
+          "top1": 80,
+          "any5": 95,
+          "all5": 67,
+          "turn5": 82,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 96,
+          "top1": 88,
+          "any5": 96,
+          "all5": 77,
+          "turn5": 85,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 96,
+          "top1": 87,
+          "any5": 96,
+          "all5": 80,
+          "turn5": 88,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 96,
+          "top1": 91,
+          "any5": 96,
+          "all5": 87,
+          "turn5": 91,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-preference": {
+        "previous": {
+          "queries": 22,
+          "top1": 5,
+          "any5": 15,
+          "all5": 15,
+          "turn5": 7,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 22,
+          "top1": 8,
+          "any5": 17,
+          "all5": 17,
+          "turn5": 9,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 22,
+          "top1": 9,
+          "any5": 17,
+          "all5": 17,
+          "turn5": 10,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 22,
+          "top1": 13,
+          "any5": 20,
+          "all5": 20,
+          "turn5": 10,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "temporal-reasoning": {
+        "previous": {
+          "queries": 87,
+          "top1": 72,
+          "any5": 86,
+          "all5": 69,
+          "turn5": 67,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 87,
+          "top1": 73,
+          "any5": 86,
+          "all5": 71,
+          "turn5": 68,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 87,
+          "top1": 75,
+          "any5": 86,
+          "all5": 71,
+          "turn5": 67,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 87,
+          "top1": 81,
+          "any5": 86,
+          "all5": 75,
+          "turn5": 66,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "knowledge-update": {
+        "previous": {
+          "queries": 49,
+          "top1": 49,
+          "any5": 49,
+          "all5": 47,
+          "turn5": 41,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 49,
+          "top1": 49,
+          "any5": 49,
+          "all5": 48,
+          "turn5": 44,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 49,
+          "top1": 49,
+          "any5": 49,
+          "all5": 49,
+          "turn5": 44,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 49,
+          "top1": 48,
+          "any5": 49,
+          "all5": 49,
+          "turn5": 43,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-assistant": {
+        "previous": {
+          "queries": 45,
+          "top1": 40,
+          "any5": 42,
+          "all5": 42,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 45,
+          "top1": 41,
+          "any5": 42,
+          "all5": 42,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 1,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 45,
+          "top1": 41,
+          "any5": 42,
+          "all5": 42,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 45,
+          "top1": 42,
+          "any5": 42,
+          "all5": 42,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "systems": {
+      "previous": {
+        "queries": 342,
+        "top1": 281,
+        "any5": 326,
+        "all5": 279,
+        "turn5": 230,
+        "withUserLabels": 301,
+        "answerableEmpty": 1,
+        "abstentionEmpty": 1
+      },
+      "local": {
+        "queries": 342,
+        "top1": 297,
+        "any5": 330,
+        "all5": 295,
+        "turn5": 241,
+        "withUserLabels": 301,
+        "answerableEmpty": 2,
+        "abstentionEmpty": 1
+      },
+      "hybrid": {
+        "queries": 342,
+        "top1": 300,
+        "any5": 333,
+        "all5": 302,
+        "turn5": 245,
+        "withUserLabels": 301,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      },
+      "fitted": {
+        "queries": 342,
+        "top1": 314,
+        "any5": 336,
+        "all5": 316,
+        "turn5": 245,
+        "withUserLabels": 301,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      }
+    }
+  },
+  "englishQuestions": {
+    "split": "holdout",
+    "corpus": "zh",
+    "language": "en",
+    "pairedAll5": {
+      "local": {
+        "gain": 6,
+        "loss": 2,
+        "bothHit": 46,
+        "bothMiss": 288
+      },
+      "hybrid": {
+        "gain": 40,
+        "loss": 2,
+        "bothHit": 46,
+        "bothMiss": 254
+      },
+      "fitted": {
+        "gain": 41,
+        "loss": 1,
+        "bothHit": 47,
+        "bothMiss": 253
+      },
+      "crossLanguage": {
+        "gain": 212,
+        "loss": 0,
+        "bothHit": 48,
+        "bothMiss": 82
+      }
+    },
+    "questions": 364,
+    "answerable": 342,
+    "abstention": 22,
+    "unavailable": 0,
+    "byType": {
+      "single-session-user": {
+        "previous": {
+          "queries": 43,
+          "top1": 7,
+          "any5": 10,
+          "all5": 10,
+          "turn5": 7,
+          "withUserLabels": 43,
+          "answerableEmpty": 33,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 43,
+          "top1": 7,
+          "any5": 11,
+          "all5": 11,
+          "turn5": 8,
+          "withUserLabels": 43,
+          "answerableEmpty": 26,
+          "abstentionEmpty": 3
+        },
+        "hybrid": {
+          "queries": 43,
+          "top1": 9,
+          "any5": 14,
+          "all5": 14,
+          "turn5": 10,
+          "withUserLabels": 43,
+          "answerableEmpty": 22,
+          "abstentionEmpty": 3
+        },
+        "fitted": {
+          "queries": 43,
+          "top1": 12,
+          "any5": 15,
+          "all5": 15,
+          "turn5": 10,
+          "withUserLabels": 43,
+          "answerableEmpty": 22,
+          "abstentionEmpty": 3
+        },
+        "crossLanguage": {
+          "queries": 43,
+          "top1": 27,
+          "any5": 41,
+          "all5": 41,
+          "turn5": 23,
+          "withUserLabels": 43,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "multi-session": {
+        "previous": {
+          "queries": 96,
+          "top1": 11,
+          "any5": 14,
+          "all5": 9,
+          "turn5": 6,
+          "withUserLabels": 96,
+          "answerableEmpty": 73,
+          "abstentionEmpty": 9
+        },
+        "local": {
+          "queries": 96,
+          "top1": 15,
+          "any5": 19,
+          "all5": 10,
+          "turn5": 9,
+          "withUserLabels": 96,
+          "answerableEmpty": 70,
+          "abstentionEmpty": 8
+        },
+        "hybrid": {
+          "queries": 96,
+          "top1": 26,
+          "any5": 33,
+          "all5": 13,
+          "turn5": 18,
+          "withUserLabels": 96,
+          "answerableEmpty": 56,
+          "abstentionEmpty": 6
+        },
+        "fitted": {
+          "queries": 96,
+          "top1": 28,
+          "any5": 33,
+          "all5": 13,
+          "turn5": 22,
+          "withUserLabels": 96,
+          "answerableEmpty": 56,
+          "abstentionEmpty": 6
+        },
+        "crossLanguage": {
+          "queries": 96,
+          "top1": 69,
+          "any5": 93,
+          "all5": 65,
+          "turn5": 68,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-preference": {
+        "previous": {
+          "queries": 22,
+          "top1": 1,
+          "any5": 1,
+          "all5": 1,
+          "turn5": 0,
+          "withUserLabels": 22,
+          "answerableEmpty": 17,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 22,
+          "top1": 1,
+          "any5": 3,
+          "all5": 3,
+          "turn5": 2,
+          "withUserLabels": 22,
+          "answerableEmpty": 14,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 22,
+          "top1": 6,
+          "any5": 13,
+          "all5": 13,
+          "turn5": 7,
+          "withUserLabels": 22,
+          "answerableEmpty": 2,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 22,
+          "top1": 7,
+          "any5": 14,
+          "all5": 14,
+          "turn5": 7,
+          "withUserLabels": 22,
+          "answerableEmpty": 2,
+          "abstentionEmpty": 0
+        },
+        "crossLanguage": {
+          "queries": 22,
+          "top1": 10,
+          "any5": 21,
+          "all5": 21,
+          "turn5": 9,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "temporal-reasoning": {
+        "previous": {
+          "queries": 87,
+          "top1": 17,
+          "any5": 20,
+          "all5": 8,
+          "turn5": 14,
+          "withUserLabels": 87,
+          "answerableEmpty": 61,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 87,
+          "top1": 17,
+          "any5": 20,
+          "all5": 7,
+          "turn5": 14,
+          "withUserLabels": 87,
+          "answerableEmpty": 59,
+          "abstentionEmpty": 3
+        },
+        "hybrid": {
+          "queries": 87,
+          "top1": 17,
+          "any5": 20,
+          "all5": 8,
+          "turn5": 13,
+          "withUserLabels": 87,
+          "answerableEmpty": 58,
+          "abstentionEmpty": 3
+        },
+        "fitted": {
+          "queries": 87,
+          "top1": 19,
+          "any5": 20,
+          "all5": 8,
+          "turn5": 14,
+          "withUserLabels": 87,
+          "answerableEmpty": 58,
+          "abstentionEmpty": 3
+        },
+        "crossLanguage": {
+          "queries": 87,
+          "top1": 55,
+          "any5": 76,
+          "all5": 46,
+          "turn5": 42,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "knowledge-update": {
+        "previous": {
+          "queries": 49,
+          "top1": 9,
+          "any5": 11,
+          "all5": 8,
+          "turn5": 5,
+          "withUserLabels": 49,
+          "answerableEmpty": 34,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 49,
+          "top1": 10,
+          "any5": 12,
+          "all5": 9,
+          "turn5": 8,
+          "withUserLabels": 49,
+          "answerableEmpty": 32,
+          "abstentionEmpty": 2
+        },
+        "hybrid": {
+          "queries": 49,
+          "top1": 17,
+          "any5": 22,
+          "all5": 13,
+          "turn5": 13,
+          "withUserLabels": 49,
+          "answerableEmpty": 21,
+          "abstentionEmpty": 1
+        },
+        "fitted": {
+          "queries": 49,
+          "top1": 21,
+          "any5": 22,
+          "all5": 13,
+          "turn5": 11,
+          "withUserLabels": 49,
+          "answerableEmpty": 21,
+          "abstentionEmpty": 1
+        },
+        "crossLanguage": {
+          "queries": 49,
+          "top1": 41,
+          "any5": 49,
+          "all5": 45,
+          "turn5": 38,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-assistant": {
+        "previous": {
+          "queries": 45,
+          "top1": 8,
+          "any5": 12,
+          "all5": 12,
+          "turn5": 0,
+          "withUserLabels": 4,
+          "answerableEmpty": 25,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 45,
+          "top1": 10,
+          "any5": 12,
+          "all5": 12,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 13,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 45,
+          "top1": 16,
+          "any5": 25,
+          "all5": 25,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 7,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 45,
+          "top1": 23,
+          "any5": 25,
+          "all5": 25,
+          "turn5": 2,
+          "withUserLabels": 4,
+          "answerableEmpty": 7,
+          "abstentionEmpty": 0
+        },
+        "crossLanguage": {
+          "queries": 45,
+          "top1": 30,
+          "any5": 42,
+          "all5": 42,
+          "turn5": 3,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "systems": {
+      "previous": {
+        "queries": 342,
+        "top1": 53,
+        "any5": 68,
+        "all5": 48,
+        "turn5": 32,
+        "withUserLabels": 301,
+        "answerableEmpty": 243,
+        "abstentionEmpty": 18
+      },
+      "local": {
+        "queries": 342,
+        "top1": 60,
+        "any5": 77,
+        "all5": 52,
+        "turn5": 42,
+        "withUserLabels": 301,
+        "answerableEmpty": 214,
+        "abstentionEmpty": 16
+      },
+      "hybrid": {
+        "queries": 342,
+        "top1": 91,
+        "any5": 127,
+        "all5": 86,
+        "turn5": 62,
+        "withUserLabels": 301,
+        "answerableEmpty": 166,
+        "abstentionEmpty": 13
+      },
+      "fitted": {
+        "queries": 342,
+        "top1": 110,
+        "any5": 129,
+        "all5": 88,
+        "turn5": 66,
+        "withUserLabels": 301,
+        "answerableEmpty": 166,
+        "abstentionEmpty": 13
+      },
+      "crossLanguage": {
+        "queries": 342,
+        "top1": 232,
+        "any5": 322,
+        "all5": 260,
+        "turn5": 183,
+        "withUserLabels": 301,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      }
+    }
+  },
+  "chineseQuestions": {
+    "split": "holdout",
+    "corpus": "en",
+    "language": "zh",
+    "pairedAll5": {
+      "local": {
+        "gain": 5,
+        "loss": 15,
+        "bothHit": 32,
+        "bothMiss": 290
+      },
+      "hybrid": {
+        "gain": 47,
+        "loss": 5,
+        "bothHit": 42,
+        "bothMiss": 248
+      },
+      "fitted": {
+        "gain": 50,
+        "loss": 5,
+        "bothHit": 42,
+        "bothMiss": 245
+      },
+      "crossLanguage": {
+        "gain": 201,
+        "loss": 0,
+        "bothHit": 47,
+        "bothMiss": 94
+      }
+    },
+    "questions": 364,
+    "answerable": 342,
+    "abstention": 22,
+    "unavailable": 0,
+    "byType": {
+      "single-session-user": {
+        "previous": {
+          "queries": 43,
+          "top1": 7,
+          "any5": 9,
+          "all5": 9,
+          "turn5": 6,
+          "withUserLabels": 43,
+          "answerableEmpty": 33,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 43,
+          "top1": 5,
+          "any5": 9,
+          "all5": 9,
+          "turn5": 6,
+          "withUserLabels": 43,
+          "answerableEmpty": 33,
+          "abstentionEmpty": 2
+        },
+        "hybrid": {
+          "queries": 43,
+          "top1": 9,
+          "any5": 14,
+          "all5": 14,
+          "turn5": 11,
+          "withUserLabels": 43,
+          "answerableEmpty": 23,
+          "abstentionEmpty": 1
+        },
+        "fitted": {
+          "queries": 43,
+          "top1": 13,
+          "any5": 14,
+          "all5": 14,
+          "turn5": 11,
+          "withUserLabels": 43,
+          "answerableEmpty": 23,
+          "abstentionEmpty": 1
+        },
+        "crossLanguage": {
+          "queries": 43,
+          "top1": 22,
+          "any5": 38,
+          "all5": 38,
+          "turn5": 23,
+          "withUserLabels": 43,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "multi-session": {
+        "previous": {
+          "queries": 96,
+          "top1": 12,
+          "any5": 16,
+          "all5": 10,
+          "turn5": 5,
+          "withUserLabels": 96,
+          "answerableEmpty": 77,
+          "abstentionEmpty": 8
+        },
+        "local": {
+          "queries": 96,
+          "top1": 12,
+          "any5": 14,
+          "all5": 8,
+          "turn5": 7,
+          "withUserLabels": 96,
+          "answerableEmpty": 77,
+          "abstentionEmpty": 7
+        },
+        "hybrid": {
+          "queries": 96,
+          "top1": 40,
+          "any5": 48,
+          "all5": 19,
+          "turn5": 28,
+          "withUserLabels": 96,
+          "answerableEmpty": 41,
+          "abstentionEmpty": 5
+        },
+        "fitted": {
+          "queries": 96,
+          "top1": 44,
+          "any5": 48,
+          "all5": 20,
+          "turn5": 31,
+          "withUserLabels": 96,
+          "answerableEmpty": 41,
+          "abstentionEmpty": 5
+        },
+        "crossLanguage": {
+          "queries": 96,
+          "top1": 68,
+          "any5": 92,
+          "all5": 64,
+          "turn5": 75,
+          "withUserLabels": 96,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-preference": {
+        "previous": {
+          "queries": 22,
+          "top1": 1,
+          "any5": 1,
+          "all5": 1,
+          "turn5": 0,
+          "withUserLabels": 22,
+          "answerableEmpty": 20,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 22,
+          "top1": 2,
+          "any5": 2,
+          "all5": 2,
+          "turn5": 1,
+          "withUserLabels": 22,
+          "answerableEmpty": 20,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 22,
+          "top1": 6,
+          "any5": 10,
+          "all5": 10,
+          "turn5": 4,
+          "withUserLabels": 22,
+          "answerableEmpty": 6,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 22,
+          "top1": 6,
+          "any5": 10,
+          "all5": 10,
+          "turn5": 5,
+          "withUserLabels": 22,
+          "answerableEmpty": 6,
+          "abstentionEmpty": 0
+        },
+        "crossLanguage": {
+          "queries": 22,
+          "top1": 7,
+          "any5": 19,
+          "all5": 19,
+          "turn5": 7,
+          "withUserLabels": 22,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "temporal-reasoning": {
+        "previous": {
+          "queries": 87,
+          "top1": 17,
+          "any5": 17,
+          "all5": 8,
+          "turn5": 11,
+          "withUserLabels": 87,
+          "answerableEmpty": 70,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 87,
+          "top1": 13,
+          "any5": 14,
+          "all5": 6,
+          "turn5": 9,
+          "withUserLabels": 87,
+          "answerableEmpty": 71,
+          "abstentionEmpty": 3
+        },
+        "hybrid": {
+          "queries": 87,
+          "top1": 21,
+          "any5": 23,
+          "all5": 8,
+          "turn5": 10,
+          "withUserLabels": 87,
+          "answerableEmpty": 51,
+          "abstentionEmpty": 2
+        },
+        "fitted": {
+          "queries": 87,
+          "top1": 21,
+          "any5": 23,
+          "all5": 8,
+          "turn5": 13,
+          "withUserLabels": 87,
+          "answerableEmpty": 51,
+          "abstentionEmpty": 2
+        },
+        "crossLanguage": {
+          "queries": 87,
+          "top1": 46,
+          "any5": 68,
+          "all5": 44,
+          "turn5": 40,
+          "withUserLabels": 87,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "knowledge-update": {
+        "previous": {
+          "queries": 49,
+          "top1": 8,
+          "any5": 9,
+          "all5": 9,
+          "turn5": 6,
+          "withUserLabels": 49,
+          "answerableEmpty": 39,
+          "abstentionEmpty": 3
+        },
+        "local": {
+          "queries": 49,
+          "top1": 9,
+          "any5": 12,
+          "all5": 8,
+          "turn5": 10,
+          "withUserLabels": 49,
+          "answerableEmpty": 34,
+          "abstentionEmpty": 2
+        },
+        "hybrid": {
+          "queries": 49,
+          "top1": 29,
+          "any5": 35,
+          "all5": 12,
+          "turn5": 24,
+          "withUserLabels": 49,
+          "answerableEmpty": 10,
+          "abstentionEmpty": 1
+        },
+        "fitted": {
+          "queries": 49,
+          "top1": 33,
+          "any5": 35,
+          "all5": 14,
+          "turn5": 24,
+          "withUserLabels": 49,
+          "answerableEmpty": 10,
+          "abstentionEmpty": 1
+        },
+        "crossLanguage": {
+          "queries": 49,
+          "top1": 37,
+          "any5": 48,
+          "all5": 42,
+          "turn5": 38,
+          "withUserLabels": 49,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      },
+      "single-session-assistant": {
+        "previous": {
+          "queries": 45,
+          "top1": 7,
+          "any5": 10,
+          "all5": 10,
+          "turn5": 0,
+          "withUserLabels": 4,
+          "answerableEmpty": 32,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 45,
+          "top1": 4,
+          "any5": 4,
+          "all5": 4,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 40,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 45,
+          "top1": 23,
+          "any5": 26,
+          "all5": 26,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 13,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 45,
+          "top1": 24,
+          "any5": 26,
+          "all5": 26,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 13,
+          "abstentionEmpty": 0
+        },
+        "crossLanguage": {
+          "queries": 45,
+          "top1": 28,
+          "any5": 41,
+          "all5": 41,
+          "turn5": 1,
+          "withUserLabels": 4,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "systems": {
+      "previous": {
+        "queries": 342,
+        "top1": 52,
+        "any5": 62,
+        "all5": 47,
+        "turn5": 28,
+        "withUserLabels": 301,
+        "answerableEmpty": 271,
+        "abstentionEmpty": 17
+      },
+      "local": {
+        "queries": 342,
+        "top1": 45,
+        "any5": 55,
+        "all5": 37,
+        "turn5": 34,
+        "withUserLabels": 301,
+        "answerableEmpty": 275,
+        "abstentionEmpty": 14
+      },
+      "hybrid": {
+        "queries": 342,
+        "top1": 128,
+        "any5": 156,
+        "all5": 89,
+        "turn5": 78,
+        "withUserLabels": 301,
+        "answerableEmpty": 144,
+        "abstentionEmpty": 9
+      },
+      "fitted": {
+        "queries": 342,
+        "top1": 141,
+        "any5": 156,
+        "all5": 92,
+        "turn5": 85,
+        "withUserLabels": 301,
+        "answerableEmpty": 144,
+        "abstentionEmpty": 9
+      },
+      "crossLanguage": {
+        "queries": 342,
+        "top1": 208,
+        "any5": 306,
+        "all5": 248,
+        "turn5": 184,
+        "withUserLabels": 301,
+        "answerableEmpty": 0,
+        "abstentionEmpty": 0
+      }
+    }
+  },
+  "life": {
+    "people": 10,
+    "questions": 3380,
+    "eligible": 67,
+    "chatSources": 8177,
+    "userTurns": 16870,
+    "stored": 16650,
+    "unavailable": 0,
+    "systems": {
+      "hybrid": {
+        "top1": 39,
+        "any5": 47,
+        "all5": 47,
+        "noSource": 1
+      },
+      "fitted": {
+        "top1": 42,
+        "any5": 53,
+        "all5": 51,
+        "noSource": 1
+      },
+      "previous": {
+        "top1": 40,
+        "any5": 45,
+        "all5": 45,
+        "noSource": 1
+      },
+      "local": {
+        "top1": 36,
+        "any5": 47,
+        "all5": 47,
+        "noSource": 1
+      }
+    },
+    "pairedAll5": {
+      "gain": 3,
+      "loss": 1,
+      "bothHit": 44,
+      "bothMiss": 19
+    }
+  },
+  "development": {
+    "english": {
+      "split": "dev",
+      "corpus": "en",
+      "language": "en",
+      "pairedAll5": {
+        "local": {
+          "gain": 6,
+          "loss": 0,
+          "bothHit": 86,
+          "bothMiss": 13
+        },
+        "hybrid": {
+          "gain": 6,
+          "loss": 0,
+          "bothHit": 86,
+          "bothMiss": 13
+        },
+        "fitted": {
+          "gain": 10,
+          "loss": 0,
+          "bothHit": 86,
+          "bothMiss": 9
+        },
+        "reviewed": {
+          "gain": 2,
+          "loss": 45,
+          "bothHit": 41,
+          "bothMiss": 17
+        }
+      },
+      "questions": 112,
+      "answerable": 105,
+      "abstention": 7,
+      "unavailable": 0,
+      "byType": {
+        "single-session-user": {
+          "previous": {
+            "queries": 18,
+            "top1": 18,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 17,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 18,
+            "top1": 18,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 16,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 18,
+            "top1": 18,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 17,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 18,
+            "top1": 18,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 17,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 18,
+            "top1": 17,
+            "any5": 17,
+            "all5": 17,
+            "turn5": 16,
+            "withUserLabels": 18,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 1
+          }
+        },
+        "multi-session": {
+          "previous": {
+            "queries": 24,
+            "top1": 20,
+            "any5": 21,
+            "all5": 14,
+            "turn5": 17,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 24,
+            "top1": 21,
+            "any5": 23,
+            "all5": 17,
+            "turn5": 21,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 24,
+            "top1": 23,
+            "any5": 23,
+            "all5": 17,
+            "turn5": 21,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 24,
+            "top1": 22,
+            "any5": 24,
+            "all5": 19,
+            "turn5": 22,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 24,
+            "top1": 20,
+            "any5": 20,
+            "all5": 11,
+            "turn5": 18,
+            "withUserLabels": 24,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-preference": {
+          "previous": {
+            "queries": 7,
+            "top1": 5,
+            "any5": 6,
+            "all5": 6,
+            "turn5": 3,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 5,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 5,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 5,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 5,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 7,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 6,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 7,
+            "top1": 2,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 2,
+            "withUserLabels": 7,
+            "answerableEmpty": 5,
+            "abstentionEmpty": 0
+          }
+        },
+        "temporal-reasoning": {
+          "previous": {
+            "queries": 32,
+            "top1": 29,
+            "any5": 30,
+            "all5": 26,
+            "turn5": 26,
+            "withUserLabels": 32,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 32,
+            "top1": 29,
+            "any5": 31,
+            "all5": 26,
+            "turn5": 28,
+            "withUserLabels": 32,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 32,
+            "top1": 30,
+            "any5": 31,
+            "all5": 26,
+            "turn5": 28,
+            "withUserLabels": 32,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 32,
+            "top1": 30,
+            "any5": 31,
+            "all5": 28,
+            "turn5": 25,
+            "withUserLabels": 32,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 32,
+            "top1": 9,
+            "any5": 9,
+            "all5": 2,
+            "turn5": 4,
+            "withUserLabels": 32,
+            "answerableEmpty": 23,
+            "abstentionEmpty": 1
+          }
+        },
+        "knowledge-update": {
+          "previous": {
+            "queries": 16,
+            "top1": 16,
+            "any5": 16,
+            "all5": 16,
+            "turn5": 15,
+            "withUserLabels": 16,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 16,
+            "top1": 16,
+            "any5": 16,
+            "all5": 16,
+            "turn5": 15,
+            "withUserLabels": 16,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 16,
+            "top1": 16,
+            "any5": 16,
+            "all5": 16,
+            "turn5": 16,
+            "withUserLabels": 16,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 16,
+            "top1": 16,
+            "any5": 16,
+            "all5": 16,
+            "turn5": 16,
+            "withUserLabels": 16,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 16,
+            "top1": 16,
+            "any5": 16,
+            "all5": 11,
+            "turn5": 15,
+            "withUserLabels": 16,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 1
+          }
+        },
+        "single-session-assistant": {
+          "previous": {
+            "queries": 8,
+            "top1": 6,
+            "any5": 6,
+            "all5": 6,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 8,
+            "top1": 7,
+            "any5": 8,
+            "all5": 8,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 8,
+            "top1": 7,
+            "any5": 8,
+            "all5": 8,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 8,
+            "top1": 7,
+            "any5": 8,
+            "all5": 8,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "reviewed": {
+            "queries": 8,
+            "top1": 0,
+            "any5": 0,
+            "all5": 0,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 8,
+            "abstentionEmpty": 0
+          }
+        }
+      },
+      "systems": {
+        "previous": {
+          "queries": 105,
+          "top1": 94,
+          "any5": 97,
+          "all5": 86,
+          "turn5": 78,
+          "withUserLabels": 98,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 105,
+          "top1": 96,
+          "any5": 103,
+          "all5": 92,
+          "turn5": 85,
+          "withUserLabels": 98,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 105,
+          "top1": 99,
+          "any5": 103,
+          "all5": 92,
+          "turn5": 87,
+          "withUserLabels": 98,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 105,
+          "top1": 100,
+          "any5": 104,
+          "all5": 96,
+          "turn5": 86,
+          "withUserLabels": 98,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "reviewed": {
+          "queries": 105,
+          "top1": 64,
+          "any5": 64,
+          "all5": 43,
+          "turn5": 55,
+          "withUserLabels": 98,
+          "answerableEmpty": 41,
+          "abstentionEmpty": 3
+        }
+      }
+    },
+    "translated": {
+      "split": "dev",
+      "corpus": "zh",
+      "language": "zh",
+      "pairedAll5": {
+        "local": {
+          "gain": 9,
+          "loss": 0,
+          "bothHit": 83,
+          "bothMiss": 7
+        },
+        "hybrid": {
+          "gain": 10,
+          "loss": 0,
+          "bothHit": 83,
+          "bothMiss": 6
+        },
+        "fitted": {
+          "gain": 12,
+          "loss": 0,
+          "bothHit": 83,
+          "bothMiss": 4
+        }
+      },
+      "questions": 106,
+      "answerable": 99,
+      "abstention": 7,
+      "unavailable": 0,
+      "byType": {
+        "single-session-user": {
+          "previous": {
+            "queries": 18,
+            "top1": 15,
+            "any5": 17,
+            "all5": 17,
+            "turn5": 14,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 18,
+            "top1": 14,
+            "any5": 17,
+            "all5": 17,
+            "turn5": 13,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 18,
+            "top1": 14,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 14,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 18,
+            "top1": 17,
+            "any5": 18,
+            "all5": 18,
+            "turn5": 15,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "multi-session": {
+          "previous": {
+            "queries": 24,
+            "top1": 20,
+            "any5": 24,
+            "all5": 15,
+            "turn5": 21,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 24,
+            "top1": 23,
+            "any5": 24,
+            "all5": 21,
+            "turn5": 21,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 24,
+            "top1": 23,
+            "any5": 24,
+            "all5": 21,
+            "turn5": 22,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 24,
+            "top1": 22,
+            "any5": 24,
+            "all5": 23,
+            "turn5": 23,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-preference": {
+          "previous": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 3,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 6,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 4,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 6,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 4,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 7,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 5,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "temporal-reasoning": {
+          "previous": {
+            "queries": 30,
+            "top1": 27,
+            "any5": 28,
+            "all5": 24,
+            "turn5": 22,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 30,
+            "top1": 26,
+            "any5": 29,
+            "all5": 27,
+            "turn5": 24,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 30,
+            "top1": 26,
+            "any5": 29,
+            "all5": 27,
+            "turn5": 24,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 30,
+            "top1": 27,
+            "any5": 29,
+            "all5": 27,
+            "turn5": 24,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "knowledge-update": {
+          "previous": {
+            "queries": 13,
+            "top1": 13,
+            "any5": 13,
+            "all5": 13,
+            "turn5": 12,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 13,
+            "top1": 13,
+            "any5": 13,
+            "all5": 13,
+            "turn5": 12,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 13,
+            "top1": 13,
+            "any5": 13,
+            "all5": 13,
+            "turn5": 13,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 13,
+            "top1": 13,
+            "any5": 13,
+            "all5": 13,
+            "turn5": 13,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-assistant": {
+          "previous": {
+            "queries": 7,
+            "top1": 5,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 1,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 6,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 1,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 6,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 1,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 6,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 1,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        }
+      },
+      "systems": {
+        "previous": {
+          "queries": 99,
+          "top1": 83,
+          "any5": 96,
+          "all5": 83,
+          "turn5": 73,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "local": {
+          "queries": 99,
+          "top1": 88,
+          "any5": 97,
+          "all5": 92,
+          "turn5": 75,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "hybrid": {
+          "queries": 99,
+          "top1": 88,
+          "any5": 98,
+          "all5": 93,
+          "turn5": 78,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        },
+        "fitted": {
+          "queries": 99,
+          "top1": 92,
+          "any5": 98,
+          "all5": 95,
+          "turn5": 81,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "englishQuestions": {
+      "split": "dev",
+      "corpus": "zh",
+      "language": "en",
+      "pairedAll5": {
+        "local": {
+          "gain": 5,
+          "loss": 0,
+          "bothHit": 17,
+          "bothMiss": 77
+        },
+        "hybrid": {
+          "gain": 17,
+          "loss": 0,
+          "bothHit": 17,
+          "bothMiss": 65
+        },
+        "fitted": {
+          "gain": 17,
+          "loss": 0,
+          "bothHit": 17,
+          "bothMiss": 65
+        },
+        "crossLanguage": {
+          "gain": 57,
+          "loss": 0,
+          "bothHit": 17,
+          "bothMiss": 25
+        }
+      },
+      "questions": 106,
+      "answerable": 99,
+      "abstention": 7,
+      "unavailable": 0,
+      "byType": {
+        "single-session-user": {
+          "previous": {
+            "queries": 18,
+            "top1": 5,
+            "any5": 6,
+            "all5": 6,
+            "turn5": 2,
+            "withUserLabels": 18,
+            "answerableEmpty": 10,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 18,
+            "top1": 5,
+            "any5": 9,
+            "all5": 9,
+            "turn5": 5,
+            "withUserLabels": 18,
+            "answerableEmpty": 6,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 18,
+            "top1": 7,
+            "any5": 12,
+            "all5": 12,
+            "turn5": 8,
+            "withUserLabels": 18,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 18,
+            "top1": 11,
+            "any5": 12,
+            "all5": 12,
+            "turn5": 8,
+            "withUserLabels": 18,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 18,
+            "top1": 15,
+            "any5": 17,
+            "all5": 17,
+            "turn5": 14,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "multi-session": {
+          "previous": {
+            "queries": 24,
+            "top1": 2,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 1,
+            "withUserLabels": 24,
+            "answerableEmpty": 21,
+            "abstentionEmpty": 1
+          },
+          "local": {
+            "queries": 24,
+            "top1": 2,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 2,
+            "withUserLabels": 24,
+            "answerableEmpty": 20,
+            "abstentionEmpty": 1
+          },
+          "hybrid": {
+            "queries": 24,
+            "top1": 7,
+            "any5": 7,
+            "all5": 3,
+            "turn5": 5,
+            "withUserLabels": 24,
+            "answerableEmpty": 15,
+            "abstentionEmpty": 1
+          },
+          "fitted": {
+            "queries": 24,
+            "top1": 7,
+            "any5": 7,
+            "all5": 3,
+            "turn5": 5,
+            "withUserLabels": 24,
+            "answerableEmpty": 15,
+            "abstentionEmpty": 1
+          },
+          "crossLanguage": {
+            "queries": 24,
+            "top1": 15,
+            "any5": 24,
+            "all5": 13,
+            "turn5": 17,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-preference": {
+          "previous": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 1,
+            "all5": 1,
+            "turn5": 0,
+            "withUserLabels": 7,
+            "answerableEmpty": 6,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 1,
+            "all5": 1,
+            "turn5": 0,
+            "withUserLabels": 7,
+            "answerableEmpty": 6,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 2,
+            "withUserLabels": 7,
+            "answerableEmpty": 3,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 2,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 2,
+            "withUserLabels": 7,
+            "answerableEmpty": 3,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 6,
+            "all5": 6,
+            "turn5": 3,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "temporal-reasoning": {
+          "previous": {
+            "queries": 30,
+            "top1": 6,
+            "any5": 6,
+            "all5": 3,
+            "turn5": 0,
+            "withUserLabels": 30,
+            "answerableEmpty": 22,
+            "abstentionEmpty": 1
+          },
+          "local": {
+            "queries": 30,
+            "top1": 5,
+            "any5": 8,
+            "all5": 4,
+            "turn5": 2,
+            "withUserLabels": 30,
+            "answerableEmpty": 21,
+            "abstentionEmpty": 1
+          },
+          "hybrid": {
+            "queries": 30,
+            "top1": 6,
+            "any5": 9,
+            "all5": 5,
+            "turn5": 2,
+            "withUserLabels": 30,
+            "answerableEmpty": 19,
+            "abstentionEmpty": 1
+          },
+          "fitted": {
+            "queries": 30,
+            "top1": 8,
+            "any5": 9,
+            "all5": 5,
+            "turn5": 3,
+            "withUserLabels": 30,
+            "answerableEmpty": 19,
+            "abstentionEmpty": 1
+          },
+          "crossLanguage": {
+            "queries": 30,
+            "top1": 20,
+            "any5": 29,
+            "all5": 19,
+            "turn5": 14,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "knowledge-update": {
+          "previous": {
+            "queries": 13,
+            "top1": 4,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 3,
+            "withUserLabels": 13,
+            "answerableEmpty": 7,
+            "abstentionEmpty": 2
+          },
+          "local": {
+            "queries": 13,
+            "top1": 4,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 3,
+            "withUserLabels": 13,
+            "answerableEmpty": 8,
+            "abstentionEmpty": 2
+          },
+          "hybrid": {
+            "queries": 13,
+            "top1": 7,
+            "any5": 8,
+            "all5": 5,
+            "turn5": 5,
+            "withUserLabels": 13,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 1
+          },
+          "fitted": {
+            "queries": 13,
+            "top1": 8,
+            "any5": 8,
+            "all5": 5,
+            "turn5": 6,
+            "withUserLabels": 13,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 1
+          },
+          "crossLanguage": {
+            "queries": 13,
+            "top1": 12,
+            "any5": 13,
+            "all5": 13,
+            "turn5": 13,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-assistant": {
+          "previous": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 1,
+            "all5": 1,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 4,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 3,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 2,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 4,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 6,
+            "all5": 6,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        }
+      },
+      "systems": {
+        "previous": {
+          "queries": 99,
+          "top1": 19,
+          "any5": 20,
+          "all5": 17,
+          "turn5": 6,
+          "withUserLabels": 93,
+          "answerableEmpty": 70,
+          "abstentionEmpty": 4
+        },
+        "local": {
+          "queries": 99,
+          "top1": 18,
+          "any5": 26,
+          "all5": 22,
+          "turn5": 12,
+          "withUserLabels": 93,
+          "answerableEmpty": 64,
+          "abstentionEmpty": 4
+        },
+        "hybrid": {
+          "queries": 99,
+          "top1": 32,
+          "any5": 45,
+          "all5": 34,
+          "turn5": 22,
+          "withUserLabels": 93,
+          "answerableEmpty": 46,
+          "abstentionEmpty": 3
+        },
+        "fitted": {
+          "queries": 99,
+          "top1": 40,
+          "any5": 45,
+          "all5": 34,
+          "turn5": 24,
+          "withUserLabels": 93,
+          "answerableEmpty": 46,
+          "abstentionEmpty": 3
+        },
+        "crossLanguage": {
+          "queries": 99,
+          "top1": 68,
+          "any5": 95,
+          "all5": 74,
+          "turn5": 61,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    },
+    "chineseQuestions": {
+      "split": "dev",
+      "corpus": "en",
+      "language": "zh",
+      "pairedAll5": {
+        "local": {
+          "gain": 5,
+          "loss": 2,
+          "bothHit": 14,
+          "bothMiss": 78
+        },
+        "hybrid": {
+          "gain": 22,
+          "loss": 1,
+          "bothHit": 15,
+          "bothMiss": 61
+        },
+        "fitted": {
+          "gain": 22,
+          "loss": 1,
+          "bothHit": 15,
+          "bothMiss": 61
+        },
+        "crossLanguage": {
+          "gain": 56,
+          "loss": 0,
+          "bothHit": 16,
+          "bothMiss": 27
+        }
+      },
+      "questions": 106,
+      "answerable": 99,
+      "abstention": 7,
+      "unavailable": 0,
+      "byType": {
+        "single-session-user": {
+          "previous": {
+            "queries": 18,
+            "top1": 3,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 4,
+            "withUserLabels": 18,
+            "answerableEmpty": 13,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 18,
+            "top1": 5,
+            "any5": 8,
+            "all5": 8,
+            "turn5": 7,
+            "withUserLabels": 18,
+            "answerableEmpty": 9,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 18,
+            "top1": 7,
+            "any5": 9,
+            "all5": 9,
+            "turn5": 8,
+            "withUserLabels": 18,
+            "answerableEmpty": 7,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 18,
+            "top1": 8,
+            "any5": 9,
+            "all5": 9,
+            "turn5": 7,
+            "withUserLabels": 18,
+            "answerableEmpty": 7,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 18,
+            "top1": 11,
+            "any5": 17,
+            "all5": 17,
+            "turn5": 14,
+            "withUserLabels": 18,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "multi-session": {
+          "previous": {
+            "queries": 24,
+            "top1": 2,
+            "any5": 3,
+            "all5": 2,
+            "turn5": 2,
+            "withUserLabels": 24,
+            "answerableEmpty": 20,
+            "abstentionEmpty": 2
+          },
+          "local": {
+            "queries": 24,
+            "top1": 3,
+            "any5": 3,
+            "all5": 3,
+            "turn5": 2,
+            "withUserLabels": 24,
+            "answerableEmpty": 21,
+            "abstentionEmpty": 2
+          },
+          "hybrid": {
+            "queries": 24,
+            "top1": 10,
+            "any5": 10,
+            "all5": 8,
+            "turn5": 8,
+            "withUserLabels": 24,
+            "answerableEmpty": 14,
+            "abstentionEmpty": 2
+          },
+          "fitted": {
+            "queries": 24,
+            "top1": 10,
+            "any5": 10,
+            "all5": 8,
+            "turn5": 8,
+            "withUserLabels": 24,
+            "answerableEmpty": 14,
+            "abstentionEmpty": 2
+          },
+          "crossLanguage": {
+            "queries": 24,
+            "top1": 19,
+            "any5": 24,
+            "all5": 15,
+            "turn5": 19,
+            "withUserLabels": 24,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-preference": {
+          "previous": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 1,
+            "all5": 1,
+            "turn5": 0,
+            "withUserLabels": 7,
+            "answerableEmpty": 6,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 0,
+            "any5": 0,
+            "all5": 0,
+            "turn5": 0,
+            "withUserLabels": 7,
+            "answerableEmpty": 7,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 2,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 1,
+            "withUserLabels": 7,
+            "answerableEmpty": 5,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 2,
+            "any5": 2,
+            "all5": 2,
+            "turn5": 1,
+            "withUserLabels": 7,
+            "answerableEmpty": 5,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 7,
+            "top1": 5,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 2,
+            "withUserLabels": 7,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "temporal-reasoning": {
+          "previous": {
+            "queries": 30,
+            "top1": 5,
+            "any5": 5,
+            "all5": 3,
+            "turn5": 0,
+            "withUserLabels": 30,
+            "answerableEmpty": 19,
+            "abstentionEmpty": 1
+          },
+          "local": {
+            "queries": 30,
+            "top1": 3,
+            "any5": 5,
+            "all5": 4,
+            "turn5": 1,
+            "withUserLabels": 30,
+            "answerableEmpty": 24,
+            "abstentionEmpty": 1
+          },
+          "hybrid": {
+            "queries": 30,
+            "top1": 7,
+            "any5": 10,
+            "all5": 6,
+            "turn5": 6,
+            "withUserLabels": 30,
+            "answerableEmpty": 16,
+            "abstentionEmpty": 1
+          },
+          "fitted": {
+            "queries": 30,
+            "top1": 9,
+            "any5": 10,
+            "all5": 6,
+            "turn5": 5,
+            "withUserLabels": 30,
+            "answerableEmpty": 16,
+            "abstentionEmpty": 1
+          },
+          "crossLanguage": {
+            "queries": 30,
+            "top1": 16,
+            "any5": 25,
+            "all5": 16,
+            "turn5": 12,
+            "withUserLabels": 30,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "knowledge-update": {
+          "previous": {
+            "queries": 13,
+            "top1": 4,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 3,
+            "withUserLabels": 13,
+            "answerableEmpty": 9,
+            "abstentionEmpty": 2
+          },
+          "local": {
+            "queries": 13,
+            "top1": 4,
+            "any5": 4,
+            "all5": 4,
+            "turn5": 3,
+            "withUserLabels": 13,
+            "answerableEmpty": 8,
+            "abstentionEmpty": 2
+          },
+          "hybrid": {
+            "queries": 13,
+            "top1": 10,
+            "any5": 11,
+            "all5": 7,
+            "turn5": 10,
+            "withUserLabels": 13,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 13,
+            "top1": 10,
+            "any5": 11,
+            "all5": 7,
+            "turn5": 10,
+            "withUserLabels": 13,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 13,
+            "top1": 12,
+            "any5": 13,
+            "all5": 12,
+            "turn5": 13,
+            "withUserLabels": 13,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        },
+        "single-session-assistant": {
+          "previous": {
+            "queries": 7,
+            "top1": 1,
+            "any5": 1,
+            "all5": 1,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 5,
+            "abstentionEmpty": 0
+          },
+          "local": {
+            "queries": 7,
+            "top1": 0,
+            "any5": 0,
+            "all5": 0,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 7,
+            "abstentionEmpty": 0
+          },
+          "hybrid": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "fitted": {
+            "queries": 7,
+            "top1": 3,
+            "any5": 5,
+            "all5": 5,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 1,
+            "abstentionEmpty": 0
+          },
+          "crossLanguage": {
+            "queries": 7,
+            "top1": 4,
+            "any5": 7,
+            "all5": 7,
+            "turn5": 0,
+            "withUserLabels": 1,
+            "answerableEmpty": 0,
+            "abstentionEmpty": 0
+          }
+        }
+      },
+      "systems": {
+        "previous": {
+          "queries": 99,
+          "top1": 16,
+          "any5": 19,
+          "all5": 16,
+          "turn5": 9,
+          "withUserLabels": 93,
+          "answerableEmpty": 72,
+          "abstentionEmpty": 5
+        },
+        "local": {
+          "queries": 99,
+          "top1": 15,
+          "any5": 20,
+          "all5": 19,
+          "turn5": 13,
+          "withUserLabels": 93,
+          "answerableEmpty": 76,
+          "abstentionEmpty": 5
+        },
+        "hybrid": {
+          "queries": 99,
+          "top1": 39,
+          "any5": 47,
+          "all5": 37,
+          "turn5": 33,
+          "withUserLabels": 93,
+          "answerableEmpty": 44,
+          "abstentionEmpty": 3
+        },
+        "fitted": {
+          "queries": 99,
+          "top1": 42,
+          "any5": 47,
+          "all5": 37,
+          "turn5": 31,
+          "withUserLabels": 93,
+          "answerableEmpty": 44,
+          "abstentionEmpty": 3
+        },
+        "crossLanguage": {
+          "queries": 99,
+          "top1": 67,
+          "any5": 91,
+          "all5": 72,
+          "turn5": 60,
+          "withUserLabels": 93,
+          "answerableEmpty": 0,
+          "abstentionEmpty": 0
+        }
+      }
+    }
+  },
+  "storage": {
+    "node": "24.14.0",
+    "indexed": {
+      "topicIndex": true,
+      "iterations": 7,
+      "results": [
+        {
+          "turns": 1000,
+          "sessions": 40,
+          "writeMs": 685.63,
+          "coldMs": 271.8,
+          "warmMs": [
+            12.01,
+            15.63,
+            7.22,
+            1.1,
+            0.71,
+            1.5,
+            1.9
+          ],
+          "medianMs": 1.9,
+          "unkeyedQueryMs": 262.98,
+          "returned": 11
+        },
+        {
+          "turns": 5000,
+          "sessions": 200,
+          "writeMs": 4207.72,
+          "coldMs": 172.6,
+          "warmMs": [
+            8.87,
+            1.18,
+            2.49,
+            0.77,
+            0.7,
+            3.97,
+            0.88
+          ],
+          "medianMs": 1.18,
+          "unkeyedQueryMs": 360.63,
+          "returned": 12
+        },
+        {
+          "turns": 20000,
+          "sessions": 800,
+          "writeMs": 10823.43,
+          "coldMs": 1398.06,
+          "warmMs": [
+            1.21,
+            0.7,
+            0.84,
+            0.85,
+            0.66,
+            0.78,
+            0.9
+          ],
+          "medianMs": 0.84,
+          "unkeyedQueryMs": 812.22,
+          "returned": 12
+        },
+        {
+          "turns": 100000,
+          "sessions": 4000,
+          "writeMs": 63025.55,
+          "coldMs": 4861.31,
+          "warmMs": [
+            2.73,
+            1.09,
+            1,
+            1,
+            1.39,
+            1.03,
+            1.69
+          ],
+          "medianMs": 1.09,
+          "unkeyedQueryMs": 5401.19,
+          "returned": 12
+        }
+      ],
+      "erasure": "ok",
+      "isolation": "ok"
+    },
+    "scanned": {
+      "topicIndex": false,
+      "iterations": 7,
+      "results": [
+        {
+          "turns": 1000,
+          "sessions": 40,
+          "writeMs": 271.07,
+          "coldMs": 42.27,
+          "warmMs": [
+            16,
+            15.5,
+            15.55,
+            15.65,
+            14.72,
+            14.58,
+            14.76
+          ],
+          "medianMs": 15.5,
+          "unkeyedQueryMs": 38.43,
+          "returned": 11
+        },
+        {
+          "turns": 5000,
+          "sessions": 200,
+          "writeMs": 914.22,
+          "coldMs": 75.64,
+          "warmMs": [
+            77.43,
+            71.49,
+            70.02,
+            74.12,
+            67.76,
+            68.92,
+            64.65
+          ],
+          "medianMs": 70.02,
+          "unkeyedQueryMs": 167.94,
+          "returned": 12
+        },
+        {
+          "turns": 20000,
+          "sessions": 800,
+          "writeMs": 3328.29,
+          "coldMs": 276.6,
+          "warmMs": [
+            247.34,
+            305.08,
+            326.38,
+            305.72,
+            312.26,
+            283.73,
+            254.92
+          ],
+          "medianMs": 305.08,
+          "unkeyedQueryMs": 461.39,
+          "returned": 12
+        },
+        {
+          "turns": 100000,
+          "sessions": 4000,
+          "writeMs": 27445.64,
+          "coldMs": 933.8,
+          "warmMs": [
+            938.59,
+            1391.87,
+            1633.18,
+            1885.39,
+            4669.66,
+            3389.9,
+            6766.09
+          ],
+          "medianMs": 1885.39,
+          "unkeyedQueryMs": 6604.5,
+          "returned": 12
+        }
+      ],
+      "erasure": "ok",
+      "isolation": "ok"
+    }
+  }
+}

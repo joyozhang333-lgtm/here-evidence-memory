@@ -30,3 +30,20 @@ These checks measure local passage discovery. They do not measure whether an ans
 ## Public distribution
 
 Share the canonical page for a use case or benchmark. The short text file named with 32 hexadecimal characters is the public IndexNow ownership key for this project directory. When notifying participating engines, include its full URL as `keyLocation` and limit the submitted URLs to changed pages under this project. A successful notification is only an acknowledgment. See the [IndexNow protocol](https://www.indexnow.org/documentation) and [Google Search guidance](https://developers.google.com/search/docs/appearance/ai-features).
+
+## Xuye launch, 0.5.0
+
+The Chinese name is 续页 and the Latin wordmark is Xuye. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
+
+The [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a) informed the focus on visible answers, examples and original measurements. The 22 pages include bilingual guides to the architecture, learning and MCP. Citation targets include the methodology, aggregate counts, raw software tests and first-party competitor documentation. There is no special text served only to bots. A successful [IndexNow submission](https://www.indexnow.org/documentation) only confirms notification of the URL change.
+
+To compare with the previous release, use the same commands with `--previous` on the first three sets. The fourth set covers the new topics and can be run with `node scripts/check-discovery.mjs --relationships`. The internal ranker uses section headings and vocabulary, so repeated navigation labels can compete with the original answer. We grouped related links in a navigation landmark, clarified what a software restart requires and separated the explanation of model weights from personal memory.
+
+| Probe set | v0.4.0 | First v0.5 draft checked | After edits |
+| --- | ---: | ---: | ---: |
+| Planned topics | 16/16 | 15/16 | 16/16 |
+| Separate questions | 16/16 | 14/16 | 16/16 |
+| Earlier holdout | 15/16 | 12/16 | 16/16 |
+| Relationship questions | New pages | 19/24 | 24/24 |
+
+The last 24 questions were written after the first three sets had been reviewed. The initial misses concerned a hobby project, a second app on the same account, connecting a changed decision, model weights and restarting a server. The final scores are regression checks on known prompts. No external web rankings, citation rates or conversions are implied. Check impressions and clicks separately where the site owner has access to the relevant search tools.

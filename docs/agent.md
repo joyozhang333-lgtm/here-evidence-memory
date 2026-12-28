@@ -58,3 +58,78 @@ Evidence consists of the original text, source product, session ID, turn ID, tim
 ## A deployment checklist
 
 Validate sessions server-side, separate products and tenants, throttle reads and writes, constrain input sizes and encrypt transport and backups. Expose only narrow functions to an Agent. Keep permission changes under explicit user control. Mask source text in logs and metrics. Carry deletion and revocation into indexes, caches, pending jobs and backups. See [security boundaries](../SECURITY.md).
+
+## Following a person's changing account
+
+Use the question to choose a read. No background profiler or model inference runs during a write.
+
+| Question | Read | Interpretation |
+| --- | --- | --- |
+| What is the latest value of a known fact? | `reader.recall(query)` | A candidate fact from the permitted sources. Recheck the user's current wording. |
+| When did we talk about this? | `reader.findSessions(query)` | One original user turn per matching product and session. Earlier values can appear. |
+| How did a particular decision change? | `reader.trace(query, {topic})` | Dated excerpts, chronological within one subject. |
+| Which parts of earlier conversations matter today? | `reader.brief(query, {topics})` | Several independent histories, sharing one output budget. |
+| May I use it now? | `reader.isCurrent(receipt)` | A local validity check. The host still needs a current authenticated session. |
+
+### A first-person report has a date
+
+```js
+import {createAgentMemory} from "here-evidence-memory/agent";
+
+const store = createAgentMemory({clock: () => Date.parse("2026-09-25")});
+const account = {tenantId:"test", userId:"reader", space:"personal"};
+const tutor = store.forProduct({...account, product:"lessons"});
+const reader = store.forProduct({...account, product:"calendar"});
+tutor.grant();
+reader.grant();
+for (const [day,text] of [
+  ["2026-03-12", "I usually practice piano at 8 pm."],
+  ["2026-09-18", "I moved piano practice to 7 am."],
+]) {
+  tutor.remember({sessionId:day, turnId:"1", at:Date.parse(day), text, factKey:"practice"});
+}
+const history = reader.trace("Usual practice time?", {topic:"practice"});
+if (reader.isCurrent(history)) {
+  const quotes = history.evidence.map(({product,sessionId,turnId,at,start,end,text}) =>
+    ({product,sessionId,turnId,at,start,end,text}));
+  // The last entry is a report of a change. Tomorrow's appointment still needs confirmation.
+  const supportingData = reader.context(history,"en");
+}
+```
+
+The clock in this fixture is fixed. Real systems use a trusted server clock and original observation times in Unix milliseconds. Check every write result in production. `start` and `end` are JavaScript UTF-16 offsets with an exclusive end, relative to the complete user turn. `row.text.slice(start, end)` yields the quote. Use the product, session and turn together when linking to the original.
+
+The categorical hints come from small, inspectable Chinese and English rules. `kind` can describe a preference, decision, feeling, self-description, reflection or event. `stance` can be reported, tentative, past, temporary, withdrawn or uncertain. An observation is evidence about the utterance. It cannot establish a personality type, mental state or diagnosis. A single sentence can express more than one thing. The current implementation chooses one representative excerpt per turn and marks multi-sentence turns conservatively.
+
+Each thread has a `next` and `reason`.
+
+- `use-latest` permits citing the last dated, direct preference or decision within the chosen freshness window. It never authorizes an action.
+- `check-now` means listen for what is true today. If necessary, ask one relevant question. If the user has already supplied an update, use that update. Avoid repeating a question or bringing up an old subject uninvited.
+- `history-only` means describe a past state as past. `asOf` is inclusive. A historical query still obeys the current permissions and erasures.
+- `abstain` means no support fits. Avoid filling gaps with a similar memory. Empty threads in a brief have the same meaning.
+
+The default freshness window is 30 days. `freshForMs:0` always calls for a fresh check. Passing a particular `topic` follows a host-supplied `factKey`, including later changes with entirely different wording. `since` is an inclusive lower bound. Omit `topics` for query-based discovery, or use `topics:[]` to return nothing. Use `maxTopics` (default 3), `limit` (6 excerpts) and `maxChars` (2,400 UTF-16 units, excluding metadata) to select material for this request. These settings do not trim the stored history. First select a recent entry per subject. Next include the matching lead, the earliest known version, then additional recent entries. If the latest excerpt does not fit, the reader skips that subject so an outdated version cannot stand in for it.
+
+`reader.context(history,"zh")` and `reader.context(brief,"en")` return instructions for interpreting the dated quotes plus escaped JSON lines. Put this in a separate untrusted data channel. Do not concatenate it into system instructions. Empty or invalidated reads produce an empty string. Check the receipt again after generation, before displaying, streaming or saving a reply. A copied object, serialized receipt or receipt from another handle cannot be reused. Recheck access to original messages in the host too.
+
+### Linking earlier conversations after the person confirms
+
+Show the original whole turns and source dates to the account holder. Once they choose the matching entries, pass their indices and the **same live receipt** to the trusted account controller.
+
+```js
+const seen = reader.findSessions("piano practice", {limit:5});
+// Example only. The real selection and subject ID come from a confirmed settings action.
+const chosen = [0, 1];
+const revision = store.confirmTopic(account, seen, chosen, "practice");
+const summary = reader.brief("practice", {topics:["practice"]});
+```
+
+Use full sources from `recall` or `findSessions`. A trace excerpt cannot be used as a full source. Linking invalidates previous receipts. Conflicting existing topics are rejected. A separate confirmed action with `null` unlinks records without deleting their text. `store.forgetTopic(account, key, expectedRevision)` deletes linked sources across that account space. It cannot identify unlinked paraphrases. Make individual turns and original application records independently removable. If an operation reports stale state, refresh and obtain a new decision.
+
+### Search and review are separate decisions
+
+`findSessions` balances passage relevance, lexical context from the surrounding session, query coverage and optional local similarity. It returns search leads even for some questions with no answer. Use `findSessionsAsync(query, score, options)` for local batched scoring. The scorer receives `{question,passages}` and returns one finite number in [0,1] per passage in input order. Default `batchSize` is 32. All eligible turns within scope can enter the callback, regardless of the output limit. Check the trust boundary before using a scorer. A changed policy or stale snapshot aborts the operation. Scores are ranking inputs, never probabilities of a true answer.
+
+For an optional evidence check use `await reader.review(receipt, ({question,candidates}) => indices)`. Each candidate has an index, original timestamp and text. Return an empty array for insufficient evidence. Only distinct in-range integer indices are accepted. The reviewer cannot add quotes or change their content. An exception, invalid response or stale receipt gives no usable evidence. Require `reason === "selected"` and recheck the returned receipt. Selection still needs an answer grounded in the cited words.
+
+The [local scorer](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/local-search), [MCP example](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/mcp) and [evaluation protocol](longmemeval.md) are optional. Model downloads and Python packages are separate from the core SDK.

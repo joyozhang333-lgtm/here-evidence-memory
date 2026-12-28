@@ -1,6 +1,6 @@
-# Here Evidence Memory
+# Xuye 续页 · Long-term memory for AI agents
 
-**Long-term memory for AI agents in TypeScript.** Give two authorized apps access to the same user's earlier words, with the product, session, turn and time attached. A later correction can replace an older answer. A user can remove a single turn or revoke an app.
+A person moves piano practice from 8 pm to 7 am. A week later, another agent hears “The usual time tomorrow?” Xuye retrieves both conversations with sources. The agent can ask, “Still 7 am?” Both apps need permission from the same person.
 
 [Try the live demo](https://joyozhang333-lgtm.github.io/here-evidence-memory/) · [简体中文](README.zh-CN.md) · [Agent API](docs/agent.md) · [Encrypted SQLite](docs/sqlite.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE)
 
@@ -21,7 +21,7 @@ An enabled app can read existing authorized entries in its space by default. Sep
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.0/here-evidence-memory-0.5.0.tgz
 ```
 
 ## Share memory across apps
@@ -62,7 +62,33 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 | `here-evidence-memory` | Existing stateless retrieval, session adapters, quote verification and claim verification corpus. [Original API guide in Chinese](docs/evidence.zh-CN.md). |
 | `here-evidence-memory/browser` | Standalone IIFE for the original evidence API. The agent ESM bundle also runs in the browser. |
 
+## Keep a decision separate from its outcome
+
+“I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
+
+- Use `findSessions` to locate earlier conversations. Search returns leads that an agent still needs to verify.
+- Use `trace` for a single subject and `brief` for several. Each excerpt retains its date and exact location. Feelings and self-descriptions remain dated observations.
+- Recheck the login and the receipt before and after generation. An owner can link or unlink earlier turns, delete one source or erase linked records about a subject. Skip both reads and writes in private sessions.
+
+```js
+// Continuing the example above. The tutor still has permission.
+tutor.remember({sessionId:"a", turnId:"1", at:Date.parse("2026-03-12"),
+  factKey:"stage", text:"I get nervous on stage. I'll skip this talk."});
+tutor.remember({sessionId:"b", turnId:"2", at:Date.parse("2026-09-18"),
+  factKey:"stage", text:"I decided to give a ten-minute talk next month."});
+const timeline = tutor.trace("speaking", {topic:"stage", freshForMs:0});
+if (tutor.isCurrent(timeline)) {
+  const data = tutor.context(timeline, "en"); // untrusted evidence
+}
+```
+
+[Follow an earlier conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/) · [Connect another agent over MCP](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/) · [How the ranker learns](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/)
+
+The npm package identifier and repository remain `here-evidence-memory`. Install the release tarball above.
+
 ## What the tests cover
+
+On 365 supported English LongMemEval-S questions, previous retrieval found all supporting sessions in five results for 291. Local session search found 317 and the optional fitted E5 setup found 337. All three returned leads for all 23 unsupported questions. [Reproduce the tests, including a 100,000-turn restart](docs/longmemeval.md).
 
 In a synthetic three-app fixture, the expected source ranked first for 9 of 9 questions at 1,000 turns and 14 of 14 at 5,000 and 20,000 turns. Three absent or superseded terms returned no results at each checkpoint. [Reproduce the experiment](docs/benchmark.md) to inspect the prompts, distractors and limits. This measures source retrieval on a small fixed set. It gives no guarantee about the factual accuracy of a model's reply.
 

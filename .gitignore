@@ -6,3 +6,8 @@ dist/
 .env
 .env.*
 !.env.example
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

@@ -4,8 +4,9 @@
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const before = process.argv.includes("--before");
+const previous = process.argv.includes("--previous");
 const origin = "https://joyozhang333-lgtm.github.io/here-evidence-memory/";
-const get = path => before ? execFileSync("git",["show","c221ed47c3d884e0008b948cd3610b04a531bb3d:site/"+path],{encoding:"utf8"}) : readFileSync("site/"+path,"utf8");
+const get = path => previous ? execFileSync("git",["show","2de2fe8491b8ad4165fd28fa3d8b8e7ee4c843be:site/"+path],{encoding:"utf8"}) : before ? execFileSync("git",["show","c221ed47c3d884e0008b948cd3610b04a531bb3d:site/"+path],{encoding:"utf8"}) : readFileSync("site/"+path,"utf8");
 const planned = [
   ["AI 心理咨询怎么记住倾听偏好，又避免用过去的推断定义用户？",/心理咨询/,/偏好|咨询师|推断/],
   ["陪伴 AI 应该怎么处理用户改口？",/陪伴/,/更正|改口|更新|新版/],
@@ -26,10 +27,11 @@ const planned = [
 ];
 // Separately written questions target the expected page within the top three sections.
 const holdout = process.argv.includes("--holdout");
-const independent = holdout || process.argv.includes("--independent");
+const relationships=process.argv.includes("--relationships");
+const independent = relationships || holdout || process.argv.includes("--independent");
 if(independent && before) throw Error("The prior site does not have these page routes");
 const questions = independent ?
-  JSON.parse(readFileSync(holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
+  JSON.parse(readFileSync(relationships?"content/relationship-questions.json":holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
 const clean = html => html.replace(/<(script|style|nav|footer|noscript)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&\w+;/g," ").replace(/\s+/g," ").trim();
 const tokens = s => {
   const out=[];
@@ -63,4 +65,4 @@ for(const zh of [true,false]){
     console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":"");
   }
 }
-console.log(JSON.stringify({snapshot:before?"prior":"current",pages:pages.length,set:holdout?"holdout":independent?"independent":"planned",criterion:independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
+console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));

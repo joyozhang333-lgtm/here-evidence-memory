@@ -25,3 +25,11 @@ Local session adaptation never reads localStorage or IndexedDB itself. The host 
 Session-date precision is a UTC session date anchor, not an exact observation time. Do not upgrade old records to precise timestamps or alter IDs to bypass exclusions. Diagnostic records contain only reason codes and input indexes, not original text or exception messages; they still should not be treated as a substitute for access-controlled auditing.
 
 Please do not include personal conversation data, access tokens or other secrets in public bug reports. Reproduce issues using anonymous synthetic records.
+
+## Search and human oversight
+
+- Keep raw storage access, grants, `confirmTopic`, `forgetTopic` and account purge inside the verified account service. Confirm links with the person who controls the account. A wrong association can surface a later change about one person in a conversation about another. Offer inspection, unlinking and deletion.
+- An asynchronous scorer can see every permitted passage in the selected scope. The output limit does not restrict that input. Keep scorers, reviewers, temporary files and memory indexes inside the trusted data boundary. Avoid raw debug logs and constrain both execution time and input size. Keep management operations out of language model tools.
+- An original quote only shows what was said at the recorded time. A lead can be unrelated to the question. A review can reject all candidates. Verify references and avoid assuming an old feeling, preference or plan is current.
+- For private sessions, skip both reads and writes. The phrase filter is a fallback. Use separate spaces for sensitive subjects and personal conversations. Remove downstream copies as well as the application’s active memory. A disclosure already sent cannot be recalled by this SDK.
+- Third-party stores upgrading from 0.4 must implement `link` and `forgetTopic` under the same transactional revision checks as other mutations. Reject unknown actions explicitly. `listTopics` is optional. See the [agent guide](docs/agent.md) and [SQLite notes](docs/sqlite.md).

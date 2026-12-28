@@ -1,12 +1,13 @@
+import {diagnostics} from "./diagnostics.mjs";
 export { renderBenchmarks };
 function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go,github,link}){
   const title=t("AI 记忆评测，找回原话与撤销授权","Agent memory benchmarks for recall and revocation");
-  const desc=t("32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。","On 32 bilingual probes, full-history search found the target turn in the first three results 24 times. The last 20 entries yielded 12 hits. Explore and reproduce the misses.");
+  const desc=t("在 365 道有标注依据的 LongMemEval-S 英文测试题里，续页本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。","Xuye’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.");
   const {last20:a,full:b}=results;
   if([a.first,a.top3,b.first,b.top3,b.older,b.recent,b.forbiddenChecks,b.forbiddenFailures.length,b.corrected,b.isolated,b.blockedInFlight,b.priorVisibleWithoutKey].join()!=="12,12,23,24,12,12,56,0,8,8,8,8") throw Error("Review benchmark changes before updating public figures.");
   const docs=github+"/blob/codex/initial-release/";
-  const header=mast(t("实测 · SDK v0.4.0","Lab notes · SDK v0.4.0"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
-    `<div class="actions">${link("#paraphrase",t("重放一次漏检","Replay a miss"),"button")}${share()}</div>`);
+  const header=mast(t("实测 · SDK v0.5.0","Lab notes · SDK v0.5.0"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
+    `<div class="actions">${link("#paraphrase",t("重放一次漏检","Replay a miss"),"button")}${link("#public-sources","LongMemEval")}${link("#timeline",t("十万轮实测","100k turns"))}${share()}</div>`);
   const test=section("test",t("01　对照实验","01　Controlled test"),t("我们改变了可查的记录范围","Only the search window changed"),
     t("同一款 SDK，两组都先按授权筛选，再使用同样的排序方法，最多返回 3 条。对照组只查最近 20 条。没有调用对话模型，也没有测试其他厂商。","Both runs use the same SDK, permissions, ranking and three-result limit. The control only sees the latest 20 authorized entries. We used no language model and tested no competing products."),
     chart()+`<p>${t("8 组合成对话覆盖心理咨询中的沟通偏好、陪伴、倾诉和个人 Agent，每个场景各有中英文一组。每组分 4 次会话写入 32 条，再问 4 个问题，按原始记录身份计分。","Eight synthetic histories cover counseling preferences, companionship, venting and personal agents in English and Chinese. Each has four sessions, 32 entries and four questions. Scoring checks the identity of the source turn.")}</p>
@@ -34,7 +35,8 @@ function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go
     <p>${t("这组数据为每一轮分配了唯一编号。测试前先标出目标轮次，问早期问题时，核对第一条结果的编号。找到内容相似但出处不同的句子，首条命中就记为失败。","This fixture gives each turn a unique ID. Mark the target in advance and compare the first result to that ID. A similar sentence from a different source fails the top-one check.")}</p>
     <p class="outcome">${t("另一次测试用 10 座城市和 10 种课程组合出 100 个主题，每个主题更正一次，问三种问法。300 次首条都命中更新后的出处。题目给出了城市和课程名，宿主提供了事实键。","Another test combines ten cities and ten classes. Each pair is corrected once and queried three ways. All 300 first results matched the updated source. Questions included both city and class, and the host supplied fact keys.")}</p>
     <p class="caution">${t("以上结果衡量合成数据上的原话检索，不代表真实用户的回答准确率或心理咨询效果。","These synthetic tests measure source retrieval. They establish neither model answer accuracy nor counseling outcomes.")}</p>` + link(docs+"docs/benchmark.md",t("查看长对话脚本与结果 →","Long-history methods →"),"inline"));
-  const reproduce=section("reproduce",t("05　复现","05　Reproduce"),t("自己跑一遍","Run it yourself"),
+  const findings=diagnostics({t,lang,section,github,link});
+  const reproduce=section("reproduce",t("07　复现","07　Reproduce"),t("自己跑一遍","Run it yourself"),
     t("用包含新评测的仓库默认分支，Node.js 22.13 及以上版本，启用内置 SQLite。两种存储都用同一组问题。","Use the default branch containing this benchmark with Node.js 22.13+ and built-in SQLite enabled. Both stores get the same questions."),
     `<div class="terminal sample"><div class="block-title">Shell<button type="button" hidden class="copy" data-copy="replay">${t("复制命令","Copy commands")}</button></div><pre><code id="replay">git clone ${github}.git
 cd here-evidence-memory
@@ -42,7 +44,8 @@ npm ci --ignore-scripts
 npm run build
 node scripts/benchmark-boundaries.mjs
 node scripts/benchmark-boundaries.mjs --sqlite
-node scripts/benchmark-corrections.mjs</code></pre></div>
-    <div class="sources">${link((lang==="zh"?"../../":"../")+"benchmarks/results.json",t("逐题结果 JSON","Results JSON"))}${link(docs+"scripts/benchmark-boundaries.mjs",t("全部题目与实现","Fixture and code"))}${link(docs+"docs/boundaries.md",t("方法说明","Method") )}</div>`);
-  shell("benchmarks/",title,desc,header+`<div class="wrap">${test}${demo}${privacy}${size}${reproduce}${more(go)}</div>`);
+node scripts/benchmark-corrections.mjs
+REPEATS=7 node scripts/benchmark-timeline.mjs --extended</code></pre></div>
+    <div class="sources">${link(docs+"docs/longmemeval.md",t("公开数据复测说明","Public data protocol"))}${link((lang==="zh"?"../../":"../")+"benchmarks/results.json",t("逐题结果 JSON","Results JSON"))}${link(docs+"scripts/benchmark-boundaries.mjs",t("全部题目与实现","Fixture and code"))}${link(docs+"docs/boundaries.md",t("方法说明","Method") )}</div>`);
+  shell("benchmarks/",title,desc,header+`<div class="wrap">${test}${demo}${privacy}${size}${findings}${reproduce}${more(go)}</div>`);
 }

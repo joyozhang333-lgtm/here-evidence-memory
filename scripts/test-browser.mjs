@@ -17,7 +17,7 @@ export function exercise(HEM) {
   const corpus = HEM.collectClaimVerificationCorpus(sources, {
     ownerId: options.ownerId, now: options.now, currentTurnSourceIds: [sources[0].id], fullHistoryLoaded: true,
   });
-  if (HEM.EVIDENCE_MEMORY_VERSION !== "0.4.0" || result.evidence.length !== 2) throw new Error("Retrieval failed");
+  if (HEM.EVIDENCE_MEMORY_VERSION !== "0.5.0" || result.evidence.length !== 2) throw new Error("Retrieval failed");
   if (!corpus.complete || corpus.texts.length !== 1 || corpus.texts[0] !== sources[1].text) {
     throw new Error("Claim verification corpus failed");
   }
