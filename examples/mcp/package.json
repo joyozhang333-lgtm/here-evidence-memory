@@ -1,0 +1,17 @@
+{
+  "name": "here-memory-mcp-example",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo": "node demo.mjs",
+    "test": "node --test integration.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "here-evidence-memory": "file:../..",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

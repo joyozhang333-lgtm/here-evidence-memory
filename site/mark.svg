@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#8b7355" stroke-width="2.15" stroke-linecap="round">
-  <path d="M37.6 8.9C26.9.6 9.8 4.5 5.7 18.2S10.4 45 24.8 44c15.9-1 22.9-17.4 16.8-29.2"/>
-  <path d="M34 13.8c-8.7-6.6-20.1-2.8-22.9 6.5s4.3 18.5 14.1 17.6 16.4-11.4 11.9-20"/>
-  <path d="M30.3 18c-5.3-4-11.7-1.2-13.5 3.8s2.3 11.4 8 10.8 9.9-6.5 7.4-11.3"/>
-  <circle cx="24.4" cy="24.4" r="2.7" fill="#8b7355" stroke="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xuye" viewBox="0 0 64 64" fill="#2c2a27"><title>Xuye</title><style>@media (prefers-color-scheme:dark){svg{fill:#e8e2d8}.sign{fill:#c4a882}}</style><g class="sign" fill="#8b7355"><path d="M3 7Q30 7 30 28V37C30 50 20 58 3 60V51Q17 48 17 42C13 40 8 39 3 39Z"/><path transform="rotate(180 32 32)" d="M3 7Q30 7 30 28V37C30 50 20 58 3 60V51Q17 48 17 42C13 40 8 39 3 39Z"/></g></svg>

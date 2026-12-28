@@ -16,7 +16,7 @@ for (const [format, outfile] of [
     entryPoints: ["src/index.ts"], bundle: true, format, outfile,
     platform: format === "cjs" ? "node" : "browser", target: "es2022",
     ...(format === "iife" ? { globalName: "HereEvidenceMemory" } : {}),
-    banner: { js: "/*! Here Evidence Memory | MIT License */" },
+    banner: { js: "/*! Xuye (Here Evidence Memory) | MIT License */" },
     metafile: true,
   });
   for (const output of Object.values(result.metafile.outputs)) {
@@ -31,10 +31,12 @@ for (const format of ["esm", "cjs"]) {
     entryPoints: ["src/agent.ts"], bundle: true, format,
     outfile: format === "esm" ? "dist/agent.js" : "dist/agent.cjs",
     platform: "neutral", target: "es2022", metafile: true,
-    banner: { js: "/*! Here Evidence Memory | MIT License */" },
+    banner: { js: "/*! Xuye (Here Evidence Memory) | MIT License */" },
   });
   if (Object.values(result.metafile.outputs).some(o => o.imports.length)) throw new Error("Unexpected agent dependency");
 }
-copyFileSync("dist/rank.d.ts", "dist/rank.d.cts");
 const {readFileSync, writeFileSync} = await import("node:fs");
-writeFileSync("dist/agent.d.cts", readFileSync("dist/agent.d.ts", "utf8").replaceAll("./rank.js", "./rank.cjs"));
+for(const entry of ["agent","rank","retrieval","trace"]) {
+  const types=readFileSync("dist/"+entry+".d.ts","utf8");
+  writeFileSync("dist/"+entry+".d.cts",types.replaceAll(/"(\.\/[^"]+)\.js"/g,'"$1.cjs"'));
+}

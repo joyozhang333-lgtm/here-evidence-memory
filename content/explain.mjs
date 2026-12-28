@@ -1,0 +1,83 @@
+import {illustrateLinks} from "./links.mjs";
+export { explain };
+function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
+  const src=github+"/blob/v0.5.0/";
+  const example=github+"/tree/v0.5.0/examples/";
+  function page(path,section,title,summary,blocks){
+    const {go}=routes(path);
+    const nav=`<nav class="jump" aria-label="${t("本页内容","On this page")}">${blocks.map(([id,label])=>link("#"+id,label)).join("")}</nav>`;
+    shell(path,title,summary,mast(section,title,summary,"")+`<div class="wrap">${nav}`+
+      blocks.map(([id,,heading,body])=>`<section class="flat paper" id="${id}"><h2>${heading}</h2><div>${body}</div></section>`).join("")+
+      more(go)+"</div>");
+  }
+  const para=(...texts)=>texts.map(s=>`<p>${s}</p>`).join("");
+  const snippet=(title,id,code)=>`<div class="terminal sample"><div class="block-title">${title}<button class="copy" data-copy="${id}" hidden>${t("复制","Copy")}</button></div><pre><code id="${id}">${e(code)}</code></pre></div>`;
+  const {go}=routes("how-it-works/");
+  page("how-it-works/",t("工作原理","How it works"),t("聊了几千轮，助手怎么找回一句话？","How does an agent find one sentence in thousands of turns?"),
+    t("续页把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。","Xuye keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent."),[
+      ["purpose",t("为什么需要","Why"),t("把所有聊天都交给模型，会怎样？","Why not send the entire conversation?"),
+        para(t("三月说“不讲了”，九月说“决定去讲”。只看三月，会误以为她一直不想讲。只看九月，又不知道她当初为什么犹豫。把半年聊天全发过去，里面还夹着许多和读书会无关的事。","In March she declined. In September she decided to speak. March alone misses the decision. September alone misses her hesitation. Six months of chat also contains personal details unrelated to the talk."),
+          t("应用可以只保留她同意留下的几句。问到读书会时，把这几句按时间排好。决定去讲和已经讲完，仍然是两件事。","Keep the entries she chose. Bring them back in time order when the book club comes up. Deciding to give a talk still leaves its outcome open."))+link(go("#timeline"),t("回到读书会的三次谈话 →","See the three conversations →"),"inline")],
+      ["flow",t("存和取","Storage"),t("一次提问，经过哪几步？","Where does a question go?"),
+        `<ol class="flow">${[
+          [t("先确认是谁","Verify identity"),t("服务端核对登录账号、应用和共享空间。不同账号分开。没有授权的内容不会交给排序函数。","The server binds the signed-in user, app and space. Unauthorized records never reach the scoring function.")],
+          [t("再找原话","Find the original turn"),t("按问题里的词找相关句子。越少见的词，线索越强。还会看这些词在同一次谈话里有没有一起出现。","Match terms in the question. Rare details count more. Terms that occur together in one session provide extra context.")],
+          [t("查后来有没有变化","Look for updates"),t("同一个话题可以有固定编号。凭三月的关键词找到一条记录后，沿着编号往后查。即使九月那句话没重复关键词，也能一起带回来。","An intention in March and a decision in September may use completely different words. Connect them with a shared topic key so the earlier clue also finds the later choice.")],
+          [t("发出前再核对","Check before sending"),t("用户可能刚改口、删除记录或关闭共享。应用再查一次当前登录和记忆是否有效，失效就丢弃旧回答。","A person can correct or remove a record or revoke access during generation. Verify the login and the retrieval again. Discard stale replies.")]
+        ].map(([title,body])=>`<li><h3>${title}</h3><p>${body}</p></li>`).join("")}</ol>`],
+      ["links",t("旧对话","Older visits"),t("当初没做标记，还能找回来吗？","What if nobody linked the original visits?"),illustrateLinks(t)],
+      ["source",t("原话与推断","Interpretation"),t("怎么区分当时的感受和现在的情况？","Does an old feeling still apply?"),
+        para(t("“我一上台就紧张”是一句带日期的自述。应用可以据此问一句“上次说起提问环节时，你挺紧张的。后来怎么样？”把她写成一个永远害怕发言的人，就超出了原话。","“I get nervous on stage” is a dated report. It can help an agent ask how the questions went. It cannot establish that someone will always be afraid of speaking."),
+        t("本地规则能初步区分偏好、决定、感受、自我描述、反思和经历。遇到转述、犹豫、时间冲突或多句话混在一起，系统会建议核实。规则可能看错，应用应允许用户查看、更正或删除原话。","Local rules distinguish some preferences, decisions, feelings, self-descriptions, reflections and events. They flag reported speech, uncertainty, ties and mixed statements for confirmation. Rules can misread a sentence. Let people inspect, correct or remove their words.")),
+      ],
+      ["stack",t("技术栈","Stack"),t("开发者要准备什么？","What does the app need?"),
+        para(t("核心用 TypeScript 编写，提供 ESM 和 CommonJS。默认在本地运行，无需模型、向量库或网络。浏览器和内存示例在进程结束后会丢失。","The TypeScript core ships as ESM and CommonJS. Its default search needs no model, vector database or network. The in-memory demos do not survive a restart."),
+        t("要跨设备登录，应用后端需要共用一份持久化存储。单机可用内置的加密 SQLite 适配器。多台服务器可按 MemoryStore 接口实现自己的数据库适配器，保证授权检查和写入在同一笔事务里完成。","For cross-device use, connect your backend to one persistent store. A single host can use the encrypted SQLite adapter. For multiple servers, implement MemoryStore with an atomic policy check and write in your database."),
+        t("SQLite 适配器用 Node.js 内置数据库接口，要求 Node.js 22.13 或更高版本且支持 node:sqlite。首次按话题查找时，它会在内存里建一份索引。查同一账号的其他已标记话题，就能直接取相关原话。不带话题编号的搜索仍会扫描获准记录。","The adapter needs Node.js 22.13+ with node:sqlite. The first keyed read builds an in-memory index. Later keyed reads for the same authorized view can load matching records directly. Free-text queries still scan permitted records."))+
+        `<div class="sources">${link(src+"src/retrieval.ts",t("排序源码 ↗","Ranking code ↗"))}${link(src+"src/trace.ts",t("变化判断源码 ↗","Timeline code ↗"))}${link(go("guide/"),t("接入指南 →","Quickstart →"))}</div>`
+      ],
+      ["erase",t("删除","Deletion"),t("不想让助手再提这件事呢？","What if the person wants it forgotten?"),
+        para(t("私密对话从一开始就跳过读写。只想删一句，可以按来源删除。如果整件事都要忘掉，可以在核实本人身份后，删除这个共享空间下同一话题编号的所有记录。没有标上这组编号的其他说法，要另外检查。","Skip reads and writes for private conversations. Delete a single turn by source, or let the verified owner remove all entries with a given topic key from a space. Untagged references require separate review."),
+        t("关闭某款应用的共享会清掉它贡献的记录。已发给模型的内容、原产品里的聊天和备份要分别处理。","Revoking an app deletes the records it contributed. Copies already sent to a model, source transcripts and backups need separate handling."))+
+        link(go("learning/"),t("模型训练和个人记忆是什么关系？ →","How do memory and training differ? →"),"inline")
+      ]
+    ]);
+  page("learning/",t("记忆与训练","Learning"),t("记住一个人，需要重新训练模型吗？","Do you need to retrain a model to remember a person?"),
+    t("通常不用。一个人的新决定可以写进他授权的记忆里。下次对话时再查，哪怕更换了对话模型，也能接着聊。","Usually no. A new decision can go into the person’s authorized store. Retrieve it next time, even after switching the chat model."),[
+      ["continuity",t("延续","Continuity"),t("模型换了，记忆还在吗？","What survives a model change?"),
+        para(t("助手今天用一个模型，下个月换另一个。只要应用还能核验同一账号，连接同一个空间和数据库，并有权解密和读取，助手就能查到仍获授权的原话。","The host keeps the account mapping, space, access policy, database and keys. If they remain available, the next model can use the same authorized records."),
+          t("如果只存了“她喜欢独处”这一句总结，换个模型也看不到细节。保存“这周想自己待一会儿”的原话和日期，下一次就知道这句话说的是哪一周。","A summary such as “she likes solitude” loses the timing. The dated words “I’d like some time alone this week” keep that context intact."))],
+      ["update",t("更新","Updates"),t("过去的理解，怎么帮助今天的谈话？","How can the past help without defining the present?"),
+        para(t("一个人说过“我很慢热”，也可能在熟悉的场合主动发言。两句话可以同时成立。助手可以顺着这次见面的情形听下去，不必先替他下结论。","Someone who once described themselves as slow to open up may speak freely with familiar people. Both can be true. Follow what they are telling you today."),
+          t("对明确的偏好和决定，应用可以给多次说法同一个编号。今天的回答如果又变了，就按今天的说法更新。没有把握时，只在和眼前话题有关的情况下轻轻确认一次。","A stable key links successive versions of an explicit preference or decision. A correction today becomes a new record. Ask for an update only if it matters to this conversation."))],
+      ["train",t("训练","Training"),t("什么值得训练？","Does long-term memory change the language model’s weights?"),
+        para(t("这次训练的是检索排序。给定一个问题和几次相似的谈话，模型学习哪种线索更有用。输入包括原句匹配、整段会话匹配、问题覆盖程度和可选的语义相似度。模型只需要学会给这些线索分配权重。","No model updates are needed to remember someone. We fit a small search ranker to improve retrieval. Given a question and several plausible sessions, it learns how much to weight the passage, the session, query coverage and optional semantic similarity."),
+          t("实验使用 LongMemEval-S 的公开样本。先固定开发集和保留集，再用开发集的相关会话和易混淆会话做成配对。模型学到的是四个数。个人的日记、咨询记录和在线演示输入均未用来训练。","The experiment uses public LongMemEval-S data. We fixed a development split and a held-out split, then paired relevant and easily confused sessions in the development split. The ranker learns four numbers. No private journals, counseling records or live demo entries were used."),
+          t("如果一款产品想改进回答风格，可以另外设计合成对话，让评审者检查它有没有乱猜、遗漏更正、反复追问。用户同意助手记一件事，不能据此认定他也同意用这段话训练。","To improve conversational behavior, use separate synthetic scenarios and review for guessing, missing corrections and repetitive follow-ups. A choice to save a memory does not grant permission to train on it."))+
+        `<div class="sources">${link(go("benchmarks/"),t("查看实验 →","Experiments →"))}${link(src+"scripts/eval/longmemeval.mjs",t("训练脚本 ↗","Fitting code ↗"))}${link("https://arxiv.org/abs/2410.10813","LongMemEval ↗")}</div>`],
+      ["limits",t("边界","Limits"),t("找到原话，就能回答吗？","Does finding a quote answer a question?"),
+        para(t("用户提过“我买了两张票”，助手可以核对购票数量。要回答“最后谁和我一起去的”，还缺一条证据。","The words “I bought two tickets” can establish a quantity. They cannot tell you who eventually went."),
+          t("接入方可以让本地模型或人工再核对候选原话。系统只接受所选记录的编号，无法把模型编写的文字当成用户原话。核对也可能出错。没有依据时，应明确说还不知道。","A local model or a human can review the retrieved passages. The SDK accepts only indexes into those passages, never a new quote written by the reviewer. The reviewer can still be wrong. Leave unsupported questions open."))]
+    ]);
+  page("mcp/",t("接入指南","Integration"),t("让其他 Agent 通过 MCP 查询记忆","Connect another agent over MCP"),
+    t("支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。","An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally."),[
+      ["install",t("安装","Install"),t("先运行示例","Run the example"),
+        para(t("需要 Git、Node.js 20 及以上版本和 npm。以下命令会构建记忆库，并用独立客户端启动和测试 MCP 服务。","Use Git, Node.js 20+ and npm. These commands build the library and test the server from a separate client."))+
+        snippet("Shell","setup-mcp",`git clone --branch v0.5.0 ${github}.git
+cd here-evidence-memory
+npm ci --ignore-scripts
+npm run build
+cd examples/mcp
+npm ci --ignore-scripts
+npm test
+node -p "require('node:path').resolve('demo.mjs')"` )],
+      ["connect",t("连接","Connect"),t("在客户端里添加本地服务","Register a local server"),
+        para(t("最后一行打印脚本的绝对路径。选择支持标准输入输出的 MCP 客户端，命令填 node，参数填这个路径。支持 mcpServers 配置的客户端可以参考下面的格式。","The last line prints the script’s absolute path. In an MCP client that supports stdio, set the command to node and the argument to that path. Clients with mcpServers configuration can use this format."))+
+        snippet("JSON","mcp-json",JSON.stringify({mcpServers:{"here-memory":{command:"node",args:["/absolute/path/to/here-evidence-memory/examples/mcp/demo.mjs"]}}},null,2))+
+        para(t("把路径换成刚才的输出。连接后，请 Agent 用 trace_memory 查询“读书会”。应返回三条有日期和来源的原话。","Replace the path with the printed value. Ask the agent to call trace_memory with “book club”. The result should contain three dated quotes and their sources."))],
+      ["host",t("正式接入","Production"),t("接入自己的用户","Bring your own accounts"),
+        para(t("演示脚本和真实账号没有连接。正式接入时，由服务端为每个已验证的会话创建一个独立服务，绑定该用户的读取入口。每次请求都要确认登录仍有效，并由用户或应用确认是否允许这次查询。","The demo cannot access real accounts. In production, create a server for each verified session. Bind the reader to the signed-in person, check the session on each request and require approval for that lookup."),
+          t("模型只能传入问题，不能切换账号、开启共享、写入或删除。对话发言由原产品在用户同意后写入。更换账号时关闭旧服务。原话一旦交给客户端，SDK 就无法撤回它。","The tool accepts a question only. It cannot switch accounts, grant access, write or erase memories. The source application writes user-approved turns. Close the old server on logout. Data already returned to the client cannot be recalled."))+
+        `<div class="sources">${link(example+"mcp",t("完整示例 ↗","Full example ↗"))}${link(go("guide/"),t("直接使用 TypeScript →","Use TypeScript directly →"))}${link("https://modelcontextprotocol.io/docs/develop/build-server",t("MCP 官方文档 ↗","MCP documentation ↗"))}</div>`]
+    ]);
+}

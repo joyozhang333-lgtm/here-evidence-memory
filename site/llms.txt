@@ -1,33 +1,41 @@
-# Here Evidence Memory
+# 续页 Xuye — Here Evidence Memory
 
-> MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
+> Xuye (续页, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
 ## Guides
 
-- [Long-term memory for AI agents with source-linked recall](https://joyozhang333-lgtm.github.io/here-evidence-memory/): An open-source TypeScript SDK for long-term agent memory. Explore 12 examples in counseling, AI companionship, listening and personal agents. Test corrections and consent.
+- [Long-term memory for AI agents](https://joyozhang333-lgtm.github.io/here-evidence-memory/): Xuye is an open-source memory system for AI agents. Retrieve a person’s words after a new login, cite past conversations and follow changes across apps they approve.
 - [Memory for AI counseling conversations](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/): An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis.
 - [Memory for AI companions and changing plans](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/): An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step.
 - [Private venting and memory in listening apps](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/): A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory.
 - [Personal agent memory across apps and workspaces](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/): A personal agent can share a revised schedule across approved apps. Keep work and personal records in separate spaces, and ask separately before changing a calendar.
-- [Agent memory comparison with six alternatives](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare Here Evidence Memory, Mem0, Zep / Graphiti, Letta, LangGraph, Hindsight and Supermemory by evidence, revisions, consent and deployment.
-- [How to add agent memory in TypeScript](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/): Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.
-- [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): On 32 bilingual probes, full-history search found the target turn in the first three results 24 times. The last 20 entries yielded 12 hits. Explore and reproduce the misses.
+- [Compare agent memory systems](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare Xuye, Mem0, Zep and Letta on one changing decision. Explore LangGraph, Hindsight and Supermemory for other needs.
+- [How does an agent find one sentence in thousands of turns?](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/): Xuye keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent.
+- [Do you need to retrain a model to remember a person?](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/): Usually no. A new decision can go into the person’s authorized store. Retrieve it next time, even after switching the chat model.
+- [Connect another agent over MCP](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/): An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally.
+- [Add memory to your agent](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/): Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.
+- [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): Xuye’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.
 
 ## 中文资料
 
-- [AI Agent 长期记忆，跨产品找回用户原话](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/): Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。
+- [给 AI 助手加上长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/): 续页 Xuye 是开源的 AI Agent 长期记忆系统。换个对话或再次登录，助手能找回用户原话，引用出处，跟上后来改变的决定。同一账号下，经用户授权的应用可以互通。
 - [AI 心理咨询的跨会话记忆与沟通偏好](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/): AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。
 - [AI 陪伴怎样记住一件事的进度](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/): AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。
 - [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。
 - [个人 Agent 如何同步日程与隔离工作空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/): 个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。
-- [AI 长期记忆选型与 6 种方案对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 对比 Here Evidence Memory、Mem0、Zep / Graphiti、Letta、LangGraph、Hindsight 与 Supermemory。按原话引用、事实更新、授权撤回、托管方式和工作流选型。
-- [TypeScript 接入 AI Agent 长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/): 从安装到持久化，接入 Here Evidence Memory。了解应用授权、事实更正、重启后恢复、私密会话和发送前的复核。
-- [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。
+- [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 续页、Mem0、Zep、Letta 各有什么用？用同一个人的两次决定，看看四种做法。另附 LangGraph、Hindsight 和 Supermemory 的接入取舍。
+- [聊了几千轮，助手怎么找回一句话？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/): 续页把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。
+- [记住一个人，需要重新训练模型吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/learning/): 通常不用。一个人的新决定可以写进他授权的记忆里。下次对话时再查，哪怕更换了对话模型，也能接着聊。
+- [让其他 Agent 通过 MCP 查询记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/): 支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。
+- [给你的 Agent 接入长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/): 用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。
+- [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 在 365 道有标注依据的 LongMemEval-S 英文测试题里，续页本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。
 
 ## Source and limitations
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
-- [Installable version 0.4.0](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0)
+- [Installable version 0.5.0](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.5.0)
+- [Public retrieval and SQLite measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json)
+- [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.5.0/docs/longmemeval.md)
 - [Synthetic test results, including misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/results.json)
 - [Reproducible source fixture](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 

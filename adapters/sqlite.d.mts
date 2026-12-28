@@ -5,4 +5,6 @@ import type { MemoryStore } from "../dist/agent.js";
 export declare function openSQLiteStore(options: {
   filename: string;
   key: Uint8Array;
+  /** Keep opaque topic references for one authorized view per connection. Default true. */
+  topicIndex?: boolean;
 }): MemoryStore & { close(): void };

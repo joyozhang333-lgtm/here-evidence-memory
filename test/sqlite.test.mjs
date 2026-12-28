@@ -211,3 +211,79 @@ if (!support) {
     assert.equal(chat.recall("amber island").scanned, 0);
   });
 }
+
+if (support && isMainThread) {
+  test("topic cache follows appends, full visibility, revocations and other connections", async t=>{
+    const {connect}=fixture(t);
+    const {createAgentMemory}=await import("here-evidence-memory/agent");
+    const owner={tenantId:"example",userId:"user"};
+    const x=connect(),y=connect();
+    const memory=createAgentMemory({store:x,clock:()=>5000});
+    const local=memory.forProduct({...owner,product:"one"});
+    const other=memory.forProduct({...owner,product:"two"});
+    const remote=createAgentMemory({store:y,clock:()=>5000}).forProduct({...owner,product:"two"});
+    local.grant();other.grant();
+    const append=(writer,id,topic="book",text="I like poetry.")=>{
+      const r=writer.remember({text,sessionId:"one",at:id,turnId:String(id),factKey:topic});
+      assert.equal(r,"ok");
+    };
+    append(local,1);append(other,2);
+    const trace=()=>local.trace("reading",{topic:"book"});
+    const before=trace();
+    assert.equal(before.evidence.length,2);
+    assert.deepEqual(trace(),before);
+    append(local,3,"snack");
+    assert(!local.isCurrent(before));
+    const r=trace();
+    assert.equal(r.scanned,2);
+    append(other,4);
+    assert(!local.isCurrent(r));
+    const prior=trace();
+    assert.equal(prior.evidence.length,3);
+    append(remote,5,"book","I like biography.");
+    assert(!local.isCurrent(prior),"an external append invalidates the whole snapshot");
+    const after=trace();
+    assert.equal(after.evidence.at(-1).turnId,"5");
+    assert.equal(after.evidence.length,4);
+    assert.equal(local.trace("reading",{topic:"book",products:["one"]}).evidence.length,1);
+    assert.deepEqual(trace(),after);
+    remote.forget("one","5");
+    append(remote,6,"book","I prefer science fiction.");
+    assert.equal(trace().evidence.at(-1).turnId,"6");
+    remote.revoke();
+    assert.equal(trace().evidence.length,1);
+    assert(!local.isCurrent(after));
+    assert.equal(other.trace("reading",{topic:"book"}).state,"disabled");
+    remote.grant();
+    assert.equal(trace().evidence.length,1);
+    memory.purge(owner);
+    local.grant();
+    assert.equal(trace().evidence.length,0);
+  });
+
+  test("selecting a topic never broadens an allowed view, and full-scan fallback agrees", async t=>{
+    const {connect,filename,key}=fixture(t);
+    const {createAgentMemory}=await import("here-evidence-memory/agent");
+    const fast=connect();
+    const slow=openSQLiteStore({filename,key,topicIndex:false});
+    t.after(()=>slow.close());
+    assert.equal(slow.listTopics,undefined);
+    const make=(store,id)=>createAgentMemory({store,clock:()=>111,allow:r=>r.turnId!=="4"})
+      .forProduct({tenantId:"tenant",userId:id,product:"demo"});
+    for(const id of ["first","second"]){
+      const writer=createAgentMemory({store:fast,clock:()=>111}).forProduct({tenantId:"tenant",userId:id,product:"demo"});
+      writer.grant();
+      for(let i=0;i<10;i++)writer.remember({sessionId:"s",turnId:String(i),text:"I like the "+id+" choice.",
+        at:100+i,factKey:i%2?"a":"b"});
+    }
+    for(const id of ["first","second","first"]){
+      const a=make(fast,id), b=make(slow,id);
+      for(const topics of [["a"],["b"],["b","a"],["a","a"],[],["c"]]){
+        const request=agent=>agent.brief("test",{topics,limit:8});
+        assert.deepEqual(request(a),request(b));
+        assert.deepEqual(request(a),request(b));
+        assert(request(a).evidence.every(e=>e.text.includes(id)&&e.turnId!=="4"));
+      }
+    }
+  });
+}

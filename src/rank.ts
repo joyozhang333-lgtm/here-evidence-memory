@@ -19,7 +19,7 @@ type RankOptions = {
   semanticScore?: (record: Readonly<AgentRecord>, query: string) => number;
 };
 
-const vocabulary = [
+export const commonConcepts = [
   ["母亲", "妈妈", "我妈", "mother", "mom", "mum", "mama"],
   ["父亲", "爸爸", "我爸", "father", "dad", "papa"],
   ["外婆", "姥姥", "maternal grandmother"],
@@ -34,15 +34,16 @@ const vocabulary = [
   ["狗狗", "小狗", "dog", "puppy"],
   ["最喜欢", "最爱", "favorite", "favourite"],
   ["颜色", "色彩", "color", "colour"],
-].map(list => list.map(phrase));
-const filler = new Set((
+];
+const vocabulary = commonConcepts.map(list => list.map(phrase));
+export const filler = new Set((
   "a an the and or in on to from by for my our me i you your we they it its this that those these " +
   "can could would should will might have has had do did does is are am was were be been being " +
   "why where what which who when how about of with at as if some there here again before last time " +
   "previously once earlier now still just hey happened please tell remind remember recall know say said " +
   "mentioned mention talked talk discussed chat chatting conversation any anything something ever"
 ).split(" "));
-const splitHan = /你还记得|还记得|记不记得|能不能|可不可以|可否|记得|知道|记住|帮我|请问|告诉我|能否|上次|上回|那天|之前|以前|现在|最近|当时|刚才|曾经|后来|我们|你们|我的|说过|提到|聊过|说的|聊的|说了|聊了|发生了|关于|那个|这个|那件|这件|什么时候|什么|怎么|哪里|哪儿|一下|有关|事情|回事|情况|[的吗呢吧啊呀嘛啥]/gu;
+export const splitHan = /你还记得|还记得|记不记得|能不能|可不可以|可否|记得|知道|记住|帮我|请问|告诉我|能否|上次|上回|那天|之前|以前|现在|最近|当时|刚才|曾经|后来|我们|你们|我的|说过|提到|聊过|说的|聊的|说了|聊了|发生了|关于|那个|这个|那件|这件|什么时候|什么|怎么|哪里|哪儿|一下|有关|事情|回事|情况|[的吗呢吧啊呀嘛啥]/gu;
 
 function normal(value: string) {
   return value.normalize("NFKC").toLowerCase().trim();
@@ -72,7 +73,7 @@ function assertion(text: string): Slot | undefined {
 }
 
 const dayPattern = /(?<!\d)(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?(?!\d)/gu;
-function dates(value: string) {
+export function dates(value: string) {
   const days = new Set<string>();
   for (const [, year, month, day] of value.matchAll(dayPattern)) {
     const iso = year + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0");
@@ -123,7 +124,7 @@ function features(question: string, aliases: RankOptions["aliases"]) {
   return result;
 }
 
-function latestFirst(a: AgentRecord, b: AgentRecord) {
+export function latestFirst(a: AgentRecord, b: AgentRecord) {
   if (a.at !== b.at) return b.at - a.at;
   for (const field of ["product", "sessionId", "turnId"] as const)
     if (a[field] !== b[field]) return a[field] < b[field] ? 1 : -1;

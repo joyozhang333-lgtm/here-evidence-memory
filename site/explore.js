@@ -61,3 +61,7 @@ async function start(id) {
   $("scenarios").addEventListener("change",render);
   $("scenarios").disabled=false;
 }
+
+if($("confirm-thread"))import("./links.js").then(m=>m.mountLinks()).catch(()=>{
+  $("confirm-thread").hidden=true;
+});

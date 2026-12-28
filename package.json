@@ -1,7 +1,7 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.4.0",
-  "description": "Long-term AI agent memory in TypeScript. Cross-session and cross-app recall, source citations, user consent, optional encrypted SQLite, zero runtime dependencies.",
+  "version": "0.5.0",
+  "description": "Xuye (续页) gives AI agents long-term memory across sessions and authorized apps. Source quotes, preference changes and optional encrypted SQLite in TypeScript.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -46,6 +46,7 @@
     "SECURITY.md",
     "README.zh-CN.md",
     "docs/benchmark.md",
+    "docs/longmemeval.md",
     "docs/evidence.zh-CN.md"
   ],
   "sideEffects": [
@@ -74,7 +75,10 @@
     "sqlite",
     "evidence",
     "chinese",
-    "conversation"
+    "conversation",
+    "xuye",
+    "model-context-protocol",
+    "cross-app-memory"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -84,7 +88,9 @@
     "prepack": "npm run build",
     "benchmark": "npm run build && node scripts/benchmark.mjs",
     "site:build": "npm run build && node scripts/build-site.mjs",
-    "test:site": "npm run build && node scripts/test-site.mjs"
+    "test:site": "npm run build && node scripts/test-site.mjs",
+    "brand:render": "node scripts/render-brand.mjs",
+    "benchmark:timeline": "npm run build && node scripts/benchmark-timeline.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

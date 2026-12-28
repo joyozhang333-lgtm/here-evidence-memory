@@ -19,6 +19,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm test
+      - run: npm ci --prefix examples/mcp --ignore-scripts && npm test --prefix examples/mcp
+        if: matrix.node == 24
       - run: node scripts/build-site.mjs --check
       - run: npx playwright install --with-deps --only-shell chromium
         env:
@@ -29,6 +31,8 @@ jobs:
       - run: node scripts/benchmark.mjs
         if: matrix.node == 20
       - run: node scripts/benchmark.mjs --sqlite --extended
+        if: matrix.node == 24
+      - run: node scripts/benchmark-timeline.mjs
         if: matrix.node == 24
       - run: node scripts/benchmark-corrections.mjs
         if: matrix.node == 24

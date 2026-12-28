@@ -13,17 +13,21 @@
       {
         "title": "Open source overview",
         "url": "https://docs.mem0.ai/open-source/overview"
+      },
+      {
+        "title": "Add memory and control inference",
+        "url": "https://docs.mem0.ai/core-concepts/memory-operations/add"
       }
     ],
     "zh": {
-      "focus": "两套工具都能按用户检索之前的对话信息。Mem0 提供托管平台和开源自托管版，默认用语言模型从对话中提取事实。",
+      "focus": "续页的开源库沿用 Here Evidence Memory 这个名字。它和 Mem0 都能按用户查找过去的对话信息。Mem0 提供托管平台和开源自托管版，默认用语言模型从对话中提取事实。",
       "example": "用户说“我吃素，也喜欢川菜”，Mem0 可以把两项偏好分开保存，下次按 user_id 检索。需要保存原文时，可以关闭推断。",
-      "choice": "希望自动提炼偏好、按语义查找时，可选 Mem0。如果 TypeScript 应用要直接引用用户原话并标明来源产品、会话和轮次，Here Evidence Memory 的本地检索无需模型或向量数据库。"
+      "choice": "希望自动提炼偏好、按语义查找时，可选 Mem0。如果 TypeScript 应用要直接引用用户原话并标明来源产品、会话和轮次，续页 的本地检索无需模型或向量数据库。"
     },
     "en": {
-      "focus": "Mem0 and Here Evidence Memory both retrieve information across sessions for a given user. Mem0 offers a managed platform and a self-hosted open-source edition, with a language model extracting facts by default.",
+      "focus": "Mem0 and Xuye both retrieve information across sessions for a given user. Mem0 offers a managed platform and a self-hosted open-source edition, with a language model extracting facts by default.",
       "example": "Mem0 can split “I’m vegetarian and I like Sichuan food” into two preferences for a later search filtered by user_id. You can also turn off inference to store the original text.",
-      "choice": "Mem0 fits applications that need automatic fact extraction and semantic search. For TypeScript apps that cite the user’s exact words by product, session and turn, Here Evidence Memory runs locally without a model or vector database."
+      "choice": "Mem0 fits applications that need automatic fact extraction and semantic search. For TypeScript apps that cite the user’s exact words by product, session and turn, Xuye runs locally without a model or vector database."
     }
   },
   {
@@ -36,17 +40,21 @@
       {
         "title": "How graph creation works",
         "url": "https://help.getzep.com/v4/how-graph-creation-works"
+      },
+      {
+        "title": "Facts and time",
+        "url": "https://help.getzep.com/facts"
       }
     ],
     "zh": {
-      "focus": "Graphiti 是开源时序知识图谱框架，Zep 基于它提供托管服务。Zep 和 Here Evidence Memory 都能追溯来源，查看信息如何随时间变化。",
+      "focus": "Graphiti 是开源时序知识图谱框架，Zep 基于它提供托管服务。Zep 和 续页都能追溯来源，查看信息如何随时间变化。",
       "example": "项目换了负责人，Zep 可以从两份通知中提取人和项目的关系，标记旧关系何时失效，并保留两份通知作为来源。",
-      "choice": "要查某个时点谁负责哪些项目，可用 Graphiti 自建图谱或选择 Zep 托管。若只是更新住处等单项信息，Here Evidence Memory 可按同一 factKey 在检索前选出有权读取的最新原话。"
+      "choice": "要查某个时点谁负责哪些项目，可用 Graphiti 自建图谱或选择 Zep 托管。若只是更新住处等单项信息，续页可按同一 factKey 在检索前选出有权读取的最新原话。"
     },
     "en": {
-      "focus": "Graphiti is an open-source framework for temporal knowledge graphs. Zep runs it as part of a managed service and, like Here Evidence Memory, preserves sources and lets you trace changes over time.",
+      "focus": "Graphiti is an open-source framework for temporal knowledge graphs. Zep runs it as part of a managed service and, like Xuye, preserves sources and lets you trace changes over time.",
       "example": "When a project changes hands, Zep can use two announcements to link each person to the project and mark when the previous assignment ended. Both announcements remain available as sources.",
-      "choice": "Use Graphiti or Zep to explore who led which projects at a given time. For a single value such as a home city, Here Evidence Memory can use a shared factKey to select the latest authorized statement before ranking."
+      "choice": "Use Graphiti or Zep to explore who led which projects at a given time. For a single value such as a home city, Xuye can use a shared factKey to select the latest authorized statement before ranking."
     }
   },
   {
@@ -64,12 +72,12 @@
     "zh": {
       "focus": "Letta 让智能体在不同会话间保留状态。每个智能体都可以通过 MemFS 读写自己存放在 Git 仓库中的长期记忆。",
       "example": "在 Letta Cloud 中，写作和校对智能体可以共用一个仓库。写作智能体提交并推送术语表后，校对智能体可以拉取更新。",
-      "choice": "多个智能体要共同维护文件时，Letta 的共享仓库很实用。若两个应用需要经用户授权共享对话原文，Here Evidence Memory 支持单独撤销一个应用的权限并清除它提供的记录。"
+      "choice": "多个智能体要共同维护文件时，Letta 的共享仓库很实用。若两个应用需要经用户授权共享对话原文，续页支持单独撤销一个应用的权限并清除它提供的记录。"
     },
     "en": {
       "focus": "Letta agents keep their state across conversations. Each agent uses MemFS to read and edit its own long-term memory in a Git repository.",
       "example": "In Letta Cloud, attach a shared repository to a writing agent and a proofreading agent. Once the writer commits and pushes a glossary update, the proofreader can pull it.",
-      "choice": "Letta’s shared repositories suit agents that maintain files together. For sharing a user’s own messages across apps, Here Evidence Memory lets your service revoke one app’s access and erase its contributions at the user’s request."
+      "choice": "Letta’s shared repositories suit agents that maintain files together. For sharing a user’s own messages across apps, Xuye lets your service revoke one app’s access and erase its contributions at the user’s request."
     }
   },
   {
@@ -91,12 +99,12 @@
     "zh": {
       "focus": "LangGraph 是开源的智能体编排框架。它用检查点保存单个对话线程的运行状态，用 Store 在多个线程之间复用用户偏好等长期信息。",
       "example": "订票流程可以暂停，等用户确认后再用原来的 thread_id 恢复。下次另开对话时，应用仍可从 Store 中该用户的命名空间读取座位偏好。",
-      "choice": "两者可以在应用中配合使用。LangGraph 负责暂停和恢复任务，Here Evidence Memory 负责跨会话检索用户原话，并让应用在发送回复前复核共享授权是否仍然有效。"
+      "choice": "两者可以在应用中配合使用。LangGraph 负责暂停和恢复任务，续页负责跨会话检索用户原话，并让应用在发送回复前复核共享授权是否仍然有效。"
     },
     "en": {
       "focus": "LangGraph is an open-source framework for orchestrating agents. Checkpoints preserve the state of a single thread, while a Store makes long-term information such as user preferences available across threads.",
       "example": "A booking workflow can pause for approval and resume with the same thread_id. In a new conversation, the app can still read a seat preference from the user’s namespace in the Store.",
-      "choice": "The two can work together in your app. Use LangGraph to pause and resume tasks, and Here Evidence Memory to retrieve earlier user messages and recheck sharing permissions before releasing a reply."
+      "choice": "The two can work together in your app. Use LangGraph to pause and resume tasks, and Xuye to retrieve earlier user messages and recheck sharing permissions before releasing a reply."
     }
   },
   {
@@ -118,12 +126,12 @@
     "zh": {
       "focus": "Hindsight 提供开源引擎和托管服务。开发者可以为每个用户建一个记忆库，供后续会话检索。",
       "example": "用 retain 存入几次会议的记录后，recall 可以查出与项目延期有关的事实。调用 reflect 时，模型还会检索库中的资料，综合解释延期原因。",
-      "choice": "希望记忆系统能综合多条材料生成回答时，可选 Hindsight。若应用已有回答流程，Here Evidence Memory 可以按字符预算返回带来源的完整用户发言，供应用自行处理。"
+      "choice": "希望记忆系统能综合多条材料生成回答时，可选 Hindsight。若应用已有回答流程，续页可以按字符预算返回带来源的完整用户发言，供应用自行处理。"
     },
     "en": {
       "focus": "Hindsight offers an open-source engine and a managed service. You can give each user a memory bank that later conversations can search.",
       "example": "After you use retain to save meeting notes, recall can surface facts about a project delay. With reflect, a model searches the bank and draws on its findings to explain the delay.",
-      "choice": "Hindsight fits teams that want the memory system to synthesize an answer from several records. If your app already handles generation, Here Evidence Memory can supply complete user messages and their sources while respecting a limit on message text."
+      "choice": "Hindsight fits teams that want the memory system to synthesize an answer from several records. If your app already handles generation, Xuye can supply complete user messages and their sources while respecting a limit on message text."
     }
   },
   {
@@ -145,12 +153,12 @@
     "zh": {
       "focus": "Supermemory 按命名空间维护用户档案，也支持按问题检索。它提供托管 API 和本地服务程序，SDK 开源，本地服务端的源码未公开。",
       "example": "新会话开始时，应用可以先读取用户偏好的称呼和近期在做的项目。等用户问起某个具体方案，再从同一命名空间搜索相关对话或文档。",
-      "choice": "需要自动更新的用户档案和文档搜索时，可考虑 Supermemory。若只想按问题检索原话，并让用户选择删除哪一轮，Here Evidence Memory 可以直接处理对话记录，无需生成用户档案。"
+      "choice": "需要自动更新的用户档案和文档搜索时，可考虑 Supermemory。若只想按问题检索原话，并让用户选择删除哪一轮，续页可以直接处理对话记录，无需生成用户档案。"
     },
     "en": {
       "focus": "Supermemory maintains a profile per namespace alongside query-based retrieval. It offers a hosted API, open-source SDKs and a local server binary built from private source code.",
       "example": "An app can load someone’s preferred name and recent projects when a session starts. Once the user asks about a particular proposal, it can search conversations or documents in the same namespace.",
-      "choice": "Consider Supermemory for automatically updated profiles and document search. For query-based recall with deletion by individual turn, Here Evidence Memory retrieves the original messages without building a user profile."
+      "choice": "Consider Supermemory for automatically updated profiles and document search. For query-based recall with deletion by individual turn, Xuye retrieves the original messages without building a user profile."
     }
   }
 ]
