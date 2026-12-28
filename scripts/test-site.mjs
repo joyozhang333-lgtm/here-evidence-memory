@@ -87,8 +87,19 @@ try {
     }
     if (!path) {
       await page.waitForSelector("#try-memory:visible",{timeout:6000});
+      const readings=page.locator(".reading details");
+      assert.equal(await readings.count(),3);
+      for(const i of [0,2,1]){
+        const row=readings.nth(i);
+        await row.locator("summary").click();
+        assert.equal(await row.locator("p").isVisible(),true);
+        assert.equal(await row.getAttribute("data-reading"),i?"check-now":"use-latest");
+      }
       const box=page.locator("#fourth");
       const submit=page.locator("#try-memory button[type=submit]");
+      await box.fill(zh?"这次很开心。":"I am happy.");
+      await box.press("Enter");
+      assert.match(await page.locator("#trial-note").textContent(),/感受|feeling/);
       const run=async text=>{await box.fill(text);await submit.click({timeout:5000});};
       await page.waitForLoadState("load");
       network.length=0;

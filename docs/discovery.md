@@ -31,7 +31,7 @@ These checks measure local passage discovery. They do not measure whether an ans
 
 Share the canonical page for a use case or benchmark. The short text file named with 32 hexadecimal characters is the public IndexNow ownership key for this project directory. When notifying participating engines, include its full URL as `keyLocation` and limit the submitted URLs to changed pages under this project. A successful notification is only an acknowledgment. See the [IndexNow protocol](https://www.indexnow.org/documentation) and [Google Search guidance](https://developers.google.com/search/docs/appearance/ai-features).
 
-## Xuye launch, 0.5.0
+## Xuye launch, 0.5.x
 
 The Chinese name is 续页 and the Latin wordmark is Xuye. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
 

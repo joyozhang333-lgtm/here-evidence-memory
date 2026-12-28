@@ -27,14 +27,15 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.5.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.5.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
   execFileSync(process.execPath, ["--input-type=module", "-e", `import * as HEM from 'here-evidence-memory'; ${run}`], { cwd: consumer, stdio: "inherit" });
   execFileSync(process.execPath, ["--input-type=commonjs", "-e", `const HEM = require('here-evidence-memory'); ${run}`], { cwd: consumer, stdio: "inherit" });
   const exerciseAgent = `
-const memory = createAgentMemory();
+let time=Date.UTC(2026,0,1);
+const memory=createAgentMemory({clock:()=>time});
 const owner = {tenantId:'example', userId:'member', product:'planner'};
 const planner = memory.forProduct(owner);
 const tutor = memory.forProduct({...owner, product:'tutor'});
@@ -47,6 +48,14 @@ const brief=tutor.brief('watercolor',{topics:['art']});
 if (tutor.isCurrent(sources)||brief.threads.length!==1||!tutor.context(brief,'zh').includes('watercolor')) throw Error("Packed memory timeline failed");
 const erased=memory.forgetTopic(owner,'art',brief.revision);
 if (!erased||tutor.context(brief)!==''||tutor.trace('watercolor',{topic:'art'}).next!=='abstain')throw Error("Packed topic erasure failed");
+// The erased-through timestamp includes its own millisecond. Do not rely on wall-clock speed.
+planner.remember({sessionId:'same-ms',turnId:'test',text:'I decided to take a lesson.',factKey:'edge'});
+if(tutor.trace('lesson',{topic:'edge'}).reason!=='erased')throw Error("Packed erasure boundary failed");
+time+=1;
+planner.remember({sessionId:'next',turnId:'decision',text:'I decided to join the class.',factKey:'class'});
+const plan=tutor.trace('class',{topic:'class',questionKind:'decision'});
+const event=tutor.trace('class',{topic:'class',questionKind:'outcome'});
+if(plan.next!=='use-latest'||event.next!=='check-now'||event.evidence[0]?.text!==plan.evidence[0]?.text)throw Error("Packed evidence check failed");
 `;
   for (const [type, setup] of [
     ["module", "import {createAgentMemory} from 'here-evidence-memory/agent';"],

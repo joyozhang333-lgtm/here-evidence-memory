@@ -374,7 +374,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       return project<Trace>(query,options,
         base=>Object.freeze({...base,evidence:Object.freeze([]),next:"abstain",reason:"missing"}),
         (rows,safe,now,erasedThrough,restricted)=>{
-          const result=traceSources(rows,query,{...safe,topic,freshForMs:options.freshForMs},{now,erasedThrough,restricted});
+          const result=traceSources(rows,query,{...safe,topic,freshForMs:options.freshForMs,questionKind:options.questionKind},{now,erasedThrough,restricted});
           const {next,reason}=result;
           return {...result,details:{next,reason}};
         },()=>{
@@ -389,7 +389,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         base=>Object.freeze({...base,evidence:Object.freeze([]),threads:Object.freeze([])}),
         (rows,safe,now,erasedThrough,restricted)=>{
           const maxTopics=positive(options.maxTopics??3);
-          return briefSources(rows,query,{...safe,topics,maxTopics,freshForMs:options.freshForMs},
+          return briefSources(rows,query,{...safe,topics,maxTopics,freshForMs:options.freshForMs,questionKind:options.questionKind},
             {now,erasedThrough,restricted});
         },()=>{
           if(options.topics!==undefined&&!Array.isArray(options.topics))throw new TypeError("Expected topics array");

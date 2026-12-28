@@ -35,7 +35,7 @@
 ## Source and limitations
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
-- [Installable version 0.5.0](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.5.0)
+- [Installable version 0.5.1](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.5.1)
 - [Public retrieval and SQLite measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json)
 - [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.5.0/docs/longmemeval.md)
 - [Synthetic test results, including misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/results.json)

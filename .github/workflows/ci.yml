@@ -34,6 +34,8 @@ jobs:
         if: matrix.node == 24
       - run: node scripts/benchmark-timeline.mjs
         if: matrix.node == 24
+      - run: node scripts/benchmark-interpretation.mjs
+        if: matrix.node == 24
       - run: node scripts/benchmark-corrections.mjs
         if: matrix.node == 24
       - run: npm audit --omit=dev --registry=https://registry.npmjs.org

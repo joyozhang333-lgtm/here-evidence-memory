@@ -50,6 +50,11 @@ const output=el("trial-result");
 const input=el("fourth");
 const full=el("trial-full");
 form.hidden=false;
+input.addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){
+    event.preventDefault();form.requestSubmit();
+  }
+});
 form.addEventListener("submit",event=>{
   event.preventDefault();
   const trace=replay(createAgentMemory,lang,3,input.value);

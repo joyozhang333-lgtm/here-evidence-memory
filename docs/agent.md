@@ -112,6 +112,27 @@ The default freshness window is 30 days. `freshForMs:0` always calls for a fresh
 
 `reader.context(history,"zh")` and `reader.context(brief,"en")` return instructions for interpreting the dated quotes plus escaped JSON lines. Put this in a separate untrusted data channel. Do not concatenate it into system instructions. Empty or invalidated reads produce an empty string. Check the receipt again after generation, before displaying, streaming or saving a reply. A copied object, serialized receipt or receipt from another handle cannot be reused. Recheck access to original messages in the host too.
 
+### Match the question to the evidence
+
+A confirmed topic only says which conversations belong together. An earlier decision can answer a question about that decision. It cannot establish the eventual outcome, how the person feels today or why they chose it.
+
+```js
+const decision = reader.trace("What did I decide?", {
+  topic: "club-talk", questionKind: "decision"
+});
+const outcome = reader.trace("Did I give the talk?", {
+  topic: "club-talk", questionKind: "outcome"
+});
+// Both can retrieve the same original quote. An outcome check never
+// promotes a recent decision into evidence that the talk happened.
+```
+
+Starting in 0.5.1, a trusted host can pass `questionKind` to `trace` and `brief`. It may be a signal kind (`decision`, `preference`, `event`, `feeling`, `reflection`, `self-description`), `outcome` or `explanation`. It narrows when `use-latest` is possible. It cannot force that hint, change ranking or bypass consent. Only a compatible recent, direct preference or decision can receive `use-latest`. Conflicting text and fresh updates still take priority. Each thread is checked independently. For confirmed events, read the actual quote and review its support separately.
+
+Without a hint, small Chinese and English rules recognize a subset of outcome questions, emotional or causal questions, current corrections and ambiguous or dated statements. They can miss indirect language and be too cautious. Prefer a host-supplied kind if it is known. For other languages or uncertain requests, set `freshForMs:0` and verify the source before use. No read authorizes an external action.
+
+The [interpretation regression](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.5.1/scripts/benchmark-interpretation.mjs) contains 78 designed cases, including positive controls. These are development checks, not an independent evaluation of comprehension.
+
 ### Linking earlier conversations after the person confirms
 
 Show the original whole turns and source dates to the account holder. Once they choose the matching entries, pass their indices and the **same live receipt** to the trusted account controller.

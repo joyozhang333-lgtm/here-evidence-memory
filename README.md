@@ -1,8 +1,13 @@
+<a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye.svg" width="192" alt="续页 Xuye">
+</picture></a>
+
 # Xuye 续页 · Long-term memory for AI agents
 
 A person moves piano practice from 8 pm to 7 am. A week later, another agent hears “The usual time tomorrow?” Xuye retrieves both conversations with sources. The agent can ask, “Still 7 am?” Both apps need permission from the same person.
 
-[Try the live demo](https://joyozhang333-lgtm.github.io/here-evidence-memory/) · [简体中文](README.zh-CN.md) · [Agent API](docs/agent.md) · [Encrypted SQLite](docs/sqlite.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE)
+[Try the live demo](https://joyozhang333-lgtm.github.io/here-evidence-memory/) · [简体中文](README.zh-CN.md) · [Agent API](docs/agent.md) · [Encrypted SQLite](docs/sqlite.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE) · [Brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/)
 
 The SDK runs locally with zero runtime dependencies. English and Chinese retrieval work without an API key, a vector database or an LLM. Supply a local similarity score to combine semantic and lexical matches. The library never makes a network request.
 
@@ -21,7 +26,7 @@ An enabled app can read existing authorized entries in its space by default. Sep
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.0/here-evidence-memory-0.5.0.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.1/here-evidence-memory-0.5.1.tgz
 ```
 
 ## Share memory across apps
@@ -63,6 +68,8 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 | `here-evidence-memory/browser` | Standalone IIFE for the original evidence API. The agent ESM bundle also runs in the browser. |
 
 ## Keep a decision separate from its outcome
+
+[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.5.1, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
 
 “I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
 

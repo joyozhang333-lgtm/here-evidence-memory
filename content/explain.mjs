@@ -1,8 +1,8 @@
 import {illustrateLinks} from "./links.mjs";
 export { explain };
 function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
-  const src=github+"/blob/v0.5.0/";
-  const example=github+"/tree/v0.5.0/examples/";
+  const src=github+"/blob/v0.5.1/";
+  const example=github+"/tree/v0.5.1/examples/";
   function page(path,section,title,summary,blocks){
     const {go}=routes(path);
     const nav=`<nav class="jump" aria-label="${t("本页内容","On this page")}">${blocks.map(([id,label])=>link("#"+id,label)).join("")}</nav>`;
@@ -63,7 +63,7 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
     t("支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。","An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally."),[
       ["install",t("安装","Install"),t("先运行示例","Run the example"),
         para(t("需要 Git、Node.js 20 及以上版本和 npm。以下命令会构建记忆库，并用独立客户端启动和测试 MCP 服务。","Use Git, Node.js 20+ and npm. These commands build the library and test the server from a separate client."))+
-        snippet("Shell","setup-mcp",`git clone --branch v0.5.0 ${github}.git
+        snippet("Shell","setup-mcp",`git clone --branch v0.5.1 ${github}.git
 cd here-evidence-memory
 npm ci --ignore-scripts
 npm run build
