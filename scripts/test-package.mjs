@@ -12,6 +12,9 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/sqlite.md", "docs/benchmark.md", "docs/evidence.zh-CN.md",
+    "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
+    "dist/agent.d.ts", "dist/agent.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/index.d.cts", "dist/here-evidence-memory.iife.js",
   ].sort());
   const consumer = join(temporary, "consumer");
@@ -23,12 +26,35 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.3.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.4.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
   execFileSync(process.execPath, ["--input-type=module", "-e", `import * as HEM from 'here-evidence-memory'; ${run}`], { cwd: consumer, stdio: "inherit" });
   execFileSync(process.execPath, ["--input-type=commonjs", "-e", `const HEM = require('here-evidence-memory'); ${run}`], { cwd: consumer, stdio: "inherit" });
+  const exerciseAgent = `
+const memory = createAgentMemory();
+const owner = {tenantId:'example', userId:'member', product:'planner'};
+const planner = memory.forProduct(owner);
+const tutor = memory.forProduct({...owner, product:'tutor'});
+planner.grant(); tutor.grant();
+planner.remember({sessionId:'s',turnId:'t',text:'I brought the watercolor notebook.'});
+if (tutor.recall('watercolor').evidence[0]?.product !== 'planner') throw Error("Agent bundle failed");
+`;
+  for (const [type, setup] of [
+    ["module", "import {createAgentMemory} from 'here-evidence-memory/agent';"],
+    ["commonjs", "const {createAgentMemory}=require('here-evidence-memory/agent');"],
+  ]) execFileSync(process.execPath, ["--input-type="+type, "-e", setup+exerciseAgent], {cwd:consumer,stdio:"inherit"});
+  if (Number(process.versions.node.split('.')[0]) >= 22 && process.getBuiltinModule?.("node:sqlite")) {
+    execFileSync(process.execPath, ["--input-type=module","-e", `
+import {openSQLiteStore} from 'here-evidence-memory/sqlite';
+import {createAgentMemory} from 'here-evidence-memory/agent';
+import {randomBytes} from 'node:crypto';
+const store=openSQLiteStore({filename:':memory:',key:randomBytes(32)});
+${exerciseAgent.replace("createAgentMemory()", "createAgentMemory({store})")}
+store.close();
+`],{cwd:consumer,stdio:"inherit"});
+  }
   const dist = join(consumer, "node_modules/here-evidence-memory/dist");
   mkdirSync(join(consumer, "vendor"));
   copyFileSync(join(dist, "index.cjs"), join(consumer, "vendor/evidence-memory.cjs"));
@@ -48,6 +74,11 @@ void [coverage, verified, eligible, context];
 `);
   execFileSync(process.execPath, [resolve(root, "node_modules/typescript/lib/tsc.js"), "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "consumer.ts"], { cwd: consumer, stdio: "inherit" });
   const typedBody = `
+import {createAgentMemory, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
+const mem=createAgentMemory();
+const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
+const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
+void response;
 const boundary: HEM.MemoryBoundaryOptions = { ownerId: 'local-synthetic', memoryEnabled: true };
 const sessions: HEM.LocalSession[] = [{ id: 'session', createdAt: '2026-01-01', timeline: [{ id: 'entry', type: 'bubble', role: 'user', text: 'Synthetic work boundaries.' }] }];
 const adapted: HEM.SessionAdapterResult = HEM.adaptSessions(sessions, boundary);
@@ -74,8 +105,14 @@ void [diagnostic, coverage, precision, verified, eligible, context, claimCorpus,
 `;
   writeFileSync(join(consumer, "adapter.ts"), `import * as HEM from 'here-evidence-memory';\n${typedBody}`);
   writeFileSync(join(consumer, "adapter.cts"), `import HEM = require('here-evidence-memory');\n${typedBody}`);
+  writeFileSync(join(consumer,"sqlite.mts"), `
+import {openSQLiteStore} from 'here-evidence-memory/sqlite';
+import {createAgentMemory, type MemoryStore} from 'here-evidence-memory/agent';
+const store:MemoryStore=openSQLiteStore({filename:':memory:',key:new Uint8Array(32)});
+createAgentMemory({store});
+`);
   const tsc = resolve(root, "node_modules/typescript/lib/tsc.js");
-  execFileSync(process.execPath, [tsc, "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "adapter.ts", "adapter.cts"], { cwd: consumer, stdio: "inherit" });
+  execFileSync(process.execPath, [tsc, "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "adapter.ts", "adapter.cts", "sqlite.mts"], { cwd: consumer, stdio: "inherit" });
   execFileSync(process.execPath, [tsc, "--noEmit", "--strict", "--module", "ESNext", "--moduleResolution", "Bundler", "--target", "ES2022", "adapter.ts"], { cwd: consumer, stdio: "inherit" });
   const manifest = JSON.parse(readFileSync(join(consumer, "node_modules/here-evidence-memory/package.json"), "utf8"));
   assert.equal(Object.keys(manifest.dependencies || {}).length, 0);
