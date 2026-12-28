@@ -1,7 +1,17 @@
 name: Project website
 on:
-  release:
-    types: [published]
+  # The Pages environment allows the protected default branch, but not tag refs.
+  push:
+    branches: [codex/initial-release]
+    paths:
+      - 'site/**'
+      - 'src/agent.ts'
+      - 'src/rank.ts'
+      - 'scripts/build.mjs'
+      - 'scripts/test-site.mjs'
+      - '.github/workflows/pages.yml'
+      - 'package-lock.json'
+      - 'package.json'
   workflow_dispatch:
 
 permissions:
@@ -13,6 +23,8 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/codex/initial-release'
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

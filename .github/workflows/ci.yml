@@ -29,4 +29,6 @@ jobs:
         if: matrix.node == 20
       - run: node scripts/benchmark.mjs --sqlite --extended
         if: matrix.node == 24
+      - run: node scripts/benchmark-corrections.mjs
+        if: matrix.node == 24
       - run: npm audit --omit=dev --registry=https://registry.npmjs.org
