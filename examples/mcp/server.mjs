@@ -5,7 +5,7 @@ import { z } from "zod";
 export function createMemoryServer({ reader, signedIn, approve }) {
   if (typeof reader?.trace !== "function" || typeof signedIn !== "function" || typeof approve !== "function")
     throw new TypeError("Bind a reader, a live login check and an approval check");
-  const server = new McpServer({ name: "here-evidence-memory", version: "0.5.0" });
+  const server = new McpServer({ name: "here-evidence-memory", version: "0.5.1" });
   const blocked = () => ({ isError:true, content:[{type:"text",text:"Memory unavailable. Do not infer a past or present answer."}] });
   server.registerTool("trace_memory", {
     title: "Check earlier user statements",

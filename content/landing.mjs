@@ -51,17 +51,32 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
       </dialog>
     </div>
   </section>`;
+  // Run each question at the same point in time. Even a statement made today
+  // can only substantiate what the speaker actually said.
+  const checks=[
+    [t("我做了什么决定？","What did I decide?"),"use-latest",
+     t("9 月 18 日，你决定下个月去读书会讲十分钟。","On September 18, you decided to give a ten-minute talk the following month.")],
+    [t("后来我真的去讲了吗？","Did I give the talk?"),"check-now",
+     t("你九月说决定去讲十分钟。后来有没有去，我还不知道。","You decided to go. These three entries don’t say whether you went.")],
+    [t("我现在还怕大家提问吗？","Am I still nervous about questions?"),"check-now",
+     t("你六月提过，怕的是讲完后突然有人提问。现在是什么感受，还得听你自己说。","In June you mentioned the surprise questions afterwards. Only you can say how that feels now.")]
+  ].map(([question,expected,example],index)=>{
+    const r=replay(createAgentMemory,lang,2,undefined,question);
+    if(r.next!==expected||r.evidence.length!==3)throw Error("Check interpretation: "+question);
+    return `<details name="readings" data-reading="${r.next}"${index===1?" open":""}><summary>${e(question)}</summary><p>${e(example)}</p></details>`;
+  }).join("");
   const next=`<section class="journal-sheet" id="timeline"><div class="wrap">
     <div class="story-intro">
       <h2>${t("三月说不敢上台，九月呢？","In March, she wanted to skip the talk. What changed?")}</h2>
-      <p>${t("她决定去读书会讲十分钟。把这半年的话放在一起看，助手就知道该问「后来去讲了吗？」","By September she had decided to speak for ten minutes. Her agent can look back at that decision and ask, “Did you end up going?”")}</p>
-      <p>${t("她当时会紧张，不代表现在还紧张。试着补上第四句话，看看下次对话能查到什么。","Try a fourth entry and see what the next conversation can retrieve.")}</p>
+      <p>${t("她决定去讲十分钟。只看这三次谈话，助手能回答哪些问题？","By September she was ready to try. How much can an agent tell from three conversations?")}</p>
+      <div class="reading">${checks}</div>
+      <small>${t("回复是示例。点开问题，看看原话能说明什么。","Replies are illustrative. Open a question to see what the sources support.")}</small>
     </div>
     <div class="entries">
       <ol>${snapshot.evidence.map(o=>`<li><small>${source(o)}</small><p>${e(o.text)}</p></li>`).join("")}</ol>
       <form id="try-memory" autocomplete="off" hidden>
         <label for="fourth">${t("给读书会补一条今天的记录","Add today’s entry to the book club history")}</label>
-        <div class="trial-row"><input id="fourth" maxlength="180" required spellcheck="false" value="${t("我去讲了，开头有点紧张，后来聊得挺开心。","I gave the talk. I was nervous at first, but I enjoyed it.")}"><button type="submit">${t("试一下","Try it")}</button></div>
+        <div class="trial-row"><textarea id="fourth" maxlength="180" rows="2" required spellcheck="false">${t("我去讲了，开头有点紧张，后来聊得挺开心。","I gave the talk and enjoyed it after a nervous start.")}</textarea><button type="submit">${t("试一下","Try it")}</button></div>
         <p class="caption">${t("请用虚构内容。输入的句子只留在本页，刷新即清空。","Runs in this page and clears on reload. Use fictional details.")}</p>
         <div id="trial-result" aria-live="polite" hidden><strong id="trial-title"></strong><blockquote id="trial-quote"></blockquote><span id="trial-from" class="byline"></span><details id="trial-full" hidden><summary>${t("看完整原话","Read the full entry")}</summary><p></p></details><p id="trial-note"></p><button type="reset">${t("清空并重试","Clear and retry")}</button></div>
       </form>

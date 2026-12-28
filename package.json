@@ -1,6 +1,6 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Xuye (续页) gives AI agents long-term memory across sessions and authorized apps. Source quotes, preference changes and optional encrypted SQLite in TypeScript.",
   "type": "module",
   "main": "./dist/index.cjs",

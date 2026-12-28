@@ -1,8 +1,13 @@
+<a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye.svg" width="192" alt="续页 Xuye">
+</picture></a>
+
 # 续页 Xuye · AI Agent 长期记忆
 
 **给 AI 助手加上长期记忆。** 用户把练琴从晚上八点改到早上七点。一周后，换个助手问「明天还是老时间？」续页可以从两次对话找回带出处的原话，助手就能确认「明天也按早上七点来吗？」
 
-[在线试用](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/) · [English](README.md) · [接口说明](docs/agent.md) · [原话检索旧接口](docs/evidence.zh-CN.md) · [MIT 许可](LICENSE)
+[在线试用](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/) · [English](README.md) · [接口说明](docs/agent.md) · [原话检索旧接口](docs/evidence.zh-CN.md) · [MIT 许可](LICENSE) · [品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/)
 
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
@@ -21,7 +26,7 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.0/here-evidence-memory-0.5.0.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.1/here-evidence-memory-0.5.1.tgz
 ```
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
@@ -59,6 +64,8 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 - `forget` 删除指定原话，`clear` 清除本产品贡献的记录并保留授权，`revoke` 清除且退出。副本、已经发送的模型请求和外部备份需要宿主另行处理。
 
 ## 一个人可以改变主意
+
+[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.5.1 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
 
 “我决定下个月去讲十分钟”，能证明当时的决定。要知道那天有没有去、现在还紧不紧张，需要听本人接着说。
 

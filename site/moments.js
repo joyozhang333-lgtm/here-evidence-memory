@@ -15,7 +15,7 @@ export const cards={
   en:{apps:{journal:"Journal",companion:"Companion"},question:"book club talk"}
 };
 
-export function replay(createAgentMemory,lang,index,custom){
+export function replay(createAgentMemory,lang,index,custom,query=cards[lang].question){
   const today=Date.parse("2026-12-12");
   const now=index===3?today:Date.parse(visits[index].at);
   const memory=createAgentMemory({clock:()=>now});
@@ -38,7 +38,7 @@ export function replay(createAgentMemory,lang,index,custom){
     if(added!=="ok")return {skipped:true};
   }
   const reader=companion;
-  const trace=reader.trace(cards[lang].question,{topic,maxChars:1400});
+  const trace=reader.trace(query,{topic,maxChars:1400});
   if(!reader.isCurrent(trace))throw Error("Unexpected change in demo");
   return trace;
 }

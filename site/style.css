@@ -344,6 +344,11 @@ footer .links { flex-wrap: wrap; gap: 0 22px; }
 .story-intro p { max-width: 23em; }
 .story-intro p,.flat p+p { margin-top: 20px; }
 .journal-sheet h2,.flat h2 { max-width: 17em; font-weight: 400; }
+.reading { margin-block: 20px 12px; border-block: 1px solid var(--line); }
+.reading summary { min-height: 48px; padding-block: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
+.reading summary::after { font-size: 18px; }
+.reading details p { margin: 0; padding: 0 20px 16px 0; font-size: 15px; color: var(--muted); }
+.story-intro small { display: block; color: var(--muted); font-size: 12px; }
 .entries,.flat > div { min-width: 0; }
 .entries ol { list-style: none; margin: 0 0 0 6px; padding: 0 0 0 30px; border-left: 1px solid var(--light); }
 .entries li { position: relative; padding-bottom: 28px; }
@@ -353,9 +358,9 @@ footer .links { flex-wrap: wrap; gap: 0 22px; }
 .entries small,.entries .caption { color: var(--muted); font-size: 13px; }
 .entries form { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .entries label { font-size: 15px; font-weight: 500; display: flex; align-items: center; min-height: 44px; }
-.trial-row { display: flex; gap: 8px; }
-.trial-row input { font: inherit; font-size: 16px; color: inherit; background: var(--paper); min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; }
-.trial-row button { border-radius: 4px; padding: 10px 20px; font-size: 14px; background: var(--accent-text); color: var(--paper); }
+.trial-row { display: flex; gap: 8px; align-items: start; }
+.trial-row textarea { resize: vertical; field-sizing: content; min-height: 48px; max-height: 260px; font: inherit; line-height: 1.6; font-size: 16px; color: inherit; background: var(--paper); min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; }
+.trial-row button { min-height: 48px; border-radius: 4px; padding: 10px 20px; font-size: 14px; background: var(--accent-text); color: var(--paper); }
 .entries .caption { margin-top: 10px; }
 #trial-result { padding-top: 24px; }
 #trial-result strong,#trial-result p { font-size: 14px; }
