@@ -10,9 +10,9 @@ const live="https://joyozhang333-lgtm.github.io"+prefix;
 
 const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
-assert.equal(new Set(pages).size,22);
+assert.equal(new Set(pages).size,24);
 const {scenarios}=await import("../site/scenarios.js");
-const mime={".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
+const mime={".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
   const url=new URL(req.url,"http://localhost");
   const file=url.pathname.slice(prefix.length) + (url.pathname.endsWith("/")?"index.html":"");
@@ -50,6 +50,28 @@ try {
     }
     const image=await page.locator('meta[property="og:image"]').getAttribute("content");
     assert(image.startsWith(live)&&existsSync(join("site",image.slice(live.length))));
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"),image);
+    assert.equal(await page.locator('meta[name="twitter:image:alt"]').getAttribute("content"),
+      await page.locator('meta[property="og:image:alt"]').getAttribute("content"));
+    const header=readFileSync(join("site",image.slice(live.length)));
+    assert.equal(header.readUInt32BE(16),1200);
+    assert.equal(header.readUInt32BE(20),630);
+    if(scene)assert.equal(image,live+"brand/social/"+path.split("/")[1]+"-"+lang+".png");
+    if(path==="brand/"){
+      assert.equal(await page.locator('.signatures figure').count(),6);
+      assert.equal(await page.locator('.print-shelf figure').count(),4);
+      assert.match(await page.locator("#press-intro").textContent(),/Xuye/);
+      for(const story of scenarios){
+        const expected=`brand/prints/${story.id}-${lang}.png`;
+        const poster=readFileSync(join("site",expected));
+        assert.equal(poster.readUInt32BE(16),1080);
+        assert.equal(poster.readUInt32BE(20),1440);
+        assert.equal(await page.locator('.print-shelf a[download][href$="'+expected+'"]').count(),1);
+      }
+      const kit=page.locator('a[download][href$="xuye-brand.zip"]');
+      assert.equal(await kit.count(),1);
+      assert.equal(readFileSync("site/brand/xuye-brand.zip").toString("ascii",0,2),"PK");
+    }
     const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert(JSON.stringify(structured).includes('Here Evidence Memory'));
     assert.equal(structured['@graph'][0].name,'Xuye');
@@ -74,9 +96,15 @@ try {
       assert.match(await page.locator("#trial-note").textContent(),/犹豫|tentative/);
       await run(zh?"我很开心。":"I felt happy.");
       assert.match(await page.locator("#trial-note").textContent(),/感受|feeling/);
+      const multi=zh?"我去讲了。读书会的人问得很认真。":"I went. The book club asked good questions.";
+      await run(multi);
+      await page.locator("#trial-full summary").click();
+      assert.equal(await page.locator("#trial-full p").innerText(),multi);
       await run(zh?"这句不要记住。":"Do not remember this.");
       assert.match(await page.locator("#trial-title").textContent(),/没有写入|skipped/);
       assert.equal(await page.locator("#trial-quote").textContent(),"");
+      assert.equal(await page.locator("#trial-full p").textContent(),"");
+      assert.equal(await page.locator("#trial-full").isVisible(),false);
       await run("<em>page-only</em>");
       assert.equal(await page.locator("#trial-quote").textContent(),"“<em>page-only</em>”");
       assert.equal(await page.locator("#trial-quote em").count(),0);
@@ -105,7 +133,7 @@ try {
     for(const width of (path?[320,390,821,1280]:[320,360,375,390,560,820,821,990,1025,1280])) {
       await page.setViewportSize({width,height:820});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),pagePath+" overflow at "+width);
-      if(process.env.SITE_SHOTS && width!==320 && ["zh/","","zh/compare/","zh/benchmarks/","zh/use-cases/companion/","zh/guide/"].includes(pagePath)) {
+      if(process.env.SITE_SHOTS && width!==320 && ["zh/","","zh/brand/","brand/","zh/compare/","zh/benchmarks/","zh/use-cases/companion/","zh/guide/"].includes(pagePath)) {
         await page.screenshot({path:join(process.env.SITE_SHOTS,(pagePath.replaceAll("/","-")||"en")+width+".png")});
       }
       const split=await page.locator("header.mast a").evaluateAll(links=>links.filter(a=>a.offsetHeight>48).map(a=>a.innerText));
@@ -150,5 +178,5 @@ try {
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     await page.close();
   }
-  console.log("Verified 22 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
+  console.log("Verified 24 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
 } finally {await browser?.close();server.close();}

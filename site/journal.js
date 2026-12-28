@@ -48,6 +48,7 @@ setAccess(true);
 const form=el("try-memory");
 const output=el("trial-result");
 const input=el("fourth");
+const full=el("trial-full");
 form.hidden=false;
 form.addEventListener("submit",event=>{
   event.preventDefault();
@@ -55,22 +56,33 @@ form.addEventListener("submit",event=>{
   const match=trace.evidence?.find(x=>x.sessionId==="today");
   output.hidden=false;
   el("trial-title").textContent=trace.skipped?t("这句话没有写入","This entry was skipped"):
-    match?t("下次再问读书会，能找到四次谈话","Four visits now match the book club topic"):
+    match?t(`读书会话题下，查到 ${trace.evidence.length} 次谈话`,`Found ${trace.evidence.length} conversations under the book club topic`):
     t("这次没有找到新原话","No new quote found");
   el("trial-quote").textContent=match?"“"+match.text+"”":"";
-  el("trial-from").textContent=match?sample.apps[match.product]+"　"+t("今天，第 1 轮","Today, turn 1"):"";
+  const partial=match&&input.value.trim()!==match.text;
+  full.open=false;
+  full.hidden=!partial;
+  full.querySelector("p").textContent=partial?input.value:"";
+  el("trial-from").textContent=match?sample.apps[match.product]+"　"+t("今天，第 1 轮","Today, turn 1")+
+    (partial?t("　原话节选"," · Excerpt"):""):"";
   el("trial-note").textContent=trace.skipped?
     t("这一页会跳过空白、明确要求不记录的话和部分敏感字段。","The demo skips blank text, explicit refusals and some sensitive strings."):
     !match?t("这次查询没有找到可用的新原话。","There was no new source for this search."):
-    match.kind==="feeling"?t("这一句讲的是当时的感受。下次聊起上台，助手还需要听听你现在的感受。","This describes a feeling at the time. It leaves room for you to feel differently next time."):
+    partial?t("这里只摘出其中一句。还要读完整段话，才能知道你想表达什么。","This is one sentence from a longer message. Check the full turn before interpreting it."):
+    match.stance==="uncertain"?t("单看这句话，还不能确定说的是谁、是不是现在的想法。","The quote alone may not tell us whose view this is, or whether it still holds."):
+    match.kind==="feeling"?t("这句话里提到了感受。下次聊起上台，还要听听本人那时的感受。","There is a feeling in this entry. Leave room for it to change by the next visit."):
     match.kind==="self-description"?t("这次你这样形容自己。换个时间、换个场合，情况可能不同。","These are your words about yourself on one occasion. Other situations may be different."):
     match.kind==="reflection"?t("这是你今天对这件事的理解。下次回顾时，三月、六月和九月的原话也在。","This records today’s interpretation alongside what you said in March, June and September."):
+    match.stance==="withdrawn"?t("这句话收回了先前的说法。接下来怎么打算，留给本人说。","An earlier statement may no longer apply. Let the person say what comes next."):
     match.stance==="tentative"?t("这句话里还有犹豫，助手不能说你已经做了决定。","This sounds tentative. An agent should leave the decision open."):
     trace.next==="use-latest"?t("这是最近一次明确的说法。三月的记录也留着，可以往回查。","This is the latest explicit statement. The March entry remains available."):
     t("原话可以回查。要了解你现在怎么想，助手还得听你今天怎么说。","The words are on record. Your agent should still leave room for a change.");
 });
 function clear(){
   output.hidden=true;
+  full.open=false;
+  full.hidden=true;
+  full.querySelector("p").textContent="";
   for(const id of ["trial-quote","trial-title","trial-from","trial-note"])el(id).textContent="";
 }
 input.addEventListener("input",clear);

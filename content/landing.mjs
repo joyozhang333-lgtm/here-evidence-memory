@@ -60,10 +60,10 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     <div class="entries">
       <ol>${snapshot.evidence.map(o=>`<li><small>${source(o)}</small><p>${e(o.text)}</p></li>`).join("")}</ol>
       <form id="try-memory" autocomplete="off" hidden>
-        <label for="fourth">${t("今天，你想补上哪句话？","What would you add today?")}</label>
+        <label for="fourth">${t("给读书会补一条今天的记录","Add today’s entry to the book club history")}</label>
         <div class="trial-row"><input id="fourth" maxlength="180" required spellcheck="false" value="${t("我去讲了，开头有点紧张，后来聊得挺开心。","I gave the talk. I was nervous at first, but I enjoyed it.")}"><button type="submit">${t("试一下","Try it")}</button></div>
-        <p class="caption">${t("只在当前页面运行，刷新即清空。请用虚构内容。","Runs in this page and clears on reload. Use fictional details.")}</p>
-        <div id="trial-result" aria-live="polite" hidden><strong id="trial-title"></strong><blockquote id="trial-quote"></blockquote><span id="trial-from" class="byline"></span><p id="trial-note"></p><button type="reset">${t("清空并重试","Clear and retry")}</button></div>
+        <p class="caption">${t("请用虚构内容。输入的句子只留在本页，刷新即清空。","Runs in this page and clears on reload. Use fictional details.")}</p>
+        <div id="trial-result" aria-live="polite" hidden><strong id="trial-title"></strong><blockquote id="trial-quote"></blockquote><span id="trial-from" class="byline"></span><details id="trial-full" hidden><summary>${t("看完整原话","Read the full entry")}</summary><p></p></details><p id="trial-note"></p><button type="reset">${t("清空并重试","Clear and retry")}</button></div>
       </form>
     </div>
   </div></section>`;
