@@ -1,15 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/"/>
+  </url>
+  <url>
     <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
   </url>
   <url>
-    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"/>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/"/>
+  </url>
+  <url>
+    <loc>https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/"/>
   </url>
 </urlset>

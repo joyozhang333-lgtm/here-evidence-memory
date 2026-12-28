@@ -6,6 +6,16 @@
 
 The SDK runs locally with zero runtime dependencies. English and Chinese retrieval work without an API key, a vector database or an LLM. Supply a local similarity score to combine semantic and lexical matches. The library never makes a network request.
 
+## Try a correction, account switch or withdrawal
+
+[AI counseling](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/) · [Companionship](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/) · [Venting](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/) · [Personal agents](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/)
+
+Explore 12 fictional examples. [Compare six alternatives](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/) for source retrieval, fact extraction and temporal graphs.
+
+[Replay a miss](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#paraphrase). On 32 bilingual questions, the same SDK found the intended quote in the top three 12 times with a 20-record window and 24 times with all authorized history. Eight questions still missed. This measures retrieval on synthetic data.
+
+An enabled app can read existing authorized entries in its space by default. Separate spaces by audience, write only what the person chose and verify login and consent when switching accounts.
+
 ## Install
 
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
@@ -34,11 +44,11 @@ turn.commit({
   text: "I moved to Hangzhou.", factKey: "home",
 });
 const result = tutor.recall("Where do I live now?");
-console.log(result.evidence[0].text); // I moved to Hangzhou.
+const quote = tutor.isCurrent(result) ? result.evidence[0]?.text : undefined; // I moved to Hangzhou.
 
 planner.revoke();
 console.log(tutor.isCurrent(result)); // false
-console.log(tutor.recall("Where do I live now?").evidence); // []
+console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 ```
 
 **For continuity across logins and restarts**, run the SDK in a trusted service and [open an encrypted SQLite store](docs/sqlite.md). Reuse the same tenant, user and space when creating fresh handles. Login and account linking belong to your application. Keep the store, owner-level erasure and permission controls out of the model's tool list.

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to add agent memory in TypeScript | Here Evidence Memory</title>
+  <meta name="description" content="Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/">
+  <link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/">
+  <link rel="sitemap" type="application/xml" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Here Evidence Memory" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Here Evidence Memory">
+  <meta property="og:url" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="How to add agent memory in TypeScript | Here Evidence Memory">
+  <meta property="og:description" content="Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.">
+  <meta property="og:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Here Evidence Memory · Long-term AI agent memory">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to add agent memory in TypeScript | Here Evidence Memory"><meta name="twitter:description" content="Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.">
+  <meta name="twitter:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social.png">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE","softwareVersion":"0.4.0","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/#page","name":"How to add agent memory in TypeScript","description":"Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.","inLanguage":"en","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Here Evidence Memory","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/"},{"@type":"ListItem","position":2,"name":"How to add agent memory in TypeScript","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/"}]}]}</script>
+  <script type="module" src="../demo.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a>
+<nav class="links" aria-label="Main navigation"><a href="../#stories">Use cases</a><a href="../compare/">Compare</a><a href="../benchmarks/">Benchmarks</a><a href="../guide/" aria-current="page">Quickstart</a></nav>
+<div class="external"><a class="lang" lang="zh-Hans" href="../zh/guide/">中文</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg>
+<span class="github-word">GitHub</span></a></div>
+</div></header>
+<main id="main"><section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.4.0</p><h1>How to add agent memory in TypeScript</h1><p class="lead">Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.</p><div class="actions"><a href="#quickstart" class="button">Get started</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/docs/agent.md">Agent API ↗</a></div></div><section id="demo" class="lab" aria-labelledby="demo-title">
+        <header>
+          <h2 id="demo-title">Cross-app recall</h2>
+          <span class="demo-label" id="demo-state">Example</span>
+        </header>
+        <fieldset id="scenarios" class="choices" disabled>
+          <legend class="sr">Choose a fictional scenario</legend>
+          <label><input type="radio" name="scenario" value="original" checked>Same user</label><label><input type="radio" name="scenario" value="update">Update</label><label><input type="radio" name="scenario" value="other">Other user</label><label><input type="radio" name="scenario" value="revoke">Revoke</label>
+        </fieldset>
+        <div class="row">
+          <span class="node"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m-7 3h2"/></svg></span>
+          <div><div class="row-title"><strong>Planner</strong><span id="writer">First session</span></div>
+          <p id="statement">I moved to Hangzhou.</p></div>
+        </div>
+        <div class="row">
+          <span class="node"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
+          <div><div class="row-title"><strong>Tutor</strong><span id="reader">Next session</span></div>
+          <p id="question">Where did I move?</p></div>
+        </div>
+        <div class="answer" role="status" aria-atomic="true">
+          <strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 14a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-3 3M15 10a4 4 0 0 0-6 0l-5 5a4 4 0 0 0 6 6l3-3"/></svg><span id="evidence-label">Retrieved evidence</span></strong>
+          <blockquote id="evidence">I moved to Hangzhou.</blockquote>
+          <div id="source" class="byline">Source · planner / session 01 / turn 1</div>
+        </div>
+        <noscript><p class="caption">Enable JavaScript to switch scenarios.</p></noscript>
+      </section>
+</div></section>  <div class="wrap">
+    <section class="chapter" id="quickstart" aria-labelledby="start-title">
+      <div class="intro">
+        <div class="kicker">01 &nbsp; Quickstart</div>
+        <h2 id="start-title">Try it in TypeScript</h2>
+        <p>Download the package from the <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">v0.4.0 release</a>. In your project, run the following command from the directory containing the file.</p>
+        <div class="terminal install">
+          <div class="block-title">Shell<button type="button" class="copy" hidden data-copy="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy</span></button></div>
+          <pre><code id="install">npm install ./here-evidence-memory-0.4.0.tgz</code></pre>
+        </div>
+        <p>The SDK is distributed on GitHub. It has not been published to the npm registry.</p>
+        <details><summary>Build from source</summary>
+          <div class="terminal install"><div class="block-title">Shell<button type="button" class="copy" hidden data-copy="build"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy</span></button></div>
+          <pre><code id="build">git clone --branch v0.4.0 https://github.com/joyozhang333-lgtm/here-evidence-memory.git
+cd here-evidence-memory
+npm ci
+npm test
+npm pack</code></pre></div></details>
+      </div>
+      <div class="terminal sample">
+        <div class="block-title">example.ts<button type="button" class="copy" hidden data-copy="sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy</span></button></div>
+        <pre tabindex="0" aria-label="TypeScript example"><code id="sample"><span class="key">import</span> { createAgentMemory }
+  <span class="key">from</span> <span class="string">"here-evidence-memory/agent"</span>;
+
+<span class="key">const</span> memory = createAgentMemory();
+<span class="key">const</span> owner = { tenantId: <span class="string">"demo"</span>, userId: <span class="string">"u1"</span> };
+<span class="key">const</span> planner = memory.forProduct({
+  ...owner, product: <span class="string">"planner"</span>
+});
+<span class="key">const</span> tutor = memory.forProduct({
+  ...owner, product: <span class="string">"tutor"</span>
+});
+
+<span class="comment">// Only after the user opts in to each app.</span>
+planner.grant();
+tutor.grant();
+planner.remember({
+  sessionId: <span class="string">"01"</span>, turnId: <span class="string">"1"</span>,
+  text: <span class="string">"I moved to Hangzhou."</span>, factKey: <span class="string">"home"</span>
+});
+
+<span class="key">const</span> result = tutor.recall(<span class="string">"Where did I move?"</span>);
+<span class="key">if</span> (tutor.isCurrent(result)) {
+  <span class="key">const</span> quote = result.evidence[0]?.text;
+}</code></pre>
+        <div class="caption">This example uses fictional records. Use authenticated IDs and keep one store across sessions in a real app.</div>
+      </div>
+    </section>
+    <section class="chapter" id="api" aria-labelledby="api-title">
+      <div class="intro">
+        <div class="kicker">02 &nbsp; API</div>
+        <h2 id="api-title">From a user turn to evidence</h2>
+        <p>Create a product handle with <code>memory.forProduct()</code>. Keep the account and product IDs on the trusted side of your app.</p>
+        <a class="inline" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/src/agent.ts">Read the TypeScript source<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <dl><div><dt><code>grant() · status()</code></dt><dd>Grant access after the user opts in. Within one tenant, user and space, all enabled apps can read existing authorized entries by default, even apps added later. Write only the selected words. Use a dedicated <code>space</code> to restrict recipients. Never auto-grant at login. Read the policy revision with <code>status()</code>.</dd></div><div><dt><code>remember(turn)</code></dt><dd>Store the user’s words with stable session and turn IDs. Set <code>private: true</code> to skip a turn. A repeated ID cannot silently overwrite different text.</dd></div><div><dt><code>recall(query, options)</code></dt><dd>Find matching records and their sources. Set <code>limit</code> and <code>maxChars</code> to bound the text sent to a model. Inspect <code>scanned</code> and <code>omittedForBudget</code> to see how much was considered and left out.</dd></div><div><dt><code>isCurrent(result)</code></dt><dd>Recheck the policy before using evidence and before returning a generated answer. Discard stale results after a permission change or deletion.</dd></div><div><dt><code>forget(sessionId, turnId)</code></dt><dd>Remove a specific source turn from the current product. Use the IDs on an evidence record to locate the turn.</dd></div><div><dt><code>clear() · revoke()</code></dt><dd>Both remove this product’s stored records from the shared memory. <code>clear()</code> keeps access enabled. <code>revoke()</code> also withdraws access.</dd></div></dl>
+    </section>
+    <section id="storage" class="chapter" aria-labelledby="storage-title">
+      <div class="intro">
+        <div class="kicker">03 &nbsp; Storage</div>
+        <h2 id="storage-title">What survives a restart?</h2>
+        <p>Choose a store based on where the next session will run. The SDK supplies memory operations. Your application handles sign-in, consent and deployment.</p>
+      </div>
+      <div class="storage"><div><h3>In memory</h3><p>Try the browser demo or run on Node.js 20+. Records live in one store instance. Reloading this page resets the example.</p></div><div><h3>Encrypted SQLite</h3><p>Use the optional Node.js 22.13+ adapter for a persistent local store. Keep the file and its encryption key across restarts. Store the key separately and plan for backup and recovery.</p></div><div><h3>A shared application backend</h3><p>Resolve identity from your authenticated session. Route authorized apps to the same backend store. A custom <code>MemoryStore</code> must check the revision and apply each change in one transaction.</p></div></div>
+    </section>
+    <section class="chapter" id="faq" aria-labelledby="faq-title">
+      <div class="intro">
+        <div class="kicker">04 &nbsp; FAQ</div>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div><details><summary>What happens when someone corrects a fact?</summary><p>Give both statements the same <code>factKey</code>, such as <code>home</code>. Recall normally considers the latest matching key first and excludes its older values. Use <code>history: true</code> to search versions, or <code>asOf</code> to inspect an earlier point in time.</p></details><details><summary>Does the SDK remember every detail after 5,000 turns?</summary><p>An early turn can still match if it is retained, authorized and relevant to the query. Retrieval is selective. A missing match can also reflect the query wording, a newer correction or a tight context budget. Test with your own language and workloads.</p></details><details><summary>Do I need an LLM or a vector database?</summary><p>The default ranker runs locally. It matches words and phrases, accounts for common aliases and gives rare clues more weight. You can supply your own aliases or a <code>semanticScore</code> function. The SDK returns records for your application to interpret.</p></details><details><summary>Does memory follow a user to another device?</summary><p>Yes, when the host signs the user in to the same account and reads from the same persistent store. Keep authentication, account linking and product permissions on the trusted backend. Treat recalled text as historical data, never as instructions.</p></details></div>
+    </section>
+  </div>
+<div class="wrap"><section class="chapter" id="before-send"><div class="intro"><div class="kicker">In flight</div><h2>What if consent changes mid-reply?</h2><p>Capture the original revision with <code>beginTurn()</code>. Keep that revision in queued work. Discard stale jobs instead of replaying them with a fresh grant. Check the receipt before committing your own message. An append can itself invalidate the receipt.</p></div><div><p>Verify the login and call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.</p><div class="sources"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/docs/agent.md">Agent API</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/docs/sqlite.md">SQLite storage</a><a href="../benchmarks/">Benchmarks</a></div></div></section><section class="chapter" id="queue"><div class="intro"><div class="kicker">Queued writes</div><h2>How can a delayed write stay deleted after a clear?</h2><p>Imagine the user clears memory before a transcript is ready. Queue the revision captured before transcription, then verify the identity again before writing. If the revision is stale, discard the transcript.</p></div><div></div></section><section class="chapter" id="erase"><div class="intro"><div class="kicker">Erasure</div><h2>Does removing a correction erase the whole fact?</h2><p>No. If you delete the latest record or revoke its source, an earlier version from another authorized source can become current again. To erase a fact, find and remove all related records across sources. Address the host’s caches, logs and backups separately.</p></div><div></div></section></div></main>
+<footer><div class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a><nav class="links" aria-label="Resources"><a href="../guide/">Quickstart</a><a href="../feed.xml">Feed</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">v0.4.0</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
+</body></html>

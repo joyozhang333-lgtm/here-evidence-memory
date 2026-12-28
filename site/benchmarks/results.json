@@ -1,0 +1,279 @@
+{
+  "store": "memory",
+  "cases": 8,
+  "recordsPerCase": 32,
+  "windowSize": 20,
+  "limit": 3,
+  "last20": {
+    "first": 12,
+    "top3": 12,
+    "older": 0,
+    "recent": 12,
+    "questions": 32,
+    "ranks": {
+      "counseling-en": [
+        null,
+        null,
+        1,
+        1
+      ],
+      "counseling-zh": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "companion-en": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "companion-zh": [
+        null,
+        null,
+        1,
+        1
+      ],
+      "venting-en": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "venting-zh": [
+        null,
+        null,
+        1,
+        1
+      ],
+      "agent-en": [
+        null,
+        null,
+        1,
+        1
+      ],
+      "agent-zh": [
+        null,
+        null,
+        1,
+        null
+      ]
+    },
+    "misses": [
+      {
+        "id": "counseling-en",
+        "turn": 1,
+        "query": "What helps after a long pause?"
+      },
+      {
+        "id": "counseling-en",
+        "turn": 7,
+        "query": "How should you handle interruptions?"
+      },
+      {
+        "id": "counseling-zh",
+        "turn": 1,
+        "query": "我停顿时希望怎样？"
+      },
+      {
+        "id": "counseling-zh",
+        "turn": 7,
+        "query": "谈母亲的时候我有什么偏好？"
+      },
+      {
+        "id": "counseling-zh",
+        "turn": 31,
+        "query": "由谁来选话题？"
+      },
+      {
+        "id": "companion-en",
+        "turn": 1,
+        "query": "What did we call the airship?"
+      },
+      {
+        "id": "companion-en",
+        "turn": 7,
+        "query": "Where does my cat nap?"
+      },
+      {
+        "id": "companion-en",
+        "turn": 31,
+        "query": "What is my tea ritual?"
+      },
+      {
+        "id": "companion-zh",
+        "turn": 1,
+        "query": "故事里的小船叫什么？"
+      },
+      {
+        "id": "companion-zh",
+        "turn": 7,
+        "query": "下雨天的消遣是什么？"
+      },
+      {
+        "id": "venting-en",
+        "turn": 1,
+        "query": "What do I want during noisy rehearsals?"
+      },
+      {
+        "id": "venting-en",
+        "turn": 7,
+        "query": "What helps when I vent about work?"
+      },
+      {
+        "id": "venting-en",
+        "turn": 31,
+        "query": "What helps following an argument?"
+      },
+      {
+        "id": "venting-zh",
+        "turn": 1,
+        "query": "我吐槽排队的时候需要什么？"
+      },
+      {
+        "id": "venting-zh",
+        "turn": 7,
+        "query": "为什么想倾诉？"
+      },
+      {
+        "id": "agent-en",
+        "turn": 1,
+        "query": "Who gets the inventory sheet?"
+      },
+      {
+        "id": "agent-en",
+        "turn": 7,
+        "query": "How do I mark incomplete manuscripts?"
+      },
+      {
+        "id": "agent-zh",
+        "turn": 1,
+        "query": "清单放在白板哪里？"
+      },
+      {
+        "id": "agent-zh",
+        "turn": 7,
+        "query": "生日前几天通知我？"
+      },
+      {
+        "id": "agent-zh",
+        "turn": 31,
+        "query": "待办如何做记号？"
+      }
+    ],
+    "corrected": 8,
+    "priorVisibleWithoutKey": 8,
+    "login": 8,
+    "isolated": 8,
+    "forbiddenChecks": 56,
+    "forbiddenFailures": [],
+    "blockedInFlight": 8
+  },
+  "full": {
+    "first": 23,
+    "top3": 24,
+    "older": 12,
+    "recent": 12,
+    "questions": 32,
+    "ranks": {
+      "counseling-en": [
+        1,
+        null,
+        1,
+        1
+      ],
+      "counseling-zh": [
+        1,
+        2,
+        1,
+        null
+      ],
+      "companion-en": [
+        1,
+        1,
+        1,
+        null
+      ],
+      "companion-zh": [
+        1,
+        null,
+        1,
+        1
+      ],
+      "venting-en": [
+        1,
+        1,
+        1,
+        null
+      ],
+      "venting-zh": [
+        1,
+        null,
+        1,
+        1
+      ],
+      "agent-en": [
+        1,
+        null,
+        1,
+        1
+      ],
+      "agent-zh": [
+        1,
+        1,
+        1,
+        null
+      ]
+    },
+    "misses": [
+      {
+        "id": "counseling-en",
+        "turn": 7,
+        "query": "How should you handle interruptions?"
+      },
+      {
+        "id": "counseling-zh",
+        "turn": 31,
+        "query": "由谁来选话题？"
+      },
+      {
+        "id": "companion-en",
+        "turn": 31,
+        "query": "What is my tea ritual?"
+      },
+      {
+        "id": "companion-zh",
+        "turn": 7,
+        "query": "下雨天的消遣是什么？"
+      },
+      {
+        "id": "venting-en",
+        "turn": 31,
+        "query": "What helps following an argument?"
+      },
+      {
+        "id": "venting-zh",
+        "turn": 7,
+        "query": "为什么想倾诉？"
+      },
+      {
+        "id": "agent-en",
+        "turn": 7,
+        "query": "How do I mark incomplete manuscripts?"
+      },
+      {
+        "id": "agent-zh",
+        "turn": 31,
+        "query": "待办如何做记号？"
+      }
+    ],
+    "corrected": 8,
+    "priorVisibleWithoutKey": 8,
+    "login": 8,
+    "isolated": 8,
+    "forbiddenChecks": 56,
+    "forbiddenFailures": [],
+    "blockedInFlight": 8
+  }
+}

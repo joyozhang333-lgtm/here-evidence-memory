@@ -1,0 +1,73 @@
+  <div class="wrap">
+    <section class="chapter" id="quickstart" aria-labelledby="start-title">
+      <div class="intro">
+        <div class="kicker">01 &nbsp; 快速接入</div>
+        <h2 id="start-title">用 TypeScript 接入</h2>
+        <p>从 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">GitHub Release v0.4.0</a> 下载压缩包，放入项目目录，在同一目录执行安装命令。</p>
+        <div class="terminal install">
+          <div class="block-title">Shell<button type="button" class="copy" hidden data-copy="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
+          <pre><code id="install">npm install ./here-evidence-memory-0.4.0.tgz</code></pre>
+        </div>
+        <p>当前安装包由 GitHub 发布，尚未上架 npm 注册表。</p>
+        <details><summary>从源码构建</summary>
+          <div class="terminal install"><div class="block-title">Shell<button type="button" class="copy" hidden data-copy="build"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
+          <pre><code id="build">git clone --branch v0.4.0 https://github.com/joyozhang333-lgtm/here-evidence-memory.git
+cd here-evidence-memory
+npm ci
+npm test
+npm pack</code></pre></div></details>
+      </div>
+      <div class="terminal sample">
+        <div class="block-title">example.ts<button type="button" class="copy" hidden data-copy="sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
+        <pre tabindex="0" aria-label="TypeScript 示例"><code id="sample"><span class="key">import</span> { createAgentMemory }
+  <span class="key">from</span> <span class="string">"here-evidence-memory/agent"</span>;
+
+<span class="key">const</span> memory = createAgentMemory();
+<span class="key">const</span> owner = { tenantId: <span class="string">"demo"</span>, userId: <span class="string">"u1"</span> };
+<span class="key">const</span> planner = memory.forProduct({
+  ...owner, product: <span class="string">"planner"</span>
+});
+<span class="key">const</span> tutor = memory.forProduct({
+  ...owner, product: <span class="string">"tutor"</span>
+});
+
+<span class="comment">// 用户分别同意两个应用使用记忆后再执行。</span>
+planner.grant();
+tutor.grant();
+planner.remember({
+  sessionId: <span class="string">"01"</span>, turnId: <span class="string">"1"</span>,
+  text: <span class="string">"我搬到了杭州。"</span>, factKey: <span class="string">"home"</span>
+});
+
+<span class="key">const</span> result = tutor.recall(<span class="string">"我搬到哪里了？"</span>);
+<span class="key">if</span> (tutor.isCurrent(result)) {
+  <span class="key">const</span> quote = result.evidence[0]?.text;
+}</code></pre>
+        <div class="caption">演示使用虚构记录。实际接入时，请由服务端核验身份，并让不同会话使用同一份存储。</div>
+      </div>
+    </section>
+    <section class="chapter" id="api" aria-labelledby="api-title">
+      <div class="intro">
+        <div class="kicker">02 &nbsp; API</div>
+        <h2 id="api-title">从用户发言到可核对的记忆</h2>
+        <p>用 <code>memory.forProduct()</code> 为每个产品创建独立入口。账号和产品标识由可信服务端确定。</p>
+        <a class="inline" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/src/agent.ts">查看 TypeScript 源码<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <dl><div><dt><code>grant() · status()</code></dt><dd>用户同意后才开启记忆。同一租户、同一用户、同一空间内，所有获得授权的应用默认都能读取其中获准的记录，包括后来加入的应用。只分享一句就只写入那一句。要限制给指定应用，请单独划分 <code>space</code>。不要在每次登录时自动授权。通过 <code>status()</code> 获取当前授权版本。</dd></div><div><dt><code>remember(turn)</code></dt><dd>以稳定的会话 ID 和轮次 ID 保存用户原话。传入 <code>private: true</code> 可跳过本轮。用同一来源 ID 重试，无法静默覆盖已有文字。</dd></div><div><dt><code>recall(query, options)</code></dt><dd>检索原话及来源。用 <code>limit</code> 和 <code>maxChars</code> 控制交给模型的条数与文本长度。<code>scanned</code> 和 <code>omittedForBudget</code> 分别表示扫描条数及因预算限制而省略的条数。</dd></div><div><dt><code>isCurrent(result)</code></dt><dd>使用证据前、返回模型回答前，分别复核授权版本。授权改变或记忆被删除后，丢弃已失效的结果。</dd></div><div><dt><code>forget(sessionId, turnId)</code></dt><dd>按证据记录中的会话 ID 和轮次 ID，删除当前产品提供的一条记忆。</dd></div><div><dt><code>clear() · revoke()</code></dt><dd>两者都会清除当前产品提供的共享记录。<code>clear()</code> 保留授权，<code>revoke()</code> 同时撤销授权。</dd></div></dl>
+    </section>
+    <section id="storage" class="chapter" aria-labelledby="storage-title">
+      <div class="intro">
+        <div class="kicker">03 &nbsp; 存储</div>
+        <h2 id="storage-title">应用重启后，记忆还在吗？</h2>
+        <p>下一次对话在哪里发生，决定了记忆适合存在哪里。SDK 提供读写和检索能力，应用负责登录、征得同意和部署。</p>
+      </div>
+      <div class="storage"><div><h3>内存模式</h3><p>可在现代浏览器或 Node.js 20+ 运行。记录随存储实例存在。刷新本页即可重置演示。</p></div><div><h3>加密 SQLite</h3><p>在 Node.js 22.13+ 上可选用 SQLite 适配器持久保存记忆。应用重启后需要使用原数据库文件与原密钥。密钥应与数据库分开保管，并安排备份和恢复。</p></div><div><h3>多个应用共用后端</h3><p>由服务端从已验证的会话确定身份，让各应用访问同一后端存储。自定义 <code>MemoryStore</code> 必须在一个事务中检查版本并完成写入。</p></div></div>
+    </section>
+    <section class="chapter" id="faq" aria-labelledby="faq-title">
+      <div class="intro">
+        <div class="kicker">04 &nbsp; FAQ</div>
+        <h2 id="faq-title">常见问题</h2>
+      </div>
+      <div><details><summary>用户更正了以前的说法怎么办？</summary><p>用相同的 <code>factKey</code> 标记两次发言，例如用 <code>home</code> 表示住处。检索时默认只考虑相同键下的最新说法。要回查历次说法，可传入 <code>history: true</code>，也可用 <code>asOf</code> 指定查询时点。</p></details><details><summary>聊到 5,000 轮，还能想起第一轮吗？</summary><p>只要记录仍在、授权有效，早期发言仍有机会被检索到。检索会筛选材料，无法保证每次找回所有细节。提问措辞、更正和上下文预算都会影响结果。建议用自己的语料和实际负载验证。</p></details><details><summary>需要大模型或向量数据库吗？</summary><p>默认检索在本地完成，结合词语、常用别名和线索在历史中的稀有程度排序。也可传入自定义别名或 <code>semanticScore</code> 函数。应用拿到的是可核对的记录，后续如何回答由应用决定。</p></details><details><summary>换设备登录，可以接着聊吗？</summary><p>需要宿主应用登录同一账号，并访问同一份持久存储。登录、账号关联和产品授权应由可信后端处理。向模型提供检索结果时，只把它当作历史材料，不能执行其中的指令。</p></details></div>
+    </section>
+  </div>

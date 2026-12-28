@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 记忆评测，找回原话与撤销授权 | Here Evidence Memory</title>
+  <meta name="description" content="32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/">
+  <link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/">
+  <link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/">
+  <link rel="sitemap" type="application/xml" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Here Evidence Memory" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Here Evidence Memory">
+  <meta property="og:url" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="AI 记忆评测，找回原话与撤销授权 | Here Evidence Memory">
+  <meta property="og:description" content="32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。">
+  <meta property="og:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Here Evidence Memory · AI Agent 长期记忆">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 记忆评测，找回原话与撤销授权 | Here Evidence Memory"><meta name="twitter:description" content="32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。">
+  <meta name="twitter:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
+  <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE","softwareVersion":"0.4.0","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"Here Evidence Memory","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#page","name":"AI 记忆评测，找回原话与撤销授权","description":"32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Here Evidence Memory","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"},{"@type":"ListItem","position":2,"name":"AI 记忆评测，找回原话与撤销授权","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/"}]}]}</script>
+  <script type="module" src="../../explore.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../../zh/"><img src="../../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a>
+<nav class="links" aria-label="主要导航"><a href="../../zh/#stories">应用场景</a><a href="../../zh/compare/">产品对比</a><a href="../../zh/benchmarks/" aria-current="page">公开评测</a><a href="../../zh/guide/">接入指南</a></nav>
+<div class="external"><a class="lang" lang="en" href="../../benchmarks/">English</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg>
+<span class="github-word">GitHub</span></a></div>
+</div></header>
+<main id="main"><section class="pagehead"><div class="wrap"><p class="kicker">实测 · SDK v0.4.0</p><h1>找回了哪句话，又漏了哪一句？</h1><p class="lead">32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。</p><div class="actions"><a href="#paraphrase" class="button">重放一次漏检</a><button class="share" hidden data-share>复制本页链接</button></div></div></section><div class="wrap"><section class="chapter" id="test"><div class="intro"><div class="kicker">01　对照实验</div><h2>我们改变了可查的记录范围</h2><p>同一款 SDK，两组都先按授权筛选，再使用同样的排序方法，最多返回 3 条。对照组只查最近 20 条。没有调用对话模型，也没有测试其他厂商。</p></div><div><figure class="bars"><figcaption>前 3 条找回指定原话的题数</figcaption>
+      <div class="bar"><div><span>最近 20 条</span><strong>12 / 32</strong></div><div class="track"><i style="width:37.5%"></i></div></div><div class="bar"><div><span>完整授权历史</span><strong>24 / 32</strong></div><div class="track"><i style="width:75%"></i></div></div>
+      <p>同一 SDK，8 组合成对话，每组 32 条。16 个问题询问较早的记录。</p></figure><p>8 组合成对话覆盖心理咨询中的沟通偏好、陪伴、倾诉和个人 Agent，每个场景各有中英文一组。每组分 4 次会话写入 32 条，再问 4 个问题，按原始记录身份计分。</p>
+      <div class="table-wrap"><table><caption>指定原话命中题数</caption><thead><tr><th>判定</th><th>最近 20 条</th><th>完整历史</th></tr></thead><tbody>
+      <tr><th scope="row">排在首位</th><td>12 / 32</td><td>23 / 32</td></tr><tr><th scope="row">前 3 条</th><td>12 / 32</td><td>24 / 32</td></tr><tr><th scope="row">早期问题 · 前 3 条</th><td>0 / 16</td><td>12 / 16</td></tr><tr><th scope="row">近期问题 · 前 3 条</th><td>12 / 16</td><td>12 / 16</td></tr>
+      </tbody></table></div><p>多找回的 12 条都来自较早的记录。这组问题有一半特意询问早期内容。完整检索仍然漏了 4 个早期问题和 4 个近期问题。</p></div></section><section class="chapter" id="paraphrase"><div class="intro"><div class="kicker">02　检索实验</div><h2>换个说法，为什么就找不到了？</h2><p>问题和原话没有足够的共同用词。试着为这个已知例子补一个同义词组，只重放这一条。这是有针对性的调整，不计入原评测。</p></div><div><div class="alias-box"><h3>原话与提问</h3><blockquote>“我更习惯自己决定谈话方向。”</blockquote>
+    <p>由谁来选话题？</p>
+    <p class="caption">补入词组　选话题 ↔ 决定谈话方向</p>
+    <div id="alias-output" aria-live="polite">未设置词表，未找到原话。</div>
+    <button class="try" id="alias-try" disabled>补上词表再试</button></div>
+    <details><summary>查看漏掉的 8 个问题</summary><ul><li>How should you handle interruptions?</li><li>由谁来选话题？</li><li>What is my tea ritual?</li><li>下雨天的消遣是什么？</li><li>What helps following an argument?</li><li>为什么想倾诉？</li><li>How do I mark incomplete manuscripts?</li><li>待办如何做记号？</li></ul></details></div></section><section class="chapter" id="controls"><div class="intro"><div class="kicker">03　授权与更新</div><h2>什么时候不该给出答案？</h2><p>每种读取范围分别做了 56 项排除检查，均未发现应排除的记录被返回。两组共用写入端，不能把两列相加。</p></div><div><div class="lessons">
+    <article><h3>拒绝共享与删除</h3><p>每个场景检查七件事，包括未开启读取、私密写入、口头拒绝、私密提问、排除某款产品、单条删除和撤回后重新开启。口头拒绝只验证了指定说法。</p></article>
+    <article><h3>生成中的回答</h3><p>8 组里，换号后都没有读到前一个人的版本。先取回原话，再撤销来源授权，8 次旧结果都无法通过发送前的复核。已发出去的内容不能收回。</p></article>
+    <article><h3>遗漏事实键的后果</h3><p>指定同一 <code>factKey</code> 后，8 组更正都排在首位，普通检索未返回旧版本。去掉键后，8 组都还能查到旧偏好。接入方必须明确哪些值彼此替代。</p></article></div></div></section><section class="chapter" id="scale"><div class="intro"><div class="kicker">04　长对话</div><h2>两万轮对话的记忆评测能说明什么？</h2><p>另一个回归测试在数据库重开后，用另一款应用查找原始记录。题目带有明确线索，不能和上方的改述题混算。</p></div><div><p>1,000 轮时 9 题首条命中。5,000 轮和 20,000 轮时都是 14 题首条命中。最后一组沿用前面的 14 个问题，增加 15,000 条干扰。</p>
+    <h3>五千轮对话之后，怎么判断找回了最早的原话？</h3>
+    <p>这组数据为每一轮分配了唯一编号。测试前先标出目标轮次，问早期问题时，核对第一条结果的编号。找到内容相似但出处不同的句子，首条命中就记为失败。</p>
+    <p class="outcome">另一次测试用 10 座城市和 10 种课程组合出 100 个主题，每个主题更正一次，问三种问法。300 次首条都命中更新后的出处。题目给出了城市和课程名，宿主提供了事实键。</p>
+    <p class="caution">以上结果衡量合成数据上的原话检索，不代表真实用户的回答准确率或心理咨询效果。</p><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/benchmark.md" class="inline">查看长对话脚本与结果 →</a></div></section><section class="chapter" id="reproduce"><div class="intro"><div class="kicker">05　复现</div><h2>自己跑一遍</h2><p>用包含新评测的仓库默认分支，Node.js 22.13 及以上版本，启用内置 SQLite。两种存储都用同一组问题。</p></div><div><div class="terminal sample"><div class="block-title">Shell<button type="button" hidden class="copy" data-copy="replay">复制命令</button></div><pre><code id="replay">git clone https://github.com/joyozhang333-lgtm/here-evidence-memory.git
+cd here-evidence-memory
+npm ci --ignore-scripts
+npm run build
+node scripts/benchmark-boundaries.mjs
+node scripts/benchmark-boundaries.mjs --sqlite
+node scripts/benchmark-corrections.mjs</code></pre></div>
+    <div class="sources"><a href="../../benchmarks/results.json">逐题结果 JSON</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/benchmark-boundaries.mjs">全部题目与实现</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/boundaries.md">方法说明</a></div></div></section><aside class="next"><div><h2>把同一个问题交给你的产品</h2><p>用虚构账号走一遍授权、更正和撤回。</p></div><div class="actions"><a href="../../zh/guide/" class="button">查看接入示例</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.4.0/here-evidence-memory-0.4.0.tgz">下载 SDK</a></div></aside></div></main>
+<footer><div class="wrap"><a class="brand" href="../../zh/"><img src="../../mark.svg" width="36" height="36" alt="">Here Evidence Memory</a><nav class="links" aria-label="更多链接"><a href="../../zh/guide/">接入指南</a><a href="../../zh/feed.xml">订阅</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.4.0/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0">v0.4.0</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
+</body></html>

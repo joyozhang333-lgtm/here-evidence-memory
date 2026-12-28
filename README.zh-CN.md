@@ -6,6 +6,16 @@
 
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
+## 试试用户改口、换号或撤回授权后会发生什么
+
+[AI 心理咨询](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/) · [AI 陪伴](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/) · [倾诉](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/) · [个人 Agent](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/)
+
+用 12 个虚构实例了解跨产品记忆。[比较六种方案](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/)，查看哪些场景适合原话检索、自动提取或时序图谱。
+
+[重放一次漏检](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#paraphrase)。同一套 SDK 回答 32 个中英文检索问题，只查最近 20 条时，有 12 题在前 3 条找到指定原话。查完整授权历史时有 24 题命中，仍漏掉 8 题。这里比较的是同一套 SDK 的两种读取范围。
+
+同一空间内的获准应用默认可以读取该空间已有的获准记录。请按接收范围划分空间，只保存用户选择的内容。用户切换账号时，重新核对身份和授权。
+
 ## 安装与接入
 
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
@@ -32,11 +42,11 @@ turn.commit({
   text: "我现在住在杭州。", factKey: "home",
 });
 const result = tutor.recall("我现在住在哪？");
-console.log(result.evidence[0].text); // 我现在住在杭州。
+const quote = tutor.isCurrent(result) ? result.evidence[0]?.text : undefined; // 我现在住在杭州。
 
 planner.revoke();
 console.log(tutor.isCurrent(result)); // false
-console.log(tutor.recall("我现在住在哪？").evidence); // []
+console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 ```
 
 示例默认保存在进程内。**跨登录、重启后仍能找回**，需要在受信任的后端接入[加密 SQLite](docs/sqlite.md)，并妥善保管同一把密钥。单机方案要求 Node.js 22.13 或以上版本并启用内置 SQLite。多个设备和产品通过自己的后端访问同一服务。不同企业、用户和共享空间相互隔离。

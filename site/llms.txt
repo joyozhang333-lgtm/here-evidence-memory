@@ -1,0 +1,34 @@
+# Here Evidence Memory
+
+> MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
+
+## Guides
+
+- [Long-term memory for AI agents with source-linked recall](https://joyozhang333-lgtm.github.io/here-evidence-memory/): An open-source TypeScript SDK for long-term agent memory. Explore 12 examples in counseling, AI companionship, listening and personal agents. Test corrections and consent.
+- [Memory for AI counseling conversations](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/): An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis.
+- [Memory for AI companions and changing plans](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/): An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step.
+- [Private venting and memory in listening apps](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/): A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory.
+- [Personal agent memory across apps and workspaces](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/): A personal agent can share a revised schedule across approved apps. Keep work and personal records in separate spaces, and ask separately before changing a calendar.
+- [Agent memory comparison with six alternatives](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare Here Evidence Memory, Mem0, Zep / Graphiti, Letta, LangGraph, Hindsight and Supermemory by evidence, revisions, consent and deployment.
+- [How to add agent memory in TypeScript](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/): Install Here Evidence Memory, share consented quotes across apps, manage corrections and keep records after restart with encrypted SQLite.
+- [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): On 32 bilingual probes, full-history search found the target turn in the first three results 24 times. The last 20 entries yielded 12 hits. Explore and reproduce the misses.
+
+## 中文资料
+
+- [AI Agent 长期记忆，跨产品找回用户原话](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/): Here Evidence Memory 是开源 TypeScript 记忆 SDK。用 12 个心理咨询、AI 陪伴、倾诉和个人 Agent 的虚构案例，体验跨会话检索、事实更正与撤销共享。
+- [AI 心理咨询的跨会话记忆与沟通偏好](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/): AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。
+- [AI 陪伴怎样记住一件事的进度](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/): AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。
+- [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。
+- [个人 Agent 如何同步日程与隔离工作空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/): 个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。
+- [AI 长期记忆选型与 6 种方案对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 对比 Here Evidence Memory、Mem0、Zep / Graphiti、Letta、LangGraph、Hindsight 与 Supermemory。按原话引用、事实更新、授权撤回、托管方式和工作流选型。
+- [TypeScript 接入 AI Agent 长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/): 从安装到持久化，接入 Here Evidence Memory。了解应用授权、事实更正、重启后恢复、私密会话和发送前的复核。
+- [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 32 个中英文问题，查询完整授权历史的前 3 条结果中有 24 题找回指定原话，只查最近 20 条时为 12 题。公开题目、失误和测试脚本。
+
+## Source and limitations
+
+- [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
+- [Installable version 0.4.0](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.4.0)
+- [Synthetic test results, including misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/results.json)
+- [Reproducible source fixture](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
+
+These tests measure retrieval under stated conditions. They do not evaluate clinical outcomes or compare vendor performance.
