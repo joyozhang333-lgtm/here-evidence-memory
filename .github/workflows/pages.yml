@@ -7,6 +7,8 @@ on:
       - 'site/**'
       - 'content/**'
       - 'scripts/build-site.mjs'
+      - 'scripts/package-story-kit.py'
+      - 'examples/which-story/**'
       - 'scripts/benchmark-boundaries.mjs'
       - 'src/**'
       - 'scripts/build.mjs'
@@ -53,6 +55,13 @@ jobs:
             --pattern "here-evidence-memory-0.6.4.tgz" \
             --pattern "meetanew-handbook-zh.pdf"
           sha256sum --check --strict SHA256SUMS.txt
+      - name: Package and replay the customer kit offline
+        run: |
+          python3 scripts/package-story-kit.py
+          unzip -q site/downloads/v0.6.4/meetanew-check-zh.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/meetanew-check-zh"
+          npm ci --offline --ignore-scripts --no-audit --no-fund
+          npm test
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

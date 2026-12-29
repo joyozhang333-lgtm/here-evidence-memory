@@ -9,6 +9,8 @@
 
 知今帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
 
+[明明问的是我，怎么找到了堂姐？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/) 看一次找错人的检索，试着从原话找到后续。[下载自检包与接入示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/which-story)。
+
 [带着 5,000 条记录试一遍](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#sources) · [导入已有聊天](docs/import.md) · [控制耗时、空间和 token](docs/cost.md)
 
 [在线试用](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/) · [English](README.md) · [接口说明](docs/agent.md) · [原话检索旧接口](docs/evidence.zh-CN.md) · [MIT 许可](LICENSE) · [品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/)

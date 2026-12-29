@@ -9,6 +9,7 @@ import {evidencePage} from "../content/evidence.mjs";
 import {accountGuide,packetGuide} from "../content/setup.mjs";
 import {inspector} from "./inspector.mjs";
 import {migration} from "../content/migration.mjs";
+import {whichStory,replayData} from "../content/which-story.mjs";
 import {landing} from "../content/landing.mjs";
 import {scenarios} from "../site/scenarios.js";
 import {renderBenchmarks} from "../content/benchmarks.mjs";
@@ -76,7 +77,7 @@ function build(lang) {
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
-        distribution:["clues","rounds","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+        distribution:["clues","rounds","whose","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
     const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
@@ -113,7 +114,7 @@ function build(lang) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${prefix}style.css">
+  <link rel="stylesheet" href="${prefix}style.css">${path==="whose-story/"?`\n  <link rel="stylesheet" href="${prefix}which-story.css">`:""}
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
   <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
   ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
@@ -251,18 +252,22 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
     const options={t,section,link,go,github,e};
     shell(path,title,desc,hero+old+`<div class="wrap">${accountGuide(options)}${follow}${packetGuide(options)}${manual}${queue}${erase}</div>`);
   }
+  whichStory({lang,t,shell,...routes("whose-story/"),section,link,more,e,github});
   brandGuide({lang,t,shell,...routes("brand/"),scenarios,casePath,link,e});
   renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go:routes("benchmarks/").go,github,link});
 }
 build("zh");
 build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
-const published="2026-12-29T14:55:00Z";
+put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
+const published="2026-12-29T16:36:00Z";
+const modified=path=>["","whose-story/","benchmarks/","import/"].includes(path)?published:
+  ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path})=>`  <url>
     <loc>${canonical}</loc>
-    <lastmod>${published}</lastmod>
+    <lastmod>${modified(path)}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${url("en",path)}"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="${url("zh",path)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${url("en",path)}"/>
@@ -275,7 +280,7 @@ for (const lang of ["en","zh"]) {
 <title>${brand}</title><id>${feed}</id><updated>${published}</updated>
 <author><name>${brand} contributors</name></author>
 <link rel="self" href="${feed}"/><link href="${url(lang,"")}"/>
-${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${published}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
+${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${modified(x.path)}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
 </feed>`);
 }
 put("llms.txt",`# 知今 MeetAnew — Here Evidence Memory
@@ -296,6 +301,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [Whose transfer was approved?](${base}whose-story/) A replay of Chinese searches on 5,000 fictional messages. The first result was about the wrong event in 22 of 48 questions. [Raw counts](${base}benchmarks/whose.json)
+- [说的是谁？](${base}zh/whose-story/) 本人有一次调动申请，堂姐也有一次。试着区分两段经历、查看后续或撤回授权。
 - [Find a message after importing history](${base}import/#desk) Try three clues in 5,000 fictional turns. Withhold a pair when its original order cannot be confirmed.
 - [Two or three literal clues in 50,000 distinct turns](${base}benchmarks/#clues) The trial uses exact wording, not free-form questions.
 - [5,000 synthetic exchanges after repeated imports](${base}benchmarks/#rounds) Exact source recovery using unique pairs of clues across three products. [Counts](${base}benchmarks/rounds.json)

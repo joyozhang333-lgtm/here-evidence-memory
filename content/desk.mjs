@@ -47,7 +47,7 @@ export function deskSection({lang,t,go,section,link,e}){
       <p data-desk-error hidden>${t("示例没有运行成功，刷新页面可重试。","This example couldn’t run. Reload to try again.")}</p>
       <small>${t("虚构案例。检索在浏览器内运行，回复预先写好。不会读取上面选择的文件。","Fictional archive, local SDK search and written replies. This example never reads your selected file.")}</small>
     </div>
-    <details><summary>${t("如果有一句没导入，会怎样？","Can two messages look consecutive when an import skips a line?")}</summary>
+    <details><summary>${t("导入聊天记录时漏了一句，还能把前后两句连起来吗？","Can two messages look consecutive when an import skips a line?")}</summary>
       <p>${t("客户可以用原系统的消息顺序核对。两句话之间如果隔着一条没有授权的发言，就不能说它们是前后两句。知今只核对编号和时间，不需要那条发言的内容。单靠导出后重新排的行号做不到这一点。",
         "The source app checks message IDs and times against the original order. It can do this without sharing the missing text. If a private message intervened, the two saved messages are no longer a verified pair. Row numbers assigned after filtering can’t establish that order.")}</p>
       <p>${t("今天，用户说后来去了，书桌是和女儿一起做的。那句“没进去”，说的是当时那一天。",

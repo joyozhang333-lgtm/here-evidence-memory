@@ -1,0 +1,14 @@
+{
+  "name": "meetanew-chinese-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node verify.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "here-evidence-memory": "file:here-evidence-memory-0.6.4.tgz"
+  }
+}

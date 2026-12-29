@@ -3,6 +3,7 @@ dist/
 .package-test-*/
 *.tgz
 /site/downloads/*/*.pdf
+/site/downloads/*/*.zip
 .DS_Store
 .env
 .env.*

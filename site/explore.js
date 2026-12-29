@@ -157,3 +157,14 @@ if($("desk")){
     .then(([{createAgentMemory},{mountDesk}])=>mountDesk(createAgentMemory,language))
     .catch(()=>{$("desk").querySelector("fieldset").hidden=true;});
 }
+
+const which=document.querySelector("#which-input")?.closest("#choose");
+if(which){
+  Promise.all([import("./agent.js"),import("./which-story.js")])
+    .then(([{createAgentMemory},{mountWhichStory}])=>mountWhichStory(createAgentMemory,which))
+    .catch(()=>{
+      which.querySelector("#which-instruction").textContent=document.documentElement.lang==="zh-Hans"
+        ?"这次没能打开示例。可以在下方查看测试结果。"
+        :"The example did not load. You can read the results below.";
+    });
+}
