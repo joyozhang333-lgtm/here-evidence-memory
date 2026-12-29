@@ -9,7 +9,7 @@
 
 MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
-[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
+[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
 
 [Run the 5,000-turn story](https://joyozhang333-lgtm.github.io/here-evidence-memory/#sources) · [Import past chats](docs/import.md) · [Bound time, space and tokens](docs/cost.md)
 
@@ -40,7 +40,7 @@ Use `turnsPerSession:2` to look for another matching lead from the same chat. Ch
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.2/here-evidence-memory-0.6.2.tgz
 ```
 
 ## Share memory across apps
@@ -83,7 +83,7 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 
 ## Keep a decision separate from its outcome
 
-[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.1, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
+[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.2, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
 
 “I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
 
@@ -117,6 +117,14 @@ The npm package identifier and repository remain `here-evidence-memory`. Install
 - `trail` follows distinctive phrases without a topic key. When several keys fit, ask which one. `screen` can require important details in a single source. Matching words alone cannot prove an event occurred.
 - [Try Codex or Claude Code](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/). The MCP example sends one compact text payload by default. Identity and origin IDs stay in the application.
 - [Measurements and conditions](docs/cost.md) include 100,000 short synthetic turns in 27.23 MB with encrypted compact SQLite and an index. Three dated English quotes with instructions went from 262 tokens to 99 in one example. Broad searches and additional verification can take longer.
+
+## Ask for the right moment
+
+A writer first asked for proof copies at North Street and later switched to South Lane. Ask “Where did I **first** want them?” and the answer needs the original request. For “Where do I want them **now**?” it needs the correction. If the writer is still choosing a replacement, ask before acting.
+
+[Try all four states](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#answer-check) · [Select a dated quote](examples/citations/when.mjs) · [Reproduce the local reading test](docs/answer-checks.md)
+
+In a 5,000-turn fictional reading test with a known topic, a local 1.7B model chose the correct answer with the required source for 16 of 24 answerable English questions on the first evaluation. The other 16 questions tested insufficient evidence or withdrawal. We publish the initial misses and the subsequent same-case replay separately.
 
 ## What the tests cover
 

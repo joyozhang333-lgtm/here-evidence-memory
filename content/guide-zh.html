@@ -3,15 +3,15 @@
       <div class="intro">
         <div class="kicker">01 &nbsp; 快速接入</div>
         <h2 id="start-title">用 TypeScript 接入</h2>
-        <p>通过 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.1">GitHub Release v0.6.1</a> 安装，在项目目录里执行以下命令。</p>
+        <p>通过 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.2">GitHub Release v0.6.2</a> 安装，在项目目录里执行以下命令。</p>
         <div class="terminal install">
           <div class="block-title">Shell<button type="button" class="copy" hidden data-copy="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
-          <pre><code id="install">npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz</code></pre>
+          <pre><code id="install">npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.2/here-evidence-memory-0.6.2.tgz</code></pre>
         </div>
         <p>当前安装包由 GitHub 发布，尚未上架 npm 注册表。</p>
         <details><summary>从源码构建</summary>
           <div class="terminal install"><div class="block-title">Shell<button type="button" class="copy" hidden data-copy="build"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
-          <pre><code id="build">git clone --branch v0.6.1 https://github.com/joyozhang333-lgtm/here-evidence-memory.git
+          <pre><code id="build">git clone --branch v0.6.2 https://github.com/joyozhang333-lgtm/here-evidence-memory.git
 cd here-evidence-memory
 npm ci --ignore-scripts
 npm test
@@ -51,7 +51,7 @@ planner.remember({
         <div class="kicker">02 &nbsp; API</div>
         <h2 id="api-title">从用户发言到可核对的记忆</h2>
         <p>用 <code>memory.forProduct()</code> 为每个产品创建独立入口。账号和产品标识由可信服务端确定。</p>
-        <a class="inline" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/src/agent.ts">查看 TypeScript 源码<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="inline" href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/src/agent.ts">查看 TypeScript 源码<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
       <dl><div><dt><code>grant() · status()</code></dt><dd>用户同意后才开启记忆。同一租户、同一用户、同一空间内，所有获得授权的应用默认都能读取其中获准的记录，包括后来加入的应用。只分享一句就只写入那一句。要限制给指定应用，请单独划分 <code>space</code>。不要在每次登录时自动授权。通过 <code>status()</code> 获取当前授权版本。</dd></div><div><dt><code>remember(turn)</code></dt><dd>以稳定的会话 ID 和轮次 ID 保存用户原话。传入 <code>private: true</code> 可跳过本轮。用同一来源 ID 重试，无法静默覆盖已有文字。</dd></div><div><dt><code>recall(query, options)</code></dt><dd>检索原话及来源。用 <code>limit</code> 和 <code>maxChars</code> 控制交给模型的条数与文本长度。<code>scanned</code> 和 <code>omittedForBudget</code> 分别表示扫描条数及因预算限制而省略的条数。</dd></div><div><dt><code>isCurrent(result)</code></dt><dd>使用证据前、返回模型回答前，分别复核授权版本。授权改变或记忆被删除后，丢弃已失效的结果。</dd></div><div><dt><code>forget(sessionId, turnId)</code></dt><dd>按证据记录中的会话 ID 和轮次 ID，删除当前产品提供的一条记忆。</dd></div><div><dt><code>clear() · revoke()</code></dt><dd>两者都会清除当前产品提供的共享记录。<code>clear()</code> 保留授权，<code>revoke()</code> 同时撤销授权。</dd></div></dl>
     </section>

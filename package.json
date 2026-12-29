@@ -1,6 +1,6 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "MeetAnew (知今) gives AI agents long-term memory across sessions and authorized apps. Trace changes to source quotes, import history and limit context tokens.",
   "type": "module",
   "main": "./dist/index.cjs",

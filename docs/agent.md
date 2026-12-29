@@ -108,6 +108,31 @@ Each thread has a `next` and `reason`.
 - `history-only` means describe a past state as past. `asOf` is inclusive. A historical query still obeys the current permissions and erasures.
 - `abstain` means no support fits. Avoid filling gaps with a similar memory. Empty threads in a brief have the same meaning.
 
+### What moment did the person ask about?
+
+In 0.6.2, `timeFocus(text)` returns a local Chinese or English wording hint of type `TimeFocus`. The values are `first`, `earlier`, `sequence`, `latest` or `unspecified`. It cannot establish event identity, convert relative dates, verify an event or prove that a plan happened. The [example selector](../examples/citations/when.mjs) assumes that a host has already established the same event and that a single quote is sufficient. For a series of changes, keep the dates and multiple sources together.
+
+```js
+import {timeFocus} from "here-evidence-memory/agent";
+import {candidateAtTime} from "./examples/citations/when.mjs";
+
+const question = "Where did I first ask you to send the proof copies?";
+const focus = timeFocus(question); // first
+const trace = reader.trace(question, {topic: verifiedEventKey, maxReads: 8, limit: 3});
+const checked = await reader.review(trace, ({candidates}) =>
+  candidateAtTime(question, trace, candidates));
+const packet = reader.packet(checked, {language:"en", format:"history", maxBytes:512});
+if (packet.evidence.length === 1 && reader.isCurrent(packet)) {
+  const ref = reader.cite(packet, [1]);
+  if (ref.reason === "resolved" && sameLogin() && reader.isCurrent(ref)) {
+    // Display the original as a dated quote. Check the claim separately.
+    renderSource(ref.evidence[0]);
+  }
+}
+```
+
+This example runs within a full repository checkout. The imported example file is optional host code. Keep the verified topic, login predicate and display handler in the host. If the trace is ambiguous, ask what or whom the person means without revealing candidate text. For a regular conversation, send each new turn through `conversation.receive` so a correction, pause or changed speaker can cancel a pending reply. Only use `asOf` for a historical view the host has explicitly chosen. A dated question about another person may still require clarification. Narrow first-person questions that mention family can use dated evidence on a single host-linked topic. References to mixed speakers or complex quotations can be withheld. These hints are intentionally incomplete. [See measured limits](answer-checks.md).
+
 The default freshness window is 30 days. `freshForMs:0` always calls for a fresh check. Passing a particular `topic` follows a host-supplied `factKey`, including later changes with entirely different wording. `since` is an inclusive lower bound. Omit `topics` for query-based discovery, or use `topics:[]` to return nothing. Use `maxTopics` (default 3), `limit` (6 excerpts) and `maxChars` (2,400 UTF-16 units, excluding metadata) to select material for this request. These settings do not trim the stored history. First select a recent entry per subject. Next include the matching lead, the earliest known version, then additional recent entries. If the latest excerpt does not fit, the reader skips that subject so an outdated version cannot stand in for it.
 
 `reader.context(history,"zh")` and `reader.context(brief,"en")` return instructions for interpreting the dated quotes plus escaped JSON lines. Put this in a separate untrusted data channel. Do not concatenate it into system instructions. Empty or invalidated reads produce an empty string. Check the receipt again after generation, before displaying, streaming or saving a reply. A copied object, serialized receipt or receipt from another handle cannot be reused. Recheck access to original messages in the host too.
@@ -242,11 +267,11 @@ This is an example handler. Register it on entry to the chat and call `close` at
 
 This read-only helper never persists a message, edits a link or deletes a record. Manage writes and revocations separately. `turn.isCurrent()` includes the live chat check. `reader.isCurrent(packet)` alone cannot detect a correction that made no database change. A process-local guard cannot see messages on a second server. For several devices or replicas, use a shared conversation version and invalidate old jobs across them. Do not stream memory-derived text before checking delivery. A guard cannot recall text already sent to a provider or client.
 
-The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.
+The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.
 
 ## Check the source behind a reference
 
-[Runnable example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/demo.mjs) · [Exact-quote measurements](longmemeval.md#whole-quote-budgets)
+[Runnable example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/citations/demo.mjs) · [Exact-quote measurements](longmemeval.md#whole-quote-budgets)
 
 From 0.6.1, `findSessions` and `findSessionsAsync` accept `turnsPerSession:2`. The default keeps one lead per product and session. When looking for a detail in a long exchange, a second lead can contain the actual answer. Another conversation may lose a slot. Try the default for broad history. Both modes spend the same global `limit` on individual turns. The second mode protects two distinct leading conversations when available before applying the character limit. For later positions it discounts a repeat by one quarter of the score range among the top sixteen ranked hits. No neighboring user or assistant text is added automatically.
 
@@ -283,7 +308,7 @@ These callbacks belong to the host. An empty result should lead to a fresh check
 
 ## Follow a lead without repeating keywords
 
-A person says “I want to get my sister a birthday present.” The next message says “I picked one. A red umbrella.” A search can find the first message and miss the second entirely, even with two matching leads allowed. The pair supports **picked**, but does not establish a purchase. Read the [example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/demo.mjs) or [try changing the second turn](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift).
+A person says “I want to get my sister a birthday present.” The next message says “I picked one. A red umbrella.” A search can find the first message and miss the second entirely, even with two matching leads allowed. The pair supports **picked**, but does not establish a purchase. Read the [example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/citations/demo.mjs) or [try changing the second turn](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift).
 
 ```ts
 // In your trusted service. The reviewer can select [0,1] or decline with [].

@@ -63,3 +63,9 @@ The current site has an interactive untagged conversation, an offline import pre
 | Continuity, migration and measurement | 15/20 | 20/20 |
 
 The fifth set adds ten questions per language. The initial misses concerned imported message types, duplicate pages after interruption, an unfinished reply, disk usage and misleading search results. We added direct answers and rechecked **the same questions**. The earlier holdout also informed the new personal vs. work document example. These are edited-for and regression checks only. They do not measure independent generalization, answer quality, external citations or ranking. A sitemap or submission acknowledgement cannot guarantee indexing.
+
+### 0.6.2 · Can the answer be traced back?
+
+Added the paired address example to the English and Chinese benchmark pages, including a withdrawal before the response is delivered. The HTML contains actual build-time SDK lookups and separately written explanations. Both pages link to a protocol and the same aggregate JSON. The dataset metadata and `llms.txt` point at that file.
+
+Across 28 pages the first local replay hit 16/16 planned, 16/16 independent, 16/16 earlier holdout, 23/24 relationship and 20/20 continuity probes. The relationship miss asked how to keep both sources when a person changes a career plan. After adding the job decision example to the explanation page, that group returned to 24/24. We did not alter the probes. These are known regression cases and a local ranking heuristic. They give no evidence of a search engine's position, AI citation, page indexing or traffic.

@@ -1,8 +1,8 @@
 import {illustrateLinks} from "./links.mjs";
 export { explain };
 function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
-  const src=github+"/blob/v0.6.1/";
-  const example=github+"/tree/v0.6.1/examples/";
+  const src=github+"/blob/v0.6.2/";
+  const example=github+"/tree/v0.6.2/examples/";
   function page(path,section,title,summary,blocks){
     const {go}=routes(path);
     const nav=`<nav class="jump" aria-label="${t("本页内容","On this page")}">${blocks.map(([id,label])=>link("#"+id,label)).join("")}</nav>`;
@@ -32,6 +32,15 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
           [t("发出前再核对","Check before sending"),t("用户可能刚改口、删除记录或关闭共享。应用再查一次当前登录和记忆是否有效，失效就丢弃旧回答。","A person can correct or remove a record or revoke access during generation. Verify the login and the retrieval again. Discard stale replies.")]
         ].map(([title,body])=>`<li><h3>${title}</h3><p>${body}</p></li>`).join("")}</ol>`],
       ["links",t("旧对话","Older visits"),t("当初没做标记，还能找回来吗？","What if nobody linked the original visits?"),illustrateLinks(t)],
+      ["change-of-mind",t("改主意","Revisions"),t("后来不想去了，要删掉原来的打算吗？","If I change my mind, do I have to erase the old plan?"),
+        para(t("去年 11 月，她在日记里写“我想去外地工作，离家远一点也行。”今年 3 月，她告诉陪伴助手“我决定留在这儿，接下了店长的工作。”",
+               "In November she wrote, “I’d move away for a job.” In March she told a companion, “I’ve decided to stay. I accepted the manager’s job here.”"),
+             t("如果她愿意保留这两次谈话，就让每句话都有自己的出处。日记和陪伴助手各自记录日期、会话和原话编号。等她确认两段话谈的是同一个选择，再把它们连起来。",
+               "With her permission, keep both statements with their own date, app, conversation and message ID. Connect them after she confirms they describe the same choice."),
+             t("问“当初怎么想的”，可以打开去年的日记。问“最后怎么选的”，看三月的决定。今天她又点开一份外地职位，先听听她看中了什么。",
+               "To revisit the first idea, open the journal. For her last decision, show the March update. If she’s looking at a new job today, ask what interests her about it."))+
+        link(go("benchmarks/#answer-check"),t("同一件事，试着换个时间问 →","Try asking about a different time →"),"inline")
+      ],
       ["source",t("原话与推断","Interpretation"),t("怎么区分当时的感受和现在的情况？","Does an old feeling still apply?"),
         para(t("“我一上台就紧张”是一句带日期的自述。应用可以据此问一句“上次说起提问环节时，你挺紧张的。后来怎么样？”把她写成一个永远害怕发言的人，就超出了原话。","“I get nervous on stage” is a dated report. It can help an agent ask how the questions went. It cannot establish that someone will always be afraid of speaking."),
         t("本地规则能初步区分偏好、决定、感受、自我描述、反思和经历。遇到转述、犹豫、时间冲突或多句话混在一起，系统会建议核实。规则可能看错，应用应允许用户查看、更正或删除原话。","Local rules distinguish some preferences, decisions, feelings, self-descriptions, reflections and events. They flag reported speech, uncertainty, ties and mixed statements for confirmation. Rules can misread a sentence. Let people inspect, correct or remove their words.")),
@@ -69,7 +78,7 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
     t("支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。","An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally."),[
       ["install",t("安装","Install"),t("先运行示例","Run the example"),
         para(t("需要 Git、Node.js 20 及以上版本和 npm。以下命令会构建记忆库，并用独立客户端启动和测试 MCP 服务。","Use Git, Node.js 20+ and npm. These commands build the library and test the server from a separate client."))+
-        snippet("Shell","setup-mcp",`git clone --branch v0.6.1 ${github}.git
+        snippet("Shell","setup-mcp",`git clone --branch v0.6.2 ${github}.git
 cd here-evidence-memory
 npm ci --ignore-scripts
 npm run build

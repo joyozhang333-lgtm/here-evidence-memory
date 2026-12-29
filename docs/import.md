@@ -1,6 +1,6 @@
 # Bring old conversations into MeetAnew
 
-[中文试用与说明](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline preview](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) · [Runnable examples](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/v0.6.1/examples/import)
+[中文试用与说明](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline preview](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) · [Runnable examples](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/v0.6.2/examples/import)
 
 An existing chat service can import old user messages after the owner chooses what to share. Pick individual turns or approve an exact archive for a background job. The SDK never signs in to a different service, searches a home directory, sends a file to a model or starts a scheduled job. Source dates and identifiers survive migration. Importing a history does not train a model.
 

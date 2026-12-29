@@ -707,3 +707,15 @@ dialog blockquote { margin: 24px 0 12px -.5em; font-size: 18px; }
   .gift .choices label { padding-inline: 1px; font-size: 13px; }
 }
 @media print { .gift .choices { display: none; } }
+
+#answer-check .proof-views { margin-top: 0; }
+.proof-views blockquote { margin: 3px 0 10px; padding: 14px 18px; background: var(--wash); font: 18px/1.7 var(--serif); }
+.proof-views blockquote small { display: block; color:var(--accent-text); font: 13px/1.8 "PingFang SC", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#answer-check .caption { font-size: 13px; }
+#answer-check td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#answer-check tr:last-child td { color: var(--ink); font-weight: 600; }
+@media (max-width:480px) {
+  #answer-check table { min-width: 0; font-size: 13px; }
+  #answer-check th, #answer-check td { padding: 10px 4px; }
+  #answer-check th:first-child { width:34%; padding-left:0; }
+}

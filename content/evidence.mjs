@@ -24,11 +24,11 @@ export function evidencePage({t,go,link,shell,mast,section,github}){
         t("Liu 等人在两类任务中改变信息的位置，发现一些模型更容易漏掉中间的内容。这是我们先按问题查找、再挑原话的理由之一。新模型和具体产品仍需单独测试。","Liu and colleagues varied the position of information in two tasks. Some models struggled with passages in the middle. That informed our choice to retrieve before sending short quotes. Test your own model and workload."),
         paper("https://arxiv.org/abs/2307.03172","Lost in the Middle")),
       row(t("时间和纠正要单独考","Test time and corrections separately"),
-        t("LoCoMo 用跨会话对话考察长期理解。LongMemEval 把知识更新、时间推理、拒绝无依据问题等能力分开评估。我们的公开复测只评价找到的来源，不替模型回答打分。","LoCoMo studies understanding across sessions. LongMemEval evaluates updates, time reasoning, abstention and other abilities separately. Our public replay scores the retrieved sources only."),
+        t("LoCoMo 用跨会话对话考察长期理解。LongMemEval 把知识更新、时间推理、拒绝无依据问题等能力分开评估。我们用 LongMemEval 复测来源检索。另用虚构的选择题，检查模型有没有答对。","LoCoMo studies understanding across sessions. LongMemEval evaluates updates, time reasoning, abstention and other abilities separately. We use LongMemEval to check retrieval. A separate fictional test checks model choices and citations."),
         paper("https://arxiv.org/abs/2402.17753","LoCoMo")+paper("https://arxiv.org/abs/2410.10813","LongMemEval")),
       row(t("相关的原话也可能答非所问","A related quote may still miss the answer"),
         t("在 23 道缺少依据的英文留出题上，基础检索每次都给出了相关线索。接入方还要判断这些话能否支持所问的事实。审核时只能选原话编号，也可以一条都不选。","Basic retrieval returned leads for all 23 unsupported English holdout questions. The host still needs to check whether each lead supports an answer. A reviewer selects source positions and can reject all of them."),
-        link(go("benchmarks/"),t("读完整结果 →","Read the results →"))+paper(github+"/blob/v0.6.1/src/agent.ts","review()"))
+        link(go("benchmarks/#answer-check"),t("看模型答错了什么 →","See the local answer test →"))+paper(github+"/blob/v0.6.2/src/agent.ts","review()"))
     ));
   const models=section("products",t("产品研究","Product references"),t("我们借鉴了什么？","What shaped our design?"),
     t("以下是公开资料能看到的做法，以及我们据此作出的取舍。各家的内部算法、性能和数据接口需要分别验证。","These are observations from public materials and our own choices. They don’t establish how any product works internally or how it scores."),

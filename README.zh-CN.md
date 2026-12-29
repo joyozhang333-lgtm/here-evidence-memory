@@ -30,7 +30,7 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.2/here-evidence-memory-0.6.2.tgz
 ```
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
@@ -69,7 +69,7 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 
 ## 一个人可以改变主意
 
-[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.1 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
+[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.2 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
 
 “我决定下个月去讲十分钟”，能证明当时的决定。要知道那天有没有去、现在还紧不紧张，需要听本人接着说。
 
@@ -105,7 +105,7 @@ if (book.isCurrent(packet)) console.log(packet.text);
 
 ## 一个账号，三个产品
 
-把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
+把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
 
 用户又补了一句“今天不想聊”，即使这句没存入数据库，也要拦住还没送达的旧回复。为每段谈话创建一个 `conversation`，每轮调用 `receive()`，发送前检查 `turn.isCurrent()`。[会谈示例](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)。
 
@@ -115,6 +115,14 @@ if (book.isCurrent(packet)) console.log(packet.text);
 - 没有预先关联的旧话，可以用 `trail` 找共同线索。两把钥匙指向不同的事时，应先确认说的是哪一把。`screen` 可要求关键细节出现在同一条原话里。相同的词仍不能证明事情发生过。
 - [在 Codex 和 Claude Code 里试读](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/)。示例默认只返回带日期和编号的文字，内部身份留在应用侧。
 - [实测](docs/cost.md)记录了具体条件。十万条合成短句加密后，紧凑格式含索引为 27.23 MB。一个案例中的三句中文原话连同日期和提示，从 309 个 token 减到 124 个。多义、高频或需要额外核实的问题可能更慢。
+
+## 问最初，还是问现在？
+
+二月，作者让出版社把样书寄到北街。十一月，她改成了南巷。问“我最初说寄到哪儿”，助手应当引用二月的原话。问“现在寄哪儿”，要看后来那条更正。如果作者只说“先别往北街寄了”，新地址就还得再问。
+
+[试四种情况](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#answer-check) · [按时间选原话](examples/citations/when.mjs) · [复测与失败案例](docs/answer-checks.md)
+
+一次已知话题的 5,000 条发言测试里，24 道有明确答案的中文三选一题都找到了正确原话。小模型答对 16 题，错了 2 题，放弃 6 题。试题是虚构的。另有 16 题考察没有定论或用户撤回授权时，应用能不能停下来。
 
 ## 检索质量和限制
 
