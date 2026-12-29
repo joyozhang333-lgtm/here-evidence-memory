@@ -2,6 +2,8 @@
 
 Run `npm ci --ignore-scripts` and `npm run build` from the repository root. Each example uses synthetic data. The SDK never needs a model to store or retrieve a source.
 
+Try `node examples/citations/adjacent.mjs` (Node 22.13+). It imports 5,000 fictional user messages across three products, closes SQLite, finds a phrase, verifies original order and tests what happens after a gap, withdrawal or sign-out. [Guide](../docs/quotes.md).
+
 ## Connect one account across three products
 
 Run `node examples/accounts/demo.mjs` on Node 24. It uses a temporary encrypted store and **simulated results** from a login service. Three different sign-ins resolve to a single verified internal ID. One private workspace and one work space stay separate. The example checks opt-in after a restart, exclusion of a different user, a new message canceling a pending reply and one app revoking its data. No account is actually linked. See [live corrections](../docs/agent.md#handle-a-correction-while-an-answer-is-being-written).

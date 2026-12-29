@@ -151,3 +151,9 @@ if($("originals")){
     .then(([{createAgentMemory},{mountOriginals}])=>mountOriginals(createAgentMemory,language))
     .catch(()=>{ $("originals").querySelector("fieldset").hidden=true; });
 }
+
+if($("desk")){
+  Promise.all([import("./agent.js"),import("./desk.js")])
+    .then(([{createAgentMemory},{mountDesk}])=>mountDesk(createAgentMemory,language))
+    .catch(()=>{$("desk").querySelector("fieldset").hidden=true;});
+}

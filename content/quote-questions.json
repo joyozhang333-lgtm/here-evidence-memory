@@ -1,0 +1,14 @@
+[
+  ["忘了当时说过什么，只记得木工课和书桌，换了助手还能查吗？","木工课","书桌","5,?000"],
+  ["导入聊天记录时漏了一句，怎么知道两句话是连着的？","导入","顺序","编号","时间"],
+  ["给 AI 多读几条聊天记录就能想起来吗？多一个词会怎样？","64","256","109","121"],
+  ["怎么在五万条中文对话里按原词找回一句话？","原词","128","前五","LongMemEval"],
+  ["长期记忆的 SQLite 文件加上索引大概有多大？","SQLite","MB","索引","5 万"],
+  ["能不能找到原话后再读下一句？要消耗多少 token？","44","token","下一句","10 万"],
+  ["How can I find the woodwork class in my old chats when I only remember the desk?","woodwork","desk","5,?000"],
+  ["If an imported chat is missing messages, can the app prove which two were consecutive?","order|sequence","ID|identifier|key","time","import|export"],
+  ["Does an extra clue help more than raising the read limit in long term memory?","64","256","98","66"],
+  ["How often does literal search put the right English message in the top five?","five","128","LongMemEval","English"],
+  ["How many MB does an indexed SQLite file for 50,000 messages take?","SQLite","50,?000","MB","index"],
+  ["Can I check what came next after a quote without spending a lot of tokens?","44","token","100,?000","next"]
+]

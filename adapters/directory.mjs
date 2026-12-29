@@ -40,26 +40,72 @@ function encodeSegment(entries) {
   }
   return Buffer.from(bytes);
 }
-function decodeSegment(bytes,requested,selected) {
-  let i=0, bucket=0;
-  function get(){
-    let value=0,place=1;
-    while(i<bytes.length&&place<=Number.MAX_SAFE_INTEGER){
-      const byte=bytes[i++];
-      value+=(byte%128)*place;
-      if(byte<128&&Number.isSafeInteger(value))return value;
-      place*=128;
-    }
-    throw new Error("Invalid lexical offset");
+function delta(cursor){
+  const bytes=cursor.bytes;
+  let value=0,place=1;
+  while(cursor.i<bytes.length&&place<=Number.MAX_SAFE_INTEGER){
+    const byte=bytes[cursor.i++];
+    value+=(byte%128)*place;
+    if(byte<128&&Number.isSafeInteger(value))return value;
+    place*=128;
   }
-  while(i<bytes.length) {
-    bucket+=get();
+  throw new Error("Invalid lexical offset");
+}
+function decodeSegment(bytes,requested,selected) {
+  const cursor={bytes,i:0};
+  let bucket=0;
+  while(cursor.i<bytes.length){
+    bucket+=delta(cursor);
     const take=requested.has(bucket);
     let id=0;
-    for(let d=get();d;d=get()){
+    for(let d=delta(cursor);d;d=delta(cursor)){
       id+=d;
       if(take)selected.add(id);
     }
+  }
+}
+
+// Index row IDs are positive and sorted. Keep one cursor per distinct
+// bucket instead of first materializing up to 16 full posting lists.
+function posting(bytes,needle){
+  const cursor={bytes,i:0,id:0};
+  let bucket=0;
+  while(cursor.i<bytes.length){
+    bucket+=delta(cursor);
+    if(bucket===needle)return cursor;
+    if(bucket>needle)return;
+    while(delta(cursor)!==0){ /* Skip the rest of this bucket. */ }
+  }
+}
+function intersectPostings(slots,piece,wanted,upperBound){
+  const streams=[];
+  for(const [slot,ids] of slots){
+    const bytes=piece(slot);
+    for(const bucket of ids){
+      const cursor=posting(bytes,bucket);
+      if(!cursor)return;
+      streams.push(cursor);
+    }
+  }
+  if(!streams.length)return;
+  let target=1;
+  while(wanted.size<=upperBound){
+    let matches=true;
+    for(let j=0;j<streams.length;j++){
+      const stream=streams[j];
+      while(stream.id<target){
+        const d=delta(stream);
+        if(d===0)return;
+        stream.id+=d;
+        if(!Number.isSafeInteger(stream.id))throw new Error("Invalid lexical source");
+      }
+      if(stream.id>target){
+        target=stream.id;
+        // No earlier cursor can have reached the new target yet.
+        if(j>0)matches=false;
+      }
+    }
+    if(matches){wanted.add(target);target++;}
   }
 }
 
@@ -92,14 +138,14 @@ function denseFilter({rows,pairs,postings,keyFor,write,aad,meta,budget}){
   const body=write([...aad,meta.build,0],data);
   if(header.length+body.length<=budget)return {header,body};
 }
-function filterMatches(bytes,{n,probes,width},terms,keyFor,wanted){
+function filterMatches(bytes,{n,probes,width},terms,keyFor,wanted,all){
   const offset=4+bytes.readUInt32BE();
   const ids=new Set();
   decodeSegment(bytes.subarray(4,offset),new Set([0]),ids);
   const height=Math.ceil(n/8);
   const bits=bytes.subarray(offset);
   if(ids.size!==n||bits.length!==height*width)throw Error("Invalid lexical filter");
-  const matches=Buffer.alloc(height);
+  const matches=Buffer.alloc(height,all?255:0);
   for(const term of terms){
     const key=Buffer.from(keyFor(term),"base64url");
     const offsets=[];
@@ -107,7 +153,8 @@ function filterMatches(bytes,{n,probes,width},terms,keyFor,wanted){
     for(let i=0;i<height;i++){
       let mask=255;
       for(const at of offsets)if(!(mask&=bits[at+i]))break;
-      matches[i]|=mask;
+      if(all)matches[i]&=mask;
+      else matches[i]|=mask;
     }
   }
   let i=0;
@@ -230,11 +277,12 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const postings=new Map(),lengths=new Map(),rows=[];
       const threads=followUps?new Map():undefined;
       const topics=endpoints?new Map():undefined;
-      let last=0,latest=0,pairs=0;
+      let last=0,latest=0,pairs=0,literals=true;
       for(const {rid,identity,sealed} of tail.iterate(num,0)){
         const row=unpack(owner,product,identity,sealed,name);
         const doc=tokenize(row.text);
         if(!doc)throw new Error("INDEX_REQUIRES_REVIEW");
+        if(!doc.literals)literals=false;
         const {sessionId,at}=row;
         if(topics)rememberEnds(topics,row.factKey,at,rid);
         if(threads){
@@ -264,7 +312,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       }
       const build=randomBytes(16).toString("base64url");
       const aad=["search",owner,product];
-      const info={version,build,last,latest,n,noSingles:noSingles&&!includeAll,sessions:[...lengths]};
+      const info={version,build,last,latest,n,...(literals&&{literals:1}),noSingles:noSingles&&!includeAll,sessions:[...lengths]};
       if(topics){
         // A short topic already costs <=3 source reads with the existing B-tree.
         // Do not create another persistent entry for every unique import key.
@@ -303,7 +351,9 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       for(const [term,ids] of hot){postings.delete(term);pairs-=ids.length;}
       // Compress several sparse labels into a common candidate set. The
       // expected fan-out grows slowly and never changes the actual ranker.
-      const slots=Math.max(1,Math.min(4096,Math.ceil(pairs/1200)));
+      // Moderately larger chunks reduce page fragmentation in dense CJK
+      // histories. Bound both the search fan-out and per-chunk decoding work.
+      const slots=Math.max(1,Math.min(4096,Math.ceil(pairs/2560)));
       const width=Math.max(hot.length?8192:32,Math.ceil(pairs/(slots*3)));
       const segments=Array.from({length:slots},()=>new Map());
       for(const [term,ids] of postings){
@@ -449,7 +499,11 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       return {records,count};
     });
   }
-  function listMatches(scope,products,terms,version,now,includeRevisions,tokenize,charge){
+  function listContaining(scope,products,terms,version,now,tokenize,charge){
+    if(!terms.length)return;
+    return listMatches(scope,products,terms,version,now,false,tokenize,charge,true);
+  }
+  function listMatches(scope,products,terms,version,now,includeRevisions,tokenize,charge,all=false){
     checkOpen();
     const owner=ownerFor(scope);
     return transact(db,false,()=>{
@@ -466,7 +520,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         const encrypted=slice.get(data.num,-1);
         if(!encrypted)clearStats();
         const stored=encrypted&&sessionStats(owner,approved.revision,allowed,product,encrypted.sealed,aad);
-        const meta=stored?.version===version?stored:undefined;
+        const meta=stored?.version===version&&(!all||stored.literals===1)?stored:undefined;
         // Excluding future observations changes the ranking statistics.
         if(meta&&meta.latest>now)return;
         if(meta?.noSingles&&terms.some(t=>/^\p{Script=Han}$/u.test(t)))return;
@@ -492,7 +546,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
           };
           const keyFor=word=>digest("word",owner,product,word);
           if(meta.probes){
-            filterMatches(piece(0),meta,terms,keyFor,wanted);
+            filterMatches(piece(0),meta,terms,keyFor,wanted,all);
           }else{
             const slots=new Map();
             for(const term of terms) {
@@ -504,17 +558,33 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
               if(!slots.has(slot))slots.set(slot,new Set());
               slots.get(slot).add(index%meta.width);
             }
-            for(const [slot,buckets] of slots)decodeSegment(piece(slot),buckets,wanted);
+            if(!all){
+              for(const [slot,buckets] of slots)decodeSegment(piece(slot),buckets,wanted);
+            }else{
+              intersectPostings(slots,piece,wanted,Math.max(128,n*0.55));
+            }
           }
           // A common term can touch the entire database. Sequential scan is
           // cheaper in that case and preserves unusual ranking and tie cases.
-          if(wanted.size>Math.max(128,n*0.55))return;
+          if(wanted.size>Math.max(128,n*0.55)){
+            if(!all)return;
+            // A previous app may already have consumed its share. Do not
+            // restart a whole-archive scan and charge the same app twice.
+            charge?.(n);
+            const previous=records.length;
+            for(const {identity,sealed} of tail.iterate(num,0)){
+              records.push(unpack(owner,product,identity,sealed,name));
+            }
+            if(records.length-previous!==n)throw new Error("Stale lexical index");
+            continue;
+          }
           charge?.(wanted.size);
           for(const rid of wanted){
             const hit=one.get(num,rid);
             if(!hit)throw new Error("Missing lexical source");
             const row=unpack(owner,product,hit.identity,hit.sealed,name);
-            if(exactHan) {
+            if(all)records.push(row);
+            else if(exactHan) {
               const normalized=row.text.normalize("NFKC");
               if(terms.some(term=>normalized.includes(term)))records.push(row);
             } else if(tokenize(row.text)?.words.some(word=>requested.has(word)))records.push(row);
@@ -526,6 +596,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         charge?.(n-(meta?.n??0));
         for(const {identity,sealed} of tail.iterate(num,meta?.last??0)){
           const row=unpack(owner,product,identity,sealed,name);
+          if(all){records.push(row);fresh++;continue;}
           if(row.at>now)return;
           const doc=tokenize(row.text);
           if(!doc)return;
@@ -539,6 +610,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         }
         if(fresh+(meta?.n??0)!==n)throw new Error("Stale lexical index");
       }
+      if(all)return {records,count};
       if(includeRevisions) {
         // A match to an old word must also retrieve later corrections even if
         // they have zero word overlap and came from another authorized product.
@@ -567,5 +639,5 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       return {records,count,corpus:{documents:count,lengths,total,sessionCount}};
     });
   }
-  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listFollowing,listEndpoints}};
+  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listContaining,listFollowing,listEndpoints}};
 }

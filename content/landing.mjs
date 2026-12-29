@@ -59,7 +59,8 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
       <p>${t("以归处、超师和生生为例。同一手机号验证后，三款产品能认出同一账号。只在归处和超师开启共享，生生就读不到。","Yes, when the same user opts in on both apps. GuiChu, ChaoShi and ShengSheng use a verified phone number to identify the account. If you opt in only on GuiChu and ChaoShi, ShengSheng gets no access.")}</p>
       <h3>${t("以前的对话，可以挑着带过来","Bring in the history you choose")}</h3>
       <p>${t("你的产品可以在自己的服务器上读取历史文件，筛出用户的发言，确认后再导入。再次导入同一份记录，会跳过重复的原话。","Parse exports on your own server. Review eligible user messages and approve what to keep. Importing the same records twice skips duplicates.")}</p>
-      ${link(go("import/"),t("用一份样例试试导入 →","Try an import →"),"inline")}
+      <div class="archive-links">${link(go("import/"),t("试试导入 →","Try an import →"),"inline")}
+        ${link(go("import/#desk"),t("导入后，能找回哪句？","Find a message from years ago →"),"inline")}</div>
     </div></section>`;
   const comparison=`<section class="flat" id="compare">
     <div><h2>${t("和其他记忆系统有什么区别？","Which memory system fits?")}</h2>
@@ -74,7 +75,7 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
       ].map(([name,body])=>`<div><h3>${name}</h3><p>${body}</p></div>`).join("")}
     </div></section>`;
   const evidence=`<section class="flat" id="research"><div><h2>${t("半年后换个聊天窗口，AI 还知道我说过什么吗？","Can an agent find the first turn after 5,000?")}</h2>
-    ${link(go("benchmarks/"),t("看评测和没找到的问题","See the tests and misses"),"inline")}</div>
+    ${link(go("benchmarks/#rounds"),t("看 5,000 轮对话怎么逐条核对","Check all 5,000 exchanges"),"inline")}</div>
     <div><p>${t("我们把修表铺的三句原话放进 5,000 条发言，关掉数据库再打开。只用「钥匙」这个线索，找到了第一轮的修表铺，也找到了后来修好的闹钟。","We put three messages among 5,000 turns and reopened the database. Starting with “keys,” we found the shop in the first turn and the clock in the last.")}</p>
     <p>${t("这个故事是虚构的。换成公开的 LongMemEval-S 英文题，本地检索在 365 题里有 317 题能从前五条找全相关会话。另有 23 题缺少依据，检索仍给出了线索。回答以前，得核对原话。","That story is fictional. On LongMemEval-S in English, local search found all supporting sessions in the top five for 317 of 365 questions. It also returned leads on 23 questions without an answer. Check the quotes before replying.")}</p>
     <p>${t("找到原话之后呢？另一次测试里，24 道有答案的中文选择题都找到了原话，小模型只答对 16 题。","What happens after retrieval? In a separate test, a small model answered 16 of 24 supported English questions with the right source.")} ${link(go("benchmarks/#answer-check"),t("看看错在哪儿","See what went wrong"),"inline")}</p>

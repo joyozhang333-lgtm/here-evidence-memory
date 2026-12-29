@@ -1,0 +1,30 @@
+{
+  "version": "0.6.4",
+  "method": "Synthetic round trip, one user entry and one contradictory assistant reply per round. Two supplied literal clues form a unique pair. Identity, isolation and exact original source recovery only. Highest charged reads can vary with index collisions.",
+  "source": "https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/scripts/benchmark-roundtrip.mjs",
+  "results": [
+    {
+      "rounds": 1000,
+      "messages": 2000,
+      "visits": 50,
+      "inserted": 1000,
+      "excluded": 1000,
+      "duplicates": 1000,
+      "recovered": 1000,
+      "highestReads": 3
+    },
+    {
+      "rounds": 5000,
+      "messages": 10000,
+      "visits": 250,
+      "inserted": 5000,
+      "excluded": 5000,
+      "duplicates": 5000,
+      "recovered": 5000,
+      "highestReads": 1
+    }
+  ],
+  "controls": 3,
+  "withdrawal": true,
+  "modelCalls": 0
+}

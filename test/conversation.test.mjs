@@ -85,3 +85,120 @@ test("direct requests to retrieve are still searchable",()=>{
   for(const q of ["我想知道修表铺的事","我忘了工作台搬到哪里了","我上次说过什么？","I forgot where the workbench went.","Do I still have the keys?"])
     assert.equal(chat.receive(q,opts).action,"recall",q);
 });
+
+for(const lang of ["zh","en"])test("a short outcome retires the old answer before memory access "+lang,()=>{
+  const {chat,q,opts,count}=setup(lang);
+  const reports=lang==="zh"?[
+    "后来我又去了。那张书桌是我和女儿一起做的。","我后来又去上课了。","其实我最后没去。",
+    "我最后还是去了。","我去过了。","那天我在门口站了一会儿，还是没进去。","我最后没能去成。",
+    "那天我们又回去了。","今天我去上课了。","没去。","我还是去了，不过只待了十分钟。","我今天退掉了那门课。",
+    "我换了工作。","我又搬回家了。","后来我把钥匙交了。","我已经做完了。"
+  ]:[
+    "I went back. My daughter and I built that desk together.","I didn't go in the end.",
+    "I finally went.","In the end, I didn't make it.","We went back that day.",
+    "I did go after all.","I missed the class.","I never went.","I went once.",
+    "I went to the door, but never went in.","I ended up going.","I changed jobs.",
+    "I moved back home.","I handed over the keys.","We finished it.","I cancelled the class."
+  ];
+  for(const report of reports){
+    const earlier=chat.receive(q,opts);
+    assert(earlier.packet?.text);
+    const before=count();
+    const next=chat.receive(report,opts);
+    assert.equal(next.action,"listen",report);
+    assert(!next.packet&&next.isCurrent()&&!earlier.isCurrent());
+    assert.equal(count(),before,report);
+  }
+});
+for(const lang of ["zh","en"])test("questions about an outcome still request evidence "+lang,()=>{
+  const {chat,opts,count}=setup(lang);
+  const questions=lang==="zh"?[
+    "我后来又去了吗？","我报名的木工课，我去上了吗？","我最后有没有去","我到底去没去",
+    "我后来去了几次","我最后把钥匙交给谁了","我换了工作之后，哪次聊过修表铺？","还记得我后来有没有去吗？",
+    "我去了没有","我后来又去了哪里","我没去过吗？","我后来回家了没","记得我当时的决定吗？"
+  ]:[
+    "Did I go back?","When did I go?","Did I go to the woodworking class I signed up for?",
+    "I didn't go, did I?","Did I decide to go or actually go?","How did I feel after I went back?",
+    "I went back, right?","Can you remind me when I went back?","Where did I go","I went back how many times",
+    "Do you remember if I cancelled the class?"
+  ];
+  for(const question of questions){
+    const before=count();
+    const next=chat.receive(question,opts);
+    assert.notEqual(next.action,"listen",question);
+    assert(count()>before,question);
+  }
+});
+
+for(const lang of ["zh","en"])test("a correction or an outcome at the end of the turn supersedes an earlier lead "+lang,()=>{
+  const {chat,opts,count,q}=setup(lang);
+  const corrections=lang==="zh"?[
+    "不是的，那天我其实去了。","不对，我没进去。","不完全是。后来我又去了。","当时我说想去，后来我去了。",
+    "我本来没准备去，结果还是去了。","你记得那扇门吗？其实那天我没进去。","起先是想学的。最后没去成。"
+  ]:[
+    "No, I did go that day.","Not quite. I actually went back.","No. We didn't go.",
+    "At first I wasn't sure, but I went.","The plan was to go. In the end we stayed home.",
+    "Do you remember the door? That day I never went in.","That’s not right, I missed the class."
+  ];
+  for(const report of corrections){
+    const earlier=chat.receive(q,opts);
+    assert(earlier.packet?.text);
+    const before=count();
+    const next=chat.receive(report,opts);
+    assert.equal(next.action,"listen",report);
+    assert(!next.packet&&next.isCurrent()&&!earlier.isCurrent());
+    assert.equal(count(),before,report);
+  }
+  const questions=lang==="zh"?["不是的，那我那天到底去了没有","不对，那天我去的是哪一间？","当时想去，后来我去了吗？"]:
+    ["No, did I go that day?","Not quite, which class did I miss?","I planned to go. Did I?"];
+  for(const prompt of questions){
+    const before=count();
+    assert.notEqual(chat.receive(prompt,opts).action,"listen",prompt);
+    assert(count()>before,prompt);
+  }
+});
+for(const lang of ["zh","en"])test("explicit listening needs no language guess, and never overrides a private boundary "+lang,()=>{
+  const {chat,opts,count,q}=setup(lang);
+  const previous=chat.receive(q,opts);
+  assert(previous.packet?.text);
+  const before=count();
+  const here=chat.receive(q,{...opts,listenOnly:true});
+  assert.equal(here.action,"listen");
+  assert(!previous.isCurrent()&&here.isCurrent()&&!here.packet);
+  const paused=chat.receive(q,{...opts,private:true,listenOnly:true});
+  assert.equal(paused.action,"pause");assert(!here.isCurrent());
+  const implicitPrivate=chat.receive(lang==="zh"?"不要聊这件事":"Let's not discuss this",{listenOnly:true});
+  assert.equal(implicitPrivate.action,"pause");
+  assert.equal(count(),before);
+});
+
+for(const lang of ["zh","en"])test("a question about current preferences differs from announcing today's preference "+lang,()=>{
+  const {chat,opts,count}=setup(lang);
+  const lookups=lang==="zh"?[
+    "我现在喜欢什么？","我现在在哪里住？","我最近想做什么？","你记得我现在喜欢什么吗？",
+    "我现在不吃什么？","你还记得我现在在做什么吗？","我最近喜欢什么","我现在最想去哪里？"
+  ]:[
+    "Do you remember what I now prefer?","What do I now like?","Did I tell you I changed my mind?",
+    "Can you recall where I now live?","Which tea do I now prefer?"
+  ];
+  for(const query of lookups){
+    const before=count();
+    assert.notEqual(chat.receive(query,opts).action,"listen",query);
+    assert(count()>before,query);
+  }
+  const news=lang==="zh"?[
+    "我现在喜欢喝茶。","我最近喜欢什么都自己做。","我现在不吃海鲜了，记得吗？",
+    "你记得我现在喜欢什么吗？我改喝茶了。","刚才说错了。我现在喜欢什么都自己选。",
+    "我最近想去上海。上次说了什么？"
+  ]:[
+    "I now prefer tea.","I changed my mind. Do you remember where we went?",
+    "Do you remember what I now prefer? I actually like tea.",
+    "I now live in Madrid, remember?"
+  ];
+  for(const report of news){
+    const before=count();
+    const next=chat.receive(report,opts);
+    assert.equal(next.action,"listen",report);
+    assert.equal(count(),before,report);
+  }
+});

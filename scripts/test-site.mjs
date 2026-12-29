@@ -132,7 +132,21 @@ try {
     if(path==="import/"){
       const inspector=page.frameLocator("#inspector");
       assert.equal(await page.locator("#inspector").getAttribute("sandbox"),"allow-scripts");
+      const story=page.locator("#desk");
+      await story.locator("fieldset:enabled").waitFor({timeout:15000});
       network.length=0;
+      for(const [mode,words,count] of [
+        ["wide","1,250",1],["pair",zh?"还是没进去":"never went in",2],
+        ["gap",zh?"中间有一句":"One turn was left out",1],
+        ["today",zh?"一起做的":"together",1],["pair",zh?"还是没进去":"never went in",2]
+      ]){
+        await story.locator("label").filter({has:page.locator('input[value="'+mode+'"]')}).click();
+        const panel=story.locator("[data-desk-panel]");
+        await panel.getByText(words,{exact:false}).first().waitFor({timeout:12000});
+        assert.equal(await panel.locator("li").count(),count);
+        if(mode==="gap"||mode==="today")assert(!(await panel.innerText()).includes(zh?"门口":"door"));
+      }
+      assert.equal(await story.locator('a[href$="/benchmarks/#clues"]').count(),1);
       await tryInspector(inspector,lang);
       assert.deepEqual(network,[]);
     }
@@ -195,6 +209,13 @@ try {
         else assert.equal(await selected.locator("blockquote").count(),0);
       }
       assert.equal(await cases.locator("tbody tr").count(),3);
+      const literal=page.locator("#clues");
+      assert.equal(await literal.locator("tbody tr").count(),4);
+      assert.equal(await literal.locator("tbody tr").last().locator("td").last().innerText(),"98");
+      assert.equal(await literal.locator('a[href$="/benchmarks/clues.json"]').count(),1);
+      assert.equal(await literal.locator("#rounds").count(),1);
+      assert.equal(await literal.locator('a[href$="/benchmarks/rounds.json"]').count(),1);
+      assert.equal(await literal.locator('a[href$="/scripts/benchmark-roundtrip.mjs"]').count(),1);
       const originals=page.locator("#originals");
       await originals.locator("fieldset:enabled").waitFor({timeout:15000});
       const originalList=originals.locator("[data-original-list] li");

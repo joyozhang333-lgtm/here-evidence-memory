@@ -101,6 +101,10 @@ if (hits.state === "refine") {
 
 The built-in stores keep a conservative timestamp for the whole owner space after deletion, unlinking, clearing, revocation or purge. Imports and explicitly dated writes at or before this cutoff are excluded, including unrelated historical turns. Existing unrelated records remain readable under current policy. Use the real observation time and a trusted clock. Never turn a retry into a new undated write. See [imports](import.md) for restoring from an approved snapshot.
 
+## Literal clues in old chats
+
+`findQuotes` uses compact lexical postings to intersect necessary terms before opening candidate rows. After upgrading from 0.6.3, rebuild each writer's lexical index to enable the literal fast path. Older indexes remain usable for their existing searches. Terms are a prefilter. The original text must contain all requested phrases. Unindexed rows and terms that cannot be indexed require a scan within budget. A refusal (`refine`) must never be shown as “you never said that”. See [literal search and reproduction instructions](quotes.md).
+
 ## Following a source
 
 When the second turn of a conversation mentions the answer without repeating the question, the app can ask a trusted reviewer to inspect [two complete original messages](agent.md#follow-a-lead-without-repeating-keywords). For large compact stores, opt into the additional lookup when building a product's directory.
