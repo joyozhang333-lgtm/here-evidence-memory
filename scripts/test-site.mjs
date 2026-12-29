@@ -266,8 +266,17 @@ try {
     }
     if(!path)await page.locator("#try-it > summary").click();
     if(path==="import/"){
+      const graph=structured["@graph"];
+      assert.equal(graph.find(v=>v["@id"]===graph[2].about["@id"]).version,"0.7.0-rc.3");
+      const data=graph.find(v=>v["@type"]==="Dataset");
+      assert.equal(data.version,"0.7.0-rc.3");
+      assert.equal(data.url,live+pagePath+"#growth");
+      assert.equal(await page.locator('#growth a[href="'+data.distribution.contentUrl+'"]').count(),1);
+      assert.match(await page.locator("#growth").innerText(),/722,096/);
+      assert.equal(await page.locator('#growth a[href$=".tgz"]').getAttribute("href"),
+        live+"downloads/preview/0.7.0-rc.3/here-evidence-memory-0.7.0-rc.3.tgz");
       const inspector=page.frameLocator("#inspector");
-      const archive=live+"downloads/preview/meetanew-import.zip";
+      const archive=live+"downloads/preview/0.7.0-rc.3/meetanew-import.zip";
       const stable=live+"downloads/v0.6.4/meetanew-import.zip";
       assert.equal(await page.locator('a[href="'+stable+'"]').count(),1);
       assert.equal(await page.locator('a[href="'+stable+'.sha256"]').count(),1);

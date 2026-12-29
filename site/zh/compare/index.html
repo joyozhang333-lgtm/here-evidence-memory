@@ -79,7 +79,7 @@
       <tbody><tr data-method="langgraph"><th scope="row">LangGraph<small>向量检索</small></th><td><strong>222 / 301</strong><small>平均 309.4</small></td><td><strong>251 / 321</strong><small>平均 325.1</small></td></tr><tr data-method="mem0"><th scope="row">Mem0<small>保留原话</small></th><td><strong>223 / 301</strong><small>平均 318.9</small></td><td><strong>260 / 321</strong><small>平均 537.7</small></td></tr><tr data-method="local"><th scope="row">知今<small>只查词句</small></th><td><strong>241 / 301</strong><small>平均 375.6</small></td><td><strong>250 / 321</strong><small>平均 348.1</small></td></tr><tr data-method="hybrid"><th scope="row">知今<small>词句与向量</small></th><td><strong>245 / 301</strong><small>平均 359.5</small></td><td><strong>256 / 321</strong><small>平均 362.9</small></td></tr><tr data-method="fitted"><th scope="row">知今<small>混合检索，调过权重</small></th><td><strong>245 / 301</strong><small>平均 330.2</small></td><td><strong>265 / 321</strong><small>平均 391.6</small></td></tr></tbody></table></div></div>
     <p class="caption">分数表示带回了至少一句关键原话的题数。下方小字是每道题平均使用的 token，只算原话、出处编号和分隔符。</p>
   </div>
-      <h3>预算很小时，谁带回的原话更多？</h3>
+      <h3>上下文预算只剩 64 个 token，哪种记忆库能带回更多有用的原话？</h3>
       <p>英文题限制到 64 个 token 时，Mem0 带回了 126 题的关键原话，知今调过权重的版本带回了 122 题。放宽到 128 个 token，知今找到 227 题，Mem0 找到 225 题。在这两个版本之间，只有知今找到的有 15 题，只有 Mem0 找到的有 13 题。</p>
       <h3>查中文聊天记录，需要向量库吗？</h3>
       <p>可以先不用。只查词句，知今在 128 个 token 内带回了 301 道中文译题中 202 道的关键原话。加向量、调权重后是 204 道。对话里常用不同的说法谈同一件事时，再用自己的数据试试混合检索。</p>

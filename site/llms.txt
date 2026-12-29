@@ -48,6 +48,8 @@
 - [知今产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [今晚，还要提醒我吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
+- [每天聊一句和整包导入一样吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/#growth) 试用版 0.7.0-rc.3，按原顺序逐条写入并重开 22 次。5,000 条虚构发言上，60 个问题前五条排序与整包建索引一致。涉及变化的 48 问只找齐 12 问。
+- [Incremental writes and the next message](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/#growth) Optional streaming search, synthetic data. Matching all 60 bulk rankings at 5,000 messages still left 36 of 48 change questions without both quotes in the first five. [Data and limits](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/growth.json)
 - [检索与回看](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
 - [查五千条中文记忆的时间和空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#cost) 已建索引的本地 Apple M2，启动到首次查完 217–303 毫秒，预热后中位 4.84–4.87 毫秒。5,000 条虚构短消息和索引 2.105–2.114 MB，另需模型与分词器 24.45 MB。未测手机。
 - [Local search on an Apple M2](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/#cost) First query from process launch with a saved index took 217–303 ms. Warm median 4.84–4.87 ms. Database 2.105–2.114 MB for 5,000 short Chinese messages. Model and tokenizer another 24.45 MB. No answer generation or phone measurements.

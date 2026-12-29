@@ -9,6 +9,8 @@
 
 知今帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
 
+[我答应主持年会。那天晚上，我上台了吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) 试试只勾前三句，搜“年会”。关键的一句并没有这个词。展开前后文，再决定哪些话要一起带走。[下载 0.7.0-rc.3，查看逐条写入 5,000 次的实测](docs/growth.md)
+
 [**“先把这个习惯停一阵”，说的是哪件事？**](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 选一句原话，换个应用，再关掉一次共享。用 5,000 条虚构中文消息问了 48 次，自动搜索在前五条找齐前后两句的有 13 次。点开本人已经正确关联的事，24 组都能直接找齐。[下载试用版、复现实测，看看漏掉了什么](docs/compact-zh.md)。
 
 [明明问的是我，怎么找到了堂姐？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/) 看一次找错人的检索，试着从原话找到后续。[下载自检包与接入示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/which-story)。
@@ -19,7 +21,7 @@
 
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
-[给弟弟的信，弟弟给我的信](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [试用本地语义搜索](docs/local-finder.md)。0.7.0-rc.2 源码提供了一个可选接口。换种说法更容易找到一些原话，也更容易搜到没有答案的相似句。中文原生评测有退步。稳定版仍为 0.6.4。
+[给弟弟的信，弟弟给我的信](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [试用本地语义搜索](docs/local-finder.md)。0.7.0-rc.3 源码提供了一个可选接口。换种说法更容易找到一些原话，也更容易搜到没有答案的相似句。中文原生评测有退步。稳定版仍为 0.6.4。
 
 ## 只想翻出当时的原话
 

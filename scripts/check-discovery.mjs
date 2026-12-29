@@ -31,7 +31,7 @@ const planned = [
 ];
 // Separately written questions target the expected page within the top three sections.
 const byPage={continuity:"continuity",relationships:"relationship",holdout:"holdout",independent:"independent"};
-const byClues={archives:"archive",quotes:"quote",night:"night",transfer:"transfer",reader:"reader",sources:"source"};
+const byClues={field:"field",archives:"archive",quotes:"quote",night:"night",transfer:"transfer",reader:"reader",sources:"source"};
 const selected=Object.keys({...byPage,...byClues}).filter(key=>process.argv.includes("--"+key));
 if(selected.length>1)throw Error("Choose just one probe set");
 const set=selected[0]??"planned";

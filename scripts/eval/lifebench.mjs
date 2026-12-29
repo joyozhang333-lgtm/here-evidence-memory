@@ -98,7 +98,7 @@ for(const [person,{conversation:c,qa}] of people.entries()){
         if(kind==="query"){assert.equal(s,text);return vector(qIndex);}
         return vector(queryCount+positions.get(s));
       });
-      for(const similarity of ["cosine","adaptive"]){
+      for(const similarity of (process.env.MEETANEW_STREAMING==="1"?["cosine","adaptive","streaming"]:["cosine","adaptive"])){
         const finder=reader.localFinder({dimensions,bits,encode,similarity,products:["source"],isActive:()=>true,asOf:opts.asOf});
         try{
           assert.equal((await finder.prepare({maxReads:index})).state,"ok");

@@ -1,5 +1,7 @@
 # 两次谈话，一件事 · A change across two conversations
 
+[0.7.0-rc.3 增量写入与回看实测 / Incremental indexing](growth.md) · 本页留存 0.7.0-rc.2 原始结果。
+
 [亲手试一次](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) · [English demo](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) · [SDK 0.7.0-rc.2](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/here-evidence-memory-0.7.0-rc.2.tgz) · [Offline import kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/meetanew-import.zip) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/SHA256SUMS.txt)
 
 一月说，睡前提醒我写三件好事。三月又请助手提醒睡前读书。七月换了夜班，只说了句“先把这个习惯停一阵”。两件事都有可能。最省事的办法，是当下让本人指出是哪件事，保留这次选择和原话。后来换个应用，可以直接点开来核对。没选，关系就留空。

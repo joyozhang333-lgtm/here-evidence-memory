@@ -1,5 +1,7 @@
 # Show me what I actually said
 
+[0.7.0-rc.3 · 逐条写入、找回下一句 / Incremental writes and the next quote](growth.md)
+
 [Try the example](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#originals) · [中文演示](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#originals) · [18 local measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/originals.json)
 
 [0.7.0-rc.2 · 试试点开全部原话](compact-zh.md) · If the owner taps a known story, `originals(topic,{which:"all",maxReads:8})` includes its middle, subject to current access. If dates tie or limits would drop a message, it returns no quotes. The default remains the first and latest. A direct view is for the person. It does not approve a model answer.

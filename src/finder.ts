@@ -18,7 +18,8 @@ export type LocalFinderOptions = Readonly<{
   batchSize?:number;
   /** Defaults to 4 bits. 2 bits is experimental for dense 384/512-wide embeddings. */
   bits?:2|4;
-  /** Defaults to cosine. Adaptive is experimental, tested with 384-wide E5 and 512-wide Chinese BGE. */
+  /** Default cosine. Adaptive and streaming are experimental for 384/512
+   * dimensions. Streaming defaults to one passage per local encoding batch. */
   similarity?:Similarity;
   /** Fixed inclusive UTC observation window. No date inference from query text. */
   since?:number;
@@ -41,6 +42,10 @@ export type LocalFindOptions = Readonly<{
   maxReads:number;
   limit?:number;
   maxChars?:number;
+  /** Keep up to two independently ranked hits in a product/session. The
+   * global limit, character and read budgets still count individual turns.
+   * Unlike findSessions, this preserves the local ranking, including ties. */
+  turnsPerSession?:1|2;
   /** Optional second pass. Only the already opened turns contribute BM25
    * and session statistics. No extra source reads or encoder calls. */
   weights?:SearchWeights;
@@ -106,12 +111,12 @@ function budget(max:number){
 }
 
 export function createLocalFinder(host:Captured,options:LocalFinderOptions):LocalFinder {
-  const {encode,isActive,dimensions,similarity="cosine",batchSize=32,bits=4}=options;
+  const {encode,isActive,dimensions,similarity="cosine",batchSize=similarity==="streaming"?1:32,bits=4}=options;
   const since=date(options.since??0),asOf=date(options.asOf??8640000000000000);
   if(typeof encode!=="function"||typeof isActive!=="function")throw new TypeError("Provide local encoding and a login check");
   if(positive(dimensions)>4096||dimensions%2||positive(batchSize)>512||asOf<since||
-     (similarity!=="cosine"&&similarity!=="adaptive")||(bits!==2&&bits!==4)||
-     ((similarity==="adaptive"||bits===2)&&dimensions!==384&&dimensions!==512))
+     (similarity!=="cosine"&&similarity!=="adaptive"&&similarity!=="streaming")||(bits!==2&&bits!==4)||
+     ((similarity!=="cosine"||bits===2)&&dimensions!==384&&dimensions!==512))
     throw new RangeError("Invalid local finder settings");
   const persist=options.snapshot===undefined?undefined:{...options.snapshot};
   if(persist){
@@ -121,7 +126,9 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
     if(!host.snapshot)throw new Error("LOCAL_SNAPSHOT_UNAVAILABLE");
   }
   // Bump the format on any admission, packing, or pointer-contract change.
-  const encoder=JSON.stringify([bits===4?"finder/2":"finder/two/1",persist?.encoderId,dimensions,similarity,since,asOf,host.products]);
+  const schema=similarity==="streaming"?"finder/stream/1/"+bits:bits===4?"finder/2":"finder/two/1";
+  const encoder=JSON.stringify([schema,persist?.encoderId,dimensions,similarity,since,asOf,host.products,
+    ...(similarity==="streaming"?[batchSize]:[])]);
   function checkpoint(op:LocalSnapshot["op"],bytes?:Uint8Array){
     if(!persist||!host.snapshot)throw new Error("LOCAL_SNAPSHOT_UNAVAILABLE");
     return host.snapshot({encoder,products:host.products,maxBytes:persist.maxBytes,op,bytes});
@@ -176,6 +183,7 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
     if(busy)return empty("refine");
     busy=true;
     const data:Float32Array[]=[];
+    let finish:((commit:boolean)=>void)|undefined,success=false;
     try{
       if(!active())return empty("stale");
       const now=host.clock();
@@ -205,13 +213,24 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
         refs.push(pointer);texts.push(record.text);maxTime=Math.max(maxTime,record.at);
       }
       const valid=()=>host.clock()>=maxTime&&current(count);
+      function pack(ids:number[],vectors:Float32Array[]){
+        try{index.append(ids,vectors);}catch{close();throw new Error("LOCAL_INDEX_FAILED");}
+      }
+      if(similarity==="streaming"&&texts.length>batchSize)finish=index.startAppend();
       for(let i=0;i<texts.length;i+=batchSize){
         const part=await run("passage",texts.slice(i,i+batchSize),valid);
         if(!part)return empty("stale");
-        data.push(...part);
+        if(finish){
+          try{
+            if(closed)return empty("stale");
+            pack(refs.slice(i,i+part.length),part);
+          }
+          finally{for(const vector of part)vector.fill(0);}
+        }else data.push(...part);
       }
       if(!valid())return empty("stale");
-      try{index.append(refs,data);}catch{close();throw new Error("LOCAL_INDEX_FAILED");}
+      if(!finish)pack(refs,data);
+      success=true;
       last=tail;total=count;latest=maxTime;ready=true;
       const restored=restoring;restoring=0;
       return Object.freeze({state:"ok",readCount:meter.used,added:refs.length,restored,indexed:index.length,arrayBytes:index.bytes});
@@ -219,6 +238,8 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
       if(e===over)return empty(active()?"refine":"stale");
       throw e;
     }finally{
+      // close() has already erased the whole index. Never revive its prefix.
+      finish?.(success||closed);
       for(const v of data)v.fill(0);
       busy=false;
     }
@@ -227,7 +248,8 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
     const call=ticket={};
     const limit=positive(options.limit??5),maxChars=positive(options.maxChars??2400);
     const maxReads=positive(options.maxReads),meter=budget(maxReads);
-    const revision=host.revision;
+    const revision=host.revision,depth=options.turnsPerSession;
+    if(depth!==undefined&&depth!==1&&depth!==2)throw new RangeError("Expected one or two turns per session");
     const weights=options.weights===undefined?undefined:{...options.weights};
     if(weights)rankSources([],"validate",{weights});
     const empty=(state:Recall["state"]):Recall=>Object.freeze({
@@ -271,12 +293,14 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
         const hits=rankSources(ordered,query,{weights,semanticScore:()=>1});
         ordered=rerank(hits,hits.map(h=>scores.get(h.record)!),weights).map(h=>h.record);
       }
-      const sessions=new Set<string>(),evidence:AgentRecord[]=[];
-      let chars=0;
+      const sessions=new Map<string,number>(),evidence:AgentRecord[]=[];
+      let chars=0,eligible=0;
       for(const record of ordered){
         const session=JSON.stringify([record.product,record.sessionId]);
-        if(sessions.has(session))continue;
-        sessions.add(session);
+        const previous=sessions.get(session)??0;
+        if(previous>=(depth??1))continue;
+        sessions.set(session,previous+1);
+        eligible++;
         if(evidence.length>=limit||chars+record.text.length>maxChars)continue;
         chars+=record.text.length;
         evidence.push(Object.freeze({...record}));
@@ -284,7 +308,7 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
       if(!valid())return empty("stale");
       const result:Recall=Object.freeze({
         state:"ok",revision,evidence:Object.freeze(evidence),scanned:batch.rows.length,readCount:meter.used,
-        scored:index.length,omittedForBudget:sessions.size-evidence.length
+        scored:index.length,omittedForBudget:eligible-evidence.length
       });
       host.track(result,query,Math.min(asOf,now),maxChars,count,valid);
       return result;

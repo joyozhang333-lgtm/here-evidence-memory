@@ -44,7 +44,7 @@ async function predict({rows,question}){
   const cache=new Map(rows.map(([,s])=>[s,vector("passage: "+s)]));
   const encode=({kind,texts})=>texts.map(t=>kind==="passage"?cache.get(t):query);
   const result={};
-  for(const similarity of ["cosine","adaptive"]){
+  for(const similarity of (process.env.MEETANEW_STREAMING==="1"?["cosine","adaptive","streaming"]:["cosine","adaptive"])){
     const finder=reader.localFinder({products:["source"],dimensions,bits,similarity,encode,isActive:()=>true});
     try{
       const built=await finder.prepare({maxReads:Math.max(1,rows.length)});

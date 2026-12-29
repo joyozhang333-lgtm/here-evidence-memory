@@ -81,15 +81,15 @@
     <div><h2>Can search find<br>what changed?</h2>
       <p class="night-side">A separate test with 5,000 fictional Chinese messages across 500 sessions in three apps.</p></div>
     <div>
-      <h3>Do the first five search results show both the old and the new plan?</h3>
-      <p>Sometimes. We removed the links from 24 stories and asked the memory system about each change twice. One search used the original wording, the other a paraphrase. Both used a local Chinese BGE model.</p>
+      <h3>How often did the assistant find half a story and miss the rest?</h3>
+      <p>34 times. We removed the topic labels and asked the memory system two questions per story. Local Chinese BGE search found at least one message in 47 of 48 searches. Only 13 showed both the old and new versions in the first five results.</p>
       <div class="night-bars">
         <div><span>At least one of the two in the first five</span><strong>47 / 48</strong><meter min="0" max="48" value="47" aria-label="At least one of the two in the first five">47 / 48</meter></div><div><span>Both messages in the first five</span><strong>13 / 48</strong><meter min="0" max="48" value="13" aria-label="Both messages in the first five">13 / 48</meter></div>
       </div>
       <h3>Can search suggest a memory for something I never said?</h3>
       <p>Yes. On 12 questions with no answer in the history, search still made suggestions every time. Finding a message about a ticket doesn’t tell you how many points it cost.</p>
-      <h3>What if I open a story I already linked?</h3>
-      <p>With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.</p>
+      <h3>Can I see what I said without sending my conversation to an LLM?</h3>
+      <p>Yes. With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.</p>
       <a href="../downloads/meetanew-5000.html" class="inline">Try a second model, E5, on these 5,000 messages →</a>
       <h3 id="cost">How long does local Chinese search take from a cold start?</h3>
       <p>With a saved index of 5,000 messages and a small Chinese BGE model on an Apple M2, a fresh process took 217–303 ms through the first query. Warm searches had a median of 4.84–4.87 ms. Both exclude drafting an answer.</p>

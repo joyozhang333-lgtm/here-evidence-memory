@@ -19,6 +19,16 @@ import {benchmarkBoundaries} from "./benchmark-boundaries.mjs";
 const results=await benchmarkBoundaries();
 const read = name => readFileSync("content/"+name,"utf8");
 const alternatives=JSON.parse(read("alternatives.json"));
+const growth=JSON.parse(readFileSync("examples/next-original/observed.json","utf8"));
+const growing=growth.growth.bge.results.filter(r=>r.similarity==="streaming");
+const neighbor=growth.neighbor.passageBatch1;
+if(growth.version!=="0.7.0-rc.3"||growing.length!==2||growing.some(r=>r.matching!==60)||
+   growing[0].incremental.both!==16||growing[1].incremental.both!==12||
+   growing[1].incremental.checkpointBytes!==722096||growth.growth.bge.repeats!==3||
+   growing[1].incremental.warmP50Ms.map(n=>n.toFixed(2)).join()!=="4.69,5.19"||
+   growing[1].incremental.diskBytes.map(n=>(n/1e6).toFixed(2)).join()!=="1.98,1.99"||
+   [neighbor.together,neighbor.separate].map(s=>[s.one8.both,s.two8.both,s.next8.both].join()).join()!=="2,17,34,17,17,6")
+  throw Error("Review the incremental indexing results before changing the page");
 const base="https://joyozhang333-lgtm.github.io/here-evidence-memory/";
 const github="https://github.com/joyozhang333-lgtm/here-evidence-memory";
 const release=github+"/releases/tag/v0.6.4";
@@ -80,6 +90,19 @@ function build(lang) {
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
         distribution:["clues","rounds","whose","compact-zh","paired-tokens","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+    }
+    if(path==="import/"){
+      const preview=base+"#sdk-"+growth.version;
+      graph[2].about={"@id":preview};
+      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"MeetAnew "+growth.version,version:growth.version,
+        codeRepository:github,programmingLanguage:"TypeScript",license:github+"/blob/codex/initial-release/LICENSE",
+        url:growth.methods});
+      graph.push({"@type":"Dataset","@id":base+"benchmarks/growth.json#data-"+lang,
+        name:t("逐条写入与直接回看原话","Incremental indexing and next-message lookup"),
+        description:t("在 1,000 条和 5,000 条发言时比较检索顺序。另用 48 问检查同一会话和不同会话里的变化。","Compare rankings at 1,000 and 5,000 messages. A separate 48-question test moves updates between conversations."),
+        url:canonical+"#growth",version:growth.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
+        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},measurementTechnique:growth.methods,
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/growth.json"}});
     }
     if(path==="tonight/"){
       const build="413915af80febcd721b8c5ff4ca5ea27113d8e9a";
@@ -234,7 +257,7 @@ function build(lang) {
        <p>${t(`给前后两次发言标记 <code>factKey: "${e(c.factKey)}"</code>，查询会先从当前有权读取的记录里选出同一键的最新值。`,`Pass <code>factKey: "${e(c.factKey)}"</code> on both entries. Retrieval considers the latest permitted revision for that key first.`)}</p>
        <h3>${followUp[0]}</h3><p>${followUp[1]}</p>
        <h3>${respect[0]}</h3><p>${respect[1]}</p>
-       ${i===2?`<h3>${t("只想说说心事，怎么让它先放下以前的对话？","Can I talk without bringing up old conversations?")}</h3><p>${t("在倾诉入口给用户一个「只聊这次」选项。选中后不读取之前的对话，也不写入这一次的发言。用户临时说「今天不想聊爸爸」时，这一轮也会跳过查询。下回想聊什么，仍由本人决定。","Offer a private session that skips both retrieval and writing. A message like “I’d rather not talk about Dad today” also pauses recall for that turn. Let the person decide next time.")}</p>`:""}
+       ${i===1?`<h3>${t("上个月希望多问，今天觉得吃不消，陪伴时听哪一次？","What if the questions I wanted last month feel like too much today?")}</h3><p>${t("先听今天的。“好，我先陪你坐一会儿。”这一刻不必再追问。上次的偏好可以留着当背景，但今天的回应不需要照搬。等本人愿意继续，再确认下次想怎样聊。","Honor today’s request. “Okay. I can sit with you for a while.” A past preference can provide context. Wait until the person wants to continue before asking what would help next time.")}</p>`:""}${i===2?`<h3>${t("只想说说心事，怎么让它先放下以前的对话？","Can I talk without bringing up old conversations?")}</h3><p>${t("在倾诉入口给用户一个「只聊这次」选项。选中后不读取之前的对话，也不写入这一次的发言。用户临时说「今天不想聊爸爸」时，这一轮也会跳过查询。下回想聊什么，仍由本人决定。","Offer a private session that skips both retrieval and writing. A message like “I’d rather not talk about Dad today” also pauses recall for that turn. Let the person decide next time.")}</p>`:""}
        ${i===3?`<h3>${t("个人助理怎样分开私人偏好和公司的文档？","Can a personal assistant keep work and private documents separate?")}</h3><p>${t("你可能习惯把私人文档按日期整理，公司却要求按客户归档。登录同一账号，在个人空间说「我整理文档时，习惯把日期写在前面」，工作空间也读不到这条偏好。接入方在服务端给两边分配不同的 <code>space</code>，切换工作区时关闭上一段对话，再按当前权限查询。","Your own notes use dates in filenames. Your company groups files by client. Keep those preferences in separate server-assigned <code>space</code> values under the same account. Close the previous conversation when changing workspaces and check permission again in the active one.")}</p>`:""}
        <p class="outcome">${policy[i]}</p><p class="outcome">${t("将回答交给用户前，复核登录并检查 <code>isCurrent()</code>。授权已经变动时丢弃旧回答。","Check the login and call <code>isCurrent()</code> before sending a reply. Discard it if consent has changed.")}</p>`,
        link(go("guide/"),guide+" →","inline"));
@@ -284,16 +307,19 @@ put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
 put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
 put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
-const published="2026-12-29T21:44:00Z";
-const modified=path=>["","tonight/","benchmarks/","use-cases/listening/"].includes(path)?published:
-  path==="import/"?"2026-12-29T21:05:00Z":
+put("benchmarks/growth.json",JSON.stringify(growth,null,2));
+const published="2026-12-29T22:50:00Z";
+const modified=(path,lang)=>["","import/","tonight/","guide/","benchmarks/","use-cases/companion/"].includes(path)||
+  (lang==="zh"&&path==="compare/")?published:
+  path==="compare/"?"2026-12-29T16:04:35Z":
+  path==="use-cases/listening/"?"2026-12-29T21:44:00Z":
   path==="whose-story/"?"2026-12-29T19:26:00Z":
-  ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
+  "2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${all.map(({canonical,path})=>`  <url>
+${all.map(({canonical,path,lang})=>`  <url>
     <loc>${canonical}</loc>
-    <lastmod>${modified(path)}</lastmod>
+    <lastmod>${modified(path,lang)}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${url("en",path)}"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="${url("zh",path)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${url("en",path)}"/>
@@ -306,7 +332,7 @@ for (const lang of ["en","zh"]) {
 <title>${brand}</title><id>${feed}</id><updated>${published}</updated>
 <author><name>${brand} contributors</name></author>
 <link rel="self" href="${feed}"/><link href="${url(lang,"")}"/>
-${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${modified(x.path)}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
+${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${modified(x.path,x.lang)}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
 </feed>`);
 }
 put("llms.txt",`# 知今 MeetAnew — Here Evidence Memory
@@ -329,6 +355,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [今晚，还要提醒我吗？](${base}zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](${base}tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
+- [每天聊一句和整包导入一样吗？](${base}zh/import/#growth) 试用版 0.7.0-rc.3，按原顺序逐条写入并重开 22 次。5,000 条虚构发言上，60 个问题前五条排序与整包建索引一致。涉及变化的 48 问只找齐 12 问。
+- [Incremental writes and the next message](${base}import/#growth) Optional streaming search, synthetic data. Matching all 60 bulk rankings at 5,000 messages still left 36 of 48 change questions without both quotes in the first five. [Data and limits](${base}benchmarks/growth.json)
 - [检索与回看](${base}zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
 - [查五千条中文记忆的时间和空间](${base}zh/tonight/#cost) 已建索引的本地 Apple M2，启动到首次查完 217–303 毫秒，预热后中位 4.84–4.87 毫秒。5,000 条虚构短消息和索引 2.105–2.114 MB，另需模型与分词器 24.45 MB。未测手机。
 - [Local search on an Apple M2](${base}tonight/#cost) First query from process launch with a saved index took 217–303 ms. Warm median 4.84–4.87 ms. Database 2.105–2.114 MB for 5,000 short Chinese messages. Model and tokenizer another 24.45 MB. No answer generation or phone measurements.

@@ -1,5 +1,7 @@
 # Bring old conversations into MeetAnew
 
+[0.7.0-rc.3 · 逐条写入、找回下一句 / Incremental writes and the next quote](growth.md)
+
 **Preserve gaps.** Selected imports can omit messages. If an agent needs to follow a quote with the next user message, preserve a source-side check against the authorized account's pre-filter sequence. Retain no excluded text for this purpose. Without a check, keep quotes separate. See [verified adjacency](quotes.md#check-the-original-sequence).
 
 [中文试用与说明](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline preview](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) · [Runnable examples](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/v0.6.3/examples/import)
@@ -10,7 +12,7 @@ An existing chat service can import old user messages after the owner chooses wh
 
 [0.7.0-rc.2 preview](compact-zh.md) · If the person selects two or more messages, even in different products, the host can re-open them by address and confirm a shared topic. Replaying the same untagged messages preserves a later manual link. Reusing an ID for a different timestamp, text or explicit topic is a conflict. Stop and review the source on conflict. Never grant access based on an archive.
 
-[下载候选版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/meetanew-import.zip) · 新增 `connect-demo.mjs`，演示从三款应用导入、本人确认关联、重复导入、重新登录和撤回。工具只在本机处理资料。[稳定版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip)仍然配套 0.6.4。
+[下载候选版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.3/meetanew-import.zip) · `connect-demo.mjs` 演示从三款应用导入、本人确认关联、重复导入、重新登录和撤回。`next-demo.mjs` 演示核对紧跟在检索结果后面的那一句。工具只在本机处理资料。[稳定版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip)仍然配套 0.6.4。
 
 ## Try it without credentials
 
