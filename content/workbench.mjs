@@ -9,7 +9,7 @@ export function workbench({lang,t,go,prefix,link,github,e}){
       runStory(createAgentMemory,lang,{shared:false}).mode!=="limited"||
       runStory(createAgentMemory,lang,{collision:true}).mode!=="clarify")throw Error("Review the untagged case: "+lang);
   const primary=t("接入你的 Agent","Get started");
-  const action=`<div class="actions">${link(go("guide/"),primary,"button")}${link(go("import/"),t("导入旧对话 →","Import past chats →"))}</div>`;
+  const action=`<div class="actions">${link(go("guide/"),primary,"button")}${link(prefix+"downloads/meetanew-5000.html",t("试查 5,000 条消息 →","5k chat lab (中文) →"))}</div>`;
   const modes=[["none",t("没有记忆","No memory")],["first",t("只记得最初","First chat only")],["all",t("接入知今","MeetAnew")]];
   const hero=`<section class="cover wrap" data-journal>
     <div class="cover-story">

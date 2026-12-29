@@ -262,8 +262,9 @@ build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
 put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
-const published="2026-12-29T19:03:00Z";
-const modified=path=>["","whose-story/","benchmarks/","import/"].includes(path)?published:
+const published="2026-12-29T19:26:00Z";
+const modified=path=>["","whose-story/"].includes(path)?published:
+  ["benchmarks/","import/"].includes(path)?"2026-12-29T19:03:00Z":
   ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -304,6 +305,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [Whose transfer was approved?](${base}whose-story/) A replay of Chinese searches on 5,000 fictional messages. The first result was about the wrong event in 22 of 48 questions. [Raw counts](${base}benchmarks/whose.json)
+- [5,000-message lab](${base}whose-story/#try-5000) Re-run 60 Chinese questions in a browser. A self-contained file compares full text and local semantic search, surfaces wrong-speaker leads and tests complete quote budgets. Offline input vectors are for invented messages only.
+- [亲自翻 5,000 条发言](${base}zh/whose-story/#try-5000) 夜班后，睡前提醒还要不要？换个说法，检查原话、出处、token 预算和撤回。
 - [Two letters](${base}whose-story/#letters) A local search experiment. Cosine search found the requested update in 11 of 16 new Chinese stories. All 16 missing-detail questions also returned leads. [Counts and costs](${base}benchmarks/finder.json)
 - [给弟弟的信，弟弟给我的信](${base}zh/whose-story/#letters) 在 5,000 条发言中核对原话、方向与时间。压缩搜索为可选试用功能。 [方法与边界](${github}/blob/codex/initial-release/docs/local-finder.md)
 - [说的是谁？](${base}zh/whose-story/) 本人有一次调动申请，堂姐也有一次。试着区分两段经历、查看后续或撤回授权。

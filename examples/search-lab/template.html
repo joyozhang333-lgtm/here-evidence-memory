@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@@policy@@">
+<title>翻到后来那一句 · 知今 MeetAnew</title>
+<style>@@style@@</style>
+</head>
+<body>
+<header>
+<div class="frame mast">
+  <div class="brand">@@mark@@<span>知今</span><span>MeetAnew</span></div>
+  <div class="tools">
+    <button type="button" id="about">使用说明</button>
+    <button type="button" id="revoke" disabled>撤回共享</button>
+  </div>
+</div>
+</header>
+<main class="frame">
+  <section id="loading" aria-live="polite">
+    <p class="eyebrow">翻到后来那一句</p>
+    <h1 id="load-text">正在本机打开 5,000 条虚构发言…</h1>
+    <p>这个文件可以断网打开，不读取你的聊天记录。</p>
+    <noscript>请使用支持 JavaScript 的现代浏览器。</noscript>
+  </section>
+  <section id="paused" hidden>
+    <p class="eyebrow">日记　·　陪伴　·　个人助手</p>
+    <h1 tabindex="-1" id="paused-title">三个应用的共享都已撤回。</h1>
+    <p>刚才的查询和引用不再有效。文件自带的虚构故事仍在，可以重新载入。</p>
+    <button type="button" id="restart" class="solid">重新载入示例</button>
+  </section>
+  <section id="work" hidden>
+    <div class="ask">
+      <p class="eyebrow">5,000 条发言　·　三个应用　·　离线</p>
+      <label class="picker" for="story"><span>换个故事</span>
+        <span class="choose"><select id="story" aria-label="选择故事"></select></span>
+      </label>
+      <form id="type" hidden autocomplete="off">
+        <label for="words">只查这 5,000 条虚构记录</label>
+        <div><input type="search" id="words" maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="试试「夜班」或「花店」" required>
+          <button class="solid">查一查</button></div>
+      </form>
+      <h1 id="question"></h1>
+      <div class="versions" id="versions" role="group" aria-label="两种问法">
+        <button type="button" id="literal">原来的问法</button>
+        <button type="button" id="rephrase">换个说法</button>
+      </div>
+      <div class="compare">
+        <div class="modes" role="group" aria-label="检索方式">
+          <button type="button" id="semantic">按意思找</button>
+          <button type="button" id="text">按字面找</button>
+        </div>
+        <p class="meter" id="meter"></p>
+        <p id="cost" class="fine"></p>
+      </div>
+      <p class="fine help-note">只用虚构资料。问题和引文都留在浏览器里。<br>先选一句，再看这段经历的前后变化。</p>
+    </div>
+    <div class="right" id="scene" aria-busy="false">
+      <p id="live" class="sr" role="status"></p>
+      <section id="choose">
+        <div class="lead">
+          <h2 tabindex="-1" id="choose-title">哪一句能回答这个问题？</h2>
+          <button type="button" id="none" class="under">都答不了</button>
+        </div>
+        <ol id="hits"></ol>
+        <p id="empty" class="fine" hidden></p>
+        <p id="hint" class="fine">每个会话只取一条，最多展示五条。排在第一也可能说的是别人。</p>
+      </section>
+      <section id="check" hidden>
+        <div class="lead"><h2 id="verdict" tabindex="-1"></h2><button type="button" class="under" id="back">重选</button></div>
+        <p class="reason" id="reason"></p>
+        <div class="receipt">
+          <div class="pair"><span id="packet-label">给助手的草稿</span>
+            <label id="limit-row">预算<select id="limit" aria-label="历史资料 token 上限">
+              <option value="32">32 tokens</option><option value="48">48 tokens</option><option value="64" selected>64 tokens</option>
+            </select></label>
+          </div>
+          <blockquote id="quoted"></blockquote>
+          <details id="payload"><summary>查看交给模型的完整内容</summary>
+            <pre id="packet"></pre>
+          </details>
+          <p id="meter2"></p>
+        </div>
+        <div class="pair" id="chart-label"><h3>翻回这三句</h3><span class="fine">出题时标注，未参与检索</span></div>
+        <ol id="references"></ol>
+        <button type="button" class="solid" id="today">听听今天怎么说　→</button>
+      </section>
+      <section id="new" hidden>
+        <p class="eyebrow">今天　/　只听我说</p>
+        <h2 id="now" tabindex="-1"></h2>
+        <p id="boundary">先听你说完。刚才的引用已失效，这句话也没有存进共享记录。</p>
+        <p class="fine">没有调用聊天模型，也没有替你修改提醒、预约或其他设置。</p>
+        <button type="button" class="under" id="again">回到这个故事</button>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="frame">
+  <span>知今 MeetAnew</span><span>0.7.0-rc.1　·　本机运行　·　无账号</span>
+</footer>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="lead"><h2 id="help-title">怎么判断它记得准不准？</h2><button type="button" class="under" id="close">关闭</button></div>
+  <p>先选一个你熟悉的情景。换个说法，或把“按意思找”换成“按字面找”。先猜哪一句能回答，再看当初、后来和另一个人说的三句话。</p>
+  <h3>你能亲自试的四件事</h3>
+  <ul>
+    <li>“睡前提醒”换种问法后，试试哪种方式能翻到那句“停一阵”。</li>
+    <li>“调动申请”按字面找排在第一的是谁？再查“过生日”，看看哪句没被找到。</li>
+    <li>试试“没提过的细节”。检索总能找到相似的话吗？“都答不了”也是一种选择。</li>
+    <li>选中原话，改变预算，再点“听听今天怎么说”。撤回共享后，旧结果也应消失。</li>
+  </ul>
+  <h3>哪些是实时的，哪些提前算过？</h3>
+  <p>24 个故事，每个有两种问法，另有 12 个缺少依据的问题。原文、这些问题的向量、压缩索引及单条引用的 o200k_base 长度随文件提供。浏览器用 SDK 实时排序、查原话、检查预算和撤回授权。手写的参考答案只用于选完后的对照。今天的新话也是虚构的。</p>
+  <p>按意思找会比较 5,000 个压缩向量，最多打开 12 条原文。按字面找直接扫描内存中的文字。自己输入的新问题只能用文字检索，不提供参考答案。耗时只计这次搜索，不含预先编码、载入、核对和显示，不能和服务器延迟直接比较。</p>
+  <p>没有模型在判断对错。选择“都答不了”会清空草稿。选中的原话也可能不支持结论。真实应用必须由可靠来源或当事人核实。显示的 token 只算记忆草稿，不含对话其他部分。</p>
+  <p>全部资料是公开虚构故事。演示不写入持久存储，不上传输入，不接入真实账号。不要在演示中输入私人内容。用浏览器保存原始 HTML 即可离线打开。</p>
+  <p lang="en">This self-contained experiment uses 5,000 fictional Chinese messages. Pick a question or type a local text search. Compare exact wording with pre-encoded semantic search, select a candidate or decline all, and inspect the prepared reference chart. No chat model or network connection is used.</p>
+</dialog>
+<script id="fixed" type="application/octet-stream">@@fixed@@</script>
+<script>@@code@@</script>
+</body>
+</html>
