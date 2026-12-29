@@ -121,6 +121,15 @@ export function whichStory({t,lang,shell,go,link,section,more,e,github,prefix}){
     <p class="caution">${t("33 是模拟正确选择的上限。真实使用时，人可能选错，历史也可能漏记。首尾两句还会遗漏中间的变化。","33 is an upper bound under simulated correct selection. People can choose the wrong result, histories may be incomplete and two endpoints can miss changes in between.")}</p>
     <p>${t("把三个产品的记录分开授权。有人撤回来源，或者刚刚补充了一句话，旧回复都要在发出前重新核对。","Get consent in each product. If a source is revoked or a new message arrives, recheck any pending reply before sending it.")}</p>
     <div class="sources">${link(go("benchmarks/#originals"),t("两次相同的话，中间漏了什么？","What happened between two identical quotes?"))}${link(go("guide/"),t("查看接入方法","Integration guide"))}</div>`);
+  const lab=section("try-5000",t("本机实验","Local experiment"),t("夜班结束了，还要提醒我吗？","Should the bedtime reminder still go off?"),
+    t("有一次，我请助手提醒我，睡前写三件好事。几个月后，我说“最近下夜班太晚，先把这个习惯停一阵”。","I asked for a reminder to write down three good things before bed. Months later, after starting night shifts, I put the habit on hold."),
+    `<p>${t("试着问“夜里那个记录快乐的小仪式，我还想继续吗？”换一个找法，看看第 537 条原话还在不在。把记忆预算改成 32 个 token，再试 48 个。","Ask about a little nighttime ritual. Compare the two search methods to see if message 537 surfaces. Then try a budget of 32 tokens and one of 48.")}</p>
+    <p>${t("不用登录。一个文件里放了 5,000 条虚构发言。60 个问题预先算过向量，排序和引用在浏览器里现场运行。自己输入的问题按文字找。","The single file contains 5,000 fictional Chinese messages and vectors for 60 fixed questions. Ranking and citation run in your browser. You can type a question for text search. No sign-in.")}</p>
+    <div class="sources">
+      ${link(prefix+"downloads/meetanew-5000.html",t("打开实验 →","Open the lab in Chinese →"))}
+      <a class="inline" download="meetanew-5000.html" href="${prefix}downloads/meetanew-5000.html">${t("保存到本机（HTML，约 1.6 MB）","Save offline (HTML, about 1.6 MB)")}</a>
+      ${link(github+"/tree/codex/initial-release/examples/search-lab",t("复现步骤 ↗","How to reproduce ↗"))}
+    </div>`);
   const foot=section("reproduce",t("复现　/　03","Reproduce　/　03"),t("自己跑一遍","Try it offline"),
     t("自编中文案例，组合生成的日常短句作为背景。另一次实验会把问题换成两个唯一编号，测的是存取完整性。","The questions and everyday background sentences are fictional. A separate storage check uses unique pairs of identifiers."),
     `<p>${t("用 v0.6.4 导入三个模拟产品的记录，在 1,000 条和 5,000 条时分别重开数据库。两个检查点重复问同一组问题。这里展示 5,000 条的结果。英文页是翻译。","We used v0.6.4 with three simulated products. We reopened SQLite at 1,000 and 5,000 messages and repeated the same questions. The results shown here are from the second checkpoint. The English page is a translation.")}</p>
@@ -132,5 +141,5 @@ export function whichStory({t,lang,shell,go,link,section,more,e,github,prefix}){
       ${link(github+"/tree/codex/initial-release/examples/which-story",t("实验方法及限制 ↗","Methods and limits ↗"))}
       ${link(go("benchmarks/#rounds"),t("5,000 轮存取核对","Storage check"))}
     </div>`);
-  shell("whose-story/",title,desc,`<div class="wrap">${panel}${data}${letters({lang,t,e,link,github,prefix})}${method}${foot}${more(go)}</div>`);
+  shell("whose-story/",title,desc,`<div class="wrap">${panel}${data}${letters({lang,t,e,link,github,prefix})}${method}${lab}${foot}${more(go)}</div>`);
 }

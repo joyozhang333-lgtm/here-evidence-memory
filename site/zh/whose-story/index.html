@@ -155,7 +155,13 @@
   </section><section class="chapter" id="how-to-check"><div class="intro"><div class="kicker">接入　/　02</div><h2>先让人认出是哪件事</h2><p>有人说过“我想搬走”。另一段话只有“申请退回来了”。这两句是否相关，得有原应用的可靠记录或本人确认。</p></div><div><p>直接看前五条，只有 2 问同时找到前后两句。如果先前的关联都正确，而且人能从前五条中认出相关的一句，再查这件事的首尾，最多有 33 问能找齐。其余 15 问连一个合适的入口都没有。</p>
     <p class="caution">33 是模拟正确选择的上限。真实使用时，人可能选错，历史也可能漏记。首尾两句还会遗漏中间的变化。</p>
     <p>把三个产品的记录分开授权。有人撤回来源，或者刚刚补充了一句话，旧回复都要在发出前重新核对。</p>
-    <div class="sources"><a href="../../zh/benchmarks/#originals">两次相同的话，中间漏了什么？</a><a href="../../zh/guide/">查看接入方法</a></div></div></section><section class="chapter" id="reproduce"><div class="intro"><div class="kicker">复现　/　03</div><h2>自己跑一遍</h2><p>自编中文案例，组合生成的日常短句作为背景。另一次实验会把问题换成两个唯一编号，测的是存取完整性。</p></div><div><p>用 v0.6.4 导入三个模拟产品的记录，在 1,000 条和 5,000 条时分别重开数据库。两个检查点重复问同一组问题。这里展示 5,000 条的结果。英文页是翻译。</p>
+    <div class="sources"><a href="../../zh/benchmarks/#originals">两次相同的话，中间漏了什么？</a><a href="../../zh/guide/">查看接入方法</a></div></div></section><section class="chapter" id="try-5000"><div class="intro"><div class="kicker">本机实验</div><h2>夜班结束了，还要提醒我吗？</h2><p>有一次，我请助手提醒我，睡前写三件好事。几个月后，我说“最近下夜班太晚，先把这个习惯停一阵”。</p></div><div><p>试着问“夜里那个记录快乐的小仪式，我还想继续吗？”换一个找法，看看第 537 条原话还在不在。把记忆预算改成 32 个 token，再试 48 个。</p>
+    <p>不用登录。一个文件里放了 5,000 条虚构发言。60 个问题预先算过向量，排序和引用在浏览器里现场运行。自己输入的问题按文字找。</p>
+    <div class="sources">
+      <a href="../../downloads/meetanew-5000.html">打开实验 →</a>
+      <a class="inline" download="meetanew-5000.html" href="../../downloads/meetanew-5000.html">保存到本机（HTML，约 1.6 MB）</a>
+      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/search-lab">复现步骤 ↗</a>
+    </div></div></section><section class="chapter" id="reproduce"><div class="intro"><div class="kicker">复现　/　03</div><h2>自己跑一遍</h2><p>自编中文案例，组合生成的日常短句作为背景。另一次实验会把问题换成两个唯一编号，测的是存取完整性。</p></div><div><p>用 v0.6.4 导入三个模拟产品的记录，在 1,000 条和 5,000 条时分别重开数据库。两个检查点重复问同一组问题。这里展示 5,000 条的结果。英文页是翻译。</p>
     <p>另一个实验试着降低常见背景对语义检索的影响，改写题一度从 7 问提高到 23 问。换三批更杂的背景后，分别找回 16、18、18 问。公开英文问题也有退步，默认检索保持原样。</p>
     <div class="sources">
       <a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-check-zh.zip">下载离线自检包（ZIP）</a>

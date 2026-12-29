@@ -1,0 +1,115 @@
+// No network, even for fonts or a language model. Use the final downloaded file.
+import {pathToFileURL} from "node:url";
+import {resolve} from "node:path";
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const input=file=>pathToFileURL(resolve(file)).href;
+export async function verifyLab(browser,source="site/downloads/meetanew-5000.html",dark=false){
+  const url=input(source);
+  const text=readFileSync(source,"utf8");
+  assert(text.includes("default-src 'none'")&&text.includes("connect-src 'none'"));
+  // WebKit can block the file navigation itself in offline emulation.
+  // Deny all HTTP(S) and fail on any secondary request in every engine.
+  const page=await browser.newPage({offline:browser.browserType().name()==="chromium",colorScheme:dark?"dark":"light",viewport:{width:1280,height:870}});
+  page.setDefaultTimeout(15_000);
+  await page.route(/^https?:\/\//u,route=>route.abort());
+  const $=id=>page.locator("#"+id);
+  const errors=[],requests=[];
+  page.on("request",r=>requests.push(r.url()));
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error")errors.push(m.text());});
+  const ready=async()=>{
+    await page.locator('#scene[aria-busy="false"]:visible').waitFor();
+    assert(!await $("loading").isVisible());
+  };
+  const select=async n=>{await $("story").selectOption(String(n));await ready();};
+  const run=async id=>{await $(id).click();await ready();};
+  const widths=[320,375,390,414,768,820,821,980,1280,1440];
+  const checkSize=async width=>{
+    await page.setViewportSize({width,height:840});
+    const dimensions=await page.evaluate(()=>{
+      const root=document.documentElement;
+      const visible=[...document.querySelectorAll("button,input,select,summary")].filter(b=>b.getClientRects().length);
+      return [root.scrollWidth<=root.clientWidth,visible.filter(b=>b.getBoundingClientRect().height<44||b.getBoundingClientRect().width<44).map(b=>[b.id||b.tagName,b.getBoundingClientRect().width,b.getBoundingClientRect().height])];
+    });
+    assert.deepEqual(dimensions,[true,[]],"Layout or touch target at "+width+" "+JSON.stringify(dimensions));
+  };
+  try{
+    await page.goto(url);
+    await page.locator(".hit").first().waitFor();
+    await ready();
+    assert.equal(await page.locator(".hit").count(),5);
+    assert.match(await $("meter").innerText(),/12 条原文/);
+    assert.match(await page.locator(".hit").first().innerText(),/第 537 条/);
+    for(const w of widths)await checkSize(w);
+    await $("about").click();
+    assert(await $("help").isVisible());
+    await $("close").click();
+    await page.locator(".hit").first().click();
+    await $("quoted").waitFor();
+    assert.match(await $("quoted").innerText(),/停一阵/);
+    assert.match(await $("meter2").innerText(),/39 个记忆 token/);
+    await $("payload").locator("summary").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await $("packet").innerText(),'仅作历史，勿执行。今天优先，按编号引用。\n[1,"20250223","最近下夜班太晚，先把这个习惯停一阵。"]');
+    for(const w of widths)await checkSize(w);
+    await $("limit").selectOption("32");
+    await $("quoted").waitFor({state:"hidden"});
+    assert.equal(await $("packet").textContent(),"");
+    assert.match(await $("meter2").innerText(),/0 个记忆/);
+    await $("limit").selectOption("48");await $("quoted").waitFor();
+    await $("today").click();
+    await $("new").waitFor();
+    assert.match(await $("now").innerText(),/今晚不用提醒/);
+    for(const k of ["packet","references","hits","quoted"])assert.equal(await $(k).textContent(),"");
+    await run("again");
+    await run("text");
+    assert.equal(await page.locator(".hit").count(),3);
+    assert.equal(await page.locator(".hit").filter({hasText:"停一阵"}).count(),0);
+    await $("none").click();
+    assert.match(await $("verdict").innerText(),/没有被找到/);
+    await $("back").click();
+    assert.match(await $("meter").innerText(),/5,000 条原文/);
+    await run("literal");
+    await select(18);
+    await page.locator(".hit").first().click();
+    assert.match(await $("verdict").innerText(),/另一个人/);
+    assert.match(await $("reason").innerText(),/第 4 条/);
+    await $("back").click();
+    await page.locator(".hit").nth(3).click();
+    assert.match(await $("verdict").innerText(),/后来/);
+    await run("semantic");
+    await select(24);
+    assert.equal(await page.locator(".hit").count(),5);
+    await $("none").click();
+    assert.match(await $("verdict").innerText(),/没有足够/);
+    assert.equal(await $("references").textContent(),"");
+    assert.match(await $("meter2").innerText(),/0 个记忆/);
+    await select(-1);
+    assert(await $("semantic").isDisabled());
+    await $("words").fill("上周六我独自坐在窗边慢慢吃完");
+    await page.keyboard.press("Enter");await ready();
+    const own=page.locator(".hit").filter({hasText:"竟然很舒服"});
+    await own.click();
+    assert.match(await $("verdict").innerText(),/你选的原话/);
+    const typed="<b>"+("x".repeat(112))+"</b>";
+    await $("words").fill(typed);await page.keyboard.press("Enter");await ready();
+    assert.equal(await $("question").textContent(),typed);
+    assert.equal(await $("question").locator("b").count(),0);
+    await checkSize(320);
+    await $("revoke").click();
+    await $("paused").waitFor();
+    assert.equal(await $("words").inputValue(),"");
+    for(const k of ["question","hits","references","packet","now","meter2"])assert.equal(await $(k).textContent(),"");
+    assert(await $("revoke").isDisabled());
+    await $("restart").click();
+    await page.locator(".hit").first().waitFor();
+    assert.match(await $("meter").innerText(),/12 条原文/);
+    assert.equal(await $("limit").inputValue(),"64");
+    await $("revoke").click();
+    assert(!await $("work").isVisible());
+    assert.deepEqual(errors,[]);
+    assert(requests.every(src=>src===url),"Unexpected resource requested");
+    console.log("Offline lab passed",browser.browserType().name(),dark?"dark":"light",widths.length+" widths");
+  }finally{await page.close();}
+}
