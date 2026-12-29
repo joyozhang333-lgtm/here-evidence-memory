@@ -254,8 +254,23 @@ function asksAboutCurrentReport(prompt:string) {
     /^did i (?:tell you|mention|say) (?:that )?i (?:had )?changed my mind$/iu.test(line);
 }
 
+// A short "I can't remember" after a specific question is still a request
+// to look back. Match the entire final clause. Never strip an open-ended
+// explanation, a new decision or a refusal. Keep the actual search text intact.
+const uncertaintyZh=/^(?:我)?(?:现在|一时|一下子)?(?:有点|有些|实在|真|真的|也)?(?:记不(?:太|大|真)?清(?:楚)?|想不起来|记不得|不记得|记不住|想不起|记得不太清楚|忘(?:记)?)(?:了?(?:具体的?(?:时间|日期|地点|名字|数字|内容|细节|哪几条|那几条|哪一天|哪一次)|细节|准确时间))?了?[。.!…]*$/u;
+const uncertaintyEn=/^i (?:can'?t (?:quite )?(?:remember|recall)|cannot (?:remember|recall)|(?:just )?(?:don't|do not) (?:remember|recall)|forget|forgot)(?: (?:the )?(?:exact |specific )?(?:details?|date|time|name|place)| exactly| now| anymore)?[.!…]*$/iu;
+export function forIntent(text:string){
+  const s=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  const end=s.lastIndexOf("?");
+  if(end<1||end===s.length-1)return s;
+  const tail=s.slice(end+1).trim();
+  if(tail.length>64||!uncertaintyZh.test(tail)&&!uncertaintyEn.test(tail))return s;
+  const last=s.slice(s.lastIndexOf("?",end-1)+1,end).trim();
+  const question=asks.test(last)||outcomeQuestion.test(last)||/来着$|是[^。!?\n]{1,36}还是|多少|几[条天次号]/u.test(last);
+  return question?s.slice(0,end+1):s;
+}
 export function turnPriority(text:string):"clarify"|"listen"|"search" {
-  const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  const prompt=forIntent(text);
   if(mismatch.test(prompt))return "clarify";
   if(newInput.test(prompt)&&asksAboutCurrentReport(prompt))return "search";
   // Inverted questions contain strings such as "I feel" or "I now".
@@ -280,7 +295,7 @@ export function turnPriority(text:string):"clarify"|"listen"|"search" {
 export function livePriority(text:string):"clarify"|"listen"|"search" {
   const base=turnPriority(text);
   if(base!=="search")return base;
-  const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  const prompt=forIntent(text);
   // A sentence after an actual question can itself answer or correct it.
   // Limit this to a first-person report. A question about a prior decision
   // ("Can you remind me whether I went?") must still reach the search path.

@@ -19,6 +19,7 @@
 - [Whose story did the assistant remember?](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/): Ask about your transfer and the first result is about your cousin. Replay a search across 5,000 fictional Chinese messages. Check the person, what happened next and what has changed today.
 - [The MeetAnew name and brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/): MeetAnew is an open-source long-term memory system for AI agents. It finds a person’s original words across conversations and shows how their decisions changed. With permission, apps on the same account can share memory.
 - [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): MeetAnew’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.
+- [One night or every night? Try long-term AI memory](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/): Two bedtime reminders. One ambiguous pause. Connect the messages yourself, switch apps and change your mind. Compare direct lookup with search across 5,000 messages.
 
 ## 中文资料
 
@@ -37,6 +38,7 @@
 - [AI 记得原话，能分清说的是谁吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/): 问自己的调动结果，第一条却找到了堂姐。重放知今在 5,000 条中文消息中的真实检索顺序，看看如何核对当事人、后续和今天的变化。
 - [知今的名字与品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/): 知今 MeetAnew 是一套开源的 AI 助手长期记忆系统。换个对话，助手也能找回用户当时的原话，看出后来有哪些变化。经本人同意，同一账号下的应用可以共享记忆。
 - [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 在 365 道有标注依据的 LongMemEval-S 英文测试题里，知今本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。
+- [今晚，还要提醒我吗？试试 AI 助手的长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/): 两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用知今，在 5,000 条发言中比较自动检索和本人确认后的回看。
 
 ## Source and limitations
 
@@ -44,6 +46,12 @@
 - [Installable version 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4)
 - [Alternative SDK download](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [今晚，还要提醒我吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
+- [One night or every night?](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
+- [检索与回看](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
+- [同时引用两句要多少 token？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#tokens) 24 组已知关联，每组两种问法。在 64 token 内完整发出 31/48，10 次放不下，7 次因人物判断被拦住。仅计记忆输入。
+- [Whole groups at different token budgets](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/paired-tokens.json) 48 questions on known stories. Both quotes and both citations required. No partial sends. Includes speaker checks and budget refusals.
+- [Chinese BGE, E5 and known-source lookup](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/compact-zh.json) Candidate measurements on synthetic and previously inspected public material. [Methods](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/compact-zh.md)
 - [Whose transfer was approved?](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/) A replay of Chinese searches on 5,000 fictional messages. The first result was about the wrong event in 22 of 48 questions. [Raw counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/whose.json)
 - [5,000-message lab](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/#try-5000) Re-run 60 Chinese questions in a browser. A self-contained file compares full text and local semantic search, surfaces wrong-speaker leads and tests complete quote budgets. Offline input vectors are for invented messages only.
 - [亲自翻 5,000 条发言](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#try-5000) 夜班后，睡前提醒还要不要？换个说法，检查原话、出处、token 预算和撤回。

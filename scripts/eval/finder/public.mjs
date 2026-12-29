@@ -6,27 +6,30 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {DatabaseSync} from "node:sqlite";
 import {createAgentMemory} from "../../../dist/agent.js";
-const [source,cache,out]=process.argv.slice(2);
+const [source,cache,out,model,width,variant]=process.argv.slice(2);
+const zh=model==="--bge-zh",dimensions=zh?512:384,bits=zh?Number(width):4;
+assert(!model||(zh&&[2,4].includes(bits)&&["official","plain"].includes(variant)));
 // Fixed from the compact development trials. Preserve the three lexical
 // coefficients previously fitted to English development examples.
 const weights={...JSON.parse(readFileSync(new URL("../../../examples/local-search/weights.json",import.meta.url))),semantic:50};
-if(!out)throw Error("Expected public input folder, public E5 cache folder and new aggregate output");
+if(!out)throw Error("Expected public input folder, public embedding cache folder and new aggregate output");
 const lines=path=>readFileSync(join(source,path+".jsonl"),"utf8").trimEnd().split("\n");
 const data=lines("input"),truth=lines("labels");
 const split=new Map([
   ["0d8e9e69a4bfa9349c59c32be7e390411d256275bb45734161d64ad8f02f8db2","dev-en"],
   ["3877dd4cee8c2c1f5ee11453a599bbc01a31b1aba9004789991a2c9f0c8e7371","dev-zh"],
   ["a9023d2d84ab52ab704417194131d89f52215b143bf134cff4266c88459051b4","holdout-en"],
-  ["782b5f91ab01f2748494a95f504cb33d6fc363fd66d24c81add5e7ba2d5a67e3","holdout-zh"]
+  ["e86325a33c6abc372fd033a4775d65090ac578e5a0835ab3df0f80547bd858bc","holdout-zh"]
 ]).get(createHash("sha256").update(data.join("\n")+"\n").digest("hex"));
 assert(split&&data.length===truth.length,"Unrecognized public input");
-const db=new DatabaseSync(join(cache,"public-e5-v1.sqlite"),{readOnly:true});
+if(zh)assert(split.endsWith("-zh"));
+const db=new DatabaseSync(join(cache,zh?"public-bge.sqlite":"public-e5-v1.sqlite"),{readOnly:true});
 const lookup=db.prepare("SELECT embedding FROM v WHERE key=?");
 function vector(text){
   const {embedding}=lookup.get(createHash("sha256").update(text).digest());
-  assert.equal(embedding.byteLength,1536);
-  const result=new Float32Array(384),view=new DataView(embedding.buffer,embedding.byteOffset,embedding.byteLength);
-  for(let i=0;i<384;i++)result[i]=view.getFloat32(4*i,true);
+  assert.equal(embedding.byteLength,dimensions*4);
+  const result=new Float32Array(dimensions),view=new DataView(embedding.buffer,embedding.byteOffset,embedding.byteLength);
+  for(let i=0;i<dimensions;i++)result[i]=view.getFloat32(4*i,true);
   return result;
 }
 async function predict({rows,question}){
@@ -37,12 +40,12 @@ async function predict({rows,question}){
     const [sessionId,turnId]=key.split(":");
     assert.equal(reader.remember({sessionId,turnId,text,at:1}),"ok");
   }
-  const query=vector("query: "+question);
+  const query=vector((zh?variant:"query")+": "+question);
   const cache=new Map(rows.map(([,s])=>[s,vector("passage: "+s)]));
   const encode=({kind,texts})=>texts.map(t=>kind==="passage"?cache.get(t):query);
   const result={};
   for(const similarity of ["cosine","adaptive"]){
-    const finder=reader.localFinder({products:["source"],dimensions:384,similarity,encode,isActive:()=>true});
+    const finder=reader.localFinder({products:["source"],dimensions,bits,similarity,encode,isActive:()=>true});
     try{
       const built=await finder.prepare({maxReads:Math.max(1,rows.length)});
       assert.equal(built.indexed,rows.length);

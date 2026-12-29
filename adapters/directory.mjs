@@ -291,18 +291,23 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const postings=new Map(),lengths=new Map(),rows=[];
       const threads=followUps?new Map():undefined;
       const topics=endpoints?new Map():undefined;
-      let last=0,latest=0,pairs=0,literals=true;
+      let last=0,latest=0,pairs=0,excluded=0,literals=true;
       for(const {rid,identity,sealed} of tail.iterate(num,0)){
         const row=unpack(owner,product,identity,sealed,name);
-        const doc=tokenize(row.text);
-        if(!doc)throw new Error("INDEX_REQUIRES_REVIEW");
-        if(!doc.literals)literals=false;
+        // Old releases may have admitted a boundary now excluded. Preserve
+        // only row position and the optional adjacency barrier for that turn.
+        // No postings, topic endpoints or ranking statistics may use it.
         const {sessionId,at}=row;
-        if(topics)rememberEnds(topics,row.factKey,at,rid);
+        if(n<1000)rows.push(rid);
+        last=rid;
         if(threads){
           if(!threads.has(sessionId))threads.set(sessionId,[]);
           threads.get(sessionId).push({rid,at});
         }
+        const doc=tokenize(row.text);
+        if(!doc){excluded++;continue;}
+        if(!doc.literals)literals=false;
+        if(topics)rememberEnds(topics,row.factKey,at,rid);
         lengths.set(sessionId,(lengths.get(sessionId)??0)+doc.length);
         latest=Math.max(at,latest);
         for(const term of doc.words){
@@ -311,8 +316,6 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
           list.push(rid);
           pairs++;
         }
-        if(n<1000)rows.push(rid);
-        last=rid;
       }
       // Dense CJK conversations may have more single-character postings
       // than the target budget. Small vocabulary-rich histories can use
@@ -326,7 +329,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       }
       const build=randomBytes(16).toString("base64url");
       const aad=["search",owner,product];
-      const info={version,build,last,latest,n,...(literals&&{literals:1}),noSingles:noSingles&&!includeAll,sessions:[...lengths]};
+      const info={version,build,last,latest,n,...(excluded&&{excluded}),...(literals&&{literals:1}),noSingles:noSingles&&!includeAll,sessions:[...lengths]};
       if(topics){
         // A short topic already costs <=3 source reads with the existing B-tree.
         // Do not create another persistent entry for every unique import key.
@@ -570,13 +573,14 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const exactHan=terms.length>0&&terms.every(term=>/^\p{Script=Han}+$/u.test(term));
       const records=[];
       const lengths=new Map();
-      let count=0,total=0,sessionCount=0;
+      let count=0,total=0,sessionCount=0,excluded=0;
       for(const {name,product,data:{num,n},meta,aad} of sources){
         const wanted=new Set();
         count+=n;
         if(meta){
           total+=meta.total;
           sessionCount+=meta.bySession.size;
+          excluded+=meta.excluded??0;
           const piece=slot=>{
             const chunk=slice.get(num,slot);
             if(!chunk)throw new Error("Missing lexical index segment");
@@ -637,7 +641,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
           if(all){records.push(row);fresh++;continue;}
           if(row.at>now)return;
           const doc=tokenize(row.text);
-          if(!doc)return;
+          if(!doc){excluded++;fresh++;continue;}
           const key=sessionKey(name,row.sessionId);
           const prior=lengths.get(key)??meta?.bySession.get(row.sessionId);
           if(prior===undefined)sessionCount++;
@@ -660,7 +664,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
             charge?.(1);
             const row=unpack(owner,product,identity,sealed,name);
             if(row.factKey!==key)throw new Error("Stale SQLite memory link");
-            if(!seen.has(source(row)))records.push(row);
+            if(!seen.has(source(row))&&(!excluded||tokenize(row.text)))records.push(row);
           }
         }
       }
@@ -674,7 +678,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         if(current===undefined)throw new Error("Missing session length");
         lengths.set(key,current);
       }
-      return {records,count,corpus:{documents:count,lengths,total,sessionCount}};
+      return {records,count,corpus:{documents:count-excluded,lengths,total,sessionCount}};
     });
   }
   return {clearStats,operations:{indexProduct,dropIndex,listMatches,listContaining,listFollowing,listEndpoints}};

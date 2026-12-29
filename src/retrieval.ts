@@ -100,7 +100,7 @@ const standard=[...commonConcepts,...extras].map(aliasMatcher);
 export type Corpus = { documents:number; lengths:Map<string,number>; total:number; sessionCount?:number };
 export type Tokenized = { length:number; words:readonly string[]; literals?:true };
 /** Bump on any normalization, vocabulary, admission or tokenization change. */
-export const lexiconVersion=5;
+export const lexiconVersion=6;
 export function indexDocument(text:string):Tokenized {
   const value=clean(text);
   const tokens=parts(value,false);

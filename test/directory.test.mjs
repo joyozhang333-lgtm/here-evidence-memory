@@ -242,3 +242,49 @@ if(sqlite)test("repeated terms can be separated without forfeiting a tighter ind
   assert.equal(width(),8192);
   verify(200);
 });
+
+if(sqlite)for(const large of [false,true])test("older boundaries are excluded during "+(large?"dense":"small")+" rebuild and cannot be skipped",async t=>{
+  const {app,open,store}=setup(t),writer=app("diary"),reader=app("agent");
+  writer.grant();reader.grant();
+  const scope=JSON.stringify(["hem/1",owner.tenantId,owner.userId,"default"]);
+  const revision=store.policy(scope).revision;
+  const restricted="旧码头的事，请别提了。";
+  const id=i=>({product:"diary",sessionId:i<3?"main":"session-"+Math.floor(i/3),turnId:String(i),at:i+1});
+  const legacy=(i,override)=>assert.equal(store.apply(scope,revision,{kind:"append",
+    record:{...id(i),factKey:"story",text:restricted,...override}}),"ok");
+  const n=large?160:6;
+  legacy(0,{text:"我考虑去木工课。"});legacy(1);legacy(2,{text:"门票过期了。"});
+  for(let i=3;i<n;i++){
+    if(i%5===0||i===n-1)legacy(i);
+    else legacy(i,{text:"这条记录里有一架钢琴，还有颜色"+i+"和书签"+i*7+"。"});
+  }
+  const visible=(i,count)=>i===0||i===2||i>2&&i%5!==0&&i<count-1;
+  const summary=client=>["钢琴","报名木工课","门票","旧码头"].map(q=>{
+    const search=client.findSessions(q,{limit:9,maxReads:1000});
+    const trace=client.trace(q,{limit:5,maxReads:1000});
+    assert.equal(search.state,"ok");assert.equal(trace.state,"ok");
+    assert(!JSON.stringify([trace,search]).includes("旧码头"));
+    return [search.evidence,trace.evidence,trace.reason];
+  });
+  const baseline=summary(reader);
+  const options={followUps:true,endpoints:true,maxBytes:256000};
+  assert.equal(writer.indexHistory(options),n);
+  const reopened=open().app("agent");
+  assert.deepEqual(summary(reopened),baseline);
+  const all=reopened.conversation(()=>true).originals("story",{which:"all",maxReads:n,maxChars:50000});
+  assert.equal(all.read().length,Array.from({length:n},(_,i)=>i).filter(i=>visible(i,n)).length);
+  const lead=reopened.findQuotes("当时说过什么？",{containing:["木工课"],maxReads:n});
+  assert.equal(lead.evidence.length,1);
+  const blocked=await reopened.reviewNext(lead,0,()=>assert.fail("private gap was skipped"),{maxReads:2});
+  assert.equal(blocked.reason,"insufficient");
+  // A second process still using old admission rules appends a row.
+  legacy(n,{sessionId:"private-tail"});
+  assert.deepEqual(summary(reopened),baseline);
+  const latest=reopened.conversation(()=>true).originals("story",{which:"latest",maxReads:2});
+  const visibleLast=Array.from({length:n},(_,i)=>i).filter(i=>visible(i,n)).at(-1);
+  assert.equal(latest.read()[0].at,visibleLast+1);
+  assert.equal(writer.indexHistory(options),n+1);
+  assert.deepEqual(summary(reopened),baseline);
+  const early=reopened.conversation(()=>true).originals("story",{which:"first",maxReads:1});
+  assert.equal(early.read()[0].at,1);
+});

@@ -4,7 +4,11 @@ Run from the repository root, after fetching and checking the v0.6.4 tarball.
 Use --write-checksum only when intentionally updating the reviewed kit.
 """
 import argparse
-from hashlib import sha256
+from hashlib import sha256, sha512
+from base64 import b64encode
+from tempfile import TemporaryDirectory
+from subprocess import check_output
+import tarfile
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
@@ -50,16 +54,24 @@ def bundle(prefix, inputs):
             zipfile.writestr(info, contents)
     return data.getvalue()
 
-def build_import_kit():
-    """Package the archive adapter separately. Both kits use the pinned SDK."""
+def build_import_kit(candidate=None):
+    """Keep the reviewed stable archive byte-identical. Match new previews to their own SDK."""
     inputs = {name: Path(name).read_bytes() for name in [
         "LICENSE", "scripts/export-fixture.mjs", "examples/import/archive-demo.mjs",
         "examples/import/archive.mjs"
     ]}
-    inputs["README.md"] = Path("examples/import/README.md").read_bytes()
-    inputs["meetanew-zh.html"] = Path("site/zh/import/meetanew-zh.html").read_bytes()
-    inputs["meetanew-en.html"] = Path("site/import/meetanew-en.html").read_bytes()
-    inputs[tarball] = (out / tarball).read_bytes()
+    if candidate:
+        inputs["README.md"] = Path("examples/import/README.md").read_bytes()
+        inputs["meetanew-zh.html"] = Path("site/zh/import/meetanew-zh.html").read_bytes()
+        inputs["meetanew-en.html"] = Path("site/import/meetanew-en.html").read_bytes()
+        probe = "examples/import/connect-demo.mjs"
+        inputs[probe] = Path(probe).read_bytes()
+        version, package, payload = candidate
+        inputs[package] = payload
+    else:
+        for filename in ("README.md", "meetanew-zh.html", "meetanew-en.html"):
+            inputs[filename] = (Path("examples/import/stable-preview") / filename).read_bytes()
+        inputs[tarball] = (out / tarball).read_bytes()
     name = "meetanew-import"
     for key in ["package.json", "package-lock.json"]:
         obj = json.loads((sources / key).read_bytes())
@@ -68,6 +80,16 @@ def build_import_kit():
             obj["scripts"] = {"test": "node examples/import/archive-demo.mjs"}
         else:
             obj["packages"][""]["name"] = name
+        if candidate:
+            if key == "package.json":
+                obj["scripts"]["test"] += " && node examples/import/connect-demo.mjs"
+                target = obj
+            else:
+                target = obj["packages"][""]
+                obj["packages"]["node_modules/here-evidence-memory"].update(
+                    version=version, resolved="file:" + package,
+                    integrity="sha512-" + b64encode(sha512(payload).digest()).decode())
+            target["dependencies"]["here-evidence-memory"] = "file:" + package
         inputs[key] = (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
     return bundle(name + "/", inputs)
 
@@ -80,6 +102,49 @@ def publish(path, checksum, payload, update):
     path.write_bytes(payload)
     print(line.decode().rstrip())
 
+def preview():
+    """Build a candidate tarball from the same checkout, with no install or lifecycle hooks.
+
+    npm versions can produce different gzip envelopes. Verify the unpacked paths
+    and file contents before offering the exact local bytes and their checksums.
+    """
+    manifest = json.loads(Path("package.json").read_bytes())
+    version = manifest["version"]
+    if manifest["name"] != "here-evidence-memory" or not version or "/" in version or "\\" in version:
+        raise ValueError("Invalid package identity")
+    package = "here-evidence-memory-" + version + ".tgz"
+    target = Path("site/downloads/preview")
+    target.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory() as tmp:
+        check_output(["npm", "pack", "--offline", "--ignore-scripts", "--pack-destination", tmp, "--json"])
+        payload = (Path(tmp) / package).read_bytes()
+    expected = {"package.json"}
+    for item in manifest["files"]:
+        file = Path(item)
+        if file.is_dir():
+            expected.update(str(x) for x in file.rglob("*") if x.is_file())
+        else:
+            expected.add(item)
+    with tarfile.open(fileobj=BytesIO(payload), mode="r:gz") as archive:
+        for row in archive:
+            item = row.name.removeprefix("package/")
+            if not row.isfile() or row.name != "package/" + item or item not in expected:
+                raise ValueError("Unexpected entry in candidate SDK")
+            if archive.extractfile(row).read() != Path(item).read_bytes():
+                raise ValueError("Candidate SDK contents changed for " + item)
+            expected.remove(item)
+    if expected:
+        raise ValueError("Candidate SDK is incomplete")
+    kit = build_import_kit((version, package, payload))
+    lines = []
+    for name, body in [(package, payload), ("meetanew-import.zip", kit)]:
+        line = sha256(body).hexdigest() + "  " + name + "\n"
+        (target / name).write_bytes(body)
+        (target / (name + ".sha256")).write_text(line, encoding="utf8")
+        lines.append(line)
+        print(line.rstrip())
+    (target / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf8")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write-checksum",action="store_true")
@@ -87,3 +152,4 @@ if __name__ == "__main__":
     publish(archive, manifest, build(), update)
     migration = out / "meetanew-import.zip"
     publish(migration, out / (migration.name + ".sha256"), build_import_kit(), update)
+    preview()

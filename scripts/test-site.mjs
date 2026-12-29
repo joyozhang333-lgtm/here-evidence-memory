@@ -12,7 +12,7 @@ const live="https://joyozhang333-lgtm.github.io"+prefix;
 
 const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
-assert.equal(new Set(pages).size,30);
+assert.equal(new Set(pages).size,32);
 const {scenarios}=await import("../site/scenarios.js");
 const mime={".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
@@ -104,6 +104,37 @@ try {
       const file=join("site",rel,rel===""||rel.endsWith("/")?"index.html":"");
       assert(existsSync(file),dest);
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
+    }
+    if(path==="tonight/"){
+      const root=page.locator("#tonight"),panel=root.locator("[data-evening]");
+      const act=key=>panel.locator('[data-step="'+key+'"]').click({timeout:10000});
+      for(const step of ["unsure","journal","read"]){
+        await act(step);
+        if(step==="unsure"){
+          assert.equal(await panel.getAttribute("data-stage"),"unsure");
+          assert.equal(await panel.locator("li").count(),0);
+        }else{
+          assert.equal(await panel.locator("li").count(),2);
+          const task=step==="journal"?/三件好事|three good things/:/十分钟书|ten minutes/;
+          assert.match(await panel.locator("li").first().textContent(),task);
+          assert.match(await panel.locator(".night-question").textContent(),task);
+          await act(step==="journal"?"once":"alone");
+          assert.equal(await panel.locator("li").count(),3);
+          await act("withdraw");
+          assert.equal(await panel.locator("li").count(),2);
+          assert.doesNotMatch(await root.innerText(),/下夜班|my shift/);
+        }
+        await act("reset");
+        assert.equal(await panel.getAttribute("data-stage"),"choose");
+      }
+      await page.locator(".night-method summary").click();
+      assert.equal(await page.locator(".night-bars meter").count(),2);
+      const budget=page.locator(".night-cost tbody tr");
+      assert.equal(await budget.count(),4);
+      assert.deepEqual(await budget.nth(1).locator("th,td").allTextContents(),["64","31","10","7"]);
+      assert.equal(await page.locator('#tokens a[href$=".tgz"]').getAttribute("href"),live+"downloads/preview/here-evidence-memory-0.7.0-rc.2.tgz");
+      assert.match(await page.locator(".night-method").textContent(),/303.{0,5}342|303 of 342/);
+      assert.equal(await root.locator("[data-evening-error]:visible").count(),0);
     }
     if (path==="whose-story/") {
       const letters=page.locator("#letters");
@@ -200,9 +231,12 @@ try {
     if(!path)await page.locator("#try-it > summary").click();
     if(path==="import/"){
       const inspector=page.frameLocator("#inspector");
-      const archive=live+"downloads/v0.6.4/meetanew-import.zip";
+      const archive=live+"downloads/preview/meetanew-import.zip";
+      const stable=live+"downloads/v0.6.4/meetanew-import.zip";
+      assert.equal(await page.locator('a[href="'+stable+'"]').count(),1);
+      assert.equal(await page.locator('a[href="'+stable+'.sha256"]').count(),1);
       assert.equal(await page.locator('a[download][href$="meetanew-import.zip"]').getAttribute("href"),archive);
-      assert.equal(await page.locator('a[href$="meetanew-import.zip.sha256"]').getAttribute("href"),archive+".sha256");
+      assert.equal(await page.locator('a[href="'+archive+'.sha256"]').getAttribute("href"),archive+".sha256");
       assert.match(readFileSync("site/downloads/v0.6.4/meetanew-import.zip.sha256","utf8"),/^[a-f0-9]{64}  meetanew-import\.zip\n$/);
       assert.equal(await page.locator("#inspector").getAttribute("sandbox"),"allow-scripts");
       const story=page.locator("#desk");
@@ -391,5 +425,5 @@ try {
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     await page.close();
   }
-  console.log("Verified 30 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
+  console.log("Verified 32 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
 } finally {await browser?.close();server.close();}

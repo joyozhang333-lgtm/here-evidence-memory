@@ -12,7 +12,7 @@
 
 ## What actually runs
 
-This is a teaching experiment for the 0.7.0-rc.1 SDK. A standalone HTML file contains one account across three fictional products. It loads 5,000 distinct synthetic Chinese messages, the packed index and E5 vectors for 60 fixed questions. No other file, model, font or web server is needed. Use a recent browser with DecompressionStream support. Click the download link to keep the original file.
+This is a teaching experiment for the 0.7.0-rc.2 SDK. A standalone HTML file contains one account across three fictional products. It loads 5,000 distinct synthetic Chinese messages, the packed index and E5 vectors for 60 fixed questions. No other file, model, font or web server is needed. Use a recent browser with DecompressionStream support. Click the download link to keep the original file.
 
 The browser uses the actual SDK to search all 5,000 packed rows or scan the text in memory. It performs selection, historical packet assembly, source validation and withdrawal locally. A typed query always uses text search. A new turn cancels the active choice and closes the semantic handle. On explicit withdrawal the demo revokes all three simulated grants, clears results and resets the search. The original fictional data remain in the public HTML by design. Never publish a customer's checkpoint. This example has no real authentication and the embedded checkpoint is intentionally public.
 
@@ -53,6 +53,6 @@ node examples/search-lab/check.mjs "$RUN/fixture.gz"
 node examples/search-lab/build.mjs --write "$RUN/fixture.gz"
 ```
 
-The last step intentionally accepts only the reviewed synthetic artifact, SHA-256 `675ea6df4fd812720d669f2b656fda137cc7d642cba8a3915702b3aa945d66f8`. The fixture builder accepts no source archive or conversation input. A different CPU, ONNX version or gzip implementation may produce different bytes. Run the engine check against that private output first. Keep the published pin unchanged unless reviewing a new release.
+The last step intentionally accepts only the reviewed synthetic artifact, SHA-256 `8d307c50d8e1b7d403d471a58c7ee2d83b8f352fb9fe248115f5471f1c21b52c`. The fixture builder accepts no source archive or conversation input. A different CPU, ONNX version or gzip implementation may produce different bytes. Run the engine check against that private output first. Keep the published pin unchanged unless reviewing a new release.
 
 Use [the encrypted, login-scoped store](../../docs/local-finder.md#storage-and-privacy) for an application. The one-off public fixture loader in this directory is not a customer storage adapter.

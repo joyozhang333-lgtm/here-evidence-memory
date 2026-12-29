@@ -203,7 +203,9 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     const existing = selectOne.get(owner, product, identity);
     if (existing) {
       const source = unpack(owner, product, identity, existing.sealed, record.product);
-      return (!matchTime || source.at === record.at) && source.text === record.text && source.factKey === record.factKey ? "duplicate" : "conflict";
+      // An untagged history replay is not a request to undo a later owner edit.
+      const agrees = source.factKey === record.factKey || (matchTime && record.factKey === undefined);
+      return (!matchTime || source.at === record.at) && source.text === record.text && agrees ? "duplicate" : "conflict";
     }
     const sealed = pack(owner, product, identity, record);
     if (compact) {
@@ -231,6 +233,25 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     const batch = cache.topics.get(token) ?? [];
     if (!batch.length) cache.topics.set(token, batch);
     batch.push({ product, identity });
+  }
+  function listSource(scope, revision, target, charge) {
+    checkOpen();
+    const owner = ownerFor(scope);
+    return transact(db, false, () => {
+      const current = policy(owner);
+      if (current.revision !== revision || !current.products.includes(target.product)) return;
+      const product = productFor(owner, target.product), identity = rowId(owner, product, target);
+      const count = countOf(owner, product);
+      // A miss does not authenticate or open any quote. Fetch by the same
+      // composite key as append, never by the sender's turn number alone.
+      charge(1);
+      const hit = selectOne.get(owner, product, identity);
+      if (!hit) return {count, records: []};
+      const row = unpack(owner, product, identity, hit.sealed, target.product);
+      if (row.product !== target.product || row.sessionId !== target.sessionId || row.turnId !== target.turnId)
+        throw new Error("Unexpected SQLite memory source");
+      return {count, records: [row]};
+    });
   }
   function listTopics(scope, products, keys, charge) {
     checkOpen();
@@ -394,6 +415,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     layout: compact ? "compact" : "classic",
     ...lexical?.operations,
     ...(compact ? {localRows,localSnapshot}:{}),
+    listSource,
     ...(topicIndex ? { listTopics } : {listEndpoints:undefined}),
     policy(scope) {
       checkOpen();

@@ -168,3 +168,10 @@ if(which){
         :"The example did not load. You can read the results below.";
     });
 }
+
+if($("tonight")){
+  Promise.all([import("./agent.js"),import("./tonight.js")])
+    .then(([{createAgentMemory,createMemoryStore},{mountTonight}])=>
+      mountTonight(settings=>createAgentMemory({...settings,store:createMemoryStore({topicIndex:true})}),language))
+    .catch(()=>{ $("tonight").querySelector("[data-evening-error]").hidden=false; });
+}

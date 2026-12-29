@@ -13,10 +13,12 @@ import {createAgentMemory} from "../../dist/agent.js";
 import {stories,positions,names,ref,rows,numbers,person,clock,unknown} from "../which-story/fixture.mjs";
 
 const weights={...JSON.parse(readFileSync(new URL("../local-search/weights.json",import.meta.url))),semantic:50};
-const [path,output]=process.argv.slice(2);
-if(!path||!output)throw Error("Usage: node examples/compact-search/benchmark.mjs MODEL NEW_OUTPUT_JSON");
+const [path,output,choice]=process.argv.slice(2);
+if(choice!==undefined&&choice!=="--bge-zh")throw Error("Expected --bge-zh or no flag");
+const modelName=choice?"bge-zh":"e5",bits=choice?2:4;
+if(!path||!output)throw Error("Usage: node examples/compact-search/benchmark.mjs MODEL NEW_OUTPUT_JSON [--bge-zh]");
 const dir=mkdtempSync(join(tmpdir(),"meetanew-local-"));
-const encoder=openEncoder({directory:path,python:process.env.PYTHON??"python3"});
+const encoder=openEncoder({model:modelName,directory:path,python:process.env.PYTHON??"python3"});
 const questions=stories.flatMap(s=>[s[3],s[5]]).concat(unknown);
 const time=async fn=>{
   const start=performance.now(),out=await fn();
@@ -78,8 +80,8 @@ async function run(n){
     else queryMs.push(ms);
     return vectors;
   };
-  const config={products:names,dimensions:384,batchSize:32,encode,isActive:()=>online,similarity:"adaptive",
-    snapshot:{encoderId:"multilingual-e5-small/761b726/onnx_q8/trunc256/mean/v1",maxBytes:2_000_000}};
+  const config={products:names,dimensions:encoder.dimensions,bits,batchSize:32,encode,isActive:()=>online,similarity:"adaptive",
+    snapshot:{encoderId:encoder.encoderId,maxBytes:2_000_000}};
   let finder=reader.localFinder(config);
   try{
     const [built,buildMs]=await time(()=>finder.prepare({maxReads:n}));
@@ -93,7 +95,7 @@ async function run(n){
     const diskBytes=statSync(file).size;
     const [cold,subprocessMs]=await time(()=>JSON.parse(execFileSync(process.execPath,
       ["--no-warnings",fileURLToPath(new URL("./cold-start.mjs",import.meta.url))],{
-        encoding:"utf8",input:JSON.stringify({filename:file,key:key.toString("hex"),model:path,
+        encoding:"utf8",input:JSON.stringify({filename:file,key:key.toString("hex"),model:path,modelName,bits,dimensions:config.dimensions,
           identity:{...person,product:names[1]},products:names,encoderId:config.snapshot.encoderId,
           now:clock(),query:questions[1],n:admitted})
       })));
@@ -151,7 +153,7 @@ async function run(n){
 }
 
 try{
-  const report={node:process.version,cpu:process.arch,cases:[]};
+  const report={node:process.version,cpu:process.arch,encoderId:encoder.encoderId,bits,cases:[]};
   for(const n of [1000,5000]){
     const out=await run(n);
     report.cases.push(out);

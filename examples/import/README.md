@@ -1,6 +1,8 @@
 # 把旧对话带过来 · MeetAnew import kit
 
-[个人预览](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip.sha256) · [Integration](#integration)
+[个人预览](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/meetanew-import.zip) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/meetanew-import.zip.sha256) · [Integration](#integration)
+
+这一包使用 0.7.0-rc.2 的预览和 SDK。解压后可完全断网运行。第二个例子用同一账号的三款应用核对三条本人选中的原话。观察重复导入、换产品、撤回和退出登录后的变化。[稳定版 0.6.4 自检包](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip)保留原有预览和筛选规则。
 
 ### 在自己的设备上试
 
@@ -13,12 +15,12 @@
 只选择一次导出、同一个账号的文件。预览没有真实账号，无法替你验证文件归属。若想检查自己的数据，建议在可信设备上用离线副本，关闭不必要的扩展。浏览器插件、输入法和系统备份不在此工具的控制范围。旧档案可能缺少后来的删除或撤回记录。请先核对来源和授权。
 
 - 可选一份支持的 ZIP，或一起选择从 0 或 1 开始、连续编号的对话 JSON。支持例如 `conversations-000.json`、`conversations-001.json`。不能从已选文件判断是否缺少最后几份。单独选择一份可只检查这一份。
-- 也可打开一份 UTF-8 JSON 或 JSONL。ChatGPT 当前分支、Claude 对话数组、Codex thread/read、Claude Code 主线及通用消息等子集各有要求。[具体说明](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/import.md)。
+- 也可打开一份 UTF-8 JSON 或 JSONL。ChatGPT 当前分支、Claude 对话数组、Codex thread/read、Claude Code 主线及通用消息等子集各有要求。[具体说明](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/import.md)。
 - 工具只检查和试用，不会替你登录第三方应用、上传记录或写入真实账号。需要批量自动迁移时，请接入服务器上的 `importPages`，核对用户、原始记录、保留期限、排除清单与目的地授权。先测试重复、撤回和恢复。
 
 ## Run the offline example
 
-Extract the downloaded kit into a new directory and enter `meetanew-import`. The archive includes the two standalone previews, this adapter, synthetic fixtures, an MIT-licensed stable 0.6.4 SDK tarball and a lockfile. Use Node 24. No model, token or account required.
+Extract the downloaded kit into a new directory and enter `meetanew-import`. The archive includes the two standalone previews, this adapter, synthetic fixtures, an MIT-licensed 0.7.0-rc.2 candidate SDK tarball and a lockfile. Use Node 24. No model, token or account required.
 
 ```sh
 npm ci --offline --ignore-scripts --no-fund --no-audit
@@ -55,7 +57,7 @@ if (active() && Array.isArray(indices) && indices.length &&
 }
 ```
 
-`authorize` must return exactly `true` synchronously and should be inexpensive. It is checked during reads. The example also checks the product grant revision at file boundaries and around the SDK preview. The host must keep its own account and snapshot checks current through the commit, clear previews on logout, handle concurrent withdrawal, and never log row bodies. Selection indices refer to the original chronological preview. Preserve gaps and original IDs if a later request depends on the very next message. For retained service histories and larger jobs use [authorized pages and resumable checkpoints](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/import.md#approved-batch-migration).
+`authorize` must return exactly `true` synchronously and should be inexpensive. It is checked during reads. The example also checks the product grant revision at file boundaries and around the SDK preview. The host must keep its own account and snapshot checks current through the commit, clear previews on logout, handle concurrent withdrawal, and never log row bodies. Selection indices refer to the original chronological preview. Preserve gaps and original IDs if a later request depends on the very next message. For retained service histories and larger jobs use [authorized pages and resumable checkpoints](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/import.md#approved-batch-migration).
 
 ### Exact file scope
 

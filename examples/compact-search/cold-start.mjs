@@ -6,14 +6,14 @@ import {createAgentMemory} from "../../dist/agent.js";
 import {openSQLiteStore} from "../../adapters/sqlite.mjs";
 import {openEncoder} from "./encoder.mjs";
 
-const {filename,key,model,identity,products,encoderId,now,query,n}=JSON.parse(readFileSync(0,"utf8"));
+const {filename,key,model,modelName,bits,dimensions,identity,products,encoderId,now,query,n}=JSON.parse(readFileSync(0,"utf8"));
 const start=performance.now();
 const store=openSQLiteStore({filename,key:Buffer.from(key,"hex"),layout:"compact"});
 let encoder,finder;
 try{
   const reader=createAgentMemory({store,clock:()=>now}).forProduct(identity);
   let queries=0;
-  finder=reader.localFinder({products,dimensions:384,isActive:()=>true,similarity:"adaptive",
+  finder=reader.localFinder({products,dimensions,bits,isActive:()=>true,similarity:"adaptive",
     snapshot:{encoderId,maxBytes:2_000_000},
     encode:async batch=>{
       assert.equal(batch.kind,"query");
@@ -25,7 +25,8 @@ try{
   assert.equal(build.state,"ok");assert.equal(build.restored,n);
   assert.equal(build.readCount,0);assert.equal(queries,0);
   const before=performance.now();
-  encoder=openEncoder({directory:model,python:process.env.PYTHON??"python3"});
+  encoder=openEncoder({model:modelName,directory:model,python:process.env.PYTHON??"python3"});
+  assert.equal(encoder.encoderId,encoderId);assert.equal(encoder.dimensions,dimensions);
   const result=await finder.find(query,{maxReads:12,limit:5});
   const end=performance.now();
   assert(reader.isCurrent(result));

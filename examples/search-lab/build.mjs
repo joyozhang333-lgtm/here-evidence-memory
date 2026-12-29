@@ -20,7 +20,7 @@ assert.deepEqual(labShape(fixture.raw),rows.map(({factKey,...r})=>r));
 assert.deepEqual(fixture.questions,stories.flatMap(s=>[s[3],s[5]]).concat(unknown));
 assert.deepEqual(fixture.today,stories.map(s=>s[6]));
 const hash=(s,format="hex")=>createHash("sha256").update(s).digest(format);
-assert.equal(hash(Buffer.from(data,"base64")),"675ea6df4fd812720d669f2b656fda137cc7d642cba8a3915702b3aa945d66f8",
+assert.equal(hash(Buffer.from(data,"base64")),"8d307c50d8e1b7d403d471a58c7ee2d83b8f352fb9fe248115f5471f1c21b52c",
   "Only the reviewed fictional artifact is allowed here. Evaluate a fresh build before replacing the pin.");
 const result=buildSync({
   entryPoints:[fileURLToPath(file("browser.mjs"))],bundle:true,write:false,target:"es2022",format:"iife",

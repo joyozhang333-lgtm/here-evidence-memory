@@ -6,30 +6,32 @@ import {DatabaseSync} from "node:sqlite";
 import assert from "node:assert/strict";
 import {createAgentMemory} from "../../../dist/agent.js";
 import {openEncoder} from "../../../examples/compact-search/encoder.mjs";
-const [source,cache,directory,out]=process.argv.slice(2);
-if(!out)throw Error("Expected Chinese holdout folder, public E5 cache folder, model and new output JSON");
+const [source,cache,directory,out,model]=process.argv.slice(2);
+const zh=model==="--bge-zh",dimensions=zh?512:384,bits=zh?2:4;
+assert(!model||zh);
+if(!out)throw Error("Expected Chinese holdout folder, public embedding cache folder, model and new output JSON");
 const digest=s=>createHash("sha256").update(s).digest("hex");
 const cases=readFileSync(new URL("./changes.json",import.meta.url));
 assert.equal(digest(cases),"197d8a3c3cd12a2023830e6060b53fc0424744c8f20892cc778d54ba3e8b330f");
 const stories=JSON.parse(cases);
 assert.equal(stories.length,16);
 const input=readFileSync(join(source,"input.jsonl"));
-assert.equal(digest(input),"782b5f91ab01f2748494a95f504cb33d6fc363fd66d24c81add5e7ba2d5a67e3");
+assert.equal(digest(input),"e86325a33c6abc372fd033a4775d65090ac578e5a0835ab3df0f80547bd858bc");
 const lookup=new Map();
 for(const s of input.toString().trim().split("\n")){
   for(const [,text] of JSON.parse(s).rows)lookup.set(digest("passage: "+text),text);
 }
 const order=[...lookup.keys()].sort();
-assert.equal(order.length,70374);
+assert.equal(order.length,70373);
 const items=order.slice(-4952);
-const db=new DatabaseSync(join(cache,"public-e5-v1.sqlite"),{readOnly:true});
+const db=new DatabaseSync(join(cache,zh?"public-bge.sqlite":"public-e5-v1.sqlite"),{readOnly:true});
 const one=db.prepare("SELECT embedding FROM v WHERE key=?");
 const vectors=new Map();
 for(const id of items){
   const bytes=one.get(Buffer.from(id,"hex")).embedding;
-  assert.equal(bytes.byteLength,1536);
+  assert.equal(bytes.byteLength,dimensions*4);
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-  vectors.set(lookup.get(id),Float32Array.from({length:384},(_,j)=>view.getFloat32(j*4,true)));
+  vectors.set(lookup.get(id),Float32Array.from({length:dimensions},(_,j)=>view.getFloat32(j*4,true)));
 }
 db.close();
 const slots=i=>[62+90*i,1695+90*i,3358+90*i];
@@ -62,7 +64,7 @@ for(let i=0;i<5000;i++){
   }
 }
 assert.equal(remaining,4952);
-const local=openEncoder({directory,python:process.env.PYTHON??"python3"});
+const local=openEncoder({directory,model:zh?"bge-zh":"e5",python:process.env.PYTHON??"python3"});
 try{
   for(let i=0;i<textList.length;i+=32){
     const texts=textList.slice(i,i+32);
@@ -81,7 +83,7 @@ try{
   const systems={text:q=>reader.findSessions(q,{limit:5,maxReads:5000,maxChars:1000000})};
   const finders=[];
   for(const similarity of ["cosine","adaptive"]){
-    const finder=reader.localFinder({products,dimensions:384,encode,isActive:()=>true,similarity});
+    const finder=reader.localFinder({products,dimensions,bits,encode,isActive:()=>true,similarity});
     finders.push(finder);
     assert.equal((await finder.prepare({maxReads:5000})).indexed,admitted);
     for(const mixed of [false,true]){
