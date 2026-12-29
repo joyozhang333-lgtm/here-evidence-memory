@@ -1,0 +1,14 @@
+[
+  ["ChatGPT 的旧聊天分成了好几个文件，可以一起导入吗？","ChatGPT","编号","导出","一起"],
+  ["聊天记录导出 ZIP 可以有多大，最多几个对话文件？","32 MiB","64","ZIP"],
+  ["导出的对话文件重复或编号缺了一份会怎样？","缺口","暂停","重复|只保留一份","不同版本"],
+  ["导入聊天前会把整个文件上传到我的正式账号吗？","本机","预览|试用","正式账号","不会"],
+  ["怎样验证换应用登录、旧记录撤回后再导入？","撤回","5,?000","重新授权","外婆"],
+  ["数据库迁移旧对话中断后会重复保存吗？","5,?000","250","编号","断线"],
+  ["Can MeetAnew import a ChatGPT export split into numbered JSON files together?","ChatGPT","export","numbered","together"],
+  ["What is the ZIP conversation data limit for an offline preview?","32 MiB","64","ZIP"],
+  ["Are duplicate chat exports with competing versions merged?","duplicate","competing","gap","stops"],
+  ["Does the local preview write into my account?","preview","memory","cannot","account"],
+  ["What did the 5,000-turn import kit check after sign-in and a new grant?","5,?000","Grandma","withdrawal","new grant"],
+  ["Will a restarted database import duplicate my chat messages?","5,?000","250","ID","restart"]
+]

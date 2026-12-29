@@ -200,6 +200,10 @@ try {
     if(!path)await page.locator("#try-it > summary").click();
     if(path==="import/"){
       const inspector=page.frameLocator("#inspector");
+      const archive=live+"downloads/v0.6.4/meetanew-import.zip";
+      assert.equal(await page.locator('a[download][href$="meetanew-import.zip"]').getAttribute("href"),archive);
+      assert.equal(await page.locator('a[href$="meetanew-import.zip.sha256"]').getAttribute("href"),archive+".sha256");
+      assert.match(readFileSync("site/downloads/v0.6.4/meetanew-import.zip.sha256","utf8"),/^[a-f0-9]{64}  meetanew-import\.zip\n$/);
       assert.equal(await page.locator("#inspector").getAttribute("sandbox"),"allow-scripts");
       const story=page.locator("#desk");
       await story.locator("fieldset:enabled").waitFor({timeout:15000});

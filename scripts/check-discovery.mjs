@@ -29,11 +29,12 @@ const planned = [
 const holdout = process.argv.includes("--holdout");
 const relationships=process.argv.includes("--relationships");
 const quotes=process.argv.includes("--quotes");
-const sources=quotes||process.argv.includes("--sources");
+const archives=process.argv.includes("--archives");
+const sources=archives||quotes||process.argv.includes("--sources");
 const continuity=process.argv.includes("--continuity");
 const independent = continuity || relationships || holdout || process.argv.includes("--independent");
 if(independent && before) throw Error("The prior site does not have these page routes");
-const questions = sources ? JSON.parse(readFileSync(quotes?"content/quote-questions.json":"content/source-questions.json","utf8")).map(([q,...checks])=>
+const questions = sources ? JSON.parse(readFileSync(archives?"content/archive-questions.json":quotes?"content/quote-questions.json":"content/source-questions.json","utf8")).map(([q,...checks])=>
   [q,checks.map(pattern=>new RegExp(pattern,"iu"))]) : independent ?
   JSON.parse(readFileSync(continuity?"content/continuity-questions.json":relationships?"content/relationship-questions.json":holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
 const clean = html => html.replace(/<(script|style|nav|footer|noscript)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&\w+;/g," ").replace(/\s+/g," ").trim();
@@ -69,4 +70,4 @@ for(const zh of [true,false]){
     console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":"");
   }
 }
-console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:quotes?"quotes":sources?"sources":continuity?"continuity":relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:sources?"all-clues":independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
+console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:archives?"archives":quotes?"quotes":sources?"sources":continuity?"continuity":relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:sources?"all-clues":independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
