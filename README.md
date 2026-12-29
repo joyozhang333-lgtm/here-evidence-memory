@@ -19,6 +19,8 @@ MeetAnew retrieves the original words, dates and sources. Only the person can sa
 
 The SDK runs locally with zero runtime dependencies. English and Chinese retrieval work without an API key, a vector database or an LLM. Supply a local similarity score to combine semantic and lexical matches. The library never makes a network request.
 
+[Two letters, in opposite directions](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/#letters) · [Try the optional local finder](docs/local-finder.md). The 0.7.0-rc.1 source adds a bounded local semantic search. It helped some paraphrases but returned unsupported leads and lost coverage in a native Chinese benchmark. The stable archive remains 0.6.4.
+
 ## Open the original words without a model
 
 [What happened between two Wednesdays?](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#originals) The same sentence in January and November hides a break in May. A signed-in person can open a known topic, check both dates and withdraw a journal’s access. To ask what happened in between, open the intervening history.

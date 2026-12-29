@@ -1,3 +1,4 @@
+import {letters} from "./letters.mjs";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {stories,rows,positions} from "../examples/which-story/fixture.mjs";
@@ -131,5 +132,5 @@ export function whichStory({t,lang,shell,go,link,section,more,e,github,prefix}){
       ${link(github+"/tree/codex/initial-release/examples/which-story",t("实验方法及限制 ↗","Methods and limits ↗"))}
       ${link(go("benchmarks/#rounds"),t("5,000 轮存取核对","Storage check"))}
     </div>`);
-  shell("whose-story/",title,desc,`<div class="wrap">${panel}${data}${method}${foot}${more(go)}</div>`);
+  shell("whose-story/",title,desc,`<div class="wrap">${panel}${data}${letters({lang,t,e,link,github,prefix})}${method}${foot}${more(go)}</div>`);
 }

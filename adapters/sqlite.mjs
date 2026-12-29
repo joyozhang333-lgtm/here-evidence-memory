@@ -297,6 +297,94 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     });
   }
 
+  // Volatile reads add no table, model or plaintext. INTEGER PRIMARY KEY is stable
+  // through append-only changes. Erasure, relinking or any grant change will
+  // retire the view before row numbers can be reused for this identity.
+  const tailCount=compact&&db.prepare("SELECT count(*) AS n FROM hem_records WHERE "+where+" AND rid>?");
+  const tailRows=compact&&db.prepare("SELECT rid,identity,sealed FROM hem_records WHERE "+where+" AND rid>? ORDER BY rid");
+  const pickRow=compact&&db.prepare("SELECT identity,sealed FROM hem_records WHERE "+where+" AND rid=?");
+  function localRows(scope,revision,products,request,charge){
+    checkOpen();
+    const owner=ownerFor(scope);
+    return transact(db,false,()=>{
+      const current=policy(owner);
+      if(current.revision!==revision||new Set(products).size!==products.length||
+         products.some(name=>!current.products.includes(name)))return;
+      const allowed=products.map(name=>({name,key:productFor(owner,name)}));
+      let count=0;
+      for(const {key} of allowed)count+=countOf(owner,key);
+      const rows=[];
+      if("after" in request){
+        const {after}=request;
+        if(!Number.isSafeInteger(after)||after<0)return;
+        let n=0;
+        for(const {key} of allowed)n+=tailCount.get(owner,key,after).n;
+        charge(n);
+        for(const {key,name} of allowed){
+          for(const {rid,identity,sealed} of tailRows.iterate(owner,key,after)){
+            rows.push({pointer:rid,record:unpack(owner,key,identity,sealed,name)});
+          }
+        }
+        rows.sort((a,b)=>a.pointer-b.pointer);
+      }else{
+        if(new Set(request.pick).size!==request.pick.length)return;
+        charge(request.pick.length);
+        for(const pointer of request.pick){
+          if(!Number.isSafeInteger(pointer)||pointer<1)return;
+          for(const {key,name} of allowed){
+            const hit=pickRow.get(owner,key,pointer);
+            if(!hit)continue;
+            rows.push({pointer,record:unpack(owner,key,hit.identity,hit.sealed,name)});
+            break;
+          }
+        }
+        if(rows.length!==request.pick.length)return;
+      }
+      return {count,rows};
+    });
+  }
+  // One optional checkpoint per owner and reader product. A new selector
+  // cannot open a differently scoped checkpoint. A policy UPDATE, including
+  // one made by an older SDK, removes every checkpoint in that same commit.
+  function localSnapshot(scope,revision,name,{products,encoder,maxBytes,op,bytes}){
+    checkOpen();
+    if(!["load","save","drop"].includes(op)||!Number.isSafeInteger(maxBytes)||maxBytes<=0||
+       maxBytes>64*1024*1024||typeof encoder!=="string")throw new Error("Invalid snapshot request");
+    const owner=ownerFor(scope),reader=productFor(owner,name);
+    const variant=digest("finder-v1",owner,reader,products,encoder);
+    const binding=["finder-v1",owner,reader,variant,revision];
+    return transact(db,op!=="load",()=>{
+      const current=policy(owner);
+      if(current.revision!==revision||!current.products.includes(name)||
+         !products.every(product=>current.products.includes(product)))return false;
+      if(op==="save"){
+        if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>maxBytes)throw new Error("Invalid snapshot size");
+        db.exec(`CREATE TABLE IF NOT EXISTS hem_finder_snapshots(
+            owner TEXT NOT NULL REFERENCES hem_policies(owner) ON DELETE CASCADE,
+            reader TEXT NOT NULL,variant TEXT NOT NULL,sealed BLOB NOT NULL,
+            PRIMARY KEY(owner,reader)
+          ) WITHOUT ROWID;
+          CREATE TRIGGER IF NOT EXISTS hem_invalidate_finder AFTER UPDATE ON hem_policies
+          BEGIN DELETE FROM hem_finder_snapshots WHERE owner=OLD.owner; END;`);
+        const sealed=seal(encryptionKey,binding,Buffer.from(bytes.buffer,bytes.byteOffset,bytes.length));
+        db.prepare(`INSERT INTO hem_finder_snapshots(owner,reader,variant,sealed) VALUES(?,?,?,?)
+          ON CONFLICT(owner,reader) DO UPDATE SET variant=excluded.variant,sealed=excluded.sealed`).run(owner,reader,variant,sealed);
+        return true;
+      }
+      if(!db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='hem_finder_snapshots'").get())return true;
+      if(op==="drop"){
+        db.prepare("DELETE FROM hem_finder_snapshots WHERE owner=? AND reader=? AND variant=?").run(owner,reader,variant);
+        return true;
+      }
+      // The envelope adds 12 bytes for the IV, 16 for the tag, one format byte.
+      const row=db.prepare(`SELECT sealed FROM hem_finder_snapshots
+        WHERE owner=? AND reader=? AND variant=? AND length(sealed)<=?`).get(owner,reader,variant,maxBytes+29);
+      if(!row)return true;
+      const decoded=open(encryptionKey,binding,row.sealed);
+      if(!Buffer.isBuffer(decoded)||decoded.length>maxBytes)throw new Error("Invalid local snapshot");
+      return decoded;
+    });
+  }
   const lexical=compact?directory({
     db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, selectTopic, topicId, cacheSessionStats,
     write:(aad,value)=>seal(encryptionKey,aad,value,true),
@@ -305,6 +393,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
   return {
     layout: compact ? "compact" : "classic",
     ...lexical?.operations,
+    ...(compact ? {localRows,localSnapshot}:{}),
     ...(topicIndex ? { listTopics } : {listEndpoints:undefined}),
     policy(scope) {
       checkOpen();

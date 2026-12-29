@@ -21,7 +21,7 @@ function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go
       ${[[t("排在首位","Top 1"),"first",32],[t("前 3 条","Top 3"),"top3",32],[t("早期问题 · 前 3 条","Older · top 3"),"older",16],[t("近期问题 · 前 3 条","Recent · top 3"),"recent",16]].map(([name,k,n])=>`<tr><th scope="row">${name}</th><td>${a[k]} / ${n}</td><td>${b[k]} / ${n}</td></tr>`).join("")}
       </tbody></table></div><p>${t("多找回的 12 条都来自较早的记录。这组问题有一半特意询问早期内容。完整检索仍然漏了 4 个早期问题和 4 个近期问题。","All 12 additional hits came from older turns. The fixture deliberately asks about earlier material half the time. Full search still missed four older and four recent questions.")}</p>`);
   const demo=section("paraphrase",t("02　检索实验","02　A missed paraphrase"),t("换个说法，为什么就找不到了？","Why can a paraphrase miss?"),
-    t("问题和原话没有足够的共同用词。试着为这个已知例子补一个同义词组，只重放这一条。这是有针对性的调整，不计入原评测。","The wording shares too few clues. Retry a single synthetic record using a hand-picked alias for this known miss. The original score stays unchanged."),
+    t("用户问的是“选话题”，当时说的是“决定谈话方向”。给这个例子补一组同义词，看看能不能找到。只重试这一题，原评测分数不变。","A different choice of words can make retrieval fail. Here the user asks about tea, but the message mentions a kettle. Add one alias and replay this question. The original test score stays unchanged."),
     `<div class="alias-box"><h3>${t("原话与提问","Quote and question")}</h3><blockquote>${t("“我更习惯自己决定谈话方向。”","“I hum a tune while the kettle boils.”")}</blockquote>
     <p>${t("由谁来选话题？","What is my tea ritual?")}</p>
     <p class="caption">${t("补入词组　选话题 ↔ 决定谈话方向","Alias pair　tea ritual ↔ kettle boils")}</p>

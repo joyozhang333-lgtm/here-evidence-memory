@@ -1,5 +1,11 @@
 # Security boundaries
 
+## Local semantic search (opt-in, 0.7 release candidate)
+
+Keep the encoder and all vector buffers on the trusted device or process. A host-supplied encoder can see each admitted text and query. Never reuse a login, encoder cache, saved checkpoint or open finder across users. Choose only explicitly granted products. Do not enable this API with dynamic per-row visibility. Never infer identity, factual support, mental state, intent or present-day preferences from similarity.
+
+The default is volatile. `save()` additionally retains sensitive vectors in an encrypted SQLite checkpoint. Use a versioned encoder ID. Rotate it before changing weights or preprocessing. Delete the checkpoint via `dropSaved()` if the user opts out of saved search, and close the handle and worker. A policy edit invalidates saved copies in that database. Verify current grants after restoring a backup. Regularly expire old backups and WALs according to host policy. The library cannot revoke already copied quotes, stop external inference, or scrub storage hardware. [Full contract](docs/local-finder.md).
+
 ## Agent and SQLite entries
 
 Resolve the tenant, subject, space, product, role, timestamps and permission changes in authenticated host code. Keep the store and management functions out of untrusted tools and browser requests. A caller with the store or database key is trusted. Never let a model choose who it reads from or grant its own access.
