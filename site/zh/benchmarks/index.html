@@ -198,7 +198,7 @@
     <details><summary>测试条件和局限</summary>
     <p>0.6.2 开发期，8 组虚构情境各 5 种变化，中英文逐题对应。每题 3 款模拟应用，关闭再打开加密 SQLite，已知相同话题。首尾各一条相关发言，中间 4,998 条很容易排除。Qwen3-1.7B 4 位量化模型只做三选一。没有原话就不调用模型。真实对话还需要识别话题、判断语义并生成回复。</p>
     <p>按提问时间选取时，中文每题平均 30.38 个记忆 token。只算有原话的 32 题，平均 37.97，最多 45。按模型自带分词器计，包含日期和记忆提示，不含题目、选项和回答。</p></details>
-    <div class="sources"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/docs/answer-checks.md">复测与错题</a><a href="../../benchmarks/decisions.json">完整统计 JSON</a></div></div></section><section class="chapter" id="originals"><div class="intro"><div class="kicker">本人查看　·　不调用模型</div><h2>两个周三之间，发生过什么？</h2><p>她只想看看自己最初怎么说的。应用可以直接把原话、日期和出处显示给本人，不用发给大模型。想知道中间发生过什么，再展开看。</p></div><div><div class="gift original-sample">
+    <div class="sources"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/docs/answer-checks.md">复测与错题</a><a href="../../benchmarks/decisions.json">完整统计 JSON</a></div></div></section><section class="chapter" id="originals"><div class="intro"><div class="kicker">本人查看　·　不调用模型</div><h2>改过两回主意，还能看到中间那次吗？</h2><p>只读头尾，会以为她一直在练琴。点“看看中间”，就能回看目前仍获授权的原话、日期和出处。只给本人看，不用发给大模型。</p></div><div><div class="gift original-sample">
       <h3>她一直都在练琴吗？</h3>
       <fieldset class="choices" disabled hidden><legend class="sr">选择可见的原话</legend><label><input name="originals" type="radio" value="both">只看首尾</label><label><input name="originals" type="radio" value="all">看看中间</label><label><input name="originals" type="radio" value="off">撤回日记</label></fieldset>
       <div aria-live="polite" aria-atomic="true">

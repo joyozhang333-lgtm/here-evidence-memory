@@ -1,0 +1,18 @@
+[
+  ["我要给自己的机器人接个记忆库，怎样把多年前的聊天搬进来？","导入","ChatGPT|Claude|JSON|导出","授权|同意|确认|选择"],
+  ["工作用和家里用的机器人都认识我，会把两边的事串起来吗？","工作","私人|个人","空间|隔离"],
+  ["用户上个月让我多问，今天说有些吃不消，陪伴时按哪次来？","今天|现在|本次","偏好|习惯|当时|上次","问|回应|听"],
+  ["我说改天再聊，系统该忘了这件事，还是先别翻记录？","暂停|私密|不再|不聊|不提","原话|记忆|旧","以后|下次|保留|删除"],
+  ["当年说过想做的事和后来真的做了，有办法分开查吗？","打算|计划|报名","发生|出席|做了|完成|去没去|现场|做完|去成"],
+  ["哪种记忆库在很紧的上下文预算里能多塞几条有用的原话？","64","Mem0","126","122"],
+  ["五千条聊天里搜不到完整经过，怎么知道只找回了一半？","47","48","13"],
+  ["在自己的电脑跑，模型加上那份私人的历史文件各占多少？","BGE","24.45","2\\.10"],
+  ["An old client wants to move their AI chat archive into our assistant. Which sources work?","ChatGPT","Claude","JSON|export|import"],
+  ["Can a journal entry reach my work bot just because I use one login?","work","separate|private|personal","space|grant|permission"],
+  ["If I was overwhelmed back then, why shouldn't a companion treat this as a permanent trait?","trait|personality|diagnosis|feeling","change|day|today|time"],
+  ["Is there a way to see what I said without sending the conversation to an LLM?","message|quote|original","without|zero|no model|0 .*tokens"],
+  ["Can I remove one app from a shared account while another agent is replying?","revoke|revocation|withdraw|disable","answer|reply|old|current|response"],
+  ["Do you know how often an assistant found half a story and missed the update?","47","48","13"],
+  ["What's the disk overhead of the Chinese encoder versus the messages it searches?","24.45","2\\.10","BGE"],
+  ["Which memory tool came out ahead when only 64 tokens were left for quotes?","Mem0","126","122"]
+]

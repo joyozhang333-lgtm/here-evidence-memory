@@ -48,7 +48,7 @@ function build(lang) {
   const intro = [
     t("AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。","An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis."),
     t("AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。","An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step."),
-    t("倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。","A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory."),
+    t("可以。用户说“先别再讲了”，这一轮就暂停查阅长期记忆，不把旧事发给模型。私密倾诉时，应用应跳过检索和写入，不把具体经历送去共享。","A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory."),
     t("个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。","A personal agent can share a revised schedule across approved apps. Keep work and personal records in separate spaces, and ask separately before changing a calendar."),
   ];
   const themes=[t("谈话的起点","Where to begin"),t("未完成的小事","A work in progress"),t("怎样听我说","How to listen"),t("变化的日程","A change of plans")];
@@ -80,6 +80,24 @@ function build(lang) {
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
         distribution:["clues","rounds","whose","compact-zh","paired-tokens","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+    }
+    if(path==="tonight/"){
+      const build="413915af80febcd721b8c5ff4ca5ea27113d8e9a";
+      const preview=base+"#sdk-0.7.0-rc.2";
+      graph[2].about={"@id":preview};
+      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"MeetAnew 0.7.0-rc.2",version:"0.7.0-rc.2",
+        codeRepository:github+"/tree/"+build,programmingLanguage:"TypeScript",license:github+"/blob/"+build+"/LICENSE",
+        url:github+"/blob/"+build+"/docs/compact-zh.md"});
+      for(const [key,anchor,label,scope] of [
+        ["compact-zh","results",t("知今中文检索与跨应用回看","MeetAnew Chinese search and cross-app recall"),
+          t("5,000 条虚构消息。自动检索 48 问，另测已知关联的 24 组原话。","5,000 fictional messages, 48 automatic searches and a separate test of 24 already linked pairs.")],
+        ["paired-tokens","tokens",t("知今中文记忆输入预算","MeetAnew Chinese memory input budgets"),
+          t("已知主题的 48 个问题，按 o200k_base 计数，只计记忆输入。","48 questions on known topics. Counts use o200k_base and include only the memory input.")]
+      ])graph.push({"@type":"Dataset","@id":base+"benchmarks/"+key+".json#data-"+lang,name:label,description:scope,
+        url:canonical+"#"+anchor,version:"0.7.0-rc.2",inLanguage:language,isPartOf:{"@id":canonical+"#page"},
+        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        measurementTechnique:github+"/blob/"+build+"/docs/compact-zh.md",
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
     const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
@@ -266,8 +284,9 @@ put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
 put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
 put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
-const published="2026-12-29T21:05:00Z";
-const modified=path=>["","tonight/","benchmarks/","import/"].includes(path)?published:
+const published="2026-12-29T21:44:00Z";
+const modified=path=>["","tonight/","benchmarks/","use-cases/listening/"].includes(path)?published:
+  path==="import/"?"2026-12-29T21:05:00Z":
   path==="whose-story/"?"2026-12-29T19:26:00Z":
   ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
@@ -311,6 +330,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [今晚，还要提醒我吗？](${base}zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](${base}tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
 - [检索与回看](${base}zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
+- [查五千条中文记忆的时间和空间](${base}zh/tonight/#cost) 已建索引的本地 Apple M2，启动到首次查完 217–303 毫秒，预热后中位 4.84–4.87 毫秒。5,000 条虚构短消息和索引 2.105–2.114 MB，另需模型与分词器 24.45 MB。未测手机。
+- [Local search on an Apple M2](${base}tonight/#cost) First query from process launch with a saved index took 217–303 ms. Warm median 4.84–4.87 ms. Database 2.105–2.114 MB for 5,000 short Chinese messages. Model and tokenizer another 24.45 MB. No answer generation or phone measurements.
 - [同时引用两句要多少 token？](${base}zh/tonight/#tokens) 24 组已知关联，每组两种问法。在 64 token 内完整发出 31/48，10 次放不下，7 次因人物判断被拦住。仅计记忆输入。
 - [Whole groups at different token budgets](${base}benchmarks/paired-tokens.json) 48 questions on known stories. Both quotes and both citations required. No partial sends. Includes speaker checks and budget refusals.
 - [Chinese BGE, E5 and known-source lookup](${base}benchmarks/compact-zh.json) Candidate measurements on synthetic and previously inspected public material. [Methods](${github}/blob/codex/initial-release/docs/compact-zh.md)
