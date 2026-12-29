@@ -82,7 +82,7 @@ try{
   const weights={...JSON.parse(readFileSync(new URL("../../../examples/local-search/weights.json",import.meta.url))),semantic:50};
   const systems={text:q=>reader.findSessions(q,{limit:5,maxReads:5000,maxChars:1000000})};
   const finders=[];
-  for(const similarity of ["cosine","adaptive"]){
+  for(const similarity of (process.env.MEETANEW_STREAMING==="1"?["cosine","adaptive","streaming"]:["cosine","adaptive"])){
     const finder=reader.localFinder({products,dimensions,bits,encode,isActive:()=>true,similarity});
     finders.push(finder);
     assert.equal((await finder.prepare({maxReads:5000})).indexed,admitted);

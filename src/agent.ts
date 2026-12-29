@@ -147,6 +147,15 @@ export interface CitationResult extends Recall {
 }
 /** Only for the host that already knows the authenticated source and its original timestamp. */
 export type SourceAddress=Readonly<Pick<AgentRecord,"product"|"sessionId"|"turnId"|"at">>;
+export type NextOriginalOptions = Readonly<{
+  /** Current authenticated session only. Retire this handle on logout. */
+  signedIn:()=>boolean;
+  /** Synchronous trusted host metadata lookup, within the same user,
+   * product, conversation and uninterrupted source segment. Return null on a
+   * tie, edit, denied/missing user turn or unverifiable sequence. No text. */
+  nextUserTurn:(seed:SourceAddress)=>SourceAddress|null;
+  maxGapMs?:number;
+}>;
 /** A whole search result the account holder explicitly selected. Never accept serialized lookalikes. */
 export type SourcePick=Readonly<{receipt:Recall;index:number}>;
 export type OriginalPosition="first"|"latest"|"both";
@@ -849,6 +858,61 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       if(!found.omittedForBudget)return found;
       return Object.freeze({...found,state:"refine" as const,evidence:Object.freeze([])});
     }
+    /** Inspect the next user quote for a search hit. At most one additional
+     * direct read, no broad fallback, no chain or model access. The source
+     * application must attest the original order, not just the retained rows.
+     * A neighbor may concern someone or something else. Never link on proximity. */
+    function nextOriginal(leads:Recall,index:number,options:NextOriginalOptions):Recall{
+      const {nextUserTurn,signedIn}=options;
+      if(typeof nextUserTurn!=="function"||typeof signedIn!=="function")
+        throw new TypeError("Provide a trusted sequence and login check");
+      const gap=positive(options.maxGapMs??30*60*1000);
+      const empty=(state:"refine"|"stale",readCount=0):Recall=>Object.freeze({
+        state,revision:0,scanned:0,readCount,omittedForBudget:0,evidence:Object.freeze([])
+      });
+      const info=receipts.get(leads);
+      if(!info||!discoveries.has(leads)||!isCurrent(leads))return empty("stale");
+      if(info.newInput||!Number.isSafeInteger(index)||index<0||index>=leads.evidence.length)return empty("refine");
+      const seed=leads.evidence[index];
+      const room=info.maxChars-seed.text.length;
+      if(room<=0)return empty("refine");
+      const {product,sessionId,turnId,at}=seed;
+      const from=Object.freeze({product,sessionId,turnId,at});
+      const active=loginGuard(()=>{try{return signedIn();}catch{return false;}});
+      const current=()=>active()&&isCurrent(leads);
+      const asOf=info.asOf;
+      function next(){
+        try{
+          const answer=nextUserTurn(from);
+          if(answer instanceof Promise){void answer.catch(()=>{});return;}
+          if(!answer||answer.product!==product||answer.sessionId!==sessionId)return;
+          const n=time(answer.at),key=id(answer.turnId);
+          if(key===turnId||n<=at||n-at>gap||n>asOf||n>time(clock()))return;
+          return Object.freeze({product,sessionId,turnId:key,at:n});
+        }catch{ return; }
+      }
+      if(!current())return empty("stale");
+      const target=next();
+      if(!current())return empty("stale");
+      if(!target)return empty("refine");
+      // Reuse the same owner-only route as an explicit selection. Bind the
+      // result to its original search as well as to the live source position.
+      const hit=revisit(target,{signedIn:current,maxChars:room});
+      const reads=hit.readCount;
+      if(hit.state==="stale"||!current())return empty("stale",reads);
+      const row=hit.evidence[0];
+      if(hit.state!=="ok"||hit.evidence.length!==1||reads!==1||
+         (seed.factKey&&row.factKey&&seed.factKey!==row.factKey))return empty("refine",reads);
+      const samePosition=loginGuard(()=>{
+        if(!current())return false;
+        const position=next();
+        return position?.turnId===target.turnId&&position.at===target.at&&current();
+      });
+      const result:Recall=Object.freeze({...hit});
+      track(result,{...info,originals:[row],selectionOnly:active,validPair:samePosition,
+        validFinder:()=>isCurrent(leads)});
+      return isCurrent(result)?result:empty("stale",reads);
+    }
     /** Explore previous sessions. The default retains one lead per conversation. */
     function findSessions(query:string,options:SessionOptions={}):Recall {
       validateDepth(options);
@@ -1393,7 +1457,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         enabled ? remember(turn,revision) : "disabled" as const});
     }
     return Object.freeze({
-      status, indexHistory, dropIndex, conversation, beginTurn, remember, previewImport, inspectImport, commitImport, importPages, recall, revisit, findQuotes, findSessions, findSessionsAsync, localFinder, reviewNext, reviewAdjacent, trail, trace, brief, context, packet, cite, screen, review, isCurrent,
+      status, indexHistory, dropIndex, conversation, beginTurn, remember, previewImport, inspectImport, commitImport, importPages, recall, revisit, nextOriginal, findQuotes, findSessions, findSessionsAsync, localFinder, reviewNext, reviewAdjacent, trail, trace, brief, context, packet, cite, screen, review, isCurrent,
       grant: (expected?: number) => control("grant", expected),
       revoke: (expected?: number) => control("revoke", expected),
       clear: (expected?: number) => control("clear", expected),

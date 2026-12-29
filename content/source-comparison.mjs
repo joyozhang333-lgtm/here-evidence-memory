@@ -71,7 +71,7 @@ export function sourceComparison({lang,t,go,link,github}){
       <h3>${t("长度有限，还能拿到原话吗？","What fits when space is tight?")}</h3>
       <p>${t("这里只看标出了用户原话的题。按顺序放入整句，放不下的跳过。生产环境还要检查日期、授权和后来的更正。","Only questions with labeled user turns qualify. We keep whole messages that fit in rank order. A real app must also check dates, access and later corrections.")}</p>
       ${figure}
-      <h3>${t("预算很小时，谁带回的原话更多？","Who kept more quotes at 64 tokens?")}</h3>
+      <h3>${t("上下文预算只剩 64 个 token，哪种记忆库能带回更多有用的原话？","Who kept more quotes at 64 tokens?")}</h3>
       <p>${t("英文题限制到 64 个 token 时，Mem0 带回了 126 题的关键原话，知今调过权重的版本带回了 122 题。放宽到 128 个 token，知今找到 227 题，Mem0 找到 225 题。在这两个版本之间，只有知今找到的有 15 题，只有 Mem0 找到的有 13 题。","With 64 tokens on the English questions, Mem0 kept a labeled quote on 126 questions and fitted MeetAnew on 122. At 128 tokens the latter led by just two. Each found quotes that the other missed.")}</p>
       <h3>${t("查中文聊天记录，需要向量库吗？","Does Chinese chat history need vectors?")}</h3>
       <p>${t("可以先不用。只查词句，知今在 128 个 token 内带回了 301 道中文译题中 202 道的关键原话。加向量、调权重后是 204 道。对话里常用不同的说法谈同一件事时，再用自己的数据试试混合检索。","Try lexical search first. With 128 tokens, it kept a labeled quote for 202 of 301 translated questions. Adding vectors and fitting the weights raised that to 204. Test the hybrid approach on your own messages if people often rephrase the same idea.")}</p>

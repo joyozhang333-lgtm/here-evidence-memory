@@ -25,6 +25,45 @@ export async function tryInspector(frame,lang){
   await find("clear").click();
   assert.equal(await find("q").inputValue(),"");
   assert(!(await frame.locator("main").textContent()).match(/晕船|seasick/u));
+  await find("meeting").click();
+  await find("ready").waitFor({state:"visible"});
+  assert.equal(await box.count(),4);
+  for(const i of [2,0,1])await box.nth(i).check();
+  await find("apply").click();
+  await find("q").fill(zh?"年会":"party");
+  await find("look").click();
+  const extra=/整晚没上台|flashlight/u;
+  const third=/小杜|Du ended/u;
+  assert(!extra.test(await find("results").innerText()));
+  await frame.locator("#results summary").click();
+  const revealed=frame.locator("#results details .excerpt");
+  await revealed.waitFor();
+  assert(await revealed.evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.top>=0&&rect.bottom<=el.ownerDocument.documentElement.clientHeight+1;
+  }),"The selected follow-up must be visible without a second scroll");
+  assert(extra.test(await find("results").innerText()));
+  assert(!third.test(await find("results").innerText()));
+  await find("checkGroup").click();
+  const review=await frame.locator("#story .excerpt").allTextContents();
+  assert.equal(review.length,3);
+  assert.match(review[0],/我答应|I agreed/u);
+  assert.match(review[2],extra);
+  await find("cancel").click();
+  assert.equal(await frame.locator("#story .excerpt").count(),0);
+  for(let n=0;n<2;n++){
+    await find("checkGroup").click();
+    await find("agree").click();
+    await find("revokeStory").waitFor();
+    assert.deepEqual(await frame.locator("#story .excerpt").allTextContents(),review);
+    assert(!third.test(await frame.locator("main").textContent()));
+    await find("revokeStory").click();
+    assert(!extra.test(await frame.locator("main").textContent()));
+    assert.match(await find("stage").innerText(),/收回|revoked/u);
+    await find("cancel").click();
+  }
+  await find("clear").click();
+  assert.equal(await frame.locator("#story .excerpt").count(),0);
   const files=fixture().map(p=>({name:p.name,mimeType:"application/json",buffer:Buffer.from(p.data)}));
   const checkLoaded=async()=>{
     await find("ready").waitFor({state:"visible",timeout:5500});
@@ -110,6 +149,8 @@ export async function offline(browser) {
   for(const lang of ["zh","en"]){
     const file=resolve("site",lang==="zh"?"zh/":"","import/meetanew-"+lang+".html");
     const html=readFileSync(file,"utf8");
+    const ids=[...html.split("<script>")[0].matchAll(/\bid="([^"]+)"/gu)].map(m=>m[1]);
+    assert.equal(new Set(ids).size,ids.length,"Duplicate inspector element ID");
     for(const tag of ["script","style"]){
       const section=html.split("<"+tag+">")[1].split("</"+tag+">")[0];
       assert(html.includes("'sha256-"+digest(section)+"'"),tag+" must match its CSP");

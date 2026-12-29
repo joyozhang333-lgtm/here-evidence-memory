@@ -156,13 +156,15 @@ planner.remember({
       <p>例如日记、陪伴、日程三款应用。服务端核验登录后，用同一组 tenantId、userId、space 访问同一个存储，各自用不同的 product。已有独立账号时，要先验证两边的归属，再请本人确认关联。昵称、输入框里的手机号或相同设备都不够。</p></li>
       <li><h3>让用户选清楚谁能看</h3>
       <p>日记和陪伴都开启了共享，日程没开。陪伴可以找回日记中选中的原话，日程看不到。将来日程加入同一个空间，也能读到里面的旧记录。只给两款应用看的内容应放在单独空间。</p></li>
-      <li><h3>撤回后，之前查到的内容也要停用</h3>
-      <p>日记关闭共享后，由它贡献的记忆会被清除。助手刚才取到的结果也要复核。对话原件、缓存、回复和备份由各产品另行管理。</p></li>
+      <li><h3>助手正在回复时，撤回共享还来得及吗？</h3>
+      <p>关闭日记的共享后，它贡献的记忆会被清除。应用发送前应再核对授权，丢弃失效的草稿。已发出的内容无法收回。对话原件、缓存与备份由各产品另行管理。</p></li>
     </ol>
+    <h3>工作和家里的机器人用同一个账号，记忆会串起来吗？</h3>
+    <p>同一个账号可以有多个空间。服务端把私人日记放在 <code>personal</code>，工作记录放在 <code>work</code>。两边各自授权。不要让机器人从聊天文字里决定用户身份或切换空间。</p>
     <h3>换台电脑登录，记忆怎样恢复？</h3>
     <p>把加密 SQLite 数据库和密钥保留在服务端，分开保管。在另一台电脑登录后，服务端重新核验账号，连接同一个数据库和空间。浏览器内存只适合试用，退出后不能靠它恢复对话。</p>
     <h3>归处、超师和生生怎么用？</h3>
-    <p>用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师从信笺设置进入，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。</p>
+    <p>用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师在「我的」里打开「共享记忆」，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。</p>
     <h3>如果用户在回答发出前改口呢？</h3>
     <p>给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。</p>
     <div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs">运行三产品示例 ↗</a><a href="../../zh/import/">迁移已有聊天</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/agent.md">身份与授权文档 ↗</a></div></div></section><section class="chapter" id="trace"><div class="intro"><div class="kicker">看变化</div><h2>用户后来改主意了怎么办？</h2><p>把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。</p></div><div><div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>复制</span></button></div><pre><code id="trace-example">planner.remember({

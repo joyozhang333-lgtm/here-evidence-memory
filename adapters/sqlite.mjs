@@ -388,8 +388,12 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
           CREATE TRIGGER IF NOT EXISTS hem_invalidate_finder AFTER UPDATE ON hem_policies
           BEGIN DELETE FROM hem_finder_snapshots WHERE owner=OLD.owner; END;`);
         const sealed=seal(encryptionKey,binding,Buffer.from(bytes.buffer,bytes.byteOffset,bytes.length));
-        db.prepare(`INSERT INTO hem_finder_snapshots(owner,reader,variant,sealed) VALUES(?,?,?,?)
-          ON CONFLICT(owner,reader) DO UPDATE SET variant=excluded.variant,sealed=excluded.sealed`).run(owner,reader,variant,sealed);
+        // Free this reader's previous overflow pages before allocating the new
+        // snapshot. Both statements are inside the same IMMEDIATE transaction.
+        // A failed insert rolls back to the previous authenticated snapshot.
+        db.prepare("DELETE FROM hem_finder_snapshots WHERE owner=? AND reader=?").run(owner,reader);
+        db.prepare("INSERT INTO hem_finder_snapshots(owner,reader,variant,sealed) VALUES(?,?,?,?)")
+          .run(owner,reader,variant,sealed);
         return true;
       }
       if(!db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='hem_finder_snapshots'").get())return true;

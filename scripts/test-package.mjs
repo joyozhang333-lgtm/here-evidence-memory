@@ -12,7 +12,7 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/compact-zh.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/compact-zh.md", "docs/growth.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
     "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/packing.d.ts", "dist/packing.d.cts", "dist/finder.d.ts", "dist/finder.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.2' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.3' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -55,6 +55,8 @@ if (tutor.recall('watercolor').evidence[0]?.product !== 'planner') throw Error("
 const exact=tutor.findQuotes("Which notebook?",{containing:["notebook","watercolor"]});
 if (exact.evidence[0]?.turnId!=="t"||typeof tutor.reviewAdjacent!=="function")throw Error("Packed quote search failed");
 const sources=tutor.findSessions('watercolor');
+if (tutor.nextOriginal(sources,0,{signedIn:()=>true,nextUserTurn:()=>null}).state!=="refine")
+  throw Error("Packed next original accepted an unknown sequence");
 memory.confirmTopic(owner,sources,[0],'art');
 const originals=tutor.conversation(()=>true).originals('art',{maxReads:8});
 if(originals.read()?.[0]?.text!=='I brought the watercolor notebook.') throw Error("Packed original viewer failed");
@@ -161,6 +163,13 @@ async function checkFinder() {
   if(result.state==="ok")return (await local.find("Where?",{maxReads:2})).evidence;
 }
 local.close();
+const streaming=handle.localFinder({products:["test"],dimensions:512,bits:2,similarity:"streaming",
+  encode:({texts})=>texts.map(()=>new Float32Array(512).fill(1)),isActive:()=>true});
+async function inspectNext(){
+  const hits=await streaming.find("Where?",{maxReads:4,turnsPerSession:2});
+  return handle.nextOriginal(hits,0,{signedIn:()=>true,maxGapMs:5000,nextUserTurn:seed=>seed.turnId==="a"?{...seed,turnId:"b",at:seed.at+1}:null});
+}
+streaming.close();
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
 const live=handle.conversation(()=>true);
 const now=live.receive("just listen",{listenOnly:true});

@@ -64,8 +64,8 @@ def build_import_kit(candidate=None):
         inputs["README.md"] = Path("examples/import/README.md").read_bytes()
         inputs["meetanew-zh.html"] = Path("site/zh/import/meetanew-zh.html").read_bytes()
         inputs["meetanew-en.html"] = Path("site/import/meetanew-en.html").read_bytes()
-        probe = "examples/import/connect-demo.mjs"
-        inputs[probe] = Path(probe).read_bytes()
+        for probe in ["examples/import/connect-demo.mjs", "examples/import/next-demo.mjs"]:
+            inputs[probe] = Path(probe).read_bytes()
         version, package, payload = candidate
         inputs[package] = payload
     else:
@@ -82,7 +82,7 @@ def build_import_kit(candidate=None):
             obj["packages"][""]["name"] = name
         if candidate:
             if key == "package.json":
-                obj["scripts"]["test"] += " && node examples/import/connect-demo.mjs"
+                obj["scripts"]["test"] += " && node examples/import/connect-demo.mjs && node examples/import/next-demo.mjs"
                 target = obj
             else:
                 target = obj["packages"][""]
@@ -113,7 +113,9 @@ def preview():
     if manifest["name"] != "here-evidence-memory" or not version or "/" in version or "\\" in version:
         raise ValueError("Invalid package identity")
     package = "here-evidence-memory-" + version + ".tgz"
-    target = Path("site/downloads/preview")
+    if version != "0.7.0-rc.3":
+        raise ValueError("Pin the previous kit before moving the candidate")
+    target = Path("site/downloads/preview") / version
     target.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp:
         check_output(["npm", "pack", "--offline", "--ignore-scripts", "--pack-destination", tmp, "--json"])
@@ -136,10 +138,28 @@ def preview():
     if expected:
         raise ValueError("Candidate SDK is incomplete")
     kit = build_import_kit((version, package, payload))
+    downloads(target, package, payload, kit)
+
+def previous_preview():
+    """Preserve the exact public rc.2 downloads at the original unversioned URLs."""
+    target = Path("site/downloads/preview")
+    package = "here-evidence-memory-0.7.0-rc.2.tgz"
+    kit = (target / "meetanew-import.zip").read_bytes()
+    if sha256(kit).hexdigest() != "43e18a109bd72ad45b09b8b001c521a8669f6f8050b5fe2e3e8c675d75399950":
+        raise ValueError("The archived rc.2 kit changed")
+    with ZipFile(BytesIO(kit)) as frozen:
+        payload = frozen.read("meetanew-import/" + package)
+    if sha256(payload).hexdigest() != "d861c81a259815d4d9d1669bb11cd4e9763fab283d10dc896f9167bdcff2f724":
+        raise ValueError("The archived rc.2 package changed")
+    downloads(target, package, payload, kit)
+
+def downloads(target, package, payload, kit):
     lines = []
     for name, body in [(package, payload), ("meetanew-import.zip", kit)]:
         line = sha256(body).hexdigest() + "  " + name + "\n"
-        (target / name).write_bytes(body)
+        file = target / name
+        if not file.is_file() or file.read_bytes() != body:
+            file.write_bytes(body)
         (target / (name + ".sha256")).write_text(line, encoding="utf8")
         lines.append(line)
         print(line.rstrip())
@@ -152,4 +172,5 @@ if __name__ == "__main__":
     publish(archive, manifest, build(), update)
     migration = out / "meetanew-import.zip"
     publish(migration, out / (migration.name + ".sha256"), build_import_kit(), update)
+    previous_preview()
     preview()

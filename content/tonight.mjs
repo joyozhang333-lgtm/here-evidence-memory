@@ -110,20 +110,20 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     <div><h2>${t("导入旧聊天，<br>能自动找到后续吗？","Can search find<br>what changed?")}</h2>
       <p class="night-side">${t("另一组测试。5,000 条虚构中文发言，三款应用，500 段会话。","A separate test with 5,000 fictional Chinese messages across 500 sessions in three apps.")}</p></div>
     <div>
-      <h3>${t("没有主题标签，能找到改主意前后的两句话吗？","Do the first five search results show both the old and the new plan?")}</h3>
-      <p>${t("有时可以。把 24 件事混在 5,000 条聊天记录里，去掉所有关联，用中文 BGE 搜索。每件事问两遍，一遍保留原词，一遍换个说法。","Sometimes. We removed the links from 24 stories and asked the memory system about each change twice. One search used the original wording, the other a paraphrase. Both used a local Chinese BGE model.")}</p>
+      <h3>${t("五千条聊天里，多少次只找回了事情的一半？","How often did the assistant find half a story and miss the rest?")}</h3>
+      <p>${t("有 34 次。我们把 24 件事的前后两句话混在 5,000 条聊天记录里，去掉主题标签。每件事问两遍，用中文 BGE 搜索。48 次查询里，前五条至少有一句相关原话的有 47 次，原话和后续都找到的只有 13 次。","34 times. We removed the topic labels and asked the memory system two questions per story. Local Chinese BGE search found at least one message in 47 of 48 searches. Only 13 showed both the old and new versions in the first five results.")}</p>
       <div class="night-bars">
         ${[[47,t("前五条里，至少找到前后两句中的一句","At least one of the two in the first five")],
             [13,t("前五条里，两句都找到","Both messages in the first five")]].map(([n,copy])=>`<div><span>${copy}</span><strong>${n} / 48</strong><meter min="0" max="48" value="${n}" aria-label="${copy}">${n} / 48</meter></div>`).join("")}
       </div>
       <h3>${t("从来没说过，也能搜到相似的记忆吗？","Can search suggest a memory for something I never said?")}</h3>
       <p>${t("会。另有 12 个问题，在记录里都没有答案，系统却每次都给出了相似的句子。比如搜到一句关于买票的对话，不代表你说过花了多少积分。","Yes. On 12 questions with no answer in the history, search still made suggestions every time. Finding a message about a ticket doesn’t tell you how many points it cost.")}</p>
-      <h3>${t("如果已经知道是哪件事呢？","What if I open a story I already linked?")}</h3>
-      <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
+      <h3>${t("如果已经知道是哪件事呢？","Can I see what I said without sending my conversation to an LLM?")}</h3>
+      <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","Yes. With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
       ${link(prefix+"downloads/meetanew-5000.html",t("亲自翻这 5,000 条消息，试试另一款模型 E5 →","Try a second model, E5, on these 5,000 messages →"),"inline")}
       <h3 id="cost">${t("本地搜五千条中文记忆，查一次要几毫秒？","How long does local Chinese search take from a cold start?")}</h3>
       <p>${t("在一台 Apple M2 上，已建好索引，从启动程序到第一次查完，用了 217–303 毫秒。预热后，一次检索的中位数为 4.84–4.87 毫秒。用的是中文 BGE 小模型，不含生成回复。","With a saved index of 5,000 messages and a small Chinese BGE model on an Apple M2, a fresh process took 217–303 ms through the first query. Warm searches had a median of 4.84–4.87 ms. Both exclude drafting an answer.")}</p>
-      <h3 id="size">${t("中文向量检索占多少硬盘空间？手机也要装模型吗？","How much disk space for 5,000 Chinese messages?")}</h3>
+      <h3 id="size">${t("在自己的电脑上跑中文向量检索，模型和历史文件各占多少硬盘空间？","How much disk space for 5,000 Chinese messages?")}</h3>
       <p>${t("服务端检索时，手机不用另装模型。想在本机跑，先看看电脑上的实测。5,000 条短消息和索引占 2.105–2.114 MB，中文 BGE 模型和分词器另占 24.45 MB。长篇消息和备份另算。手机性能还没测。","The encrypted SQLite database, including sources and the vector index, used 2.105–2.114 MB. The Chinese BGE model and tokenizer need another 24.45 MB. These are short messages. Longer conversations and backups take more space. Server-side search needs no model on the phone. Mobile performance is untested.")}</p>
       <details class="night-method">
         <summary>${t("实测方法、公开数据和没找回的原话","Methods, public tests and misses")}</summary>

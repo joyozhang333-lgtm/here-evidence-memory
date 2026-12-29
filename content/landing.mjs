@@ -59,8 +59,8 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
       <p>${t("以归处、超师和生生为例。同一手机号验证后，三款产品能认出同一账号。只在归处和超师开启共享，生生就读不到。","Yes, when the same user opts in on both apps. GuiChu, ChaoShi and ShengSheng use a verified phone number to identify the account. If you opt in only on GuiChu and ChaoShi, ShengSheng gets no access.")}</p>
       ${link(go("tonight/"),t("试一试。换个应用，今晚还要提醒我吗？ →","Try it. Should the new app remind me tonight? →"),"inline")}
       <h3>${t("以前的对话，可以挑着带过来","Bring in the history you choose")}</h3>
-      <p>${t("你的产品可以在自己的服务器上读取历史文件，筛出用户的发言，确认后再导入。再次导入同一份记录，会跳过重复的原话。","Parse exports on your own server. Review eligible user messages and approve what to keep. Importing the same records twice skips duplicates.")}</p>
-      <div class="archive-links">${link(go("import/"),t("试试导入 →","Try an import →"),"inline")}
+      <p>${t("“我答应主持年会，后来上台了吗？”打开旧聊天，搜“年会”。真正的答案，藏在一句没提年会的话里。你可以挑出想带走的几句，也可以授权应用批量导入。","“I agreed to host the party. Did I go on stage?” Search the old chat for “party”. The answer is in a line that never mentions it. Choose what to bring along or approve a batch import.")}</p>
+      <div class="archive-links">${link(go("import/"),t("打开年会故事 →","Try the party example →"),"inline")}
         ${link(go("import/#desk"),t("导入后，能找回哪句？","Find a message from years ago →"),"inline")}</div>
     </div></section>`;
   const comparison=`<section class="flat" id="compare">

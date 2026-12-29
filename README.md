@@ -9,6 +9,8 @@
 
 MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
+[I agreed to host the party. Did I get on stage?](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) Pick the first three lines. Search for “party”. Open the other selection in the same chat to see what the search missed. [Download 0.7.0-rc.3 and replay 5,000 incremental writes](docs/growth.md)
+
 [**Which habit did I pause?**](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Choose an original message, sign back into a different app, then revoke one source. On 48 questions about fictional Chinese messages, local search put both sides of a change in the first five 13 times. Opening a correctly linked story retrieved all 24 pairs. [Try the candidate SDK, see input costs and reproduce the misses](docs/compact-zh.md).
 
 [Whose transfer was approved?](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/) A cousin came first in a real search of fictional messages. [Run the offline check and try a read-only picker](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/which-story).
@@ -21,7 +23,7 @@ MeetAnew retrieves the original words, dates and sources. Only the person can sa
 
 The SDK runs locally with zero runtime dependencies. English and Chinese retrieval work without an API key, a vector database or an LLM. Supply a local similarity score to combine semantic and lexical matches. The library never makes a network request.
 
-[Two letters, in opposite directions](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/#letters) · [Try the optional local finder](docs/local-finder.md). The 0.7.0-rc.2 source includes a bounded local semantic search. It helped some paraphrases but returned unsupported leads and lost coverage in a native Chinese benchmark. The stable archive remains 0.6.4.
+[Two letters, in opposite directions](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/#letters) · [Try the optional local finder](docs/local-finder.md). The 0.7.0-rc.3 source includes a bounded local semantic search. It helped some paraphrases but returned unsupported leads and lost coverage in a native Chinese benchmark. The stable archive remains 0.6.4.
 
 ## Open the original words without a model
 

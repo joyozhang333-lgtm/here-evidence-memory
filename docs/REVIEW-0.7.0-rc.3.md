@@ -1,0 +1,29 @@
+# 0.7.0-rc.3 review
+
+Reviewed against `5956fa2`, 29 December 2026 UTC. The SDK remains opt-in. Stable 0.6.4 downloads stay in place. Only generated accounts, invented conversations and previously examined public benchmark aggregates are included.
+
+## Decisions
+
+1. A meeting summary can miss a decisive message with none of the search terms. Let an owner open one additional original in a complete, authenticated transcript, or review their own selections from an incomplete export. Reading two messages together cannot establish their relationship. Keep the two operations distinct.
+2. Preserve the default search and single-result-per-session behavior. With the same eight-read budget, a four-hit plus four-neighbor search went from 34/48 pairs to 6/48 when the new information moved to another session. Display the negative control alongside the gain.
+3. Provide streaming as a separate index format. The old adaptive fit depended on the first batch and could remain uncentered for years. Track the mean of reconstructed vectors instead. Refuse reuse across settings, including the streaming batch contract. For the same ordered encoder output the new index produced identical results under uneven writes and bulk import. This is a repeatability result. Ranking still misses sources and can return unrelated people.
+
+## Findings and fixes
+
+- A sorted export can omit a turn. The preview never vouches for adjacency. The host-only API accepts a current discovery position, synchronous session check and source-provided next user position. Retest liveness before and after direct lookup and on subsequent display. Reject foreign handles, clones, different sources, backward clocks, hidden rows, reroutes, stale searches and chains. No broad scan, model packet or automated link from that receipt. The server remains responsible for verifying real identity, the hidden segment boundary and ownership of the underlying transcript.
+- A saved index replacement could occupy twice the necessary overflow pages. Delete just that reader’s old entry and insert inside one immediate transaction. Tripped an abort trigger and reopened the actual SQLite file to verify the old encrypted entries for two readers. Closing a grant invalidates both.
+- An early implementation held every dense vector until the full history had been encoded. Streaming now packs and clears each encoder batch. Cancelled mid-import, retried with an insufficient budget, restored uneven prefixes across penalty transitions, appended during an asynchronous encode and revoked while suspended. The final index after retry was byte-for-byte identical to a clean import. Independent dense decoding reproduced the compact scorer's top results in both widths and precisions.
+- The offline preview had duplicate IDs for the end-date filter and withdrawal. Added uniqueness and interaction checks. On a small embedded screen the newly opened line fell below the frame. Scroll only the preview to show it. Check visible geometry, selection boundaries, dates, injection, simulated grant, withdrawal of old and future reads, clearing and reload. The page does not authenticate a real user.
+- A previously published download URL must not silently become a different bundle. Pinned the exact public rc.2 kit with SHA-256 verification of both archive and embedded tarball. Publish rc.3 under a versioned path. The older dataset continues to reference its own version. The reproducible package step checks expected paths and unpacked SDK bytes before including the SDK.
+
+## Verification
+
+- TypeScript, 389 core tests, four MCP tests, no skipped tests on Node 24.14.0. Packed ESM, CommonJS, named TypeScript consumers, SQLite, browser and offline kit runs. Runtime dependency audit reported zero known issues.
+- Stable and both candidate kits installed afresh without network access. Checked account, import, citation, revocation, grant and duplicate handling. Reran 1,000, 5,000 and 20,000-turn basic SQLite checks, footprint, round trip, quote, continuation, timeline, interpretation and correction exercises. The cue-driven basic checks use only 9 or 14 questions.
+- Repeated the growth replay after the batch-memory change. All 480 ordered result lists across modes, counts and schedules matched the earlier BGE run. Three BGE runs, one E5 comparison, the 24 new story families and public diagnostic comparisons are described in [the methods](growth.md). No raw public evaluation messages, individual customer histories, runtime keys or model weights are distributed.
+- All 32 bilingual routes, local links, schema, examples and four viewport widths. Tested the updated import flow in Chromium and WebKit inside the frame and in Chromium, WebKit and Firefox as standalone files. This is browser emulation on a Mac. No physical handset was tested.
+- Local document retrieval on 180 previously used questions was checked after revisions. A second set of 24 new bilingual questions, frozen after writing the page, matched all preselected clues in a top-three section 10 times lexically, 13 times with E5 and 15 times with their fusion. Run `node scripts/check-discovery.mjs --field` or add `--e5 "$E5"`. This counts local sections matching regular expressions. It does not measure a search engine ranking, an external citation, a model answer, or actual customer traffic.
+
+## Remaining risks
+
+The diagnostic data overrepresents specific changes and easy distractors. Finding a quote does not prove that it is current, applies to this person, or supports the model's conclusion. Unsupported questions still returned semantic leads. Do not silently send these to a model. Existing hosts must provide authentication and permissions, a stable order for trusted sources, versioned model settings and a durable backing store. Preserve the right to withhold, correct and revoke.
