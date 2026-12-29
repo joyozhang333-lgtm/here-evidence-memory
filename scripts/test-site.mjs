@@ -44,6 +44,22 @@ try {
     await page.goto(origin+prefix+pagePath);
     const guide=path==="guide/";
     if (guide || scene) await page.waitForSelector("#scenarios:enabled",{timeout:15000});
+    if (guide) {
+      const downloads=live+"downloads/v0.6.4/";
+      const mirror=page.locator("#alternate");
+      await mirror.locator("summary").click();
+      const install=mirror.locator("#mirror-install");
+      assert(await install.isVisible());
+      assert.equal(await install.textContent(),"npm install "+downloads+"here-evidence-memory-0.6.4.tgz");
+      assert.equal(await mirror.locator('[data-copy="mirror-install"]').count(),1);
+      assert.equal(await mirror.locator("a[download]").getAttribute("href"),downloads+"here-evidence-memory-0.6.4.tgz");
+      assert.equal(await mirror.locator("p code").textContent(),"npm install ./here-evidence-memory-0.6.4.tgz");
+      assert.equal(await mirror.locator('a[href$="/SHA256SUMS.txt"]').getAttribute("href"),downloads+"SHA256SUMS.txt");
+      assert.equal(await page.locator('a[href$="/meetanew-handbook-zh.pdf"]').getAttribute("href"),downloads+"meetanew-handbook-zh.pdf");
+      const manifest=readFileSync("site/downloads/v0.6.4/SHA256SUMS.txt","utf8");
+      assert.match(manifest,/^[a-f0-9]{64}  meetanew-handbook-zh\.pdf\n[a-f0-9]{64}  here-evidence-memory-0\.6\.4\.tgz\n$/);
+      // Leave the fallback open for the mobile overflow checks below.
+    }
     assert.equal(await page.locator("h1").count(),1);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),live+pagePath);
     for(const alt of ["en","zh-Hans","x-default"]) {

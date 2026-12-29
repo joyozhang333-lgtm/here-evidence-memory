@@ -2,6 +2,7 @@ node_modules/
 dist/
 .package-test-*/
 *.tgz
+/site/downloads/*/*.pdf
 .DS_Store
 .env
 .env.*

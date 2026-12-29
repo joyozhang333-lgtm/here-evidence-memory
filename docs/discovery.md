@@ -80,3 +80,11 @@ These are author-written local checks on the text we publish. A match can still 
 ### 0.6.4 · What if an import has gaps?
 
 Run `node scripts/check-discovery.mjs --quotes`. Twelve author-written English and Chinese questions require specific supporting details together in one of the three highest-ranked HTML sections. Initially 9/12 passed. We explained missing-message checks in English, clarified the five-result measure and added file sizes before and after indexing. All 12 then passed, as did the earlier 108 across six suites with their original criteria. These are local regression checks after editing against known questions. They give no estimate of external discovery, user traffic, citation rates or answer accuracy.
+
+### Download continuity
+
+Both guides link to a versioned SDK tarball and the Chinese PDF on the Pages domain. Use the primary release URL or the alternate URL, never a floating build. GitHub Pages still depends on GitHub infrastructure. It can help when the release host is unreachable but cannot guarantee independent uptime.
+
+For each mirrored release keep its own manifest and download step. Pages verifies the exact published assets against the reviewed SHA-256 digests before upload. A missing file or a checksum mismatch stops that deployment. Keep the previous URLs working when updating the guides. For a local preview, download the two release assets into `site/downloads/v0.6.4/` and run `sha256sum --check SHA256SUMS.txt` there. The local browser test opens both alternate panels at mobile and desktop widths.
+
+Adding a second install command pushed the Mem0 comparison below the first three local results for a Chinese query using the SDK name (15/16 on the original set). The comparison now explains both defaults and asks whether an assistant respects the time limit in “this month.” The query and ranking code are unchanged. These authored checks guide editing and should not be interpreted as independent results.

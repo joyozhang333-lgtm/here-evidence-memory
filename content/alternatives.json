@@ -20,14 +20,14 @@
       }
     ],
     "zh": {
-      "focus": "知今的开源库沿用 Here Evidence Memory 这个名字。它和 Mem0 都能按用户查找过去的对话信息。Mem0 提供托管平台和开源自托管版，默认用语言模型从对话中提取事实。",
-      "example": "用户说“我吃素，也喜欢川菜”，Mem0 可以把两项偏好分开保存，下次按 user_id 检索。需要保存原文时，可以关闭推断。",
-      "choice": "希望自动提炼偏好、按语义查找时，可选 Mem0。如果 TypeScript 应用要直接引用用户原话并标明来源产品、会话和轮次，知今 的本地检索无需模型或向量数据库。"
+      "focus": "Mem0 和知今（Here Evidence Memory）的区别在于默认保存什么。Mem0 用模型提取事实，也可以关掉推断，保留原话。知今直接索引获准保存的用户原话。",
+      "example": "用户说“这个月我吃素”。下个月再点餐，助手记得“这个月”这个期限吗？可以用同一句话测试两套系统，看助手会不会先问“这次还想吃素吗？”",
+      "choice": "需要自动提炼和语义搜索，可以先试 Mem0 的托管或自托管版。想在自己的 TypeScript 服务里核对原话、产品、会话和轮次，可以先试知今。本地文字检索无需模型或向量库。"
     },
     "en": {
-      "focus": "Mem0 and MeetAnew both retrieve information across sessions for a given user. Mem0 offers a managed platform and a self-hosted open-source edition, with a language model extracting facts by default.",
-      "example": "Mem0 can split “I’m vegetarian and I like Sichuan food” into two preferences for a later search filtered by user_id. You can also turn off inference to store the original text.",
-      "choice": "Mem0 fits applications that need automatic fact extraction and semantic search. For TypeScript apps that cite the user’s exact words by product, session and turn, MeetAnew runs locally without a model or vector database."
+      "focus": "Mem0 normally extracts facts with a model. Turn inference off to keep raw messages. MeetAnew (Here Evidence Memory) indexes the user’s authorized words directly.",
+      "example": "“I’m eating vegetarian this month.” When the person orders food next month, can the assistant point to “this month” and ask whether they still want vegetarian options? Test both systems for that time limit.",
+      "choice": "Try hosted or self-hosted Mem0 for automatic extraction and semantic search. Try MeetAnew for direct quotes with product, chat and turn IDs inside a TypeScript service. Local text lookup needs no model or vector database."
     }
   },
   {

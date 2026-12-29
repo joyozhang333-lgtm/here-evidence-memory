@@ -1,0 +1,2 @@
+09482c26b16350699bea93c6c427601049e1d23711638d7615cfa59cd624e9a4  meetanew-handbook-zh.pdf
+4e07c4aa42dfc3ecb327d529a3efd501827e5ab6d39a6e6d6e0f6031bb6934b7  here-evidence-memory-0.6.4.tgz

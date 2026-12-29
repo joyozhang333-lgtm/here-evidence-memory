@@ -57,6 +57,8 @@ Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ wi
 npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz
 ```
 
+[Alternative installation URL](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/#alternate) · [Download the Chinese handbook (16-page PDF)](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+
 ## Share memory across apps
 
 This example uses an in-memory store and fictional users. In an application, derive identity from verified sessions and call each grant only in response to the user's choice in that product.

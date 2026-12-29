@@ -44,6 +44,15 @@ jobs:
           PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/node_modules/.cache/ms-playwright
       - run: node scripts/test-site.mjs
       - run: cp dist/agent.js site/agent.js
+      - name: Verify the SDK and handbook before publishing the alternate downloads
+        working-directory: site/downloads/v0.6.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.6.4 --repo "$GITHUB_REPOSITORY" \
+            --pattern "here-evidence-memory-0.6.4.tgz" \
+            --pattern "meetanew-handbook-zh.pdf"
+          sha256sum --check --strict SHA256SUMS.txt
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
