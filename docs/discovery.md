@@ -13,9 +13,11 @@ node scripts/check-discovery.mjs --before
 node scripts/check-discovery.mjs
 node scripts/check-discovery.mjs --independent
 node scripts/check-discovery.mjs --holdout
+node scripts/check-discovery.mjs --relationships
+node scripts/check-discovery.mjs --continuity
 ```
 
-The first discovery command needs Git history including `c221ed4`. The three datasets each have eight English and eight Chinese questions. The script splits visible main content at headings, articles and expandable sections. It ranks sections in the question’s language with a BM25-style scorer over English terms and adjacent Chinese character pairs. Repeated sections from the same page can occupy multiple ranks.
+The first discovery command needs Git history including `c221ed4`. The first three datasets each have eight English and eight Chinese questions. The script splits visible main content at headings, articles and expandable sections. It ranks sections in the question’s language with a BM25-style scorer over English terms and adjacent Chinese character pairs. Repeated sections from the same page can occupy multiple ranks.
 
 | Probe set | Criterion within three sections | Results at launch |
 | --- | --- | --- |
@@ -31,9 +33,9 @@ These checks measure local passage discovery. They do not measure whether an ans
 
 Share the canonical page for a use case or benchmark. The short text file named with 32 hexadecimal characters is the public IndexNow ownership key for this project directory. When notifying participating engines, include its full URL as `keyLocation` and limit the submitted URLs to changed pages under this project. A successful notification is only an acknowledgment. See the [IndexNow protocol](https://www.indexnow.org/documentation) and [Google Search guidance](https://developers.google.com/search/docs/appearance/ai-features).
 
-## Xuye launch, 0.5.x
+## Previous site measurements, 0.5.x
 
-The Chinese name is 续页 and the Latin wordmark is Xuye. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
+The Chinese name is 知今 and the Latin wordmark is MeetAnew. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
 
 The [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a) informed the focus on visible answers, examples and original measurements. The 24 pages include bilingual guides to the architecture, learning, MCP and [brand assets](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/). Run `npm run brand:posters` with Chinese fonts and Chromium to regenerate the English and Chinese case posters from the same example turns. Their QR codes point directly to the individual examples without any tracking redirect. Citation targets include the methodology, aggregate counts, raw software tests and first-party competitor documentation. There is no special text served only to bots. A successful [IndexNow submission](https://www.indexnow.org/documentation) only confirms notification of the URL change.
 
@@ -47,3 +49,17 @@ To compare with the previous release, use the same commands with `--previous` on
 | Relationship questions | New pages | 19/24 | 24/24 |
 
 The last 24 questions were written after the first three sets had been reviewed. The initial misses concerned a hobby project, a second app on the same account, connecting a changed decision, model weights and restarting a server. The final scores are regression checks on known prompts. No external web rankings, citation rates or conversions are implied. Check impressions and clicks separately where the site owner has access to the relevant search tools.
+
+## MeetAnew 0.6, 28 pages across two languages
+
+The current site has an interactive untagged conversation, an offline import preview, an account guide, research notes, comparisons and complete aggregate reports. The visible names, source dates and limits are written in the page HTML so the answers remain available if scripts are disabled. The browser executes the interactive examples. Downloads never include the public evaluation corpora or any private records.
+
+| Probe set | First check in 0.6 | After edits |
+| --- | ---: | ---: |
+| Planned | 16/16 | 16/16 |
+| Earlier independent | 16/16 | 16/16 |
+| Earlier holdout | 15/16 | 16/16 |
+| Relationships | 24/24 | 24/24 |
+| Continuity, migration and measurement | 15/20 | 20/20 |
+
+The fifth set adds ten questions per language. The initial misses concerned imported message types, duplicate pages after interruption, an unfinished reply, disk usage and misleading search results. We added direct answers and rechecked **the same questions**. The earlier holdout also informed the new personal vs. work document example. These are edited-for and regression checks only. They do not measure independent generalization, answer quality, external citations or ranking. A sitemap or submission acknowledgement cannot guarantee indexing.

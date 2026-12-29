@@ -1,0 +1,542 @@
+{
+  "sdk": "0.6.0",
+  "fixture": "LongMemEval-S cleaned, overlapping English and Chinese translation",
+  "metric": "All labeled sessions in the first five, user turns only. No answer generation.",
+  "encoder": "multilingual-e5-small quantized CPU, 2 intra-op threads, 256 tokens",
+  "en": {
+    "dev": {
+      "supported": 105,
+      "unsupported": 7,
+      "labeled": 98,
+      "passages": 27185,
+      "passageBytes": 6415986,
+      "sourcesScored": 1480,
+      "bytesScored": 527310,
+      "largestBatch": 16,
+      "bound": 16,
+      "retrieval": {
+        "local": {
+          "top1": 96,
+          "any5": 103,
+          "all5": 92,
+          "turn5": 86,
+          "noLead": 0,
+          "empty": 0
+        },
+        "bounded": {
+          "top1": 100,
+          "any5": 103,
+          "all5": 95,
+          "turn5": 86,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 3,
+          "losses": 0
+        },
+        "full": {
+          "top1": 100,
+          "any5": 104,
+          "all5": 96,
+          "turn5": 86,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 4,
+          "losses": 0
+        }
+      },
+      "cpu": {
+        "grouped": {
+          "top1": 98,
+          "any5": 103,
+          "all5": 95,
+          "turn5": 87,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 3,
+          "losses": 0,
+          "runtimeMs": {
+            "first": 3892,
+            "p50": 614.8,
+            "p95": 3161.1,
+            "n": 112
+          }
+        }
+      },
+      "screening": {
+        "search": {
+          "all5": 92,
+          "any5": 103,
+          "noLead": 0,
+          "removedEmpty": 3,
+          "lostAll": 0,
+          "supportedEmpty": 0
+        },
+        "details": {
+          "all5": 87,
+          "any5": 97,
+          "noLead": 2,
+          "removedEmpty": 43,
+          "lostAll": 5,
+          "supportedEmpty": 6
+        },
+        "light": {
+          "all5": 90,
+          "any5": 99,
+          "noLead": 1,
+          "removedEmpty": 39,
+          "lostAll": 2,
+          "supportedEmpty": 5
+        },
+        "lightWithDetails": {
+          "all5": 86,
+          "any5": 95,
+          "noLead": 2,
+          "removedEmpty": 64,
+          "lostAll": 6,
+          "supportedEmpty": 9
+        },
+        "cautious": {
+          "all5": 83,
+          "any5": 90,
+          "noLead": 3,
+          "removedEmpty": 89,
+          "lostAll": 9,
+          "supportedEmpty": 15
+        },
+        "cautiousWithDetails": {
+          "all5": 82,
+          "any5": 89,
+          "noLead": 4,
+          "removedEmpty": 94,
+          "lostAll": 10,
+          "supportedEmpty": 16
+        },
+        "strict": {
+          "all5": 72,
+          "any5": 74,
+          "noLead": 3,
+          "removedEmpty": 99,
+          "lostAll": 20,
+          "supportedEmpty": 31
+        },
+        "strictWithDetails": {
+          "all5": 71,
+          "any5": 73,
+          "noLead": 4,
+          "removedEmpty": 101,
+          "lostAll": 21,
+          "supportedEmpty": 32
+        }
+      }
+    },
+    "holdout": {
+      "supported": 365,
+      "unsupported": 23,
+      "labeled": 321,
+      "passages": 94485,
+      "passageBytes": 22505348,
+      "sourcesScored": 5285,
+      "bytesScored": 1801676,
+      "largestBatch": 16,
+      "bound": 16,
+      "retrieval": {
+        "local": {
+          "top1": 324,
+          "any5": 351,
+          "all5": 317,
+          "turn5": 250,
+          "noLead": 0,
+          "empty": 0
+        },
+        "bounded": {
+          "top1": 334,
+          "any5": 352,
+          "all5": 325,
+          "turn5": 261,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 9,
+          "losses": 1
+        },
+        "full": {
+          "top1": 333,
+          "any5": 356,
+          "all5": 337,
+          "turn5": 265,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 21,
+          "losses": 1
+        }
+      },
+      "cpu": {
+        "single": {
+          "top1": 334,
+          "any5": 352,
+          "all5": 325,
+          "turn5": 263,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 9,
+          "losses": 1,
+          "runtimeMs": {
+            "first": 1293.3,
+            "p50": 949.4,
+            "p95": 3212.1,
+            "n": 388
+          }
+        },
+        "grouped": {
+          "top1": 334,
+          "any5": 352,
+          "all5": 325,
+          "turn5": 264,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 9,
+          "losses": 1,
+          "runtimeMs": {
+            "first": 1218.9,
+            "p50": 428.7,
+            "p95": 608.4,
+            "n": 388
+          }
+        }
+      },
+      "screening": {
+        "search": {
+          "all5": 317,
+          "any5": 351,
+          "noLead": 0,
+          "removedEmpty": 10,
+          "lostAll": 0,
+          "supportedEmpty": 0
+        },
+        "details": {
+          "all5": 291,
+          "any5": 324,
+          "noLead": 5,
+          "removedEmpty": 131,
+          "lostAll": 26,
+          "supportedEmpty": 28
+        },
+        "light": {
+          "all5": 311,
+          "any5": 344,
+          "noLead": 0,
+          "removedEmpty": 146,
+          "lostAll": 6,
+          "supportedEmpty": 10
+        },
+        "lightWithDetails": {
+          "all5": 287,
+          "any5": 319,
+          "noLead": 5,
+          "removedEmpty": 205,
+          "lostAll": 30,
+          "supportedEmpty": 35
+        },
+        "cautious": {
+          "all5": 264,
+          "any5": 283,
+          "noLead": 8,
+          "removedEmpty": 306,
+          "lostAll": 53,
+          "supportedEmpty": 78
+        },
+        "cautiousWithDetails": {
+          "all5": 250,
+          "any5": 269,
+          "noLead": 9,
+          "removedEmpty": 310,
+          "lostAll": 67,
+          "supportedEmpty": 92
+        },
+        "strict": {
+          "all5": 219,
+          "any5": 235,
+          "noLead": 10,
+          "removedEmpty": 340,
+          "lostAll": 98,
+          "supportedEmpty": 129
+        },
+        "strictWithDetails": {
+          "all5": 213,
+          "any5": 229,
+          "noLead": 11,
+          "removedEmpty": 340,
+          "lostAll": 104,
+          "supportedEmpty": 135
+        }
+      }
+    }
+  },
+  "zh": {
+    "dev": {
+      "supported": 99,
+      "unsupported": 7,
+      "labeled": 93,
+      "passages": 25049,
+      "passageBytes": 5009689,
+      "sourcesScored": 1223,
+      "bytesScored": 368983,
+      "largestBatch": 16,
+      "bound": 16,
+      "retrieval": {
+        "local": {
+          "top1": 88,
+          "any5": 97,
+          "all5": 92,
+          "turn5": 75,
+          "noLead": 0,
+          "empty": 0
+        },
+        "bounded": {
+          "top1": 91,
+          "any5": 97,
+          "all5": 93,
+          "turn5": 79,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 1,
+          "losses": 0
+        },
+        "full": {
+          "top1": 92,
+          "any5": 98,
+          "all5": 95,
+          "turn5": 81,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 3,
+          "losses": 0
+        }
+      },
+      "cpu": {
+        "grouped": {
+          "top1": 90,
+          "any5": 97,
+          "all5": 93,
+          "turn5": 77,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 1,
+          "losses": 0,
+          "runtimeMs": {
+            "first": 9767.4,
+            "p50": 351,
+            "p95": 896.9,
+            "n": 106
+          }
+        }
+      },
+      "screening": {
+        "search": {
+          "all5": 92,
+          "any5": 97,
+          "noLead": 0,
+          "removedEmpty": 4,
+          "lostAll": 0,
+          "supportedEmpty": 0
+        },
+        "details": {
+          "all5": 89,
+          "any5": 92,
+          "noLead": 0,
+          "removedEmpty": 24,
+          "lostAll": 3,
+          "supportedEmpty": 5
+        },
+        "light": {
+          "all5": 89,
+          "any5": 94,
+          "noLead": 1,
+          "removedEmpty": 45,
+          "lostAll": 3,
+          "supportedEmpty": 4
+        },
+        "lightWithDetails": {
+          "all5": 87,
+          "any5": 90,
+          "noLead": 1,
+          "removedEmpty": 54,
+          "lostAll": 5,
+          "supportedEmpty": 8
+        },
+        "cautious": {
+          "all5": 81,
+          "any5": 84,
+          "noLead": 2,
+          "removedEmpty": 72,
+          "lostAll": 11,
+          "supportedEmpty": 14
+        },
+        "cautiousWithDetails": {
+          "all5": 80,
+          "any5": 81,
+          "noLead": 2,
+          "removedEmpty": 75,
+          "lostAll": 12,
+          "supportedEmpty": 17
+        },
+        "strict": {
+          "all5": 67,
+          "any5": 70,
+          "noLead": 2,
+          "removedEmpty": 88,
+          "lostAll": 25,
+          "supportedEmpty": 29
+        },
+        "strictWithDetails": {
+          "all5": 66,
+          "any5": 67,
+          "noLead": 2,
+          "removedEmpty": 89,
+          "lostAll": 26,
+          "supportedEmpty": 32
+        }
+      }
+    },
+    "holdout": {
+      "supported": 342,
+      "unsupported": 22,
+      "labeled": 301,
+      "passages": 86152,
+      "passageBytes": 17348926,
+      "sourcesScored": 4406,
+      "bytesScored": 1415892,
+      "largestBatch": 16,
+      "bound": 16,
+      "retrieval": {
+        "local": {
+          "top1": 297,
+          "any5": 330,
+          "all5": 295,
+          "turn5": 241,
+          "noLead": 1,
+          "empty": 2
+        },
+        "bounded": {
+          "top1": 313,
+          "any5": 333,
+          "all5": 306,
+          "turn5": 245,
+          "noLead": 1,
+          "empty": 2,
+          "gains": 11,
+          "losses": 0
+        },
+        "full": {
+          "top1": 314,
+          "any5": 336,
+          "all5": 316,
+          "turn5": 245,
+          "noLead": 0,
+          "empty": 0,
+          "gains": 21,
+          "losses": 0
+        }
+      },
+      "cpu": {
+        "single": {
+          "top1": 313,
+          "any5": 333,
+          "all5": 305,
+          "turn5": 241,
+          "noLead": 1,
+          "empty": 2,
+          "gains": 10,
+          "losses": 0,
+          "runtimeMs": {
+            "first": 1243.7,
+            "p50": 736.7,
+            "p95": 2618.2,
+            "n": 364
+          }
+        },
+        "grouped": {
+          "top1": 312,
+          "any5": 333,
+          "all5": 306,
+          "turn5": 246,
+          "noLead": 1,
+          "empty": 2,
+          "gains": 12,
+          "losses": 1,
+          "runtimeMs": {
+            "first": 1276.6,
+            "p50": 336.1,
+            "p95": 563,
+            "n": 364
+          }
+        }
+      },
+      "screening": {
+        "search": {
+          "all5": 295,
+          "any5": 330,
+          "noLead": 1,
+          "removedEmpty": 14,
+          "lostAll": 0,
+          "supportedEmpty": 2
+        },
+        "details": {
+          "all5": 287,
+          "any5": 322,
+          "noLead": 2,
+          "removedEmpty": 63,
+          "lostAll": 8,
+          "supportedEmpty": 12
+        },
+        "light": {
+          "all5": 287,
+          "any5": 319,
+          "noLead": 5,
+          "removedEmpty": 149,
+          "lostAll": 8,
+          "supportedEmpty": 16
+        },
+        "lightWithDetails": {
+          "all5": 279,
+          "any5": 311,
+          "noLead": 6,
+          "removedEmpty": 167,
+          "lostAll": 16,
+          "supportedEmpty": 25
+        },
+        "cautious": {
+          "all5": 269,
+          "any5": 295,
+          "noLead": 8,
+          "removedEmpty": 259,
+          "lostAll": 26,
+          "supportedEmpty": 42
+        },
+        "cautiousWithDetails": {
+          "all5": 263,
+          "any5": 289,
+          "noLead": 8,
+          "removedEmpty": 268,
+          "lostAll": 32,
+          "supportedEmpty": 48
+        },
+        "strict": {
+          "all5": 211,
+          "any5": 225,
+          "noLead": 12,
+          "removedEmpty": 302,
+          "lostAll": 84,
+          "supportedEmpty": 115
+        },
+        "strictWithDetails": {
+          "all5": 206,
+          "any5": 220,
+          "noLead": 12,
+          "removedEmpty": 304,
+          "lostAll": 89,
+          "supportedEmpty": 120
+        }
+      }
+    }
+  }
+}

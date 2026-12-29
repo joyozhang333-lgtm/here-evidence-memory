@@ -1,0 +1,382 @@
+/** Disposable lexical index for compact SQLite. Each product can build and erase its
+ * own index. The source of truth is always the authenticated record. No model calls. */
+import { randomBytes } from "node:crypto";
+
+export function installDirectory(db) {
+  db.exec([
+    "CREATE TABLE hem_lexical (p INTEGER REFERENCES hem_products(num) ON DELETE CASCADE, slot INTEGER NOT NULL,",
+    "sealed BLOB NOT NULL, PRIMARY KEY(p,slot));",
+    "CREATE TRIGGER hem_drop_index_delete AFTER DELETE ON hem_records BEGIN",
+    "  DELETE FROM hem_lexical WHERE p=OLD.p;",
+    "END;",
+    "CREATE TRIGGER hem_drop_index_update AFTER UPDATE ON hem_records BEGIN",
+    "  DELETE FROM hem_lexical WHERE p=OLD.p OR p=NEW.p;",
+    "END;"
+  ].join("\n"));
+}
+
+// The directory stores candidate IDs, never text or a dictionary of words. A
+// keyed bucket can contain several words. Re-read every candidate to resolve
+// those collisions. Deltas are unsigned base-128 values, bounded by row IDs.
+function encodeSegment(entries) {
+  const bytes=[];
+  function put(n){
+    if(!Number.isSafeInteger(n)||n<0)throw new RangeError("Invalid lexical offset");
+    while(n>=128){bytes.push((n%128)+128);n=Math.floor(n/128);}
+    bytes.push(n);
+  }
+  let lastBucket=0;
+  for(const [bucket,ids] of entries.sort((a,b)=>a[0]-b[0])){
+    put(bucket-lastBucket);
+    lastBucket=bucket;
+    ids.sort((a,b)=>a-b);
+    let last=0;
+    for(const id of ids){
+      if(id===last)continue;
+      put(id-last);
+      last=id;
+    }
+    put(0);
+  }
+  return Buffer.from(bytes);
+}
+function decodeSegment(bytes,requested,selected) {
+  let i=0, bucket=0;
+  function get(){
+    let value=0,place=1;
+    while(i<bytes.length&&place<=Number.MAX_SAFE_INTEGER){
+      const byte=bytes[i++];
+      value+=(byte%128)*place;
+      if(byte<128&&Number.isSafeInteger(value))return value;
+      place*=128;
+    }
+    throw new Error("Invalid lexical offset");
+  }
+  while(i<bytes.length) {
+    bucket+=get();
+    const take=requested.has(bucket);
+    let id=0;
+    for(let d=get();d;d=get()){
+      id+=d;
+      if(take)selected.add(id);
+    }
+  }
+}
+
+// Bit-sliced Bloom filters bound the space for small, vocabulary-dense
+// histories. All rows share the same bit positions for a token. A positive
+// only selects candidates. Re-tokenizing the authenticated source below
+// removes false positives before ranking. The bit matrix is encrypted.
+function denseFilter({rows,pairs,postings,keyFor,write,aad,meta,budget}){
+  const ids=encodeSegment([[0,rows]]);
+  const height=Math.ceil(rows.length/8);
+  const width=Math.min(1024,Math.floor((budget-write(aad,meta).length-128-ids.length)/height));
+  if(width<64||width*rows.length<4*pairs)return;
+  const probes=Math.min(6,Math.max(2,Math.round(0.69*width*rows.length/Math.max(pairs,1))));
+  const data=Buffer.alloc(4+ids.length+height*width);
+  data.writeUInt32BE(ids.length);
+  ids.copy(data,4);
+  const bits=data.subarray(4+ids.length);
+  const numbers=new Map(rows.map((id,i)=>[id,i]));
+  for(const [word,list] of postings){
+    const key=Buffer.from(keyFor(word),"base64url");
+    for(let j=0;j<probes;j++){
+      const offset=(key.readUInt32BE(j*4)%width)*height;
+      for(const id of list) {
+        const i=numbers.get(id);
+        bits[offset+(i>>3)]|=1<<(i&7);
+      }
+    }
+  }
+  const header=write(aad,{...meta,slots:1,width,probes});
+  const body=write([...aad,meta.build,0],data);
+  if(header.length+body.length<=budget)return {header,body};
+}
+function filterMatches(bytes,{n,probes,width},terms,keyFor,wanted){
+  const offset=4+bytes.readUInt32BE();
+  const ids=new Set();
+  decodeSegment(bytes.subarray(4,offset),new Set([0]),ids);
+  const height=Math.ceil(n/8);
+  const bits=bytes.subarray(offset);
+  if(ids.size!==n||bits.length!==height*width)throw Error("Invalid lexical filter");
+  const matches=Buffer.alloc(height);
+  for(const term of terms){
+    const key=Buffer.from(keyFor(term),"base64url");
+    const offsets=[];
+    for(let j=0;j<probes;j++)offsets.push((key.readUInt32BE(j*4)%width)*height);
+    for(let i=0;i<height;i++){
+      let mask=255;
+      for(const at of offsets)if(!(mask&=bits[at+i]))break;
+      matches[i]|=mask;
+    }
+  }
+  let i=0;
+  for(const id of ids){
+    if(matches[i>>3]&(1<<(i&7)))wanted.add(id);
+    i++;
+  }
+}
+
+export function directory({db, checkOpen, transact, policy, ownerFor, productFor, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
+  const group=db.prepare("SELECT num, n FROM hem_products WHERE owner=? AND product=?");
+  const tail=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid>? ORDER BY rid");
+  const one=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid=?");
+  const slice=db.prepare("SELECT sealed FROM hem_lexical WHERE p=? AND slot=?");
+  const save=db.prepare("INSERT INTO hem_lexical VALUES (?, ?, ?)");
+  const remove=db.prepare("DELETE FROM hem_lexical WHERE p=?");
+  const sessionKey=(name,id)=>JSON.stringify([name,id]);
+  // One authorized view per connection, bounded even for a very large store.
+  // This cache contains only session IDs, lengths and authenticated header bytes.
+  // No raw words, source candidates or previous search results are cached.
+  let cache;
+  const clearStats=()=>{cache=undefined;};
+  function sessionStats(owner,revision,view,product,bytes,aad) {
+    const key=JSON.stringify([owner,revision,view]);
+    if(!cache||cache.key!==key)cache={key,items:new Map(),sessions:0,chars:0};
+    const hit=cache.items.get(product);
+    if(hit&&Buffer.compare(bytes,hit.sealed)===0)return hit.meta;
+    const stored=read(aad,bytes);
+    const {sessions,hot=[],...rest}=stored;
+    const bySession=new Map(sessions);
+    let total=0,chars=0;
+    for(const [id,n] of bySession){total+=n;chars+=id.length;}
+    const meta={...rest,bySession,total,frequent:new Map(hot.map((key,i)=>[key,i+rest.slots]))};
+    if(hit)clearStats();
+    else if(cacheSessionStats&&cache.sessions+bySession.size<=32768&&cache.chars+chars+bytes.length<=1048576){
+      cache.items.set(product,{sealed:Buffer.from(bytes),meta});
+      cache.sessions+=bySession.size;
+      cache.chars+=chars+bytes.length;
+    }
+    return meta;
+  }
+  function productState(owner,name,expected) {
+    const current=policy(owner);
+    if(current.revision!==expected||!current.products.includes(name))throw new Error("STALE_MEMORY_POLICY");
+    return group.get(owner,productFor(owner,name));
+  }
+  function shard(key,slots) {
+    return Buffer.from(key,"base64url").readUInt32BE(0)%slots;
+  }
+  function indexProduct(scope,name,expected,version,tokenize,maxBytes){
+    checkOpen();
+    const owner=ownerFor(scope),product=productFor(owner,name);
+    return transact(db,true,()=>{
+      const data=productState(owner,name,expected);
+      if(!data)return 0;
+      const {num,n}=data;
+      // New encrypted payloads default to a per-turn allowance. Adding an
+      // index to a small, vocabulary-dense account can otherwise cost more
+      // than just scanning the compact rows. Appending remains independent.
+      // A long history makes a fallback scan more expensive. Give the
+      // optional directory slightly more room once 1,000 rows share it.
+      const budget=maxBytes??Math.max(4096,n*(n<1000?64:112));
+      const postings=new Map(),lengths=new Map(),rows=[];
+      let last=0,latest=0,pairs=0;
+      for(const {rid,identity,sealed} of tail.iterate(num,0)){
+        const row=unpack(owner,product,identity,sealed,name);
+        const doc=tokenize(row.text);
+        if(!doc)throw new Error("INDEX_REQUIRES_REVIEW");
+        const {sessionId,at}=row;
+        lengths.set(sessionId,(lengths.get(sessionId)??0)+doc.length);
+        latest=Math.max(at,latest);
+        for(const term of doc.words){
+          let list=postings.get(term);
+          if(!list){list=[];postings.set(term,list);}
+          list.push(rid);
+          pairs++;
+        }
+        if(n<1000)rows.push(rid);
+        last=rid;
+      }
+      // Dense CJK conversations may have more single-character postings
+      // than the target budget. Small vocabulary-rich histories can use
+      // bit filters instead. If singles are omitted, any query that needs
+      // one falls back to the full scan under its original read budget.
+      const dense=n<1000&&postings.size>n*4;
+      const noSingles=pairs>(maxBytes??Math.max(4096,n*64))*0.65;
+      const includeAll=noSingles&&n>=128&&dense;
+      if(noSingles&&!includeAll)for(const [word,ids] of postings){
+        if(/^\p{Script=Han}$/u.test(word)){pairs-=ids.length;postings.delete(word);}
+      }
+      const build=randomBytes(16).toString("base64url");
+      const aad=["search",owner,product];
+      const info={version,build,last,latest,n,noSingles:noSingles&&!includeAll,sessions:[...lengths]};
+      if(includeAll){
+        const filter=denseFilter({rows,pairs,postings,keyFor:word=>digest("word",owner,product,word),
+          write,aad,meta:info,budget});
+        if(filter){
+          clearStats();
+          remove.run(num);
+          save.run(num,-1,filter.header);
+          save.run(num,0,filter.body);
+          return n;
+        }
+      }
+      // Give very common terms separate lists so collisions do not exhaust
+      // a rare clue's read budget. A sparse table for a tiny vocabulary-rich
+      // history can itself exceed the budget.
+      const hot=n<128||dense?[]:[...postings].filter(([,ids])=>ids.length>=16)
+        .sort((a,b)=>b[1].length-a[1].length).slice(0,Math.min(128,Math.floor(n/20)));
+      for(const [term,ids] of hot){postings.delete(term);pairs-=ids.length;}
+      // Compress several sparse labels into a common candidate set. The
+      // expected fan-out grows slowly and never changes the actual ranker.
+      const slots=Math.max(1,Math.min(4096,Math.ceil(pairs/1200)));
+      const width=Math.max(hot.length?8192:32,Math.ceil(pairs/(slots*3)));
+      const segments=Array.from({length:slots},()=>new Map());
+      for(const [term,ids] of postings){
+        const index=shard(digest("word",owner,product,term),slots*width);
+        const part=segments[Math.floor(index/width)], bucket=index%width;
+        const previous=part.get(bucket);
+        if(!previous)part.set(bucket,ids);
+        else for(const id of ids)previous.push(id);
+      }
+      const meta={...info,slots,width};
+      if(hot.length) {
+        meta.hot=hot.map(([term])=>digest("word",owner,product,term));
+        for(const [,ids] of hot)segments.push(new Map([[0,ids]]));
+      }
+      const header=write(aad,meta);
+      const chunks=[];
+      let required=header.length;
+      for(const [slot,entries] of segments.entries()){
+        const bytes=write([...aad,build,slot],encodeSegment([...entries]));
+        required+=bytes.length;
+        if(required>budget)return 0; // Do not replace an existing valid build.
+        chunks.push(bytes);
+      }
+      clearStats();
+      remove.run(num);
+      save.run(num,-1,header);
+      for(const [slot,bytes] of chunks.entries())save.run(num,slot,bytes);
+      return n;
+    });
+  }
+  function dropIndex(scope,name,expected){
+    checkOpen();
+    const owner=ownerFor(scope);
+    transact(db,true,()=>{
+      const data=productState(owner,name,expected);
+      if(data)remove.run(data.num);
+      clearStats();
+    });
+  }
+  function listMatches(scope,products,terms,version,now,includeRevisions,tokenize,charge){
+    checkOpen();
+    const owner=ownerFor(scope);
+    return transact(db,false,()=>{
+      const approved=policy(owner);
+      const allowed=approved.products.filter(name=>products.includes(name));
+      if(!allowed.length)clearStats();
+      const sources=[];
+      let indexed=false;
+      for(const name of allowed){
+        const product=productFor(owner,name);
+        const data=group.get(owner,product);
+        if(!data||!data.n)continue;
+        const aad=["search",owner,product];
+        const encrypted=slice.get(data.num,-1);
+        if(!encrypted)clearStats();
+        const stored=encrypted&&sessionStats(owner,approved.revision,allowed,product,encrypted.sealed,aad);
+        const meta=stored?.version===version?stored:undefined;
+        // Excluding future observations changes the ranking statistics.
+        if(meta&&meta.latest>now)return;
+        if(meta?.noSingles&&terms.some(t=>/^\p{Script=Han}$/u.test(t)))return;
+        if(meta)indexed=true;
+        sources.push({name,product,data,aad,meta});
+      }
+      if(!indexed)return;
+      const requested=new Set(terms);
+      const exactHan=terms.length>0&&terms.every(term=>/^\p{Script=Han}+$/u.test(term));
+      const records=[];
+      const lengths=new Map();
+      let count=0,total=0,sessionCount=0;
+      for(const {name,product,data:{num,n},meta,aad} of sources){
+        const wanted=new Set();
+        count+=n;
+        if(meta){
+          total+=meta.total;
+          sessionCount+=meta.bySession.size;
+          const piece=slot=>{
+            const chunk=slice.get(num,slot);
+            if(!chunk)throw new Error("Missing lexical index segment");
+            return read([...aad,meta.build,slot],chunk.sealed);
+          };
+          const keyFor=word=>digest("word",owner,product,word);
+          if(meta.probes){
+            filterMatches(piece(0),meta,terms,keyFor,wanted);
+          }else{
+            const slots=new Map();
+            for(const term of terms) {
+              const key=keyFor(term);
+              const hot=meta.frequent.get(key);
+              if(hot!==undefined){slots.set(hot,new Set([0]));continue;}
+              const index=shard(key,meta.slots*meta.width);
+              const slot=Math.floor(index/meta.width);
+              if(!slots.has(slot))slots.set(slot,new Set());
+              slots.get(slot).add(index%meta.width);
+            }
+            for(const [slot,buckets] of slots)decodeSegment(piece(slot),buckets,wanted);
+          }
+          // A common term can touch the entire database. Sequential scan is
+          // cheaper in that case and preserves unusual ranking and tie cases.
+          if(wanted.size>Math.max(128,n*0.55))return;
+          charge?.(wanted.size);
+          for(const rid of wanted){
+            const hit=one.get(num,rid);
+            if(!hit)throw new Error("Missing lexical source");
+            const row=unpack(owner,product,hit.identity,hit.sealed,name);
+            if(exactHan) {
+              const normalized=row.text.normalize("NFKC");
+              if(terms.some(term=>normalized.includes(term)))records.push(row);
+            } else if(tokenize(row.text)?.words.some(word=>requested.has(word)))records.push(row);
+          }
+        }
+        // Always read the append-only tail, including records from unindexed apps.
+        // A deletion or edit invalidates all segments of its product atomically.
+        let fresh=0;
+        charge?.(n-(meta?.n??0));
+        for(const {identity,sealed} of tail.iterate(num,meta?.last??0)){
+          const row=unpack(owner,product,identity,sealed,name);
+          if(row.at>now)return;
+          const doc=tokenize(row.text);
+          if(!doc)return;
+          const key=sessionKey(name,row.sessionId);
+          const prior=lengths.get(key)??meta?.bySession.get(row.sessionId);
+          if(prior===undefined)sessionCount++;
+          lengths.set(key,(prior??0)+doc.length);
+          total+=doc.length;
+          if(doc.words.some(word=>requested.has(word)))records.push(row);
+          fresh++;
+        }
+        if(fresh+(meta?.n??0)!==n)throw new Error("Stale lexical index");
+      }
+      if(includeRevisions) {
+        // A match to an old word must also retrieve later corrections even if
+        // they have zero word overlap and came from another authorized product.
+        const topics=new Set(records.map(r=>r.factKey).filter(k=>k!==undefined));
+        const source=r=>JSON.stringify([r.product,r.sessionId,r.turnId]);
+        const seen=new Set(records.map(source));
+        for(const {name,product} of sources) for(const key of topics){
+          for(const {identity,sealed} of selectTopic.iterate(owner,product,topicId(owner,product,key))){
+            charge?.(1);
+            const row=unpack(owner,product,identity,sealed,name);
+            if(row.factKey!==key)throw new Error("Stale SQLite memory link");
+            if(!seen.has(source(row)))records.push(row);
+          }
+        }
+      }
+      // The ranker needs per-session lengths for matches and the exact total
+      // number of groups for IDF. Avoid copying every unrelated session per turn.
+      const stats=new Map(sources.map(s=>[s.name,s.meta?.bySession]));
+      for(const row of records){
+        const key=sessionKey(row.product,row.sessionId);
+        if(lengths.has(key))continue;
+        const current=stats.get(row.product)?.get(row.sessionId);
+        if(current===undefined)throw new Error("Missing session length");
+        lengths.set(key,current);
+      }
+      return {records,count,corpus:{documents:count,lengths,total,sessionCount}};
+    });
+  }
+  return {clearStats,operations:{indexProduct,dropIndex,listMatches}};
+}

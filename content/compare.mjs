@@ -1,11 +1,11 @@
 export {comparePage};
 function comparePage({t,lang,go,link,alternatives,mast,shell,more,e}){
   const title=t("Agent 记忆系统对比","Compare agent memory systems");
-  const summary=t("续页、Mem0、Zep、Letta 各有什么用？用同一个人的两次决定，看看四种做法。另附 LangGraph、Hindsight 和 Supermemory 的接入取舍。","Compare Xuye, Mem0, Zep and Letta on one changing decision. Explore LangGraph, Hindsight and Supermemory for other needs.");
+  const summary=t("知今、Mem0、Zep、Letta 各有什么用？用同一个人的两次决定，看看四种做法。另附 LangGraph、Hindsight 和 Supermemory 的接入取舍。","Compare MeetAnew, Mem0, Zep and Letta on one changing decision. Explore LangGraph, Hindsight and Supermemory for other needs.");
   const header=mast(t("产品对比","Comparison"),title,
     t("四月，用户说“我想换工作”。七月，他说“跟主管谈过了，我决定留下”。八月再见面，该把什么交给助手？","In April someone says “I want a new job.” In July they say “I spoke with my manager and decided to stay.” What should an agent see in August?"),"");
   const choices=[
-    [t("续页 Xuye","Xuye"),
+    [t("知今 MeetAnew","MeetAnew"),
      t("读两次谈话的原文","Read both statements"),
      t("应用给两句话同一个话题编号。问“换工作”时，可以查到四月的想法和七月的决定、各自的日期与出处。","The app links the two statements with a topic key. A search for the new job can surface the April intention and July decision with dates and original wording."),
      t("适合要回到用户原话、自己管理授权的团队。需要应用负责账号、话题关联和持久化。","Choose this when you need direct quotes and app-controlled consent. You provide authentication, topic keys and storage.")],
@@ -37,6 +37,6 @@ function comparePage({t,lang,go,link,alternatives,mast,shell,more,e}){
   }).join("");
   const nav=`<nav class="directory" aria-label="${t("产品资料","Product references")}">${alternatives.map(x=>link("#"+x.name.toLowerCase().split(" ")[0],x.name)).join("")}</nav>`;
   shell("compare/",title,summary,header+`<div class="wrap">${decision}${tradeoffs}${nav}${list}
-    <p class="note">${t("续页项目整理，2026 年 12 月 28 日核对。没列出的能力请以相应项目的最新文档为准。","Compiled by the Xuye project on 28 December 2026. Check the project documentation for other capabilities.")}</p>${more(go)}</div>`,
+    <p class="note">${t("知今项目整理，2026 年 12 月 28 日核对。没列出的能力请以相应项目的最新文档为准。","Compiled by the MeetAnew project on 28 December 2026. Check the project documentation for other capabilities.")}</p>${more(go)}</div>`,
     {type:"CollectionPage",fields:{citation:alternatives.flatMap(r=>r.links.map(x=>x.url))}});
 }

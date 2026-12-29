@@ -1,13 +1,15 @@
+import {costChapter} from "./cost.mjs";
 import {diagnostics} from "./diagnostics.mjs";
 export { renderBenchmarks };
 function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go,github,link}){
   const title=t("AI 记忆评测，找回原话与撤销授权","Agent memory benchmarks for recall and revocation");
-  const desc=t("在 365 道有标注依据的 LongMemEval-S 英文测试题里，续页本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。","Xuye’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.");
+  const desc=t("在 365 道有标注依据的 LongMemEval-S 英文测试题里，知今本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。","MeetAnew’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.");
   const {last20:a,full:b}=results;
   if([a.first,a.top3,b.first,b.top3,b.older,b.recent,b.forbiddenChecks,b.forbiddenFailures.length,b.corrected,b.isolated,b.blockedInFlight,b.priorVisibleWithoutKey].join()!=="12,12,23,24,12,12,56,0,8,8,8,8") throw Error("Review benchmark changes before updating public figures.");
   const docs=github+"/blob/codex/initial-release/";
-  const header=mast(t("实测 · SDK v0.5.0 / v0.5.1","Lab notes · SDK v0.5.0 / v0.5.1"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
-    `<div class="actions">${link("#paraphrase",t("重放一次漏检","Replay a miss"),"button")}${link("#public-sources","LongMemEval")}${link("#timeline",t("十万轮实测","100k turns"))}${share()}</div>`);
+  const header=mast(t("实测 · SDK v0.5.0 / v0.6.0","Lab notes · SDK v0.5.0 / v0.6.0"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
+    `<div class="actions">${link("#paraphrase",t("重放一次漏检","Replay a miss"),"button")}${link("#public-sources","LongMemEval")}${link("#cost",t("十万条的时间、空间与 token","Cost at 100k turns"))}${share()}</div>`);
+  const current=costChapter({lang,t,section,github,link});
   const test=section("test",t("01　对照实验","01　Controlled test"),t("我们改变了可查的记录范围","Only the search window changed"),
     t("同一款 SDK，两组都先按授权筛选，再使用同样的排序方法，最多返回 3 条。对照组只查最近 20 条。没有调用对话模型，也没有测试其他厂商。","Both runs use the same SDK, permissions, ranking and three-result limit. The control only sees the latest 20 authorized entries. We used no language model and tested no competing products."),
     chart()+`<p>${t("8 组合成对话覆盖心理咨询中的沟通偏好、陪伴、倾诉和个人 Agent，每个场景各有中英文一组。每组分 4 次会话写入 32 条，再问 4 个问题，按原始记录身份计分。","Eight synthetic histories cover counseling preferences, companionship, venting and personal agents in English and Chinese. Each has four sessions, 32 entries and four questions. Scoring checks the identity of the source turn.")}</p>
@@ -37,11 +39,11 @@ function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go
     <p class="caution">${t("以上结果衡量合成数据上的原话检索，不代表真实用户的回答准确率或心理咨询效果。","These synthetic tests measure source retrieval. They establish neither model answer accuracy nor counseling outcomes.")}</p>` + link(docs+"docs/benchmark.md",t("查看长对话脚本与结果 →","Long-history methods →"),"inline"));
   const findings=diagnostics({t,lang,section,github,link});
   const interpretation=section("interpretation",t("07　怎样理解原话","07　Reading a statement"),t("决定去讲，能说明已经上台吗？","Is a decision evidence of an outcome?"),
-    t("v0.5.0 有时会建议用最近那次决定来回答另一个问题。v0.5.1 把同一件事和同一种依据分开检查。","In v0.5.0 a recent decision could be marked for reuse on a different question. Version 0.5.1 checks what kind of support a question needs as well as the topic."),
+    t("v0.5.0 有时会建议用最近那次决定来回答另一个问题。v0.6.0 把同一件事和同一种依据分开检查。","In v0.5.0 a recent decision could be marked for reuse on a different question. Version 0.6.0 checks what kind of support a question needs as well as the topic."),
     `<div class="argument"><p>${t("同一个已关联的话题，分别追问那天的决定、后来的结果和今天的感受。只知道当时的决定，就只能把它当作当时的决定来引用。","We asked about the decision, the outcome and the person’s feelings on the same confirmed subject. A decision can only support a statement about the decision.")}</p>
     <p>${t("78 个中英文开发用例中，26 个追问结果等其他信息，16 个当场改口，20 个含有犹豫、转述或过去的说法。另有 16 个明确的偏好或决定，检查是否仍能引用。按相同标准，旧版通过 25 个，修正后通过 78 个。","Our 78 bilingual checks include 26 questions asking for different evidence, 16 updates, 20 qualified statements and 16 positive controls for direct reports. With the same checks, the old version passed 25 and the updated version passed 78.")}</p>
-    <p>${t("这些例子用来发现问题和修改规则，只检查系统会不会建议沿用一句话。它们不能代表真实对话的正确率。上面的公开检索数据与耗时来自 v0.5.0。","We used these cases to develop the rules. They test a reuse hint, not accuracy on unseen conversations or generated replies. The public retrieval results and timings above come from v0.5.0.")}</p>
-    <div class="sources">${link(go("#timeline"),t("试问三个问题","Try three questions"))}${link(github+"/blob/v0.5.1/scripts/benchmark-interpretation.mjs",t("查看所有用例","See all cases"))}</div></div>`);
+    <p>${t("这些例子用来发现问题和修改规则，只检查系统会不会建议沿用一句话。它们不能代表真实对话的正确率。多模型对比与旧版耗时保留了 v0.5.0 的测量结果。","We used these cases to develop the rules. They test a reuse hint, not accuracy on unseen conversations or generated replies. The model comparison and archived timing table are from v0.5.0.")}</p>
+    <div class="sources">${link(go("#timeline"),t("试问三个问题","Try three questions"))}${link(github+"/blob/v0.6.0/scripts/benchmark-interpretation.mjs",t("查看所有用例","See all cases"))}</div></div>`);
   const reproduce=section("reproduce",t("08　复现","08　Reproduce"),t("自己跑一遍","Run it yourself"),
     t("用包含新评测的仓库默认分支，Node.js 22.13 及以上版本，启用内置 SQLite。两种存储都用同一组问题。","Use the default branch containing this benchmark with Node.js 22.13+ and built-in SQLite enabled. Both stores get the same questions."),
     `<div class="terminal sample"><div class="block-title">Shell<button type="button" hidden class="copy" data-copy="replay">${t("复制命令","Copy commands")}</button></div><pre><code id="replay">git clone ${github}.git
@@ -52,7 +54,8 @@ node scripts/benchmark-boundaries.mjs
 node scripts/benchmark-boundaries.mjs --sqlite
 node scripts/benchmark-corrections.mjs
 node scripts/benchmark-interpretation.mjs
+node scripts/benchmark-footprint.mjs --extended
 REPEATS=7 node scripts/benchmark-timeline.mjs --extended</code></pre></div>
     <div class="sources">${link(docs+"docs/longmemeval.md",t("公开数据复测说明","Public data protocol"))}${link((lang==="zh"?"../../":"../")+"benchmarks/results.json",t("逐题结果 JSON","Results JSON"))}${link(docs+"scripts/benchmark-boundaries.mjs",t("全部题目与实现","Fixture and code"))}${link(docs+"docs/boundaries.md",t("方法说明","Method") )}</div>`);
-  shell("benchmarks/",title,desc,header+`<div class="wrap">${test}${demo}${privacy}${size}${findings}${interpretation}${reproduce}${more(go)}</div>`);
+  shell("benchmarks/",title,desc,header+`<div class="wrap">${current}${test}${demo}${privacy}${size}${findings}${interpretation}${reproduce}${more(go)}</div>`);
 }

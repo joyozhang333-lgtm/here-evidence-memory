@@ -1,8 +1,8 @@
 import {illustrateLinks} from "./links.mjs";
 export { explain };
 function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
-  const src=github+"/blob/v0.5.1/";
-  const example=github+"/tree/v0.5.1/examples/";
+  const src=github+"/blob/v0.6.0/";
+  const example=github+"/tree/v0.6.0/examples/";
   function page(path,section,title,summary,blocks){
     const {go}=routes(path);
     const nav=`<nav class="jump" aria-label="${t("本页内容","On this page")}">${blocks.map(([id,label])=>link("#"+id,label)).join("")}</nav>`;
@@ -14,10 +14,16 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
   const snippet=(title,id,code)=>`<div class="terminal sample"><div class="block-title">${title}<button class="copy" data-copy="${id}" hidden>${t("复制","Copy")}</button></div><pre><code id="${id}">${e(code)}</code></pre></div>`;
   const {go}=routes("how-it-works/");
   page("how-it-works/",t("工作原理","How it works"),t("聊了几千轮，助手怎么找回一句话？","How does an agent find one sentence in thousands of turns?"),
-    t("续页把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。","Xuye keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent."),[
+    t("知今把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。","MeetAnew keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent."),[
       ["purpose",t("为什么需要","Why"),t("把所有聊天都交给模型，会怎样？","Why not send the entire conversation?"),
         para(t("三月说“不讲了”，九月说“决定去讲”。只看三月，会误以为她一直不想讲。只看九月，又不知道她当初为什么犹豫。把半年聊天全发过去，里面还夹着许多和读书会无关的事。","In March she declined. In September she decided to speak. March alone misses the decision. September alone misses her hesitation. Six months of chat also contains personal details unrelated to the talk."),
           t("应用可以只保留她同意留下的几句。问到读书会时，把这几句按时间排好。决定去讲和已经讲完，仍然是两件事。","Keep the entries she chose. Bring them back in time order when the book club comes up. Deciding to give a talk still leaves its outcome open."))+link(go("#timeline"),t("回到读书会的三次谈话 →","See the three conversations →"),"inline")],
+      ["trail",t("找线索","Following clues"),t("从一把钥匙找到一只闹钟","From a set of keys to a clock"),
+        para(t("先让 trail() 在已授权的发言里找与这次输入吻合的原话。六月那句里有“钥匙”。接着从这一句里选出较有辨识度的词组，再找共享这些词组的原话。","The first pass of trail() looks for a distinct match among authorized turns. June’s message mentions the keys. The next pass searches for phrases shared with that message."),
+          t("“修表铺”在六月和二月出现过。“工作台”同时出现在六月和十月。每条连接都能指出具体的字词，无需提前标记话题。换一种说法可能找不到，同一个词也可能说的是另一件事。","June shares “repair shop” with February and “workbench” with October. You can inspect each shared phrase. No topic tags are needed. Paraphrases can still be missed and identical words may refer to different things."),
+          t("两把钥匙都可能匹配时，示例会先问是哪一把。只有经过核实的关联，才应写成同一件事。首页里的回复由我们写好，查找和撤权由 SDK 真实运行。","Two plausible sets of keys lead to a question. Confirm a relationship before saving a topic link. The homepage replies are written examples. The SDK runs the search and permission changes."))+
+        snippet("TypeScript","trail-example",t('const clues = tutor.trail("今天，我把店里的钥匙交了。")','const clues = tutor.trail("I handed back the keys today.")')+'\nif (tutor.isCurrent(clues)) {\n  const { evidence, links, reason } = clues\n}')+
+        `<div class="sources">${link(go("#sources"),t("试一试 →","Try it →"))}${link(src+"src/trail.ts",t("查找源码 ↗","Source code ↗"))}${link(go("research/"),t("为什么仍然要听她自己说？","Why ask again?"))}</div>`],
       ["flow",t("存和取","Storage"),t("一次提问，经过哪几步？","Where does a question go?"),
         `<ol class="flow">${[
           [t("先确认是谁","Verify identity"),t("服务端核对登录账号、应用和共享空间。不同账号分开。没有授权的内容不会交给排序函数。","The server binds the signed-in user, app and space. Unauthorized records never reach the scoring function.")],
@@ -33,7 +39,7 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
       ["stack",t("技术栈","Stack"),t("开发者要准备什么？","What does the app need?"),
         para(t("核心用 TypeScript 编写，提供 ESM 和 CommonJS。默认在本地运行，无需模型、向量库或网络。浏览器和内存示例在进程结束后会丢失。","The TypeScript core ships as ESM and CommonJS. Its default search needs no model, vector database or network. The in-memory demos do not survive a restart."),
         t("要跨设备登录，应用后端需要共用一份持久化存储。单机可用内置的加密 SQLite 适配器。多台服务器可按 MemoryStore 接口实现自己的数据库适配器，保证授权检查和写入在同一笔事务里完成。","For cross-device use, connect your backend to one persistent store. A single host can use the encrypted SQLite adapter. For multiple servers, implement MemoryStore with an atomic policy check and write in your database."),
-        t("SQLite 适配器用 Node.js 内置数据库接口，要求 Node.js 22.13 或更高版本且支持 node:sqlite。首次按话题查找时，它会在内存里建一份索引。查同一账号的其他已标记话题，就能直接取相关原话。不带话题编号的搜索仍会扫描获准记录。","The adapter needs Node.js 22.13+ with node:sqlite. The first keyed read builds an in-memory index. Later keyed reads for the same authorized view can load matching records directly. Free-text queries still scan permitted records."))+
+        t("SQLite 适配器需要支持 node:sqlite 的 Node.js 22.13 或更高版本。新库可选紧凑格式。按话题编号可直接找记录。没有编号时，可以在后台用 indexHistory() 为各来源建加密的词索引。条件不适用时仍会遍历已授权记录。","The SQLite adapter needs Node.js 22.13+ with node:sqlite. New stores can opt in to compact layout. Known topics support direct lookup. For other searches, indexHistory() can build an encrypted directory per source. Unsupported conditions fall back to scanning permitted rows."))+
         `<div class="sources">${link(src+"src/retrieval.ts",t("排序源码 ↗","Ranking code ↗"))}${link(src+"src/trace.ts",t("变化判断源码 ↗","Timeline code ↗"))}${link(go("guide/"),t("接入指南 →","Quickstart →"))}</div>`
       ],
       ["erase",t("删除","Deletion"),t("不想让助手再提这件事呢？","What if the person wants it forgotten?"),
@@ -63,7 +69,7 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
     t("支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。","An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally."),[
       ["install",t("安装","Install"),t("先运行示例","Run the example"),
         para(t("需要 Git、Node.js 20 及以上版本和 npm。以下命令会构建记忆库，并用独立客户端启动和测试 MCP 服务。","Use Git, Node.js 20+ and npm. These commands build the library and test the server from a separate client."))+
-        snippet("Shell","setup-mcp",`git clone --branch v0.5.1 ${github}.git
+        snippet("Shell","setup-mcp",`git clone --branch v0.6.0 ${github}.git
 cd here-evidence-memory
 npm ci --ignore-scripts
 npm run build
@@ -74,10 +80,17 @@ node -p "require('node:path').resolve('demo.mjs')"` )],
       ["connect",t("连接","Connect"),t("在客户端里添加本地服务","Register a local server"),
         para(t("最后一行打印脚本的绝对路径。选择支持标准输入输出的 MCP 客户端，命令填 node，参数填这个路径。支持 mcpServers 配置的客户端可以参考下面的格式。","The last line prints the script’s absolute path. In an MCP client that supports stdio, set the command to node and the argument to that path. Clients with mcpServers configuration can use this format."))+
         snippet("JSON","mcp-json",JSON.stringify({mcpServers:{"here-memory":{command:"node",args:["/absolute/path/to/here-evidence-memory/examples/mcp/demo.mjs"]}}},null,2))+
-        para(t("把路径换成刚才的输出。连接后，请 Agent 用 trace_memory 查询“读书会”。应返回三条有日期和来源的原话。","Replace the path with the printed value. Ask the agent to call trace_memory with “book club”. The result should contain three dated quotes and their sources."))],
+        para(t("把路径换成刚才的输出。连接后，请 Agent 用 trace_memory 查询“读书会”。应返回三句带编号、日期和使用提示的原话。","Replace the path with the printed value. Ask the agent to call trace_memory with “book club”. Look for three numbered, dated quotes with usage guidance."))],
+      ["clients",t("客户端","Clients"),t("Codex 和 Claude Code 怎么接入？","How do I connect Codex or Claude Code?"),
+        para(t("在上面的 examples/mcp 目录里，按你使用的客户端选一条注册命令。名称 meetanew 要空着。以下命令只连接六条虚构发言，不会读取电脑上的聊天记录。","From examples/mcp, use the registration line for your client. Choose an unused server name. This connects to six fictional messages only. It never reads chats on your computer."))+
+        snippet("Codex","codex-mcp",'codex mcp add meetanew -- node "$PWD/demo.mjs"')+
+        snippet("Claude Code","claude-mcp",'claude mcp add --transport stdio --scope local meetanew -- node "$PWD/demo.mjs"')+
+        para(t("Codex 默认按用户注册。Claude Code 的 local 限于当前项目，需要在该项目打开客户端。想从另一个目录使用时，请把参数替换成演示脚本的绝对路径，再从目标项目注册。","Codex registers the server for this user. Claude Code’s local scope applies to the current project. To run from a different project, register there with the script’s absolute path."),t("试完可以移除对应的服务。","Remove the matching registration when you’re done."))+
+        snippet("Codex","codex-remove","codex mcp remove meetanew")+
+        snippet("Claude Code","claude-remove","claude mcp remove --scope local meetanew")],
       ["host",t("正式接入","Production"),t("接入自己的用户","Bring your own accounts"),
         para(t("演示脚本和真实账号没有连接。正式接入时，由服务端为每个已验证的会话创建一个独立服务，绑定该用户的读取入口。每次请求都要确认登录仍有效，并由用户或应用确认是否允许这次查询。","The demo cannot access real accounts. In production, create a server for each verified session. Bind the reader to the signed-in person, check the session on each request and require approval for that lookup."),
-          t("模型只能传入问题，不能切换账号、开启共享、写入或删除。对话发言由原产品在用户同意后写入。更换账号时关闭旧服务。原话一旦交给客户端，SDK 就无法撤回它。","The tool accepts a question only. It cannot switch accounts, grant access, write or erase memories. The source application writes user-approved turns. Close the old server on logout. Data already returned to the client cannot be recalled."))+
+          t("工具默认最多读取 512 条记录，每次发给模型的记忆最多 512 字节。后台可另设 token 限制。来源编号由服务端保管。模型只能传入问题，不能切换账号、开启共享、写入或删除。对话发言由原产品在用户同意后写入。更换账号时关闭旧服务。原话一旦交给客户端，SDK 就无法撤回它。","The default tool limits reads to 512 records and the memory payload to 512 bytes. The host can set a separate token budget and keep source IDs on the server. The tool accepts a question only. It cannot switch accounts, grant access, write or erase memories. The source application writes user-approved turns. Close the old server on logout. Data already returned to the client cannot be recalled."))+
         `<div class="sources">${link(example+"mcp",t("完整示例 ↗","Full example ↗"))}${link(go("guide/"),t("直接使用 TypeScript →","Use TypeScript directly →"))}${link("https://modelcontextprotocol.io/docs/develop/build-server",t("MCP 官方文档 ↗","MCP documentation ↗"))}</div>`]
     ]);
 }

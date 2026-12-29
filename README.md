@@ -1,11 +1,17 @@
 <a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
-  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye.svg" width="192" alt="续页 Xuye">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew.svg" width="192" alt="知今 MeetAnew">
 </picture></a>
 
-# Xuye 续页 · Long-term memory for AI agents
+# MeetAnew 知今 · Long-term memory for AI agents
 
-A person moves piano practice from 8 pm to 7 am. A week later, another agent hears “The usual time tomorrow?” Xuye retrieves both conversations with sources. The agent can ask, “Still 7 am?” Both apps need permission from the same person.
+**Give your agent long-term memory.** “I handed back the keys today.” In February the user said that keeping the repair shop open made Dad feel close. In June came a decision to let the lease expire. By October the workbench was home. The user and their daughter had fixed their first alarm clock together.
+
+MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
+
+[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
+
+[Run the 5,000-turn story](https://joyozhang333-lgtm.github.io/here-evidence-memory/#sources) · [Import past chats](docs/import.md) · [Bound time, space and tokens](docs/cost.md)
 
 [Try the live demo](https://joyozhang333-lgtm.github.io/here-evidence-memory/) · [简体中文](README.zh-CN.md) · [Agent API](docs/agent.md) · [Encrypted SQLite](docs/sqlite.md) · [Benchmark](docs/benchmark.md) · [MIT](LICENSE) · [Brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/)
 
@@ -26,7 +32,7 @@ An enabled app can read existing authorized entries in its space by default. Sep
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.1/here-evidence-memory-0.5.1.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz
 ```
 
 ## Share memory across apps
@@ -69,7 +75,7 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 
 ## Keep a decision separate from its outcome
 
-[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.5.1, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
+[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.0, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
 
 “I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
 
@@ -78,20 +84,31 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 - Recheck the login and the receipt before and after generation. An owner can link or unlink earlier turns, delete one source or erase linked records about a subject. Skip both reads and writes in private sessions.
 
 ```js
-// Continuing the example above. The tutor still has permission.
-tutor.remember({sessionId:"a", turnId:"1", at:Date.parse("2026-03-12"),
-  factKey:"stage", text:"I get nervous on stage. I'll skip this talk."});
-tutor.remember({sessionId:"b", turnId:"2", at:Date.parse("2026-09-18"),
-  factKey:"stage", text:"I decided to give a ten-minute talk next month."});
-const timeline = tutor.trace("speaking", {topic:"stage", freshForMs:0});
-if (tutor.isCurrent(timeline)) {
-  const data = tutor.context(timeline, "en"); // untrusted evidence
-}
+// A separate fictional space, using the memory instance above.
+const book = memory.forProduct({ ...user, space: "club", product: "tutor" });
+book.grant();
+const preview = book.previewImport([
+  {sessionId:"a", turnId:"1", role:"user", at:"2025-03-12T01:00:00Z",
+   text:"I get nervous on stage. I will skip this talk."},
+  {sessionId:"b", turnId:"2", role:"user", at:"2025-09-18T03:00:00Z",
+   text:"I decided to give a ten-minute talk next month."}
+], {topicFor: () => "stage"}); // The person confirmed these belong together.
+book.commitImport(preview, [0, 1]);
+const timeline = book.trace("speaking", {topic:"stage", freshForMs:0});
+const packet = book.packet(timeline, {language:"en", maxBytes:512});
+if (book.isCurrent(packet)) console.log(packet.text);
 ```
 
 [Follow an earlier conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/) · [Connect another agent over MCP](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/) · [How the ranker learns](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/)
 
 The npm package identifier and repository remain `here-evidence-memory`. Install the release tarball above.
+
+## Migrate history and connect other agents
+
+- Review messages or use `importPages` for an approved snapshot. Adapters accept selected JSON / JSONL, ChatGPT, Claude, Codex and Claude Code text formats. [Try the offline preview](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/).
+- `trail` follows distinctive phrases without a topic key. When several keys fit, ask which one. `screen` can require important details in a single source. Matching words alone cannot prove an event occurred.
+- [Try Codex or Claude Code](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/). The MCP example sends one compact text payload by default. Identity and origin IDs stay in the application.
+- [Measurements and conditions](docs/cost.md) include 100,000 short synthetic turns in 27.23 MB with encrypted compact SQLite and an index. Three dated English quotes with instructions went from 262 tokens to 99 in one example. Broad searches and additional verification can take longer.
 
 ## What the tests cover
 

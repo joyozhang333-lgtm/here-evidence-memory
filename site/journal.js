@@ -1,4 +1,3 @@
-import {practice,practiceCopy,openPractice} from "./practice.js";
 import {createAgentMemory} from "./agent.js";
 import {replay,cards} from "./moments.js";
 
@@ -7,43 +6,6 @@ const t=(cn,en)=>zh?cn:en;
 const lang=t("zh","en");
 const sample=cards[lang];
 const el=id=>document.getElementById(id);
-
-const choices=[...document.querySelectorAll("[data-with]")];
-const slips=[...document.querySelectorAll("[data-slip]")];
-const details=el("source-detail");
-const copy=practiceCopy[lang];
-let view;
-function setAccess(allowed){
-  view=openPractice(createAgentMemory,lang,allowed);
-  el("piano-reply").textContent=view.reply;
-  el("source-count").textContent=view.sources.length===0?t("没有可用记录","No sources"):t(`找到 ${view.sources.length} 条原话`,`${view.sources.length} sources`);
-  for(const button of choices){
-    button.disabled=false;
-    button.setAttribute("aria-pressed",String((button.dataset.with==="yes")===allowed));
-  }
-  document.querySelector(".file-box").classList.toggle("without",!allowed);
-}
-choices.forEach(button=>button.addEventListener("click",()=>setAccess(button.dataset.with==="yes")));
-slips.forEach((button,i)=>{
-  button.disabled=false;
-  button.addEventListener("click",()=>{
-    // The reader is the person looking back in the first app. The second app only sees granted sources.
-    const source=practice[i];
-    const shared=view.sources.find(r=>r.sessionId===source.sessionId&&r.turnId===source.turnId);
-    el("detail-quote").textContent="“"+(shared?.text??source[lang])+"”";
-    el("detail-from").textContent=copy.from+"　"+source.at+"　"+t("第 "+source.turnId+" 轮","Turn "+source.turnId);
-    el("detail-state").textContent=!shared?t("你在钢琴教练里能看到这句话。此时日程助手还读不到它。","You can read this in the piano app. The calendar agent cannot access it."):
-      i===0?t("这是三月的安排。日程助手也查到了九月那次调整。","This was the plan in March. The calendar agent also found the September change."):
-            t("这是最近一次改时间的记录。要不要照这个时间安排明天，还得问你。","This is the latest change on record. Only you can confirm if it still works tomorrow.");
-    details.showModal();
-  });
-});
-details.addEventListener("click",event=>{
-  if(event.target!==details)return;
-  const {top,left,right,bottom}=details.getBoundingClientRect();
-  if(event.clientY<top||event.clientY>bottom||event.clientX<left||event.clientX>right)details.close();
-});
-setAccess(true);
 
 const form=el("try-memory");
 const output=el("trial-result");

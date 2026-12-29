@@ -12,22 +12,30 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/sqlite.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/evidence.zh-CN.md",
-    "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/evidence.zh-CN.md",
+    "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
-    "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
+    "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
     "dist/index.d.cts", "dist/here-evidence-memory.iife.js",
   ].sort());
   const consumer = join(temporary, "consumer");
   mkdirSync(consumer);
   writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: "synthetic-memory-consumer", private: true, type: "module" }));
   execFileSync(npm, ["install", join(temporary, packed.filename), "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", "--offline"], { cwd: consumer, stdio: "inherit" });
+  for(const readme of ["README.md","README.zh-CN.md"]){
+    const markdown=readFileSync(join(consumer,"node_modules/here-evidence-memory",readme),"utf8");
+    const examples=[...markdown.matchAll(/\x60{3}js\n([\s\S]+?)\x60{3}/gu)].map(m=>m[1]);
+    assert.equal(examples.length,2,"review README examples");
+    execFileSync(process.execPath,["--input-type=module","-e",examples.join("\n")+
+      '\nif(!quote || tutor.isCurrent(result) || packet.evidence.length!==2 || !packet.text) throw Error("Broken README example")'],
+      {cwd:consumer,stdio:"pipe"});
+  }
   const example = `
 import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligible, EVIDENCE_MEMORY_VERSION } from 'here-evidence-memory';
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.5.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.6.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -94,12 +102,24 @@ import {createAgentMemory, type AgentRecord, type MemoryStore} from 'here-eviden
 const mem=createAgentMemory();
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
+const live=handle.conversation(()=>true);
+const turn=live.receive("an earlier detail",{trace:{maxReads:64},packet:{language:"en"}});
+if(turn.isCurrent())void turn.packet?.text;
+live.close();
 const history=handle.trace("an earlier detail");
 const recalled=handle.findSessions("an earlier detail");
 const note=handle.context(history);
+const proof=handle.trace("a detail",{maxReads:64});
+const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length});
+const plan=handle.previewImport([],{format:"auto"});
+const restore=()=>handle.commitImport(plan,[0]);
+const page=()=>handle.importPages(async cursor=>({data:[],next:null}),{authorize:()=>true,revision:1});
+const screen=handle.screen(recalled,{required:[["piano","钢琴"]],sameTurn:true});
+const trail=handle.trail("keys",{maxReads:20});
+void [proof,recent,restore,page,screen,trail];
 const brief=handle.brief("an earlier detail",{topics:["topic"]});
 const thread=brief.threads[0]?.next;
-const semantic=handle.findSessionsAsync("an earlier detail",async ({passages})=>passages.map(()=>0.5),{batchSize:8});
+const semantic=handle.findSessionsAsync("an earlier detail",async ({passages})=>passages.map(()=>0.5),{batchSize:8,rerankLimit:16,maxReads:96});
 const decision=handle.review(recalled,({candidates})=>candidates.map(c=>c.index));
 const scopedOwner={tenantId:"team",userId:"u"};
 const link=()=>mem.confirmTopic(scopedOwner,recalled,[0],"topic");

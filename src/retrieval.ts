@@ -7,6 +7,8 @@ export type SearchOptions = {
   products?: readonly string[];
   limit?: number;
   maxChars?: number;
+  /** Bound source records opened in a search. If exhausted, ask for a narrower query. */
+  maxReads?: number;
   aliases?: readonly (readonly string[])[];
   semanticScore?: (record: Readonly<AgentRecord>, query: string) => number;
   semanticThreshold?: number;
@@ -95,6 +97,25 @@ function aliasMatcher(alternatives: readonly string[]) {
   return (text:string)=>tests.some(test=>test(text));
 }
 const standard=[...commonConcepts,...extras].map(aliasMatcher);
+export type Corpus = { documents:number; lengths:Map<string,number>; total:number; sessionCount?:number };
+export type Tokenized = { length:number; words:readonly string[] };
+/** Bump on any normalization, vocabulary, admission or tokenization change. */
+export const lexiconVersion=5;
+export function indexDocument(text:string):Tokenized {
+  const value=clean(text);
+  const tokens=parts(value,false);
+  const words=new Set(tokens);
+  standard.forEach((test,i)=>{if(test(value))words.add("#"+i);});
+  return {length:Math.max(1,tokens.length),words:[...words]};
+}
+export function indexQuery(query:string):readonly string[] | undefined {
+  const value=clean(query);
+  if(value.search(dateToken)!==-1)return;
+  const terms=[...new Set(parts(value,true))];
+  const wanted=new Set(terms.length>96?[...terms.slice(0,32),...terms.slice(-64)]:terms);
+  standard.forEach((test,i)=>{if(test(value))wanted.add("#"+i);});
+  return [...wanted];
+}
 
 type Counts=Map<string,number>;
 type Bucket={freq: Counts; length:number};
@@ -111,16 +132,16 @@ function bm25(doc:Bucket,idf:Counts,mean:number) {
   }
   return {score,mass};
 }
-function inverse(docs:Bucket[],words:Set<string>) {
+function inverse(docs:Bucket[],words:Set<string>,size=docs.length) {
   const freq:Counts=new Map();
   for(const doc of docs)for(const word of doc.freq.keys())add(freq,word);
   const idf:Counts=new Map();
-  for(const word of words)idf.set(word, Math.log((docs.length+1)/((freq.get(word)??0)+0.5)));
+  for(const word of words)idf.set(word, Math.log((size+1)/((freq.get(word)??0)+0.5)));
   return idf;
 }
 
 /** Session context helps only when a passage itself has a match. No neighboring text is returned. */
-export function rankSources(rows:readonly AgentRecord[], query:string, opts:SearchOptions): Hit[] {
+export function rankSources(rows:readonly AgentRecord[], query:string, opts:SearchOptions, corpus?:Corpus): Hit[] {
   const weights=opts.weights??defaultSearchWeights;
   validateWeights(weights);
   const threshold=opts.semanticThreshold??0.75;
@@ -158,16 +179,24 @@ export function rankSources(rows:readonly AgentRecord[], query:string, opts:Sear
     if(doc.freq.size || sim>=threshold || (days.size && !wanted.size))candidates.push({row,doc,group,sim});
   }
   if(!candidates.length)return [];
-  const idf=inverse(docs,wanted);
+  // The encrypted directory omits non-matching records. They still count in IDF,
+  // mean length and session length, exactly as in an unfiltered scan.
+  const docCount=corpus?.documents??docs.length;
+  const groupCount=corpus?.sessionCount??corpus?.lengths.size??groups.size;
+  if(corpus) {
+    length=corpus.total;
+    for(const [id,group] of groups)group.length=corpus.lengths.get(id)??group.length;
+  }
+  const idf=inverse(docs,wanted,docCount);
   const mass=[...idf.values()].reduce((a,b)=>a+b,0);
-  const sessionIdf=inverse([...groups.values()],wanted);
+  const sessionIdf=inverse([...groups.values()],wanted,groupCount);
   const hits:Hit[]=[];
   let maxPassage=0,maxGroup=0;
   for(const {row,doc,group,sim} of candidates) {
-    const passage=bm25(doc,idf,length/docs.length);
-    const session=bm25(group,sessionIdf,length/groups.size).score;
+    const passage=bm25(doc,idf,length/docCount);
+    const session=bm25(group,sessionIdf,length/groupCount).score;
     const coverage=mass ? passage.mass/mass : 0;
-    if (docs.length>=12 && coverage<0.04 && sim<threshold && !(days.size && !wanted.size)) continue;
+    if (docCount>=12 && coverage<0.04 && sim<threshold && !(days.size && !wanted.size)) continue;
     maxPassage=Math.max(maxPassage,passage.score);
     maxGroup=Math.max(maxGroup,session);
     hits.push({record:row,confidence:Math.max(coverage,sim>=threshold?sim:0),score:0,
@@ -181,4 +210,32 @@ export function rankSources(rows:readonly AgentRecord[], query:string, opts:Sear
   }
   hits.sort((a,b)=>b.score-a.score||latestFirst(a.record,b.record));
   return hits;
+}
+
+/** Limit local encoder work to likely passages, without letting a long
+ * conversation consume the entire shortlist. Never use session IDs alone. */
+export function shortlist(rows:readonly AgentRecord[],query:string,options:SearchOptions,limit:number,corpus?:Corpus){
+  if(options.weights)validateWeights(options.weights);
+  const ranked=rankSources(rows,query,{...options,weights:defaultSearchWeights,semanticScore:undefined},corpus);
+  const seen=new Map<string,number>();
+  const selected:Hit[]=[];
+  for(const hit of ranked){
+    const id=JSON.stringify([hit.record.product,hit.record.sessionId]);
+    const count=seen.get(id)??0;
+    if(count>=3)continue;
+    seen.set(id,count+1);
+    selected.push(hit);
+    if(selected.length===limit)break;
+  }
+  return selected;
+}
+
+/** Preserve BM25 normalization and the full authorized corpus statistics
+ * computed before scoring. Unscored documents have no semantic grade. */
+export function rerank(hits:readonly Hit[],scores:readonly number[],weights=defaultSearchWeights){
+  return hits.map((hit,i)=>{
+    const measured={...hit.features,semantic:scores[i]};
+    const score=features.reduce((sum,k)=>sum+weights[k]*measured[k],0);
+    return {...hit,score};
+  }).sort((a,b)=>b.score-a.score||latestFirst(a.record,b.record));
 }

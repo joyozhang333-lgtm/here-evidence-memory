@@ -154,3 +154,92 @@ Use full sources from `recall` or `findSessions`. A trace excerpt cannot be used
 For an optional evidence check use `await reader.review(receipt, ({question,candidates}) => indices)`. Each candidate has an index, original timestamp and text. Return an empty array for insufficient evidence. Only distinct in-range integer indices are accepted. The reviewer cannot add quotes or change their content. An exception, invalid response or stale receipt gives no usable evidence. Require `reason === "selected"` and recheck the returned receipt. Selection still needs an answer grounded in the cited words.
 
 The [local scorer](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/local-search), [MCP example](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/mcp) and [evaluation protocol](longmemeval.md) are optional. Model downloads and Python packages are separate from the core SDK.
+
+## Finding a thread without a tag
+
+A person may ask "What happened to the keys?" when they have mentioned keys to two different places. `reader.trail(question, {limit:3, maxReads:96})` looks for a starting point, then distinctive phrases from the same turn across sessions. The second pass can reach an older quote even if the original question is missing from it. The two passes share the same read allowance.
+
+1. If `state` is `refine`, ask for a narrower clue only when appropriate. A private turn, a disabled handle or a stale receipt yields no usable history.
+2. On `reason === "ask-which"` let the person disambiguate. Never supply a sensitive name or topic from a guess. Otherwise inspect the original quotes, dates and `links`. Each link names the two evidence indices and a literal phrase. Similar words can refer to different people.
+3. Only a confirmed association should become a topic. Use `confirmTopic` on selected whole turns, or `review` to approve a subset for this answer. Keep guesses out of the record. A current correction takes precedence. A request to leave a subject alone can require skipping the entire read, write and follow-up question. Implement this in the host even when the phrase filter misses it.
+
+### Require evidence for the specific question
+
+```js
+const candidates = reader.findSessions("Who taught my father to repair watches?", {limit:5});
+const check = reader.screen(candidates, {
+  required:[["father","dad"], ["watch","watches"]],
+  sameTurn:true
+});
+if (check.action === "review" && reader.isCurrent(check)) {
+  // Show only these candidates to a trusted reviewer.
+  // Reject them all if the teacher is never named.
+}
+```
+
+Every group needs at least one alternative. `sameTurn:true` excludes a watch in one conversation and a father in another. `inferDetails:true` asks for an additional heuristic screen for some names, relationships and quoted titles. This can reject real paraphrases. `review` means inspect the quotes, never that they entail an answer. `withhold` means do not use them. See the [negative results](longmemeval.md) before choosing a policy.
+
+## Bound the work at three points
+
+| Resource | Example | Scope |
+| --- | --- | --- |
+| Source reads | `maxReads:64` | Row reservations, including retries in a multi-pass lookup. An unsupported store or insufficient allowance produces `state:"refine"` without a partial answer. |
+| Local scoring | `findSessionsAsync(q,score,{limit:5,rerankLimit:16,batchSize:8})` | Up to 16 lexical hits in total, at most three per product and session pair. `batchSize` only controls each callback. |
+| Model input | `packet(trace,{maxBytes:512,maxQuotes:3})` | Whole original turns plus instructions in the formatted string. IDs remain on the server. |
+
+With metering, `readCount` reports successful reservations, `scanned` counts eligible rows processed and `scored` reports the bounded scorer's input count on success. Metadata, the query, tool wrappers, inference and model output have separate costs. The bounded semantic path can miss paraphrases without word overlap. Omit `rerankLimit` for semantic discovery across the entire allowed collection. A host can also omit the scorer altogether. Read the [cost study](cost.md) and [SQLite guide](sqlite.md) before setting limits.
+
+### Send only what fits
+
+```js
+// Host callback. encodeLocally must use the target model's tokenizer.
+const trace = reader.trace(question, {topic:"practice", maxReads:64});
+const packet = reader.packet(trace, {
+  language:"en", maxQuotes:3, maxBytes:512,
+  maxTokens:128, countTokens:text => encodeLocally(text).length
+});
+if (packet.reason === "ready" && sameAuthenticatedSession() && reader.isCurrent(packet)) {
+  const answer = await generateAnswer(question, packet.text);
+  if (!sameAuthenticatedSession() || !reader.isCurrent(packet)) return discardResponse();
+  // Validate citation numbers against packet.evidence and display dates and sources
+  // only to an authorized reader. Apply the same checks before any later lookup.
+  return answer;
+}
+```
+
+The formatter accepts a trace, brief or selected review from **this handle**. It prefers the newest whole quote within each thread. If the newest will not fit, it does not fall back to an older value for that thread. Ambiguous, erased or weak matches cannot be promoted. Multiple unlinked leads need an explicit review. A detected fresh disclosure can suppress the entire packet. No fitting evidence means empty text. A token limit needs a synchronous local tokenizer. The returned byte and token totals apply only to `packet.text`. Only this text is intended as quoted data for a model. Keep `packet.evidence`, internal IDs, source links and review controls in the authenticated application.
+
+## Upgrade and import
+
+Use the [import guide](import.md) for preview, selection, automatic pagination and retries. The built-in stores reject backfill through the owner-space erasure watermark, including explicitly dated writes. Delayed work must keep its original revision. New undated writes are for live turns only.
+
+A custom storage backend can implement `importBatch` for atomic import. Check scope, grant, revision and watermark and detect duplicate or conflicting source identities before committing any rows. Implement `count` over the same authorization scope as `list` before opting into `supportsReadBudget:true`. Charge before decoding any source and propagate the meter exception unchanged across all read paths. A count and optional index must be consistent with the complete authorized history. Omit optional optimizations if these invariants cannot be met.
+
+## Handle a correction while an answer is being written
+
+Use one `conversation` per authenticated connection and chat. Call `receive` for **every** incoming message, even a private one. A new message invalidates pending replies from the same conversation before any lookup. Closing the chat or observing a failed login check closes this instance. Other chats keep their own lifetimes.
+
+```js
+// Capture this session's immutable login identity. This check must be synchronous.
+const chat = reader.conversation(() => isSameLiveSession(originalLogin));
+async function reply(text, privateMode) {
+  const turn = chat.receive(text, {
+    private:privateMode,
+    trace:{maxReads:64},
+    packet:{language:"en",maxBytes:512}
+  });
+  if (!turn.isCurrent()) return;
+  // The host chooses the response style. "clarify" calls for disambiguation.
+  // "pause" leaves the subject alone and must not trigger another memory tool.
+  const answer = await draftWithoutTools(text, turn.action, turn.packet?.text ?? "");
+  if (turn.isCurrent()) deliver(answer);
+}
+// On sign-out or switching accounts, spaces or conversations:
+chat.close();
+```
+
+This is an example handler. Register it on entry to the chat and call `close` at exit. The host supplies the login check, draft and delivery functions. When a login, policy or data check fails, `unavailable` has no valid memory response. Handle a normal memory-disabled chat separately. A `refine` result exhausted the read budget. `empty` has no fitting source. Only `recall` has a packet. `listen` prioritizes the current disclosure, `clarify` covers some wrong-subject corrections and ambiguous searches, and `pause` leaves the subject alone. Text cues are fallible in both directions. Implement explicit controls. Allow a user to inspect and correct a mistaken link.
+
+This read-only helper never persists a message, edits a link or deletes a record. Manage writes and revocations separately. `turn.isCurrent()` includes the live chat check. `reader.isCurrent(packet)` alone cannot detect a correction that made no database change. A process-local guard cannot see messages on a second server. For several devices or replicas, use a shared conversation version and invalidate old jobs across them. Do not stream memory-derived text before checking delivery. A guard cannot recall text already sent to a provider or client.
+
+The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.

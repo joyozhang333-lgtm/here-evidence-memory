@@ -1,0 +1,22 @@
+[
+  {"question":"客户换了一个 AI 助手，能把几年前聊天的记录批量搬进来吗？","path":"/zh/import/"},
+  {"question":"我想导入 Claude Code 或 Codex 的旧对话，怎样先看看会读到什么？","path":"/zh/import/"},
+  {"question":"原来的聊天导入过程中断了，接着跑会保存两份吗？","path":"/zh/import/"},
+  {"question":"怎么在归处、超师和生生之间只共享我选中的几句话？","path":"/zh/guide/"},
+  {"question":"助理还在打字的时候我又改口了，如何拦下旧回复？","path":"/zh/guide/"},
+  {"question":"智能体找一条很久以前的记忆，十万轮要多少时间和磁盘？","path":"/zh/benchmarks/"},
+  {"question":"测试记忆时，原话里没有答案，系统还会搜出东西吗？","path":"/zh/benchmarks/"},
+  {"question":"有没有心理学研究说明同一个人在不同的时候性格表现会变？","path":"/zh/research/"},
+  {"question":"知今找回修表铺那三句原话，钥匙和闹钟有什么关系？","path":"/zh/"},
+  {"question":"什么情况选 Mem0、Letta 或 Zep，什么情况选知今？","path":"/zh/compare/"},
+  {"question":"How can I migrate my old ChatGPT conversations without uploading a file?","path":"/import/"},
+  {"question":"Which parts of a Claude Code JSONL export count as my own messages?","path":"/import/"},
+  {"question":"Can I restart a paginated chat backfill without duplicating my history?","path":"/import/"},
+  {"question":"How can three different products connect memory to the same verified account?","path":"/guide/"},
+  {"question":"How do I cancel an unfinished reply when the user changes their mind?","path":"/guide/"},
+  {"question":"How much space does a hundred thousand turn history take in encrypted SQLite?","path":"/benchmarks/"},
+  {"question":"Does the retriever return misleading results when the answer is missing?","path":"/benchmarks/"},
+  {"question":"What psychology research supports checking an earlier judgment of personality?","path":"/research/"},
+  {"question":"Why does handing back the keys remind MeetAnew of an alarm clock?","path":"/"},
+  {"question":"How do Zep, LangGraph and Mem0 compare for long-term agent memory?","path":"/compare/"}
+]

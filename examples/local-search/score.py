@@ -33,6 +33,25 @@ model = ort.InferenceSession(pinned(directory / "onnx/model_quantized.onnx",
     config, providers=["CPUExecutionProvider"])
 
 
+def partitions(lengths):
+    """Minimize padded token slots plus a fixed dispatch cost per ONNX call.
+    The batch has <=33 rows. Every segment covers consecutive sorted lengths.
+    No extra truncation, vector cache or cross-request batching.
+    """
+    order = sorted(range(len(lengths)), key=lengths.__getitem__)
+    costs, prev = [0], []
+    for end, item in enumerate(order, start=1):
+        cost, start = min((costs[start] + 48 + (end - start) * lengths[item], start)
+                          for start in range(end))
+        costs.append(cost)
+        prev.append(start)
+    end = len(order)
+    while end:
+        start = prev[end - 1]
+        yield order[start:end]
+        end = start
+
+
 def score(request):
     if len(request["passages"]) > 32:
         raise ValueError("Use batches of up to 32 texts")
@@ -41,9 +60,18 @@ def score(request):
     feed = {}
     for key, attr in [("input_ids", "ids"), ("token_type_ids", "type_ids"), ("attention_mask", "attention_mask")]:
         feed[key] = np.array([getattr(v, attr) for v in encoded], dtype=np.int64)
-    hidden = model.run(["last_hidden_state"], feed)[0]
-    mask = feed["attention_mask"][:, :, None].astype("float32")
-    pooled = (hidden * mask).sum(axis=1) / mask.sum(axis=1).clip(min=1)
+    lengths = feed["attention_mask"].sum(axis=1).tolist()
+    groups = partitions(lengths) if "--by-length" in sys.argv[2:] else [list(range(len(values)))]
+    results = [None] * len(values)
+    for group in groups:
+        width = max(lengths[i] for i in group)
+        part = {key: arr[group, :width] for key, arr in feed.items()}
+        hidden = model.run(["last_hidden_state"], part)[0]
+        mask = part["attention_mask"][:, :, None].astype("float32")
+        vectors = (hidden * mask).sum(axis=1) / mask.sum(axis=1).clip(min=1)
+        for index, vector in zip(group, vectors):
+            results[index] = vector
+    pooled = np.stack(results)
     normalized = pooled / np.linalg.norm(pooled, axis=1, keepdims=True).clip(min=1e-8)
     return [round(float(np.clip(item @ normalized[0], 0, 1)), 7) for item in normalized[1:]]
 

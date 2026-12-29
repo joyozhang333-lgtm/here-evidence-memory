@@ -5,6 +5,10 @@ import type { MemoryStore } from "../dist/agent.js";
 export declare function openSQLiteStore(options: {
   filename: string;
   key: Uint8Array;
+  /** New files default to classic. Existing files are auto-detected unless pinned. */
+  layout?: "classic" | "compact";
   /** Keep opaque topic references for one authorized view per connection. Default true. */
   topicIndex?: boolean;
-}): MemoryStore & { close(): void };
+  /** Bounded cache of opaque session IDs and token lengths for one compact search view. Default true. */
+  cacheSessionStats?: boolean;
+}): MemoryStore & { readonly layout: "classic" | "compact"; close(): void };

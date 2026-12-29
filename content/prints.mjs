@@ -1,8 +1,8 @@
 // Print headlines and captions for the same fictional turns shown on the public example pages.
 export const prints={
   counseling:{
-    zh:["上次说到哪儿了？","今天从哪儿说？","续页把两次谈话都留给本人核对。咨询助手可以接着问「今天也想从电梯口那句话聊起吗？」"],
-    en:["Where did we","leave off?","Xuye can bring back both conversations. The person gets to choose where to begin today."]
+    zh:["上次说到哪儿了？","今天从哪儿说？","知今把两次谈话都留给本人核对。咨询助手可以接着问「今天也想从电梯口那句话聊起吗？」"],
+    en:["Where did we","leave off?","MeetAnew can bring back both conversations. The person gets to choose where to begin today."]
   },
   companion:{
     zh:["那艘小木船，","后来有帆了吗？","帆已经缝好，舷窗还在琢磨。下回聊起小木船，陪伴助手就能接着问那几颗纽扣的事。"],
