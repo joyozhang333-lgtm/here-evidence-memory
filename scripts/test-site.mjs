@@ -162,6 +162,16 @@ try {
         });
       }
       assert.equal(await page.locator('a[href$="/benchmarks/budgets.json"]').count(),1);
+      const cases=page.locator("#answer-check");
+      assert.equal(await cases.locator('a[href$="/benchmarks/decisions.json"]').count(),1);
+      for(const [variant,match] of [["first",/北街|North Street/],["pending",/等我确定|still deciding/],["off",null],["latest",/南巷|South Lane/]]){
+        const selected=cases.locator('[data-when="'+variant+'"]');
+        if(!await selected.evaluate(el=>el.open))await selected.locator("summary").click();
+        assert(await selected.locator("p").isVisible());
+        if(match)assert.match(await selected.locator("blockquote").textContent(),match);
+        else assert.equal(await selected.locator("blockquote").count(),0);
+      }
+      assert.equal(await cases.locator("tbody tr").count(),3);
       const gift=page.locator("#gift");
       await gift.locator("fieldset:enabled").waitFor({timeout:15000});
       for(const [variant,count,content] of [["bought",2,/买了|bought/],["different",1,/选了什么|choosing/],

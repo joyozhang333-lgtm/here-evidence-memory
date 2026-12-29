@@ -17,7 +17,7 @@ export function migration({lang,t,go,link,shell,github,e,section}){
     ["Claude",t("读取带 chat_messages 的导出。保留能确认是本人写的纯文本，跳过有分支歧义的对话。","Reads exports with chat_messages. Only attributable human text qualifies. Ambiguous branches are skipped."),"https://privacy.claude.com/en/articles/9450526-export-your-claude-data"],
     ["Codex",t("由宿主提供带 turns 的 thread/read 结果。只读已完成、非临时对话的单段用户文字。","Supply the thread/read result with turns. Only single text inputs in completed, non-ephemeral turns qualify."),"https://learn.chatgpt.com/docs/app-server"],
     ["Claude Code",t("选定 JSONL 中标有主线的本人文字。工具结果、侧线和框架提示会被过滤。","Choose the JSONL transcript. The importer requires a main-thread user message and filters tools, sidechains and recognized framework prompts."),"https://code.claude.com/docs/en/memory"],
-    [t("你自己的产品","Your own product"),t("提供带会话 ID、消息 ID、发言角色、原始时间和正文的 JSON 数组或 JSONL。每份文件只放同一个人的数据。","Send JSON or JSONL with session ID, message ID, role, original time and text. Use one person per file."),github+"/blob/v0.6.1/docs/import.md"]
+    [t("你自己的产品","Your own product"),t("提供带会话 ID、消息 ID、发言角色、原始时间和正文的 JSON 数组或 JSONL。每份文件只放同一个人的数据。","Send JSON or JSONL with session ID, message ID, role, original time and text. Use one person per file."),github+"/blob/v0.6.2/docs/import.md"]
   ];
   const formats=section("formats",t("格式","Formats"),t("ChatGPT、Claude、Codex 和 Claude Code 的旧对话，哪些可以导入？","Which chat exports can I import?"),
     t("先用上面的工具打开文件。能导入的原话会按日期列出来，跳过的消息会显示原因。知今不会登录第三方服务或扫描你的电脑。下表列出已测试的格式，其他版本可能有差异。","These are tested text subsets. Export formats can change. MeetAnew doesn’t sign in to a service, ask for a password or scan your files."),
@@ -44,9 +44,9 @@ export function migration({lang,t,go,link,shell,github,e,section}){
     `<div class="terminal sample"><div class="block-title">TypeScript · ${t("接入示意","Integration sketch")}</div><pre><code>${e(code)}</code></pre></div>
       <h3>${t("聊天记录导入中断，重跑会保存两份吗？","Will a restarted import duplicate my messages?")}</h3>
       <p>${t("只要沿用原来的会话和消息编号，同一条消息就只存一份。我们在 5,000 条测试记录中模拟断线，重启后重复读了 250 条，最后库里仍是 5,000 条。","Keep stable conversation and message IDs. In the 5,000-message demo we simulated a disconnect and replayed 250 records. The final count was still 5,000.")}</p>
-      <p class="outcome">${t("每页单独保存。同一编号的内容变了，整页暂停，先核对来源。用户撤回授权后，旧任务失效。","A page commits as a unit. If the same ID has different content, the whole page stops for review. Revocation invalidates the old job.")} ${link(github+"/blob/v0.6.1/examples/import/backfill.mjs",t("运行断线示例 ↗","Replay the interruption ↗"),"inline")}</p>
+      <p class="outcome">${t("每页单独保存。同一编号的内容变了，整页暂停，先核对来源。用户撤回授权后，旧任务失效。","A page commits as a unit. If the same ID has different content, the whole page stops for review. Revocation invalidates the old job.")} ${link(github+"/blob/v0.6.2/examples/import/backfill.mjs",t("运行断线示例 ↗","Replay the interruption ↗"),"inline")}</p>
       <p class="caution">${t("上面的 archive、grants、jobs 由客户服务端提供。请先生成只含获准记录的固定快照。实时新消息和后台迁移共用稳定的来源编号。","The archive, grants and jobs services belong to the host. Start from an approved, stable snapshot. Use the same source IDs for live writes and migration.")}</p>
-      <div class="actions">${link(github+"/tree/v0.6.1/examples/import",t("运行示例 ↗","Run the examples ↗"))}${link(github+"/blob/v0.6.1/docs/import.md",t("输入格式与错误处理 ↗","Format and errors ↗"))}</div>`,
+      <div class="actions">${link(github+"/tree/v0.6.2/examples/import",t("运行示例 ↗","Run the examples ↗"))}${link(github+"/blob/v0.6.2/docs/import.md",t("输入格式与错误处理 ↗","Format and errors ↗"))}</div>`,
     link(go("guide/#account"),t("同一账号怎样跨应用共享 →","Linking apps to one account →"),"inline"));
   shell("import/",title,description,hero+`<div class="wrap">${steps}${formats}${batch}</div>`);
 }

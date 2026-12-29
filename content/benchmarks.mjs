@@ -1,3 +1,4 @@
+import {decisionChapter} from "./decisions.mjs";
 import {budgetChapter} from "./budgets.mjs";
 import {costChapter} from "./cost.mjs";
 import {diagnostics} from "./diagnostics.mjs";
@@ -8,9 +9,9 @@ function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go
   const {last20:a,full:b}=results;
   if([a.first,a.top3,b.first,b.top3,b.older,b.recent,b.forbiddenChecks,b.forbiddenFailures.length,b.corrected,b.isolated,b.blockedInFlight,b.priorVisibleWithoutKey].join()!=="12,12,23,24,12,12,56,0,8,8,8,8") throw Error("Review benchmark changes before updating public figures.");
   const docs=github+"/blob/codex/initial-release/";
-  const header=mast(t("实测 · SDK v0.5.0 – v0.6.1","Lab notes · SDK v0.5.0 – v0.6.1"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
-    `<div class="actions">${link("#quote-budget",t("试试 256 个 token","Try 256 tokens"),"button")}${link("#paraphrase",t("重放一次漏检","Replay a miss"))}${link("#public-sources","LongMemEval")}${link("#cost",t("十万条的时间、空间与 token","Cost at 100k turns"))}${share()}</div>`);
-  const current=budgetChapter({lang,t,section,github,link})+costChapter({lang,t,section,github,link});
+  const header=mast(t("实测 · SDK v0.5.0 – v0.6.2","Lab notes · SDK v0.5.0 – v0.6.2"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
+    `<div class="actions">${link("#quote-budget",t("试试 256 个 token","Try 256 tokens"),"button")}${link("#answer-check",t("答对了吗？","Did it answer correctly?"))}${link("#paraphrase",t("重放一次漏检","Replay a miss"))}${link("#public-sources","LongMemEval")}${link("#cost",t("十万条的时间、空间与 token","Cost at 100k turns"))}${share()}</div>`);
+  const current=budgetChapter({lang,t,section,github,link})+decisionChapter({lang,t,section,github,link})+costChapter({lang,t,section,github,link});
   const test=section("test",t("01　对照实验","01　Controlled test"),t("我们改变了可查的记录范围","Only the search window changed"),
     t("同一款 SDK，两组都先按授权筛选，再使用同样的排序方法，最多返回 3 条。对照组只查最近 20 条。没有调用对话模型，也没有测试其他厂商。","Both runs use the same SDK, permissions, ranking and three-result limit. The control only sees the latest 20 authorized entries. We used no language model and tested no competing products."),
     chart()+`<p>${t("8 组合成对话覆盖心理咨询中的沟通偏好、陪伴、倾诉和个人 Agent，每个场景各有中英文一组。每组分 4 次会话写入 32 条，再问 4 个问题，按原始记录身份计分。","Eight synthetic histories cover counseling preferences, companionship, venting and personal agents in English and Chinese. Each has four sessions, 32 entries and four questions. Scoring checks the identity of the source turn.")}</p>

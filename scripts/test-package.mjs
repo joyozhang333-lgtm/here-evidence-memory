@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.6.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.6.2' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -43,7 +43,9 @@ if (EVIDENCE_MEMORY_VERSION !== '0.6.1' || result.evidence.length !== 1 || !isSo
   execFileSync(process.execPath, ["--input-type=commonjs", "-e", `const HEM = require('here-evidence-memory'); ${run}`], { cwd: consumer, stdio: "inherit" });
   const exerciseAgent = `
 let time=Date.UTC(2026,0,1);
-const memory=createAgentMemory({clock:()=>time});
+if (timeFocus("起初怎么想的？")!=="first" || timeFocus("What is my latest decision?")!=="latest")
+  throw Error("Packed time hint failed");
+const memory=createAgentMemory({clock:()=>time,store:typeof store==="undefined"?undefined:store});
 const owner = {tenantId:'example', userId:'member', product:'planner'};
 const planner = memory.forProduct(owner);
 const tutor = memory.forProduct({...owner, product:'tutor'});
@@ -66,16 +68,20 @@ const event=tutor.trace('class',{topic:'class',questionKind:'outcome'});
 if(plan.next!=='use-latest'||event.next!=='check-now'||event.evidence[0]?.text!==plan.evidence[0]?.text)throw Error("Packed evidence check failed");
 `;
   for (const [type, setup] of [
-    ["module", "import {createAgentMemory} from 'here-evidence-memory/agent';"],
-    ["commonjs", "const {createAgentMemory}=require('here-evidence-memory/agent');"],
+    ["module", "import {createAgentMemory,timeFocus} from 'here-evidence-memory/agent';"],
+    ["commonjs", "const {createAgentMemory,timeFocus}=require('here-evidence-memory/agent');"],
   ]) execFileSync(process.execPath, ["--input-type="+type, "-e", setup+exerciseAgent], {cwd:consumer,stdio:"inherit"});
   if (Number(process.versions.node.split('.')[0]) >= 22 && process.getBuiltinModule?.("node:sqlite")) {
     execFileSync(process.execPath, ["--input-type=module","-e", `
 import {openSQLiteStore} from 'here-evidence-memory/sqlite';
-import {createAgentMemory} from 'here-evidence-memory/agent';
+import {createAgentMemory,timeFocus} from 'here-evidence-memory/agent';
 import {randomBytes} from 'node:crypto';
 const store=openSQLiteStore({filename:':memory:',key:randomBytes(32)});
-${exerciseAgent.replace("createAgentMemory()", "createAgentMemory({store})")}
+${exerciseAgent}
+const otherClient=createAgentMemory({store,clock:()=>time+5}).forProduct({...owner,product:"tutor"});
+const restored=otherClient.trace("class",{topic:"class"});
+if (restored.next!=="use-latest"||restored.evidence[0]?.turnId!=="decision")
+  throw Error("Packed SQLite persistence failed");
 store.close();
 `],{cwd:consumer,stdio:"inherit"});
   }
@@ -98,7 +104,7 @@ void [coverage, verified, eligible, context];
 `);
   execFileSync(process.execPath, [resolve(root, "node_modules/typescript/lib/tsc.js"), "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "consumer.ts"], { cwd: consumer, stdio: "inherit" });
   const typedBody = `
-import {createAgentMemory, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
+import {createAgentMemory, timeFocus, type TimeFocus, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
 const mem=createAgentMemory();
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
@@ -106,6 +112,7 @@ const live=handle.conversation(()=>true);
 const turn=live.receive("an earlier detail",{trace:{maxReads:64},packet:{language:"en"}});
 if(turn.isCurrent())void turn.packet?.text;
 live.close();
+const when:TimeFocus=timeFocus("What did I choose initially?");
 const history=handle.trace("an earlier detail");
 const recalled=handle.findSessions("an earlier detail",{turnsPerSession:2});
 const inspect=()=>handle.reviewNext(recalled,0,({candidates})=>candidates.map(v=>v.index),{maxReads:2});

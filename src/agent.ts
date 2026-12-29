@@ -15,7 +15,7 @@ export type {ImportReport, ImportOptions, ImportResult, HistoryFormat, ImportRow
 import {rankSources, shortlist, rerank, indexDocument, indexQuery, lexiconVersion, type Corpus, type Tokenized, type SearchOptions} from "./retrieval.js";
 import {withhold, turnPriority, renderEvidence, traceSources, briefSources, type Brief, type BriefOptions, type Trace, type TraceOptions} from "./trace.js";
 export {defaultSearchWeights, type SearchOptions, type SearchWeights} from "./retrieval.js";
-export {extractSignals, type Signal, type Trace, type TraceOptions, type TraceReason, type Observation, type Brief, type BriefOptions, type Thread} from "./trace.js";
+export {timeFocus, type TimeFocus, extractSignals, type Signal, type Trace, type TraceOptions, type TraceReason, type Observation, type Brief, type BriefOptions, type Thread} from "./trace.js";
 
 export interface MemoryPolicy { revision: number; products: string[]; erasedThrough?: number }
 export type MemoryMutation =

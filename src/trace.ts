@@ -54,9 +54,57 @@ const past = /(?:过去|原来(?!的)|那时|那会儿|以前|曾经|从前|小�
 // Only strong, direct first-person statements are candidates for "use-latest".
 // "My friend decided..." contains first-person grammar but is about someone else.
 const direct = /^(?:(?:现在|目前|以后|往后|更正|其实|这次|从现在起|想清楚了|关于[^，。！？,]{1,14})[，,：: ]*)?(?:我(?:现在|目前|已经|还是|终于|后来|一般|更|也|最|比较|一直|很|从今以后|以后|通常|不|刚|这次){0,4}(?:喜欢|偏好|宁愿|愿意|习惯|讨厌|希望你|希望以后|想让你|决定|确定|选了|选的是|选定|报名|答应|拒绝|签了|改主意|下定决心)|我(?:的)?(?:决定|偏好|选择)是|请(?:叫我|称呼我)|以后叫我|(?:actually[, ]+|now[, ]+)?(?:i(?:'ve| have)? (?:now |just |really |usually |finally |still |also |generally )*(?:prefer|like|love|hate|enjoy|decided|chose|chosen|confirmed|signed up|accepted|opted for|turned down|made up my mind)|i(?:'d| would) rather|my (?:preference|decision|favou?rite) (?:is|has)|(?:please )?call me)\b)/iu;
-const pastQuestion = /当时|当初|原来|最初|那时|那会儿|怎么变|变化过程|一开始|以前|曾经|走过来|过去的|\b(?:used to|back then|originally|at first|in the past|how (?:has|have|did).{0,50}change|history)\b/iu;
+/** A hint for asking about the first report, an earlier event, the latest
+ * update or a change over time. This is not a statement about chronology.
+ * Callers still have to check the topic, time, ambiguity and coverage. */
+export type TimeFocus="first"|"earlier"|"latest"|"sequence"|"unspecified";
+const firstFocus=/起初|当初|最初|最早|一开始|原先|最开始|头一次|原来(?:做|说|定|选)?的(?:打算|想法|决定|选择|计划|偏好)|\b(?:initial(?:ly)?|original(?:ly)?|at first|the first time|(?:did|had|was|would|have) i first)\b/iu;
+const earlierFocus=/上(?:一)?(?:次|回|季|届|周|月|学期)|上一场|原来|当时|那时|那会儿|以前|曾经|那天|过去的|\b(?:used to|back then|previous(?:ly)?|earlier|last (?:year|month|week|season|time)|in the past|at the time)\b/iu;
+const currentFocus=/现在|此刻|如今|目前|最新|最近|最终|最后|这一次|这次|这一季|这季|这回|这场|\b(?:now|current(?:ly)?|recent(?:ly)?|latest|most recent|this (?:time|year|month|week|season)|in the end|eventually|end up|settle(?:d)? on)\b/iu;
+const sequenceFocus=/怎么变|怎样变|变化过程|一路|走过来|有(?:什么|哪些)变化|前后分别|经历了什么变化|\b(?:how (?:has|have|did).{0,50}change|history|changed over time|then and now|evolve[ds]?)\b/iu;
+export function timeFocus(text:string):TimeFocus {
+  const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  const first=firstFocus.test(prompt),earlier=earlierFocus.test(prompt);
+  const recent=currentFocus.test(prompt);
+  if(sequenceFocus.test(prompt)||(first||earlier)&&recent)return "sequence";
+  if(first)return "first";
+  if(earlier)return "earlier";
+  return recent?"latest":"unspecified";
+}
 const newInput = /(?:我(?:其实|如今|现在|最近|今天|这次|这回|已经|刚才|刚刚|又|反而)(?:想|决定|更|不|没|喜欢|改|偏好|选|在|有|觉得)|我(?:想法|主意)?(?:变了|变啦|改了|改主意|不再|说错|现在不|其实不)|更正|纠正|\b(?:i changed my mind|i no longer|actually i|correction|i now|i just|i don.t|i do not|i feel|i have changed|i changed|today i)\b)/iu;
-const otherSubject = /(?:我(?:的)?(?:朋友|同事|妈妈|爸爸|母亲|父亲|家人|伙伴|同学|伴侣|先生|太太|女儿|儿子|老师)|他|她|别人)(?:说|当时|现在|最近|后来|曾经|更|最|是|觉得|怎么|喜欢|决定|想|偏好|的)|\b(?:he|she|they|his|her|their|someone else|my (?:friend|sister|brother|wife|husband|partner|mother|father|daughter|son|colleague))\b/iu;
+// A family member can be part of the event without being the person
+// whose state is being asked about. Restrict that exception to clear first-
+// person reports on a single topic chosen by the host.
+const zhRelative=/(?:朋友|同事|妈妈|爸爸|我[妈爸]|[父母]亲|兄弟|姐妹|哥哥|姐姐|妹妹|弟弟|家人|伙伴|同学|伴侣|先生|太太|女儿|儿子|老师|别人|(?<!其)[他她](?!人))/u;
+const enRelative=/\b(?:he|she|they|him|his|her|them|their|someone else|friend|brother|sister|wife|husband|partner|mother|father|mum|mom|dad|daughter|son|colleague)\b/iu;
+// Check each relationship mention and the predicate that follows it.
+// Do not mistake another person's report for the speaker's own statement.
+const otherStateZh=/^(?:们|自己|当时|现在|以前|那时|最近|后来|曾经|最初|原来|上次|也|更|最|还|正|挺|很|有点|是|会|[又不]|和我|的){0,5}(?:感[觉受到]|情绪|心[情里]|觉得|认为|说|告诉|为什么|怎么|怎样|想|喜欢|决定|开心|担心|紧张|害怕|偏好)/u;
+const otherStateEn=/^(?:'s| (?:also|still|really|originally|once|first|then|now|did|does|not)){0,4} (?:said|says?|told|thinks?|thought|likes?|liked|want(?:s|ed)?|feel(?:s|ing)?|felt|prefer(?:s|red)?|decide[ds]?|chose|seems?|is|are|was|were|feelings?|mood|preferences?|opinion|decision|emotions?)\b/iu;
+const ownFeeling=/我(?:当时|以前|那时|上次|那天|到底|自己|是|说|觉得|的|现在|什么|有多){0,5}(?:心情|感受|感觉|感到|觉得|开心|担心|紧张|害怕)|^(?:how did i (?:feel|(?:say|report|think|remember|tell you|describe) i (?:feel|felt|was feeling))|how was i feeling|what (?:was i feeling|were my feelings))\b/iu;
+const ownAction=/我(?:有没有|是否|上次|这次|当时|亲手|亲自|把|去|曾经|先|已经){0,5}[^。！？?]{0,16}(?:接|送|交|递|陪|见|给|打电话)|^did i (?:feel|give|hand|bring|take|meet|call|visit|see|send|mail|tell|pick up|go|walk|drive)\b/iu;
+const ownStatementZh=/我(?:这次|自己|当时|上次|刚刚|只|亲手|心里|已经|没|没有|很|还|是|会|也|有点|挺|特别|亲自|上回|专门|去){0,6}(?:感觉|觉得|感到|开心|担心|紧张|安心|自豪|害怕|难过|高兴|松了|见|接|送|陪|去|给|交|带|打电话|递|到|把.{1,14}(?:给|交|递|送))/u;
+const ownStatementEn=/\bi (?:also |just |originally |still |already |really |personally |did not |didn't )?(?:feel|felt|was (?:nervous|worried|scared|afraid|excited|happy|glad|upset|relieved|sad|proud)|gave|give|hand|handed|brought|bring|took|take|met|meet|call|called|visit|visited|saw|see|send|sent|mail|mailed|told|tell|pick|picked|go|went|walk|walked|drive|drove)\b/iu;
+function attributed(text:string) {
+  for(const [name,predicate] of [[zhRelative,otherStateZh],[enRelative,otherStateEn]]){
+    for(const hit of text.matchAll(new RegExp(name,name.flags+"g"))){
+      if(predicate.test(text.slice(hit.index!+hit[0].length)))return true;
+    }
+  }
+  return false;
+}
+
+function speakerOnly(prompt:string,rows:readonly AgentRecord[],options:BriefOptions){
+  if(options.topics?.length!==1||!rows.length||rows.length>16||
+      prompt.length>240||!(ownFeeling.test(prompt)||ownAction.test(prompt))||attributed(prompt)||
+      twoQuestions.test(prompt)||/(?:和我|分别|还是[他她]|另外|[“「『"]|[。!;；\n]|\b(?:and|whether|or|if|both)\b)/iu.test(prompt))return false;
+  return rows.every(row=>{
+    if(row.text.length>512)return false;
+    const v=row.text.trim().normalize("NFKC").replace(/’/gu,"'");
+    return (ownStatementZh.test(v)||ownStatementEn.test(v))&&!attributed(v)&&!uncertain.test(v)&&
+      !qualifiers.hearsay.test(v)&&!contrast.test(v)&&!/[;；\n]/u.test(v)&&extractSignals(v).length===1;
+  });
+}
 const contrast = /(?:但(?:是)?|可是|反而|却|不过|说不定|好像|似乎|改天|才怪|说着玩|开玩笑|开个玩笑|并不是|也不一定|之前那句|没那么|说不上)|\b(?:but|however|except|though|instead|unless|rather than|or maybe|just kidding|kidding|not really|no longer|sarcasm)\b/iu;
 const firstPerson = /我(?:的|们)?|(?:^|[，,。])(?:请(?:叫我|称呼我|先|用)|以后(?:请|先|叫|用))|\b(?:i|me|my|myself|please)\b/iu;
 
@@ -193,8 +241,17 @@ const recalls = /^(?:我(?:还|好|很)?(?:想知道|想问|问一下|想了解|
 export function turnPriority(text:string):"clarify"|"listen"|"search" {
   const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
   if(mismatch.test(prompt))return "clarify";
-  if(recalls.test(prompt)&&!newInput.test(prompt))return "search";
-  if(newInput.test(prompt)||(!asks.test(prompt)&&(direct.test(prompt)||firstPerson.test(prompt)&&feeling.test(prompt)||
+  // Inverted questions contain strings such as "I feel" or "I now".
+  // Remove just that occurrence, leaving any separate live update intact.
+  const declaration=prompt.replace(/\bdid\s+i\s+feel\b|\b(?:did|do|would|should|can|could|will|have)\s+i\s+(?:now|just)\b/giu,"");
+  // A new statement after a question has the same priority as a standalone
+  // disclosure. Do not classify the question itself as a statement.
+  const after=prompt.split(/[?？]/u).at(-1)!.trim();
+  const changed=newInput.test(declaration)||after!==prompt&&!!after&&!asks.test(after)&&(
+    direct.test(after)||personalUpdate.test(after)||declares.test(after)||
+    /^(?:今天|现在|此刻|这回|这次)(?:的我|我)?(?:其实|反而|还是|真的|挺|很|有点|也|已经|特别){0,4}/u.test(after)&&feeling.test(after));
+  if(recalls.test(prompt)&&!changed)return "search";
+  if(changed||(!asks.test(prompt)&&(direct.test(prompt)||firstPerson.test(prompt)&&feeling.test(prompt)||
       personalUpdate.test(prompt)||withdrawal.test(prompt)||qualifiers.deferred.test(prompt)||qualifiers.retracted.test(prompt))))
     return "listen";
   return "search";
@@ -207,12 +264,18 @@ function stanceFor(group:Group,focus:Observation,query:string,options:BriefOptio
   if(turnPriority(prompt)!=="search"||(!asks.test(prompt)&&!recalls.test(prompt)&&declares.test(prompt)))return check("new-input");
   if(group.weak)return check("weak-match");
   if(group.ambiguous)return check("ambiguous");
-  if((options.asOf!==undefined && options.asOf<now)||pastQuestion.test(query)||dates(query).size)
+  const inCompany=zhRelative.test(prompt)||enRelative.test(prompt);
+  if(inCompany&&!speakerOnly(prompt,group.rows,options))return check("ambiguous");
+  const when=timeFocus(prompt);
+  if((options.asOf!==undefined && options.asOf<now)||when==="first"||when==="earlier"||
+    (when==="sequence"||dates(prompt).size>0)&&!currentFocus.test(prompt))
     return {next:"history-only" as const,reason:"past-query" as const};
   if(options.products!==undefined||restricted)return check("limited-scope");
   if(erasedThrough!==undefined&&focus.at<=erasedThrough)return check("erased");
   if(!focus.factKey)return check("unlinked");
-  if(group.rows[1]?.at===focus.at||otherSubject.test(query))return check("ambiguous");
+  if(group.rows[1]?.at===focus.at)return check("ambiguous");
+  if(inCompany)return check("situational");
+  if(when==="sequence")return check("unconfirmed");
   if(focus.kind==="self-description"||focus.kind==="feeling"||focus.kind==="reflection")
     return check("situational");
   if(focus.kind==="event"||focus.stance!=="reported")return check("unconfirmed");
