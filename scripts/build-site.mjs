@@ -12,6 +12,7 @@ import {migration} from "../content/migration.mjs";
 import {observed as finderResults} from "../content/letters.mjs";
 import {whichStory,replayData} from "../content/which-story.mjs";
 import {landing} from "../content/landing.mjs";
+import {results as replies} from "../content/replies.mjs";
 import {nightPage,numbers as chineseResults,paired} from "../content/tonight.mjs";
 import {scenarios} from "../site/scenarios.js";
 import {renderBenchmarks} from "../content/benchmarks.mjs";
@@ -108,6 +109,13 @@ function build(lang) {
       const build="413915af80febcd721b8c5ff4ca5ea27113d8e9a";
       const preview=base+"#sdk-0.7.0-rc.2";
       graph[2].about={"@id":preview};
+      graph.push({"@type":"Dataset","@id":base+"benchmarks/replies.json#data-"+lang,
+        name:t("知今跨会话回复检索实验","MeetAnew cross-session reply experiment"),
+        description:t("24 个虚构故事，两组各 5,000 条中文输入。比较纯文字查找和已有直接回复关系时找齐两句话的次数。","24 invented stories in two 5,000-message backgrounds. Compare text retrieval with explicit reply metadata, counting both original statements."),
+        url:canonical+"#replies",version:replies.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
+        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        measurementTechnique:github+"/blob/codex/initial-release/examples/replies/PROTOCOL.md",
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/replies.json"}});
       graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"MeetAnew 0.7.0-rc.2",version:"0.7.0-rc.2",
         codeRepository:github+"/tree/"+build,programmingLanguage:"TypeScript",license:github+"/blob/"+build+"/LICENSE",
         url:github+"/blob/"+build+"/docs/compact-zh.md"});
@@ -285,9 +293,9 @@ const quotes = timeline.evidence;
 const context = tutor.context(timeline, "${lang}");</code></pre></div>
       <p>${t("这里的两次搬家会按时间排列。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。","Both moves appear in order. Supply real millisecond timestamps in <code>at</code> because simultaneous updates do not establish order. Use <code>trace()</code> for the history or <code>recall()</code> for the latest visible version of a keyed fact.")}</p>
       <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>`);
-    const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","What if someone opts out while the model is drafting a reply?"),
+    const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","Can I withdraw a sensitive message while a reply is being written?"),
       t("开始时用 <code>beginTurn()</code> 保存当时的版本，排队任务也使用原版本。返回 <code>stale</code> 时丢弃任务，切勿换用新版本重放。先复核，再提交自己的发言，避免把新写入误判为别的更新。","Capture the original revision with <code>beginTurn()</code>. Keep that revision in queued work. Discard stale jobs instead of replaying them with a fresh grant. Check the receipt before committing your own message. An append can itself invalidate the receipt."),
-      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.4/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.4/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
+      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","If permission changes before delivery, discard the draft. Text already sent to another service cannot be recalled. Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.4/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.4/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
     const queue=section("queue",t("延迟写入","Queued writes"),t("清空记忆后，怎样防止队列里的旧消息又被写回来？","How can a delayed write stay deleted after a clear?"),
       t("例如，语音转写尚未完成，用户就清空了记忆。开始转写前取得的旧版本此时已失效。把原版本随任务入队，提交前重新核验用户身份。如果版本不符，舍弃这条转写。","Imagine the user clears memory before a transcript is ready. Queue the revision captured before transcription, then verify the identity again before writing. If the revision is stale, discard the transcript."),"");
     const erase=section("erase",t("删除","Erasure"),t("删除一条更正，会忘掉整件事吗？","Does removing a correction erase the whole fact?"),
@@ -308,9 +316,13 @@ put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
 put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
 put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
 put("benchmarks/growth.json",JSON.stringify(growth,null,2));
-const published="2026-12-29T22:50:00Z";
-const modified=(path,lang)=>["","import/","tonight/","guide/","benchmarks/","use-cases/companion/"].includes(path)||
-  (lang==="zh"&&path==="compare/")?published:
+put("benchmarks/replies.json",JSON.stringify(replies,null,2));
+put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
+const published="2026-12-29T23:42:00Z";
+const modified=(path,lang)=>["","tonight/","guide/","import/","learning/"].includes(path)||
+  (lang==="zh"&&path==="benchmarks/")||(lang==="en"&&path==="whose-story/")?published:
+  ["benchmarks/","use-cases/companion/"].includes(path)||
+  (lang==="zh"&&path==="compare/")?"2026-12-29T22:50:00Z":
   path==="compare/"?"2026-12-29T16:04:35Z":
   path==="use-cases/listening/"?"2026-12-29T21:44:00Z":
   path==="whose-story/"?"2026-12-29T19:26:00Z":
@@ -353,6 +365,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [跨会话回复实验](${base}zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](${base}benchmarks/replies.json)和[接入示例](${github}/tree/codex/initial-release/examples/replies)。
+- [Find a reply in another app](${base}tonight/#replies) Text search alone retrieved both originals for 19 and 23 of 48 questions in two 5,000-message backgrounds. With simulated direct replies it was 40 and 39. This uses extra source metadata. Neither retrieval nor a reply proves who changed.
 - [今晚，还要提醒我吗？](${base}zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](${base}tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
 - [每天聊一句和整包导入一样吗？](${base}zh/import/#growth) 试用版 0.7.0-rc.3，按原顺序逐条写入并重开 22 次。5,000 条虚构发言上，60 个问题前五条排序与整包建索引一致。涉及变化的 48 问只找齐 12 问。

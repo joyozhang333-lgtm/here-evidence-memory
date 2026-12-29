@@ -46,6 +46,8 @@
 - [Installable version 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4)
 - [Alternative SDK download](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [跨会话回复实验](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/replies.json)和[接入示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/replies)。
+- [Find a reply in another app](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/#replies) Text search alone retrieved both originals for 19 and 23 of 48 questions in two 5,000-message backgrounds. With simulated direct replies it was 40 and 39. This uses extra source metadata. Neither retrieval nor a reply proves who changed.
 - [今晚，还要提醒我吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
 - [每天聊一句和整包导入一样吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/#growth) 试用版 0.7.0-rc.3，按原顺序逐条写入并重开 22 次。5,000 条虚构发言上，60 个问题前五条排序与整包建索引一致。涉及变化的 48 问只找齐 12 问。

@@ -89,6 +89,7 @@ export function workbench({lang,t,go,prefix,link,github,e}){
       <p id="today-effect" hidden aria-live="polite"></p>
       <p class="paused-example">${t("选“今天不想聊爸爸”，助手就暂停查阅。这一轮不把旧话发给模型。下次你自己问起时，仍能查看获准的原话。","Choose “I’d rather not talk about Dad today” and the assistant skips history this turn. If you ask later, it can still look up the messages you chose to share.")}</p>
       <small>${t("查阅次数来自本机运行。回复为示例，实际由接入的 AI 生成。","Your browser checks the lookup count. Replies are illustrative. Your agent writes the answer.")}</small>
+      <div class="archive-links">${link(go("tonight/#replies"),t("再试一段。收到独唱邀请，助手该替我回绝吗？ →","Another story. Should my assistant turn down a solo for me? →"),"inline")}</div>
     </div>
   </section>`;
   return {hero,bridge,today};

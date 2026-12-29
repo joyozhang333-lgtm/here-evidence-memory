@@ -221,8 +221,8 @@
     <div class="sources"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/docs/originals.md">接入与复测</a><a href="../../benchmarks/originals.json">18 组原始数据</a></div></div></section><section class="chapter" id="cost"><div class="intro"><div class="kicker">v0.6.0　成本与速度</div><h2>查三句旧话，要付出多少？</h2><p>三款模拟应用用同一账号。只有第一句说了「修表铺」，后两句讲的是同一个人的决定和后来的事。写入时已确认三句属于同一件事，查找时只输入店名。</p></div><div><h3>发给模型的内容</h3>
     <p>同样三条中文原话，连同日期和使用提示，从 309 个 token 减到 124 个。只带最新一句要 55 个。没找到依据时，不附加任何记忆。原话太长放不下，就不截断它。</p>
     <p class="caption">用 o200k_base 实数这段文字。只算附加的记忆，不含对话本身、模型回复和消息封装。</p>
-    <h3>十万条发言，数据库占 27.23 MB</h3>
-    <p>这组短句有大量重复。加密 SQLite 文件原来是 43.59 MB。换成紧凑格式、再加检索索引，仍少占约 37.5%。</p>
+    <h3>十万轮短消息，查一条旧记忆要多少时间和磁盘空间？</h3>
+    <p>在这组重复较多的短句里，按「修表铺」查一件旧事，预热后的中位数为 0.50–0.54 毫秒。加密 SQLite 文件从 43.59 MB 降到 27.23 MB。含检索索引，少占约 37.5%。</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="文件大小与读取时间"><table><caption>文件大小为 MB，最后一列为毫秒</caption>
       <thead><tr><th scope="col">用户发言</th><th scope="col">原存储</th><th scope="col">紧凑存储</th><th scope="col">含索引</th><th scope="col">重复查找</th></tr></thead>
       <tbody><tr><th scope="row">1,000</th><td>0.44</td><td>0.31</td><td>0.34</td><td>0.54–0.56</td></tr><tr><th scope="row">5,000</th><td>2.13</td><td>1.35</td><td>1.46</td><td>0.46–0.51</td></tr><tr><th scope="row">20,000</th><td>8.74</td><td>5.30</td><td>5.45</td><td>0.49–0.53</td></tr><tr><th scope="row">100,000</th><td>43.59</td><td>26.62</td><td>27.23</td><td>0.50–0.54</td></tr></tbody></table></div>

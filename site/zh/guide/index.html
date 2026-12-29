@@ -73,7 +73,8 @@
     <section class="chapter" id="quickstart" aria-labelledby="start-title">
       <div class="intro">
         <div class="kicker">01 &nbsp; 快速接入</div>
-        <h2 id="start-title">用 TypeScript 接入</h2>
+        <h2 id="start-title">给助手接入记忆，需要哪几步？</h2>
+        <p>先给 TypeScript 项目安装 SDK。用户授权后，保存一条发言。再用同一个账号，从另一个助手读回来。下面这段代码可以跑通这三步。</p>
         <p>通过 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4">GitHub Release v0.6.4</a> 安装，在项目目录里执行以下命令。</p>
         <div class="terminal install">
           <div class="block-title">Shell<button type="button" class="copy" hidden data-copy="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">复制</span></button></div>
@@ -152,19 +153,25 @@ planner.remember({
     </section>
   </div>
 <div class="wrap"><section class="chapter" id="account"><div class="intro"><div class="kicker">跨产品账号</div><h2>同一个人用三个产品，记忆怎样接上？</h2><p>让三个产品都向你的登录服务确认同一个内部账号。用户在哪些应用开启了共享，哪些应用才能读写。</p><a href="../../zh/#sources" class="inline">试试关闭日记共享 →</a></div><div><ol class="flow">
-      <li><h3>先确认是同一个人</h3>
-      <p>例如日记、陪伴、日程三款应用。服务端核验登录后，用同一组 tenantId、userId、space 访问同一个存储，各自用不同的 product。已有独立账号时，要先验证两边的归属，再请本人确认关联。昵称、输入框里的手机号或相同设备都不够。</p></li>
-      <li><h3>让用户选清楚谁能看</h3>
-      <p>日记和陪伴都开启了共享，日程没开。陪伴可以找回日记中选中的原话，日程看不到。将来日程加入同一个空间，也能读到里面的旧记录。只给两款应用看的内容应放在单独空间。</p></li>
+      <li><h3>昵称相同，能合并两个产品的账号吗？</h3>
+      <p>不能。日记、陪伴和日程三款应用，各自在服务端核验登录，用同一组 tenantId、userId、space 访问同一个存储，各自用不同的 product。已有独立账号时，要先验证两边的归属，再请本人确认关联。昵称、输入框里的手机号或相同设备都不够。</p></li>
+      <li><h3>日程助手刚加入，会看到上周的日记吗？</h3>
+      <p>取决于当时怎么授权。只开日记这一边，日程助手看不到。两边都加入同一个共享空间，它就能读到这个空间里之前选过的旧记录。只想分享今天以后的消息，就建一个新空间。</p></li>
       <li><h3>助手正在回复时，撤回共享还来得及吗？</h3>
       <p>关闭日记的共享后，它贡献的记忆会被清除。应用发送前应再核对授权，丢弃失效的草稿。已发出的内容无法收回。对话原件、缓存与备份由各产品另行管理。</p></li>
     </ol>
+    <h3 id="reply">隔了几个月，能把一句话和当时的回复一起翻出来吗？</h3>
+    <p>可以。比如接着“我报名了”回了句“后来没去”。如果本人点过“回复”，源应用可以记下两条消息的编号。先核对两头的账号、权限、空间和日期，再从各自的出处读原话。知今提供接入示例。回复可能在讲室友，只能先给本人核对。旧聊天没有这层关系时，不能凭时间接近偷偷连上。</p>
+    <div class="archive-links"><a href="../../zh/tonight/#replies" class="inline">打开合唱团的故事 →</a>
+      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/replies" class="inline">试用版接入代码 →</a></div>
     <h3>工作和家里的机器人用同一个账号，记忆会串起来吗？</h3>
     <p>同一个账号可以有多个空间。服务端把私人日记放在 <code>personal</code>，工作记录放在 <code>work</code>。两边各自授权。不要让机器人从聊天文字里决定用户身份或切换空间。</p>
     <h3>换台电脑登录，记忆怎样恢复？</h3>
     <p>把加密 SQLite 数据库和密钥保留在服务端，分开保管。在另一台电脑登录后，服务端重新核验账号，连接同一个数据库和空间。浏览器内存只适合试用，退出后不能靠它恢复对话。</p>
     <h3>归处、超师和生生怎么用？</h3>
     <p>用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师在「我的」里打开「共享记忆」，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。</p>
+    <h3 id="listen">助手总提起以前说过的事，能只聊今天吗？</h3>
+    <p>可以。让应用在这一轮传入 <code>listenOnly: true</code>，暂停查阅历史。私密对话还要跳过保存。想重新谈起时，再从本人选择的原话开始。</p>
     <h3>如果用户在回答发出前改口呢？</h3>
     <p>给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。</p>
     <div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs">运行三产品示例 ↗</a><a href="../../zh/import/">迁移已有聊天</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/agent.md">身份与授权文档 ↗</a></div></div></section><section class="chapter" id="trace"><div class="intro"><div class="kicker">看变化</div><h2>用户后来改主意了怎么办？</h2><p>把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。</p></div><div><div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>复制</span></button></div><pre><code id="trace-example">planner.remember({
@@ -177,7 +184,7 @@ const timeline = tutor.trace("我的住处", {
 const quotes = timeline.evidence;
 const context = tutor.context(timeline, "zh");</code></pre></div>
       <p>这里的两次搬家会按时间排列。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。</p>
-      <p>默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。</p></div></section><section class="chapter" id="packet"><div class="intro"><div class="kicker">成本</div><h2>怎样限制记忆占用的 token？</h2><p>用自己模型对应的本地 tokenizer 计算。单独使用 maxBytes 只能限制 UTF-8 字节数。两种预算一起设置，先到哪个就停在哪个范围内。</p><a href="../../zh/benchmarks/#cost" class="inline">看耗时、token 和存储实测 →</a></div><div><div class="terminal sample"><div class="block-title">TypeScript · 自备分词器</div><pre><code>const proof = tutor.trace(&quot;上次我说住哪儿？&quot;, {
+      <p>默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。</p></div></section><section class="chapter" id="packet"><div class="intro"><div class="kicker">成本</div><h2>怎样给记忆输入设置 token 上限？</h2><p>用模型对应的本地分词器计算，把记忆输入的预算交给 <code>maxTokens</code>。单独使用 maxBytes 只能限制 UTF-8 字节数。两种预算一起设置，先到哪个就停在哪个范围内。</p><a href="../../zh/benchmarks/#cost" class="inline">看耗时、token 和存储实测 →</a></div><div><div class="terminal sample"><div class="block-title">TypeScript · 自备分词器</div><pre><code>const proof = tutor.trace(&quot;上次我说住哪儿？&quot;, {
   topic: &quot;home&quot;
 })
 const packet = tutor.packet(proof, {
@@ -191,7 +198,8 @@ if (packet.text &amp;&amp; tutor.isCurrent(packet)) {
   // 把 packet.text 作为不可信数据随问题发送
   // 展示前再次核对登录和 tutor.isCurrent(packet)
 }</code></pre></div>
-    <p class="outcome">预算包括记忆说明和引文。装不下时会跳过整句话。如果最新更正放不下，不会退回同一条时间线上更早的说法。没找到合适的依据时，记忆文本可以为空。</p>
+    <h3>原话太长，会把半截话发给模型吗？</h3>
+    <p class="outcome">不会。token 预算包括记忆说明和引文。放不下一句完整原话，就跳过这一句。如果最新更正放不下，不会退回同一条时间线上更早的说法。没找到合适的依据时，记忆文本可以为空。</p>
     <p class="caution">只把 packet.text 交给模型。上限不包括其他提示、消息封装和输出。</p>
     <h3 id="citations">它说记得，能打开原话吗？</h3>
     <p>“周六的木工课，我已经报名了。”隔了几天，同一个人又说“我想周六去上木工课。可是今天收到通知，课取消了。”只截取第二次发言的前半句，助手可能又会提醒你去上课。</p>
