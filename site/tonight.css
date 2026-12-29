@@ -31,10 +31,23 @@
 .night-foot { display:flex; align-items:center; flex-wrap:wrap; gap:0 24px; margin-top:8px; }
 .night-foot .night-action { font-size:14px; }
 .night-question,.night-outcome { font:400 19px/1.6 var(--serif); margin:8px 0 18px; }
+.night-preview { border-top:1px solid var(--line); margin-top:10px; }
+.night-preview summary { font-size:15px; line-height:1.6; padding-block:14px; }
+.night-preview .preview-choices { display:flex; align-items:center; gap:6px; }
+.preview-choices span { font-size:14px; padding-inline-end:8px; }
+.night-preview button { min-width:46px; border:1px solid var(--line); font-size:15px; }
+.night-preview [aria-pressed="true"] { border-color:var(--accent); background:var(--wash); color:var(--accent-text); font-weight:650; }
+.night-preview p { margin:14px 0; padding:0; font-size:15px; }
+.night-preview pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 12px; padding:14px; font:400 14px/1.85 var(--mono); color:var(--ink); background:var(--wash); }
+.night-preview small { color:var(--muted); }
 .night-plain { background:var(--wash); }
 .night-section { padding-block:clamp(44px,5.5vw,68px); }
 .night-section h2 { line-height:1.55; font-size:clamp(23px,2.2vw,28px); }
+.night-section h3 { font-size:17px; line-height:1.65; margin:32px 0 9px; font-weight:550; text-wrap:pretty; }
+.night-section h3:first-child { margin-top:0; }
 .night-section p { margin-bottom:16px; line-height:1.9; }
+.night-section .night-method p { padding:0; }
+.night-section > div:nth-child(2) .night-side { max-width:unset; }
 .night-section .night-side { margin-top:17px; font-size:14px; }
 .night-section .inline { font-size:14px; line-height:1.65; max-width:100%; }
 .night-bars { margin:28px 0; }

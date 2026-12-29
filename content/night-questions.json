@@ -1,0 +1,18 @@
+[
+  ["用很少的 token 能让助手知道我为什么想停掉提醒吗？","39","62","提醒"],
+  ["只把最新一条记忆放进上下文，会把我的意思弄错吗？","39","62","习惯"],
+  ["记忆检索放在手机上要装多大的中文模型？","24.45","2.10","BGE"],
+  ["同一个人换了应用，还能读到之前的变化吗？","关联","原话","授权|共享"],
+  ["没有主题标签的聊天记录能自动找到改过主意的两句话吗？","13","48","47"],
+  ["中文记忆系统搜五千句要等几毫秒，第一次启动呢？","BGE","217","4.84"],
+  ["用户说“今天先别提了”，还会让模型看旧话吗？","暂停|不提|不聊|不读","发给|送给|交给|模型|token"],
+  ["AI 有没有可能记得我弟弟的事，却把它当成我做过的？","弟弟","道歉|记忆|原话"],
+  ["Can I send one memory quote on a 64 token budget if the earlier message explains it?","39","62","64"],
+  ["Why withhold a result when the question mentions my brother?","brother","apologize","seven"],
+  ["How often do five search results contain both sides of a change?","47","48","13"],
+  ["How much does cold start add to a Chinese long-term memory search?","217","4.84","BGE"],
+  ["Can an AI find a similar conversation for something I never said?","12","unrelated|answer|unsupported"],
+  ["How many disk megabytes for five thousand Chinese memory entries?","BGE","2.10","24.45"],
+  ["Can an app link messages from a journal to a separate personal agent?","app","connect|link","consent|permission|grant|access"],
+  ["Can I decide to pause a daily reminder for only one night?","habit","tonight","every"]
+]

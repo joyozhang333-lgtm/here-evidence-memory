@@ -94,3 +94,31 @@ Adding a second install command pushed the Mem0 comparison below the first three
 The 0.7.0-rc.1 web update adds a recorded retrieval example in both languages and a separate listening turn. The replay uses fictional quotes only. The first plain-HTML pass returned the intended page or clues for 23 of 24 relationship questions and 15 of 16 source questions. Two English readers might have had trouble finding a failed paraphrase to replay or reading their own words without a model. We clarified the kettle example and the original-message viewer on the benchmark page.
 
 Rerunning the seven unchanged sets returned matches within the first three sections for 16/16 planned, 16/16 independent, 16/16 earlier holdout, 24/24 relationship, 20/20 continuity, 16/16 sources and 12/12 quotes. These sets have different success rules and the editors knew the questions. The scores are regression checks only. They provide no evidence of search ranking, AI citations, traffic or answer quality. The machine-readable file for the new example is [finder.json](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/finder.json).
+
+### A pair of quotes and three sets of new questions
+
+Ask about bedtime reminders in the [interactive story](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/). Open the preview and change the limit before giving today's answer. The static page gives the full test conditions, the two machine-readable reports and the difference between a stable release and a preview. All four example payloads are fictional. They are measured offline, checked against the actual SDK strings during generation and matched exactly at runtime. The page never estimates a cost for arbitrary text.
+
+```sh
+node scripts/check-discovery.mjs --night
+node scripts/check-discovery.mjs --transfer
+node scripts/check-discovery.mjs --reader
+# Optional. See compact-zh.md for Python and longmemeval.md for local E5 assets.
+export PYTHON
+node scripts/measure-tonight.mjs
+node scripts/check-discovery.mjs --reader --e5 "$E5"
+```
+
+Every set below has eight Chinese and eight English questions. Each requires all listed clues in one of the first three sections. These are author-written tests on our own HTML. The final set was written after the copy edits. Its questions were not used for more edits in this iteration. They and their results are now public.
+
+| Questions | First lexical run | After copy edits |
+| --- | ---: | ---: |
+| `--night`, paired input and search costs | 5/16 at `413915a` | 16/16 |
+| `--transfer`, related questions phrased differently | 9/16 after the first edits | 16/16 |
+| `--reader`, new conversational prompts | 7/16 on the final text | No further edits |
+
+The earlier 132 probes still reached their expected page or supporting section. The first two new sets now measure regressions. The lower result on new phrasings is a warning against generalizing from the older tests.
+
+An offline check on those final 16 questions compared the same 248 Chinese and 257 English sections under three retrieval methods. The default lexical ranker matched 3/8 and 4/8. Multilingual E5 small matched 2/8 and 4/8. Combining the two ranked lists matched 4/8 and 5/8. We kept the questions, sections, labels and three-result limit unchanged. The optional comparison encodes overlapping windows of 180 Chinese code points or 96 space-separated English terms, half-window stride, 16 passages at a time, and uses each section's maximum cosine. It fuses the first 12 sections of each list by adding `1 / (10 + rank)` with rank starting at one. The clue check covers the full section. A clue can fall outside the best window.
+
+A string match can still lack the answer. These measurements cover local retrieval, not traffic, external search results, model citations or user memory accuracy.

@@ -534,6 +534,7 @@ dialog blockquote { margin: 24px 0 12px -.5em; font-size: 18px; }
 .replies [role="group"] { margin-top: 12px; }
 .replies .key-reply { margin-block: 28px 12px; min-height: 3.7em; }
 .replies small { display:block; }
+.replies .paused-example { margin:12px 0 10px; max-width:38em; line-height:1.8; }
 #today-effect { border-top:1px solid var(--line); padding-top:14px; margin:12px 0 8px; line-height:1.75; }
 .deeper { border-block: 1px solid var(--line); }
 .deeper > summary { padding-block: 20px; color: var(--accent-text); list-style-position: inside; }

@@ -28,7 +28,7 @@
 - [怎样把旧聊天导入 AI 助手？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/): 知今可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。
 - [AI 心理咨询的跨会话记忆与沟通偏好](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/): AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。
 - [AI 陪伴怎样记住一件事的进度](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/): AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。
-- [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。
+- [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 可以。用户说“先别再讲了”，这一轮就暂停查阅长期记忆，不把旧事发给模型。私密倾诉时，应用应跳过检索和写入，不把具体经历送去共享。
 - [个人 Agent 如何同步日程与隔离工作空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/): 个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。
 - [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 知今、Mem0、LangGraph 查同一批用户原话，128 个 token 能带回多少依据？附 Zep、Letta、Hindsight、Supermemory 的选型与资料。
 - [聊了几千轮，助手怎么找回一句话？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/): 知今把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。
@@ -49,6 +49,8 @@
 - [今晚，还要提醒我吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
 - [One night or every night?](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
 - [检索与回看](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
+- [查五千条中文记忆的时间和空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#cost) 已建索引的本地 Apple M2，启动到首次查完 217–303 毫秒，预热后中位 4.84–4.87 毫秒。5,000 条虚构短消息和索引 2.105–2.114 MB，另需模型与分词器 24.45 MB。未测手机。
+- [Local search on an Apple M2](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/#cost) First query from process launch with a saved index took 217–303 ms. Warm median 4.84–4.87 ms. Database 2.105–2.114 MB for 5,000 short Chinese messages. Model and tokenizer another 24.45 MB. No answer generation or phone measurements.
 - [同时引用两句要多少 token？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#tokens) 24 组已知关联，每组两种问法。在 64 token 内完整发出 31/48，10 次放不下，7 次因人物判断被拦住。仅计记忆输入。
 - [Whole groups at different token budgets](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/paired-tokens.json) 48 questions on known stories. Both quotes and both citations required. No partial sends. Includes speaker checks and budget refusals.
 - [Chinese BGE, E5 and known-source lookup](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/compact-zh.json) Candidate measurements on synthetic and previously inspected public material. [Methods](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/compact-zh.md)

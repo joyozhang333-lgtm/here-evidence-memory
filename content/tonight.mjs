@@ -4,6 +4,7 @@ import {createAgentMemory,createMemoryStore} from "../dist/agent.js";
 import {tonight} from "../site/tonight.js";
 export const numbers=JSON.parse(readFileSync("examples/compact-search/zh-observed.json"));
 export const paired=JSON.parse(readFileSync("examples/compact-search/paired-tokens.json"));
+const inputCosts=JSON.parse(readFileSync("content/night-input.json"));
 const {connections,examples,changes,translated,native}=numbers;
 assert.deepEqual(paired.nightShift,{one:39,both:62});
 assert.equal(paired.queries,48);
@@ -26,24 +27,48 @@ assert.deepEqual([translated.plain2.systems.adaptive.all5,translated.plain2.syst
 const range=(list,digits=2,scale=1)=>[...new Set(list.map(n=>(n/scale).toFixed(digits)))].join("–");
 export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
   const inPage=settings=>createAgentMemory({...settings,store:createMemoryStore({topicIndex:true})});
+  const costs=new Map(inputCosts.slice(lang==="zh"?0:2,lang==="zh"?2:4));
+  assert.equal(costs.size,2);
+  const measure=text=>{
+    const result=costs.get(text);
+    assert(Number.isSafeInteger(result));
+    return result;
+  };
   const trial=tonight(inPage,lang);
   const {rows}=trial.current();
   assert.equal(rows.length,3);
   trial.endSession();
   for(const selection of ["journal","read","unsure"]){
-    for(const ending of ["alone","once"]){
+    for(const ending of ["alone","once","withdraw"]){
       const example=tonight(inPage,lang);
       const result=example.act(selection);
-      if(selection==="unsure")assert(!result.rows.length);
+      if(selection==="unsure"){
+        assert(!result.rows.length);
+        assert.equal(example.preview(64,measure),null);
+      }
       else{
         const first=rows[selection==="journal"?0:1].text;
         assert.deepEqual(result.rows.map(row=>row.text),[first,rows[2].text]);
+        const full=example.preview(64,measure);
+        assert.equal(full.tokens,measure(full.text));
+        for(const budget of [48,60,full.tokens-1,full.tokens]){
+          const actual=example.preview(budget,measure);
+          assert.deepEqual(actual,budget<full.tokens?{text:"",tokens:0,required:true}:full);
+        }
+        if(ending==="withdraw"){
+          example.act(ending);
+          assert.equal(example.preview(64,measure),null);
+          example.endSession();
+          continue;
+        }
         const all=example.act(ending);
+        assert.equal(example.preview(64,measure),null);
         assert.equal(all.rows.length,3);
         const visible=example.act("withdraw");
         assert.deepEqual(visible.rows,[all.rows[0],all.rows[2]]);
       }
       example.endSession();
+      assert.equal(example.preview(64,measure),null);
     }
   }
   const title=t("今晚，还要提醒我吗？试试 AI 助手的长期记忆","One night or every night? Try long-term AI memory");
@@ -52,7 +77,7 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     <small>${e(trial.mark(row))}</small><span>${e(row.text)}</span>
     <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" aria-hidden="true"><path d="M2 11h17m-7-7 7 7-7 7"/></svg>
   </button>`;
-  const hero=`<section id="tonight" class="wrap evening">
+  const hero=`<section id="tonight" class="wrap evening" data-measured="${e(JSON.stringify([...costs]))}">
     <div class="night-lead">
       <h1>${t("今晚，<br>还要提醒我吗？","A reminder tonight,<br>or every night?")}</h1>
       <p data-ask>${t("你给自己留过两条睡前提醒。到了七月，你在另一个应用里改了主意。","Early in the year, you wrote about two bedtime habits. In July, you told your AI companion you wanted a break.")}</p>
@@ -71,28 +96,37 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     </div>
   </section>`;
   const explanation=`<section class="night-plain"><div class="wrap night-section">
-    <h2>${t("“只在今晚”，<br>明天还算数吗？","People change.<br>Memory should keep up.")}</h2>
+    <h2>${t("只提醒今晚。<br>明天呢？","One night only.<br>What about tomorrow?")}</h2>
     <div>
-      <p>${t("“这个习惯”指什么，得由你说。你点选原消息后，知今把两次谈话连起来。你没选，助手就不能替你认定。","Only you know what “this habit” meant. When you choose a message, MeetAnew connects the two conversations. If you’re unsure, they stay separate.")}</p>
-      <p>${t("后来，你只想今晚收到一次提醒。这一句也值得记住。几个月前说过的“每天”，不能替今天的你做决定。","If you ask for one reminder tonight, that choice matters too. An old request for “every night” can’t decide what you want today.")}</p>
-      <p>${t("三个应用分开授权。这里模拟同一账号重新登录，页面直接运行知今的开源代码。原话按日期展示，提问和回应是写好的示例。","Three apps have separate permissions. The page runs the open-source library with simulated sign-ins to one account. It displays actual stored messages in date order. Questions and replies are scripted.")}</p>
+      <p>${t("上夜班之前，你给自己安排了两个习惯。后来想停一个。你在日记里选中“写三件好事”，这句原话就能和七月的“先停一阵”连起来。记不清的话，两条就分开放。","Before the night shifts you had two bedtime habits. If you choose the journal entry about writing, the app can link it to July’s pause. If you’re unsure, the two stay separate.")}</p>
+      <p>${t("今晚想收到一次提醒，到了明晚就不再提醒。即使一月写过“每天”，明天也不会自动恢复。","After starting night shifts, you might want a reminder tonight and a quiet evening tomorrow. Asking once can’t bring back the old daily reminder.")}</p>
+      <h3>${t("换到另一个应用，能读到之前的变化吗？","Can the same person pick this up in another app?")}</h3>
+      <p>${t("能。用同一账号登录，日记、陪伴助手和日程助手分别授权。本人确认关联后，日程助手能回看那两句原话。关掉陪伴助手的共享，七月那句就不可见了。","Yes. One verified account connects your journal, AI companion and personal agent. Each app needs permission. After you link the messages, your planner can open both originals. Revoke the companion’s access and July’s message disappears.")}</p>
+      <p class="night-side">${t("本页在浏览器里运行知今，登录和对话是模拟的。实际调用日历还要另行授权。","The SDK runs in your browser. Sign-ins and replies are simulated. Calendar access would need separate approval.")}</p>
       ${link(go("guide/#account"),t("接入多个应用，怎样确认同一账号？ →","How to recognize one account across apps →"),"inline")}
     </div>
   </div></section>`;
   const evidence=`<section id="results" class="wrap night-section">
-    <div><h2>${t("如果没人指给它看，<br>AI 自己能找到吗？","Can it find both messages without help?")}</h2>
+    <div><h2>${t("导入旧聊天，<br>能自动找到后续吗？","Can search find<br>what changed?")}</h2>
       <p class="night-side">${t("另一组测试。5,000 条虚构中文发言，三款应用，500 段会话。","A separate test with 5,000 fictional Chinese messages across 500 sessions in three apps.")}</p></div>
     <div>
-      <p>${t("同一个虚构账号里，有 24 个故事。每个故事都有前后两句话。我们对每个故事问两遍。一次保留原词，一次换个问法。检索时没有告诉系统哪两句话有关。","We wrote 24 changes of mind and asked about each twice, once with familiar words and once in different words. Search saw the question and messages, without links between them.")}</p>
+      <h3>${t("没有主题标签，能找到改主意前后的两句话吗？","Do the first five search results show both the old and the new plan?")}</h3>
+      <p>${t("有时可以。把 24 件事混在 5,000 条聊天记录里，去掉所有关联，用中文 BGE 搜索。每件事问两遍，一遍保留原词，一遍换个说法。","Sometimes. We removed the links from 24 stories and asked the memory system about each change twice. One search used the original wording, the other a paraphrase. Both used a local Chinese BGE model.")}</p>
       <div class="night-bars">
         ${[[47,t("前五条里，至少找到前后两句中的一句","At least one of the two in the first five")],
             [13,t("前五条里，两句都找到","Both messages in the first five")]].map(([n,copy])=>`<div><span>${copy}</span><strong>${n} / 48</strong><meter min="0" max="48" value="${n}" aria-label="${copy}">${n} / 48</meter></div>`).join("")}
       </div>
-      <p>${t("另外 12 个问题没有答案，系统却每次都能找到相似句。就算提前标好了故事，仍有 8 次搜到了别的故事。原话可以是真的，却答非所问。","We also asked 12 questions the records couldn’t answer. All 12 returned suggestions. Eight pointed to a confirmed but unrelated story. A real quote can still be the wrong answer.")}</p>
-      <p>${t("我们又模拟了本人把 24 对原话都连对的情况。换应用登录后，直接点开每件事，24 次都找齐了。每次只读两条原文，发给对话模型的记忆是 0 个 token。这一组测的是按出处回看。","When a simulated user correctly linked all 24 pairs, direct lookup after a new login returned both messages in all 24 cases. Each view opened two originals and sent zero tokens to a chat model. This depended on correct prior choices.")}</p>
+      <h3>${t("从来没说过，也能搜到相似的记忆吗？","Can search suggest a memory for something I never said?")}</h3>
+      <p>${t("会。另有 12 个问题，在记录里都没有答案，系统却每次都给出了相似的句子。比如搜到一句关于买票的对话，不代表你说过花了多少积分。","Yes. On 12 questions with no answer in the history, search still made suggestions every time. Finding a message about a ticket doesn’t tell you how many points it cost.")}</p>
+      <h3>${t("如果已经知道是哪件事呢？","What if I open a story I already linked?")}</h3>
+      <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
       ${link(prefix+"downloads/meetanew-5000.html",t("亲自翻这 5,000 条消息，试试另一款模型 E5 →","Try a second model, E5, on these 5,000 messages →"),"inline")}
+      <h3 id="cost">${t("本地搜五千条中文记忆，查一次要几毫秒？","How long does local Chinese search take from a cold start?")}</h3>
+      <p>${t("在一台 Apple M2 上，已建好索引，从启动程序到第一次查完，用了 217–303 毫秒。预热后，一次检索的中位数为 4.84–4.87 毫秒。用的是中文 BGE 小模型，不含生成回复。","With a saved index of 5,000 messages and a small Chinese BGE model on an Apple M2, a fresh process took 217–303 ms through the first query. Warm searches had a median of 4.84–4.87 ms. Both exclude drafting an answer.")}</p>
+      <h3 id="size">${t("中文向量检索占多少硬盘空间？手机也要装模型吗？","How much disk space for 5,000 Chinese messages?")}</h3>
+      <p>${t("服务端检索时，手机不用另装模型。想在本机跑，先看看电脑上的实测。5,000 条短消息和索引占 2.105–2.114 MB，中文 BGE 模型和分词器另占 24.45 MB。长篇消息和备份另算。手机性能还没测。","The encrypted SQLite database, including sources and the vector index, used 2.105–2.114 MB. The Chinese BGE model and tokenizer need another 24.45 MB. These are short messages. Longer conversations and backups take more space. Server-side search needs no model on the phone. Mobile performance is untested.")}</p>
       <details class="night-method">
-        <summary>${t("查一次要多久？存下来占多大？","Time, disk space and where it missed")}</summary>
+        <summary>${t("实测方法、公开数据和没找回的原话","Methods, public tests and misses")}</summary>
         <p>${t("Apple M2，精简 SQLite，本地中文 BGE，2 位向量，三次独立重建。每个问题先比较全部向量，最多打开 12 条原文。","On an Apple M2 with compact SQLite, local Chinese BGE and 2-bit vectors. Three independent builds. Each search compared all vectors and opened up to 12 originals.")}</p>
         <dl>${[
           [t("首次建语义索引","Initial semantic indexing"),range(zh5000.prepareMs,2,1000)+" s"],
@@ -115,17 +149,20 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     </div>
   </section>`;
   const cost=`<section class="night-plain" id="tokens"><div class="wrap night-section">
-    <div><h2>${t("只给 AI 看后一句，<br>会丢掉什么？","What gets lost when you send just one line?")}</h2>
+    <div><h2>${t("只给 AI 看最新一条，<br>会丢掉什么？","What gets lost if the AI reads just the latest message?")}</h2>
       <p class="night-side">${t("用上面的中文例子算一次。只算送给对话模型的记忆，包含日期、编号和提示语。","Measured on the Chinese messages above. These token counts cover the memory input, including dates, quotation numbers and instructions.")}</p></div>
     <div>
-      <p>${t("只发“最近下夜班太晚，先把这个习惯停一阵。”用 39 个 token。助手还是不知道，你停的是写三件好事，还是读书。","Sending “Let’s put this habit on hold” costs 39 tokens. The assistant still can’t tell which habit you meant.")}</p>
-      <p>${t("连同一月的“每天睡前提醒我写三件好事”一起发，用 62 个 token。接入方可以要求两句一起引用。装不下，就请你缩小范围。","Include January’s request to write down three good things and it takes 62. An app can require a citation for both. When they don’t fit, it can ask you to narrow the question.")}</p>
+      <h3>${t("上下文只放最新一条记忆，能省多少 token？","How do I keep a chat assistant from quoting half of a change in plans?")}</h3>
+      <p>${t("只发后一句，用 39 个 token。助手能读到“最近下夜班太晚，先把这个习惯停一阵”，却不知道你想停掉哪条提醒。加上一月那句“每天睡前提醒我写三件好事”，把两次说法一起送给大模型，合计 62 个。","Require both messages to fit the same memory budget. On a 64-token limit, both Chinese quotes about writing before bed fit in 62 tokens. Sending just the latest costs 39. It mentions a pause but leaves out which habit.")}</p>
+      <p>${t("在页首试着把上限调到 60。读书那组用 59 个，刚好能发。写日记那组放不下，知今就把两句都留下。接入方可要求 AI 把两句一起引用。","Try a 60-token limit above. In English, both messages about reading fit exactly, while the writing example takes 61. Apps can require both quotes to fit and be cited together.")}</p>
       <table class="night-cost">
         <caption>${t("24 件已确认的事，48 种问法","48 questions about 24 already linked stories")}</caption>
         <thead><tr>${[t("token 上限","Token cap"),t("两句齐全","Both"),t("放不下","Too long"),t("需确认","Unclear")].map(k=>`<th scope="col">${k}</th>`).join("")}</tr></thead>
         <tbody>${paired.budgets.filter(q=>[48,64,72,80].includes(q.maxTokens)).map(q=>`<tr><th scope="row">${q.maxTokens}</th><td>${q.both}</td><td>${q.noRoom}</td><td>${q.withheld}</td></tr>`).join("")}</tbody>
       </table>
-      <p>${t("有 7 次，加大预算也没用。像“我后来跟弟弟道歉了吗？”，系统担心把别人的经历说成你的，连这句也拦了。在这 7 次测试里，模拟本人单独点开对应的事，都能读到前后原话。是否真的道了歉，还得看原话里有没有说。","Seven still needed clarification, including “Did I ever apologize to my brother?” The speaker check was too cautious here. In all seven, a separate tap on the right story showed both messages. The messages may still leave the question unanswered.")}</p>
+      <h3>${t("问我和弟弟的事，AI 会认错人吗？","Why withhold a result about my brother?")}</h3>
+      <p>${t("会。48 次提问里，4 次自动搜索把另一个人的经历排在第一。即使事先标好主题，也有 7 次因为人物不清而没有提交给模型。","In four of the 48 searches, someone else’s story came first. Even with the right topics supplied separately, the speaker check withheld seven pairs.")}</p>
+      <p>${t("“我后来跟弟弟道歉了吗？”也被拦了，尽管问的确实是自己。点开原话，只知道“那条消息写了又删，我还没有发出去”。后来有没有当面道歉，记录里没有说。","It even blocked “Did I apologize to my brother?” although I was asking about myself. Open the story and the message says the text was never sent. It leaves open whether I apologized in person.")}</p>
       <div class="night-links">
         ${link(prefix+"benchmarks/paired-tokens.json",t("查看 o200k_base 计数","See o200k_base counts"),"inline")}
         ${link(base+"downloads/preview/here-evidence-memory-0.7.0-rc.2.tgz",t("下载 SDK 试用版 0.7.0-rc.2","Download SDK 0.7.0-rc.2"),"inline")}

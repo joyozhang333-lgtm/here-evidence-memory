@@ -87,12 +87,29 @@ export function tonight(createAgentMemory,lang){
     }else throw Error("Unexpected story action");
     return current();
   }
-  return {current,act,mark,endSession};
+  // Explicit, locally simulated transfer. Opening a direct view by itself
+  // never calls this function. Quote text does not leave the browser.
+  function preview(limit,countTokens){
+    if(phase!=="today"||!member.signedIn()||view.read()?.length!==2)return null;
+    const {reader}=member;
+    const request=reader.trace(t("睡前提醒，之前说了什么？","What did I say about a bedtime reminder?"),{topic,maxReads:2});
+    const packet=reader.packet(request,{language:lang,format:"history",requireAll:true,maxTokens:limit,countTokens});
+    if(!member.signedIn()||!reader.isCurrent(packet)||request.readCount!==2)return null;
+    if(packet.reason==="budget")return {text:"",tokens:0,required:true};
+    if(packet.reason!=="ready"||reader.cite(packet,[1,2]).reason!=="resolved"||
+        reader.cite(packet,[1]).reason!=="incomplete")return null;
+    return {text:packet.text,tokens:packet.tokens,required:false};
+  }
+  return {current,act,mark,preview,endSession};
 }
 
 export function mountTonight(createAgentMemory,lang){
   const t=(a,b)=>lang==="zh"?a:b;
   const root=document.querySelector("#tonight");
+  // Counts apply to exact, static payload strings only. If the page and
+  // package disagree, never show a plausible number for a different quote.
+  const counts=new Map(JSON.parse(root.dataset.measured));
+  delete root.dataset.measured;
   const live=root.querySelector("[data-evening]");
   const message=root.querySelector("[data-evening-error]");
   const lead=root.querySelector("[data-ask]");
@@ -108,6 +125,45 @@ export function mountTonight(createAgentMemory,lang){
   function button(key,label){
     const b=el("button",label,"night-action");
     b.type="button";b.dataset.step=key;return b;
+  }
+  function inputDetails(){
+    const box=el("details",undefined,"night-preview");
+    const tools=el("div",undefined,"preview-choices");
+    const cap=t("记忆输入上限","Memory token limit");
+    tools.setAttribute("role","group");
+    tools.setAttribute("aria-label",cap);
+    tools.append(el("span",t("上限","Limit")));
+    const status=el("p");
+    status.setAttribute("role","status");
+    const payload=el("pre");
+    const show=n=>{
+      if(!live.contains(box)||!box.open)return;
+      const result=session.preview(n,text=>counts.get(text));
+      if(!result)throw Error("Expired input");
+      status.textContent=result.required?
+        t("0 token。放不下整组原话，这次两句都不发。","0 tokens. Both quotes won’t fit, so both stay out."):
+        t("两句都在，合计 ","Both quotes fit in ")+result.tokens+t(" 个 token。"," tokens.");
+      payload.textContent=result.text;
+      payload.hidden=!result.text;
+      for(const choice of tools.querySelectorAll("button"))
+        choice.setAttribute("aria-pressed",String(Number(choice.dataset.budget)===n));
+    };
+    for(const n of [48,60,64]){
+      const choice=el("button",String(n));
+      choice.type="button";
+      choice.dataset.budget=String(n);
+      choice.setAttribute("aria-label",n+" tokens");
+      choice.addEventListener("click",()=>{try{show(n);}catch{fail();}});
+      tools.append(choice);
+    }
+    box.append(el("summary",t("如果请 AI 回顾，它能读到哪几句？","Which words could the AI read?")),
+      tools,status,payload,
+      el("small",t("本地模拟，未发送。按 o200k_base 预先计数，只算这段记忆。","Local preview. Nothing sent. Precomputed o200k_base counts cover memory only.")));
+    box.addEventListener("toggle",()=>{
+      if(!box.open){payload.textContent="";status.textContent="";return;}
+      try{show(64);}catch{fail();}
+    });
+    return box;
   }
   function render(state){
     const {rows,phase,task}=state;
@@ -153,6 +209,7 @@ export function mountTonight(createAgentMemory,lang){
     const foot=el("div",undefined,"night-foot");
     if(phase!=="withdrawn")foot.append(button("withdraw",t("撤回陪伴助手的共享","Revoke Companion access")));
     foot.append(reset);live.append(foot);
+    if(phase==="today")live.append(inputDetails());
   }
   function fail(){
     session.endSession();live.replaceChildren();lead.hidden=true;message.hidden=false;

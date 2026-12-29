@@ -106,6 +106,17 @@ try {
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
     }
     if(path==="tonight/"){
+      const graph=structured["@graph"];
+      assert.equal(graph[0].softwareVersion,"0.6.4");
+      assert.equal(graph.find(v=>v["@id"]===graph[2].about["@id"]).version,"0.7.0-rc.2");
+      const datasets=graph.filter(v=>v["@type"]==="Dataset");
+      assert.equal(datasets.length,2);
+      for(const d of datasets){
+        assert.equal(d.version,"0.7.0-rc.2");
+        assert(d.url.startsWith(live+pagePath+"#"));
+        assert.equal(await page.locator(new URL(d.url).hash).count(),1);
+        assert.equal(await page.locator('a[href$="/'+d.distribution.contentUrl.split("/").at(-1)+'"]').count(),1);
+      }
       const root=page.locator("#tonight"),panel=root.locator("[data-evening]");
       const act=key=>panel.locator('[data-step="'+key+'"]').click({timeout:10000});
       for(const step of ["unsure","journal","read"]){
@@ -118,7 +129,25 @@ try {
           const task=step==="journal"?/三件好事|three good things/:/十分钟书|ten minutes/;
           assert.match(await panel.locator("li").first().textContent(),task);
           assert.match(await panel.locator(".night-question").textContent(),task);
+          const preview=panel.locator(".night-preview");
+          const output=preview.locator("pre");
+          const expected=zh?(step==="journal"?62:59):(step==="journal"?61:60);
+          await preview.locator("summary").click();
+          await output.waitFor({state:"visible"});
+          for(const cap of [64,48,60,64]){
+            await preview.locator('[data-budget="'+cap+'"]').click();
+            const visible=expected<=cap;
+            assert.equal(await output.isVisible(),visible);
+            assert.equal(await preview.locator('[aria-pressed="true"]').getAttribute("data-budget"),String(cap));
+            assert.match(await preview.locator('[role="status"]').textContent(),new RegExp(visible?String(expected):"^0 "));
+            if(visible){
+              assert.match(await output.textContent(),task);
+              assert.doesNotMatch(await output.textContent(),step==="journal"?/十分钟书|ten minutes/:/三件好事|three good things/);
+              assert.equal((await output.textContent()).split("\n").length,3);
+            }else assert.equal(await output.textContent(),"");
+          }
           await act(step==="journal"?"once":"alone");
+          assert.equal(await preview.count(),0);
           assert.equal(await panel.locator("li").count(),3);
           await act("withdraw");
           assert.equal(await panel.locator("li").count(),2);
@@ -127,6 +156,13 @@ try {
         await act("reset");
         assert.equal(await panel.getAttribute("data-stage"),"choose");
       }
+      await act("journal");
+      await panel.locator(".night-preview summary").click();
+      await panel.locator(".night-preview pre").waitFor({state:"visible"});
+      await act("withdraw");
+      assert.equal(await panel.locator(".night-preview").count(),0);
+      assert.doesNotMatch(await panel.textContent(),/下夜班|my shift/);
+      await act("reset");
       await page.locator(".night-method summary").click();
       assert.equal(await page.locator(".night-bars meter").count(),2);
       const budget=page.locator(".night-cost tbody tr");

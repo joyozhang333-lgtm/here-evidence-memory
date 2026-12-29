@@ -41,8 +41,8 @@ export function originalsChapter({lang,t,section,github,link}){
   const notes=states.map(([key,,copy])=>`data-${key}="${esc(copy)}"`).join(" ");
   const rendered=all.map(row=>`<li><small>${esc(session.mark(row))}</small><p>${esc(row.text)}</p></li>`).join("");
   return section("originals",t("本人查看　·　不调用模型","Source viewer · No model call"),
-    t("两个周三之间，发生过什么？","What happened between two Wednesdays?"),
-    t("她只想看看自己最初怎么说的。应用可以直接把原话、日期和出处显示给本人，不用发给大模型。想知道中间发生过什么，再展开看。","You can read your own messages without calling a model. The viewer shows the original words, dates and sources. Open the intervening weeks to find what changed."),
+    t("改过两回主意，还能看到中间那次吗？","What happened between two Wednesdays?"),
+    t("只读头尾，会以为她一直在练琴。点“看看中间”，就能回看目前仍获授权的原话、日期和出处。只给本人看，不用发给大模型。","You can read your own messages without calling a model. The viewer shows the original words, dates and sources. Open the intervening weeks to find what changed."),
     `<div class="gift original-sample">
       <h3>${t("她一直都在练琴吗？","Did she keep playing?")}</h3>
       <fieldset class="choices" disabled hidden><legend class="sr">${t("选择可见的原话","Choose which sources are visible")}</legend>${buttons}</fieldset>

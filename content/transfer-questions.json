@@ -1,0 +1,18 @@
+[
+  ["聊了好几年，新问一个没发生过的事，AI 会认错吗？","12","相似|线索|候选","答案|依据|没[提说]"],
+  ["我改过两回主意，AI 会只记住头尾吗？","原话","中间|经过|变化","关联|回看|授权|撤回"],
+  ["我昨晚只想让它提醒一次，下回登录会不会每天又来一次？","今晚|明晚","提醒","每天|每日"],
+  ["一月的日记和七月的倾诉，能由本人选出是同一件事吗？","日记|应用","授权|同意|共享","关联|选|连接"],
+  ["我让它先别再讲了，从长期记忆调出来的内容还会给 AI 看吗？","历史|旧|原话","发送|发给|模型","停|提|私密"],
+  ["在笔记本电脑上，不联网时查五千条历史会卡吗？","5,?000|五千","ms|毫秒","预热|启动|首次"],
+  ["两次说法一起送进大模型，大约合计多少 token？","62","39","两句|一起"],
+  ["知今开源的中文向量检索，要给硬盘留多少地方？","MB","BGE","2\\.10"],
+  ["Can I find out what I originally asked after my assistant forgot the middle of the story?","middle|earliest|first","history|quote|message","open|view|original"],
+  ["Do I need a large language model to read the two linked messages from another app?","app|login","two|both","zero|no model|0 .*tokens"],
+  ["If I changed my mind after a night shift will a daily reminder come back?","tonight|night","habit|reminder|every","today|ask|choice"],
+  ["How big is the vector database on a laptop for 5,000 Chinese messages?","MB","BGE","2\\.10"],
+  ["Can we prevent a chat assistant from quoting half of a change in plans?","62","39","both|together"],
+  ["The answer isn't in any earlier conversations. Can search still suggest a memory?","12","answer|unsupported","suggestion|lead|similar"],
+  ["How quickly can the local index answer a first query on launch and then the next ones?","217","4\\.84","ms"],
+  ["How many times did the memory system surface the old and new versions in one search?","13","48","47"]
+]
