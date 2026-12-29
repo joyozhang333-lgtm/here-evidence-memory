@@ -161,7 +161,7 @@ function build(lang) {
   landing({t,lang,...routes(""),link,shell,download,github,scenarios,casePath,e});
   put(addr(lang,"import/meetanew-"+lang+".html"),inspector(lang));
   evidencePage({t,...routes("research/"),link,shell,mast,section,github});
-  migration({lang,t,...routes("import/"),link,shell,github,e,section});
+  migration({base,lang,t,...routes("import/"),link,shell,github,e,section});
   for (const [i,s] of scenarios.entries()) {
     const path=casePath(s), c=s[lang], {go}=routes(path);
     const title=[t("AI 心理咨询的跨会话记忆与沟通偏好","Memory for AI counseling conversations"),t("AI 陪伴怎样记住一件事的进度","Memory for AI companions and changing plans"),t("倾诉产品怎样尊重“只说这一次”","Private venting and memory in listening apps"),t("个人 Agent 如何同步日程与隔离工作空间","Personal agent memory across apps and workspaces")][i];
@@ -262,9 +262,10 @@ build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
 put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
-const published="2026-12-29T19:26:00Z";
-const modified=path=>["","whose-story/"].includes(path)?published:
-  ["benchmarks/","import/"].includes(path)?"2026-12-29T19:03:00Z":
+const published="2026-12-29T19:53:00Z";
+const modified=path=>path==="import/"?published:
+  ["","whose-story/"].includes(path)?"2026-12-29T19:26:00Z":
+  path==="benchmarks/"?"2026-12-29T19:03:00Z":
   ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

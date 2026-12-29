@@ -37,6 +37,9 @@ def build():
         raise ValueError("Re-run the fixture before changing the kit")
     if inputs["observed.json"] != Path("site/benchmarks/whose.json").read_bytes():
         raise ValueError("Rebuild the website to match the published results")
+    return bundle(prefix, inputs)
+
+def bundle(prefix, inputs):
     data = BytesIO()
     # Uncompressed, fixed metadata and ordering for identical bytes on macOS and Linux.
     with ZipFile(data, "w") as zipfile:
@@ -47,14 +50,40 @@ def build():
             zipfile.writestr(info, contents)
     return data.getvalue()
 
+def build_import_kit():
+    """Package the archive adapter separately. Both kits use the pinned SDK."""
+    inputs = {name: Path(name).read_bytes() for name in [
+        "LICENSE", "scripts/export-fixture.mjs", "examples/import/archive-demo.mjs",
+        "examples/import/archive.mjs"
+    ]}
+    inputs["README.md"] = Path("examples/import/README.md").read_bytes()
+    inputs["meetanew-zh.html"] = Path("site/zh/import/meetanew-zh.html").read_bytes()
+    inputs["meetanew-en.html"] = Path("site/import/meetanew-en.html").read_bytes()
+    inputs[tarball] = (out / tarball).read_bytes()
+    name = "meetanew-import"
+    for key in ["package.json", "package-lock.json"]:
+        obj = json.loads((sources / key).read_bytes())
+        obj["name"] = name
+        if key == "package.json":
+            obj["scripts"] = {"test": "node examples/import/archive-demo.mjs"}
+        else:
+            obj["packages"][""]["name"] = name
+        inputs[key] = (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
+    return bundle(name + "/", inputs)
+
+def publish(path, checksum, payload, update):
+    line = (sha256(payload).hexdigest()+"  "+path.name+"\n").encode()
+    if update:
+        checksum.write_bytes(line)
+    if checksum.read_bytes() != line:
+        raise ValueError("The offline kit does not match its reviewed checksum")
+    path.write_bytes(payload)
+    print(line.decode().rstrip())
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write-checksum",action="store_true")
-    payload = build()
-    line = (sha256(payload).hexdigest()+"  "+archive.name+"\n").encode()
-    if parser.parse_args().write_checksum:
-        manifest.write_bytes(line)
-    if manifest.read_bytes() != line:
-        raise ValueError("The offline kit does not match its reviewed checksum")
-    archive.write_bytes(payload)
-    print(line.decode().rstrip())
+    update = parser.parse_args().write_checksum
+    publish(archive, manifest, build(), update)
+    migration = out / "meetanew-import.zip"
+    publish(migration, out / (migration.name + ".sha256"), build_import_kit(), update)

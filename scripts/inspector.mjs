@@ -31,10 +31,10 @@ export function inspector(lang){
 <p>${t("先用虚构样例，或从自己的导出文件里选几句。文件不上传，不连接账号。刷新后清空。","Try a fictional example or pick a few lines from an export. No upload or account connection. Reload to clear.")}</p>
 <div class="actions">
 <button type="button" id="sample" class="solid">${t("用示例试试","Try sample data")}</button>
-<label id="file">${t("选择文件","Choose file")}<input aria-label="${t("选择 JSON 或 JSONL 文件","Choose a JSON or JSONL file")}" type="file" id="history" accept=".json,.jsonl,.ndjson,application/json" autocomplete="off"></label>
+<label id="file">${t("选择导出文件","Choose files")}<input aria-label="${t("选择 ZIP、JSON 或 JSONL 文件","Choose ZIP, JSON or JSONL files")}" type="file" id="history" multiple accept=".zip,.json,.jsonl,.ndjson,application/zip,application/json" autocomplete="off"></label>
 <button id="clear" type="button">${t("清空","Clear")}</button>
 </div>
-<small>${t("解压后的 JSON 或 JSONL，最大 16 MiB。请先移除敏感内容。","Unzipped JSON or JSONL up to 16 MiB. Remove sensitive content first.")}</small>
+<small>${t("每次只选自己同一次导出的文件。支持一个 ZIP、一组编号对话文件，或一份 JSON / JSONL。对话文件解压后合计最多 32 MiB。","Use one export from one account. Choose a ZIP, numbered conversation files together or one JSON / JSONL. Up to 32 MiB of uncompressed conversation data.")}</small>
 <noscript>${t("请允许本地脚本运行。","Local JavaScript must be enabled.")}</noscript>
 <div role="status" aria-atomic="true">
   <p id="status"></p>
@@ -42,6 +42,25 @@ export function inspector(lang){
   <p id="note"></p>
 </div>
 <section id="ready" hidden>
+  <details id="narrow">
+    <summary>${t("按关键词或日期挑选","Filter by words or date")}</summary>
+    <div class="filters">
+      <label>${t("原话里有","Contains")}<input id="phrase" type="search" maxlength="240" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="${t("例如，火车","e.g. train")}"></label>
+      <div class="dates">
+        <label>${t("从这一天起","From")} · UTC<input id="start" type="date" autocomplete="off"></label>
+        <label>${t("到这一天止","Through")} · UTC<input id="end" type="date" autocomplete="off"></label>
+      </div>
+      <p id="matching" role="status" aria-atomic="true"></p>
+      <div class="actions"><button id="add" type="button"></button>
+        <button id="unfilter" type="button">${t("取消筛选","Reset filter")}</button>
+      </div>
+    </div>
+  </details>
+  <div id="choices" hidden>
+    <button id="review" type="button"></button>
+    <button id="undo" type="button">${t("全部取消选择","Deselect all")}</button>
+    <small id="outside" role="status"></small>
+  </div>
   <div id="rows"></div>
   <div class="toolbar">
     <div id="pager">
@@ -55,7 +74,7 @@ export function inspector(lang){
 <section id="find" hidden>
   <label for="q">${t("输入一句你想找回的话","Search the selected messages")}</label>
   <div class="search">
-  <input id="q" type="search" autocomplete="off" maxlength="240" spellcheck="false" placeholder="${t("例如，外婆的火车票","e.g. Grandma’s train tickets")}">
+  <input id="q" type="search" autocomplete="off" autocorrect="off" maxlength="240" spellcheck="false" placeholder="${t("例如，外婆的火车票","e.g. Grandma’s train tickets")}">
   <button id="look" class="solid">${t("查找","Search")}</button></div>
   <div id="results" aria-live="polite"></div>
 </section>

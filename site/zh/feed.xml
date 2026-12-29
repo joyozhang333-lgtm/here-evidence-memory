@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
-<title>知今 MeetAnew</title><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml</id><updated>2026-12-29T19:26:00Z</updated>
+<title>知今 MeetAnew</title><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml</id><updated>2026-12-29T19:53:00Z</updated>
 <author><name>知今 MeetAnew contributors</name></author>
 <link rel="self" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml"/><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"/>
 <entry><title>AI 记忆评测，找回原话与撤销授权</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/</id><updated>2026-12-29T19:03:00Z</updated><summary>在 365 道有标注依据的 LongMemEval-S 英文测试题里，知今本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。</summary></entry>
@@ -15,6 +15,6 @@
 <entry><title>倾诉产品怎样尊重“只说这一次”</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/</id><updated>2026-12-29T14:55:00Z</updated><summary>倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。</summary></entry>
 <entry><title>AI 陪伴怎样记住一件事的进度</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/</id><updated>2026-12-29T14:55:00Z</updated><summary>AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。</summary></entry>
 <entry><title>AI 心理咨询的跨会话记忆与沟通偏好</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/</id><updated>2026-12-29T14:55:00Z</updated><summary>AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。</summary></entry>
-<entry><title>怎样把旧聊天导入 AI 助手？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/</id><updated>2026-12-29T19:03:00Z</updated><summary>知今可以从 JSON、JSONL 或客户自己的数据库导入旧对话。先在本地核对原话，个人可以挑选，企业可以在用户授权后分批迁移。</summary></entry>
+<entry><title>怎样把旧聊天导入 AI 助手？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/</id><updated>2026-12-29T19:53:00Z</updated><summary>知今可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。</summary></entry>
 <entry><title>AI 记得过去，怎样看待今天的你？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/</id><updated>2026-12-29T14:55:00Z</updated><summary>“我当时不想见人”和“我是一个不爱见人的人”，差了多远？知今把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。</summary></entry>
 </feed>
