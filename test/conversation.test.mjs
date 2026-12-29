@@ -202,3 +202,68 @@ for(const lang of ["zh","en"])test("a question about current preferences differs
     assert.equal(count(),before,report);
   }
 });
+
+for(const lang of ["zh","en"])test("a short memory lapse qualifies a question, not a new outcome "+lang,()=>{
+  const {chat,opts,count,q}=setup(lang);
+  const tails=lang==="zh"?[
+    "我有点记不清了。","我记不太清了。","现在想不起来了。","记不清楚。","我忘了具体时间了。",
+    "我一时记不得细节了。","我有些记不清具体那几条了。","我不记得了。"
+  ]:[
+    " I can't remember."," I can’t quite recall."," I don't remember the details.",
+    " I do not recall the exact time."," I forgot the date."," I can't remember exactly."
+  ];
+  for(const ending of tails){
+    const before=count();
+    const reply=chat.receive(q+ending,opts);
+    assert.equal(reply.action,"recall",ending);
+    assert(count()>before&&reply.isCurrent()&&reply.packet?.text);
+  }
+  const stops=lang==="zh"?[
+    "我有点记不清了，后来我还是去了。","我现在有点记不清了，我很不安。","我改主意了。","我有点害怕，记不清了。","我记不清了。先别问我。",
+    "我有点记不清了。今天先不聊这件事。","你把两个人弄混了，我有点记不清了。"
+  ]:[
+    " I can't remember. I went back today."," I don't remember, but now I prefer tea.",
+    " I forgot to cancel."," I forgot the time. Can we not talk about it?",
+    " I forgot. You mixed up two people."," Today I changed my mind."
+  ];
+  for(const ending of stops){
+    const old=chat.receive(q,opts),before=count();
+    const reply=chat.receive(q+ending,opts);
+    assert(["listen","pause","clarify"].includes(reply.action),ending);
+    assert(!old.isCurrent()&&!reply.packet,ending);
+    assert.equal(count(),before,ending);
+  }
+});
+
+test("an alternatives question with a memory lapse still asks about the past",()=>{
+  const {chat,opts,count}=setup();
+  const question="修表铺的日子怎么定？是隔天开门还是等一周？我有点记不清具体时间了。";
+  const before=count();
+  assert.equal(chat.receive(question,opts).action,"recall");
+  assert(count()>before);
+});
+test("first-person recall uncertainty never exempts an imperative, a request for privacy or a write",()=>{
+  const {chat,opts,q,read,send,count}=setup("en");
+  const refusal=" I don't remember the details.";
+  const earlier=count();
+  for(const text of [q+" Don't remember the details.",q+" Please don't remember that.","Keep this private. "+q+refusal,
+      "Don't share this. "+q+refusal,"What was the password?"+refusal,q+" Do not remember."]){
+    assert.equal(chat.receive(text,opts).action,"pause",text);
+  }
+  assert.equal(chat.receive(q+refusal,{...opts,private:true}).action,"pause");
+  assert.equal(count(),earlier);
+  assert.equal(send.remember({sessionId:"x",turnId:"z",text:q+refusal}),"skipped");
+  assert.equal(read.findSessions("Don't remember this. "+q+refusal).state,"private");
+});
+
+test("a question about how to reply to a sign-off is not itself a request to stop",()=>{
+  const {read,send}=setup();
+  for(const q of ["我说今天到这儿吧，要怎么回？","如果我说今天先到这儿吧，你会怎么回我？"]){
+    assert.equal(read.recall(q).state,"ok",q);
+    assert.equal(send.remember({sessionId:"close",turnId:"a",text:q}),"skipped");
+  }
+  for(const q of ["今天到这儿吧。","我说今天到这儿吧。","我说今天到这儿吧，先别问了。","不要分享。我说今天到这儿吧，要怎么回？",
+    "我说今天到这儿吧，要怎么回？还是到这儿吧。","可以收尾了吗？今天到这儿吧，晚安。"]){
+    assert.equal(read.recall(q).state,"private",q);
+  }
+});

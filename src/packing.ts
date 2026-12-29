@@ -1,5 +1,5 @@
 /** Process-local candidate index. The host store owns every original.
- * Each entry is a store pointer, two floats and two signed levels per byte.
+ * Each entry is a store pointer, two floats and two or four coordinates per byte.
  * There are no questions, source strings, identity strings or ML weights here.
  * Embeddings are sensitive nevertheless. Never expose these arrays as receipts.
  */
@@ -56,14 +56,14 @@ function fit(vs:Float32Array[],width:number,mode:Similarity) {
   }
   const overlap=2*sum/(n*n);
   for(const u of sample)u.fill(0);
-  // These constants are specific to the optional 384-wide E5 experiment.
+  // Reuse the E5 constants unchanged for the optional 512-wide experiment.
   const fraction=Math.min(1,Math.max(0,(overlap-.008)/.016));
   return {center,penalty:.7-.5*fraction};
 }
 
 const chunkSize=64;
-function block(width:number) {
-  const codes=new Uint8Array(chunkSize*width/2);
+function block(step:number) {
+  const codes=new Uint8Array(chunkSize*step);
   const gains=new Float32Array(chunkSize),bias=new Float32Array(chunkSize);
   const refs=new Float64Array(chunkSize);
   return {codes,gains,bias,refs};
@@ -73,9 +73,12 @@ export class PackedPassages {
   private blocks:ReturnType<typeof block>[]=[];
   private model?:ReturnType<typeof fit>;
   length=0;
-  constructor(private width:number,private mode:Similarity){}
+  private readonly step:number;
+  constructor(private width:number,private mode:Similarity,private bits:2|4=4){
+    this.step=width*bits/8;
+  }
   get bytes(){
-    return (this.model?.center.byteLength??0)+this.blocks.length*chunkSize*(this.width/2+16);
+    return (this.model?.center.byteLength??0)+this.blocks.length*chunkSize*(this.step+16);
   }
   clear(){
     for(const b of this.blocks){
@@ -90,18 +93,34 @@ export class PackedPassages {
     const {center,penalty}=this.model??=fit(vs,width,this.mode);
     for(let i=0;i<vs.length;i++){
       const pos=this.length%chunkSize;
-      if(!pos)this.blocks.push(block(width));
+      if(!pos)this.blocks.push(block(this.step));
       const b=this.blocks[this.blocks.length-1],v=vs[i];
       let sq=0,peak=0;
       for(let j=0;j<width;j++){
         v[j]-=center[j];sq+=v[j]*v[j];peak=Math.max(peak,Math.abs(v[j]));
       }
-      const inv=peak?7/peak:0;
-      let norm=0,offset=pos*width/2;
-      for(let j=0;j<width;j+=2){
-        const a=Math.round(v[j]*inv),c=Math.round(v[j+1]*inv);
-        norm+=a*a+c*c;
-        b.codes[offset++]=(a+7)|((c+7)<<4);
+      let norm=0,offset=pos*this.step;
+      if(this.bits===2){
+        // Four signed levels (-3,-1,1,3) for dense, centered residuals.
+        // Preserve the original vector length in the per-row gain.
+        const cutoff=.9816*Math.sqrt(sq/width);
+        for(let j=0;j<width;j+=4){
+          let byte=0;
+          for(let k=0;k<4;k++){
+            const x=v[j+k],outer=Math.abs(x)>cutoff;
+            const level=x<0?(outer?0:1):(outer?3:2);
+            norm+=outer?9:1;
+            byte|=level<<(2*k);
+          }
+          b.codes[offset++]=byte;
+        }
+      }else{
+        const inv=peak?7/peak:0;
+        for(let j=0;j<width;j+=2){
+          const a=Math.round(v[j]*inv),c=Math.round(v[j+1]*inv);
+          norm+=a*a+c*c;
+          b.codes[offset++]=(a+7)|((c+7)<<4);
+        }
       }
       b.gains[pos]=norm?Math.sqrt(sq/norm):0;
       b.bias[pos]=.5*penalty*sq;
@@ -112,7 +131,7 @@ export class PackedPassages {
   // A host opting into persistence seals this binary payload in the same
   // authenticated store as the originals. Every integer must round trip on
   // both endian orders. Only occupied rows are checkpointed.
-  get savedBytes(){return 48+this.width*4+this.length*(this.width/2+16);}
+  get savedBytes(){return 48+this.width*4+this.length*(this.step+16);}
   serialize(total:number,last:number,latest:number){
     if(!this.model||!this.length)throw new Error("EMPTY_LOCAL_INDEX");
     const bytes=new Uint8Array(this.savedBytes),view=new DataView(bytes.buffer);
@@ -120,7 +139,7 @@ export class PackedPassages {
     [total,last,latest,this.length,penalty,this.width].forEach((x,i)=>view.setFloat64(i*8,x,true));
     let at=48;
     for(const x of center){view.setFloat32(at,x,true);at+=4;}
-    const step=this.width/2;
+    const step=this.step;
     for(let n=0;n<this.length;n++){
       const b=this.blocks[Math.floor(n/chunkSize)],i=n%chunkSize;
       view.setFloat64(at,b.refs[i],true);view.setFloat32(at+8,b.gains[i],true);
@@ -137,8 +156,8 @@ export class PackedPassages {
     if(![total,last,latest,n].every(Number.isSafeInteger)||n<1||n>total||last<total||
        latest<0||latest>8640000000000000||width!==this.width||
        !Number.isFinite(penalty)||penalty<=0||penalty>1||this.mode==="cosine"&&penalty!==1||
-       bytes.length!==48+4*width+(width/2+16)*n)return fail();
-    const center=new Float32Array(width),step=width/2;
+       bytes.length!==48+4*width+(this.step+16)*n)return fail();
+    const center=new Float32Array(width),step=this.step;
     this.model={center,penalty};
     let at=48,prev=0;
     for(let j=0;j<width;j++){
@@ -148,13 +167,13 @@ export class PackedPassages {
     }
     for(let row=0;row<n;row++){
       const i=row%chunkSize;
-      if(!i)this.blocks.push(block(width));
+      if(!i)this.blocks.push(block(this.step));
       const b=this.blocks[this.blocks.length-1];
       const ref=view.getFloat64(at,true),gain=view.getFloat32(at+8,true),bias=view.getFloat32(at+12,true);
       if(!Number.isSafeInteger(ref)||ref<=prev||ref>last||!(gain>=0&&gain<=2&&bias>=0&&bias<=2.001))return fail();
       b.refs[i]=prev=ref;b.gains[i]=gain;b.bias[i]=bias;at+=16;
       const levels=bytes.subarray(at,at+step);
-      for(const pair of levels)if((pair&15)===15||pair>=240)return fail();
+      if(this.bits===4)for(const pair of levels)if((pair&15)===15||pair>=240)return fail();
       b.codes.set(levels,i*step);at+=step;
     }
     this.length=n;
@@ -176,9 +195,17 @@ export class PackedPassages {
       let p=0;
       for(let i=0;i<chunkSize&&n<this.length;i++,n++){
         let sum=0;
-        for(let j=0;j<q.length;j+=2){
-          const code=b.codes[p++];
-          sum+=q[j]*((code&15)-7)+q[j+1]*((code>>4)-7);
+        if(this.bits===2){
+          for(let j=0;j<q.length;j+=4){
+            const code=b.codes[p++];
+            sum+=q[j]*((code&3)*2-3)+q[j+1]*((code>>2&3)*2-3)
+              +q[j+2]*((code>>4&3)*2-3)+q[j+3]*((code>>6)*2-3);
+          }
+        }else{
+          for(let j=0;j<q.length;j+=2){
+            const code=b.codes[p++];
+            sum+=q[j]*((code&15)-7)+q[j+1]*((code>>4)-7);
+          }
         }
         const score=sum*b.gains[i]-b.bias[i];
         if(best.length===keep&&score<=best[0].score)continue;

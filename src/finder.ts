@@ -16,7 +16,9 @@ export type LocalFinderOptions = Readonly<{
   encode:EncodeLocal;
   dimensions:number;
   batchSize?:number;
-  /** Defaults to cosine. Adaptive is experimental and specific to multilingual E5 small. */
+  /** Defaults to 4 bits. 2 bits is experimental for dense 384/512-wide embeddings. */
+  bits?:2|4;
+  /** Defaults to cosine. Adaptive is experimental, tested with 384-wide E5 and 512-wide Chinese BGE. */
   similarity?:Similarity;
   /** Fixed inclusive UTC observation window. No date inference from query text. */
   since?:number;
@@ -104,11 +106,12 @@ function budget(max:number){
 }
 
 export function createLocalFinder(host:Captured,options:LocalFinderOptions):LocalFinder {
-  const {encode,isActive,dimensions,similarity="cosine",batchSize=32}=options;
+  const {encode,isActive,dimensions,similarity="cosine",batchSize=32,bits=4}=options;
   const since=date(options.since??0),asOf=date(options.asOf??8640000000000000);
   if(typeof encode!=="function"||typeof isActive!=="function")throw new TypeError("Provide local encoding and a login check");
   if(positive(dimensions)>4096||dimensions%2||positive(batchSize)>512||asOf<since||
-     (similarity!=="cosine"&&similarity!=="adaptive")||(similarity==="adaptive"&&dimensions!==384))
+     (similarity!=="cosine"&&similarity!=="adaptive")||(bits!==2&&bits!==4)||
+     ((similarity==="adaptive"||bits===2)&&dimensions!==384&&dimensions!==512))
     throw new RangeError("Invalid local finder settings");
   const persist=options.snapshot===undefined?undefined:{...options.snapshot};
   if(persist){
@@ -118,12 +121,12 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
     if(!host.snapshot)throw new Error("LOCAL_SNAPSHOT_UNAVAILABLE");
   }
   // Bump the format on any admission, packing, or pointer-contract change.
-  const encoder=JSON.stringify(["finder/1",persist?.encoderId,dimensions,similarity,since,asOf,host.products]);
+  const encoder=JSON.stringify([bits===4?"finder/2":"finder/two/1",persist?.encoderId,dimensions,similarity,since,asOf,host.products]);
   function checkpoint(op:LocalSnapshot["op"],bytes?:Uint8Array){
     if(!persist||!host.snapshot)throw new Error("LOCAL_SNAPSHOT_UNAVAILABLE");
     return host.snapshot({encoder,products:host.products,maxBytes:persist.maxBytes,op,bytes});
   }
-  const index=new PackedPassages(dimensions,similarity);
+  const index=new PackedPassages(dimensions,similarity,bits);
   let last=0,total=0,latest=0,restoring=0,ready=false,busy=false,closed=false,checking=false;
   let ticket:object={};
   function close(){

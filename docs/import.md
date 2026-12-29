@@ -6,6 +6,12 @@
 
 An existing chat service can import old user messages after the owner chooses what to share. Pick individual turns or approve an exact archive for a background job. The SDK never signs in to a different service, searches a home directory, sends a file to a model or starts a scheduled job. Source dates and identifiers survive migration. Importing a history does not train a model.
 
+## After the import
+
+[0.7.0-rc.2 preview](compact-zh.md) · If the person selects two or more messages, even in different products, the host can re-open them by address and confirm a shared topic. Replaying the same untagged messages preserves a later manual link. Reusing an ID for a different timestamp, text or explicit topic is a conflict. Stop and review the source on conflict. Never grant access based on an archive.
+
+[下载候选版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/meetanew-import.zip) · 新增 `connect-demo.mjs`，演示从三款应用导入、本人确认关联、重复导入、重新登录和撤回。工具只在本机处理资料。[稳定版工具](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-import.zip)仍然配套 0.6.4。
+
 ## Try it without credentials
 
 From the repository root on Node 24, run the following commands.

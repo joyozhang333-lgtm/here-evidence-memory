@@ -15,9 +15,9 @@ function make(store){
   assert.equal(app.commitImport(p).inserted,1000);
   return app;
 }
-for(const layout of sqlite?["ram","classic","compact"]:["ram"]){
+for(const layout of sqlite?["ram","indexed","classic","compact"]:["ram","indexed"]){
   test(layout+" returns no partial history when a source read budget is exhausted",async t=>{
-    const store=layout==="ram"?createMemoryStore():sqlite.openSQLiteStore({filename:":memory:",key:randomBytes(32),layout});
+    const store=layout==="ram"||layout==="indexed"?createMemoryStore({topicIndex:layout==="indexed"}):sqlite.openSQLiteStore({filename:":memory:",key:randomBytes(32),layout});
     t.after(()=>store.close?.());
     const app=make(store);
     const tiny={maxReads:1};

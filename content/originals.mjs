@@ -53,6 +53,7 @@ export function originalsChapter({lang,t,section,github,link}){
       <button class="share" type="button" data-original-reset hidden>${t("重置这个例子","Reset example")}</button>
       <small>${t("虚构账号，在本页运行。日程助手、日记和陪伴助手最初均已获准共享。","Fictional account simulated on this page. The planner, journal and companion begin with permission to share.")}</small>
     </div>
+    <p>${link((lang==="zh"?"../../zh/":"../")+"tonight/",t("两句话完全没提到同一个词，也能连起来吗？亲自选一次 →","What if two messages have no words in common? Connect them yourself →"),"inline")}</p>
     <h3>${t("只看最早和最近两句，十万条要读几条？","After 100,000 messages, how do you find the earliest and latest?")}</h3>
     <p>${t("另做了一个测试。三款应用在同一主题下存了十万条练琴短句。建好索引，关掉数据库再打开，查首尾只读两条原文，查最近一句只读一条。直接把原话显示给本人，没有发送模型请求。","In a separate test, three apps saved 100,000 short practice notes on one known topic. With a date index, the first lookup after reopening the database read two originals for both ends and one for the latest. It displayed them directly, with no model request.")}</p>
     <dl class="original-stats">

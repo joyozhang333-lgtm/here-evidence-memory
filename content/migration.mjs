@@ -18,7 +18,7 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
     ["Claude",t("读取带 chat_messages 的导出。保留能确认是本人写的纯文本，跳过有分支歧义的对话。","Reads exports with chat_messages. Only attributable human text qualifies. Ambiguous branches are skipped."),"https://privacy.claude.com/en/articles/9450526-export-your-claude-data"],
     ["Codex",t("由宿主提供带 turns 的 thread/read 结果。只读已完成、非临时对话的单段用户文字。","Supply the thread/read result with turns. Only single text inputs in completed, non-ephemeral turns qualify."),"https://learn.chatgpt.com/docs/app-server"],
     ["Claude Code",t("选定 JSONL 中标有主线的本人文字。工具结果、侧线和框架提示会被过滤。","Choose the JSONL transcript. The importer requires a main-thread user message and filters tools, sidechains and recognized framework prompts."),"https://code.claude.com/docs/en/memory"],
-    [t("你自己的产品","Your own product"),t("提供带会话 ID、消息 ID、发言角色、原始时间和正文的 JSON 数组或 JSONL。每份文件只放同一个人的数据。","Send JSON or JSONL with session ID, message ID, role, original time and text. Use one person per file."),github+"/blob/v0.6.4/docs/import.md"]
+    [t("你自己的产品","Your own product"),t("提供带会话 ID、消息 ID、发言角色、原始时间和正文的 JSON 数组或 JSONL。每份文件只放同一个人的数据。","Send JSON or JSONL with session ID, message ID, role, original time and text. Use one person per file."),github+"/blob/codex/initial-release/docs/import.md"]
   ];
   const formats=section("formats",t("格式","Formats"),t("ChatGPT、Claude、Codex 和 Claude Code 的旧对话，哪些可以导入？","Which chat exports can I import?"),
     t("先用上面的工具打开文件。能导入的原话会按日期列出来，跳过的消息会显示原因。知今不会登录第三方服务或扫描你的电脑。下表列出已测试的格式，其他版本可能有差异。","These are tested text subsets. Export formats can change. MeetAnew doesn’t sign in to a service, ask for a password or scan your files."),
@@ -28,7 +28,8 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
     <p>${t("限制按对话数据计算。常规 ZIP 支持未压缩或 DEFLATE 的对话 JSON。解压后的对话文件合计最多 32 MiB，最多 64 份。更大的数据库可分批迁移。","The limit applies to conversation data. A standard ZIP may contain up to 64 files and 32 MiB of uncompressed conversation JSON. Stored and DEFLATE entries are supported. Use a batch import for larger histories.")} ${link(github+"/tree/codex/initial-release/examples/import",t("查看文件接入示例","See the file adapter"))}</p>
     <h3>${t("每种来源会跳过什么？","Which messages are excluded by source?")}</h3>
     <dl class="imports">${list.map(([name,body,url])=>`<div><dt>${link(url,name+" ↗")}</dt><dd>${body}</dd></div>`).join("")}</dl>`);
-  const kit=base+"downloads/v0.6.4/meetanew-import.zip";
+  const kit=base+"downloads/preview/meetanew-import.zip";
+  const stable=base+"downloads/v0.6.4/meetanew-import.zip";
   const steps=section("transfer",t("个人选择","Selection"),t("文件选好了，谁能看到？","Who can see my file?"),
     t("网页里的试用只在本机内存里运行。它不会把任何记录写进你的正式账号。","The preview runs in your browser’s memory. It cannot write to a live account."),
     `<ol class="flow">
@@ -55,9 +56,10 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
       <p class="caution">${t("上面的 archive、grants、jobs 由客户服务端提供。请先生成只含获准记录的固定快照。实时新消息和后台迁移共用稳定的来源编号。","The archive, grants and jobs services belong to the host. Start from an approved, stable snapshot. Use the same source IDs for live writes and migration.")}</p>
       <h3>${t("换个应用登录，刚导入的记录还在吗？","What happens on the next sign-in?")}</h3>
       <p>${t("下载自检包，在电脑上用虚构账号试一次。四份文件共 5,000 轮，只留用户写的 5,000 条。换到另一个已授权应用，搜“外婆”，能看到坐渡轮的心愿、改坐火车的决定和留下来的两张票。再导一次不会重复。撤回后，即使重新授权，原来那一包也不能把这些话带回来。","Run the offline kit with a fictional account. From four files spanning 5,000 turns it keeps 5,000 user messages. A second authorized app finds Grandma’s ferry plan, the switch to a train and the two tickets she kept. A replay adds no copies. Withdrawal prevents the old archive from restoring those messages, even after a new grant.")}</p>
-      <p class="caution">${t("含可断网使用的预览页和开源 SDK 0.6.4。开发者自检需要 Node.js 24。","Includes two offline preview pages and the 0.6.4 SDK. Use Node.js 24 for the developer check.")}</p>
+      <p class="caution">${t("含与本页配套的 0.7.0-rc.2 试用版 SDK 和离线预览。用 Node.js 24 还可以验证三款应用间的原话关联。","Includes matching 0.7.0-rc.2 candidate software and offline previews. With Node.js 24 you can also check three linked messages across apps.")}</p>
       <div class="actions"><a class="button" href="${kit}" download>${t("下载导入自检包","Download the import kit")}</a>${link(kit+".sha256",t("核对 SHA-256","Check SHA-256"))}</div>
-      <div class="actions">${link(github+"/tree/v0.6.4/examples/import",t("运行示例 ↗","Run the examples ↗"))}${link(github+"/blob/v0.6.4/docs/import.md",t("输入格式与错误处理 ↗","Format and errors ↗"))}</div>`,
+      <div class="actions">${link(stable,t("旧版自检包 0.6.4","Stable 0.6.4 kit"))}${link(stable+".sha256",t("旧版校验值","Stable checksum"))}</div>
+      <div class="actions">${link(github+"/tree/codex/initial-release/examples/import",t("运行示例 ↗","Run the examples ↗"))}${link(github+"/blob/codex/initial-release/docs/import.md",t("输入格式与错误处理 ↗","Format and errors ↗"))}</div>`,
     link(go("guide/#account"),t("同一账号怎样跨应用共享 →","Linking apps to one account →"),"inline"));
   shell("import/",title,description,hero+`<div class="wrap">${deskSection({lang,t,go,section,link,e})}${steps}${formats}${batch}</div>`);
 }

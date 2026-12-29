@@ -7,7 +7,11 @@ import {createAgentMemory} from "../../dist/agent.js";
 const bytes=readFileSync(process.argv[2]);
 assert.equal(createHash("sha256").update(bytes).digest("hex"),"67eb8678fe36953de18c0aa97908259599023827de543c17a4b20c42b08ca4ee");
 const people=JSON.parse(bytes);
-const scores=process.argv[3]?JSON.parse(readFileSync(process.argv[3])):undefined;
+const scores=process.argv[3]&&process.argv[3]!=="-"?JSON.parse(readFileSync(process.argv[3])):undefined;
+const bge=process.argv[5]==="--bge-zh";
+const dimensions=bge?512:384,bits=bge?Number(process.argv[6]):4;
+assert([2,4].includes(bits)&&(!process.argv[5]||bge));
+if(bge)assert(process.argv[4]&&!scores,"Use the BGE cache folder and - for scores");
 const weights=JSON.parse(readFileSync(new URL("../../examples/local-search/weights.json",import.meta.url)));
 const results={people:people.length,questions:0,eligible:0,chatSources:0,userTurns:0,stored:0,
   unavailable:0,systems:{},pairedAll5:{gain:0,loss:0,bothHit:0,bothMiss:0}};
@@ -41,10 +45,10 @@ for(const [person,{conversation:c,qa}] of people.entries()){
   results.chatSources+=ids.size;
   const cache=process.argv[4]?readFileSync(join(process.argv[4],person+".bin")):null;
   const queryCount=qa.filter(q=>q.evidence?.length&&q.evidence.every(k=>/^agent_chat\d+$/.test(k))).length;
-  if(cache)assert.equal(cache.length,(queryCount+index)*1536);
+  if(cache)assert.equal(cache.length,(queryCount+index)*dimensions*4);
   const vector=n=>{
     assert(cache&&Number.isInteger(n)&&n>=0&&n<queryCount+index);
-    return Float32Array.from({length:384},(_,j)=>cache.readFloatLE(n*1536+j*4));
+    return Float32Array.from({length:dimensions},(_,j)=>cache.readFloatLE((n*dimensions+j)*4));
   };
   let qIndex=0;
   for(const [i,q] of qa.entries()){
@@ -95,7 +99,7 @@ for(const [person,{conversation:c,qa}] of people.entries()){
         return vector(queryCount+positions.get(s));
       });
       for(const similarity of ["cosine","adaptive"]){
-        const finder=reader.localFinder({dimensions:384,encode,similarity,products:["source"],isActive:()=>true,asOf:opts.asOf});
+        const finder=reader.localFinder({dimensions,bits,encode,similarity,products:["source"],isActive:()=>true,asOf:opts.asOf});
         try{
           assert.equal((await finder.prepare({maxReads:index})).state,"ok");
           for(const mixed of [false,true]){

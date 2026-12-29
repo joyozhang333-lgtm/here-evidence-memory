@@ -2,7 +2,7 @@
 
 [两封信的实测](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [Source](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/compact-search) · [Results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/finder.json) · [English](#integration)
 
-**0.7.0-rc.1，供本地试用。** [稳定版 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4) 保留原搜索方式。新接口也要由接入方单独开启。它可以少读很多原文，也会漏掉真正的出处。请先在合成或已获准的评估资料上验证。
+**0.7.0-rc.2，供本地试用。** [稳定版 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4) 保留原搜索方式。新接口也要由接入方单独开启。它可以少读很多原文，也会漏掉真正的出处。请先在合成或已获准的评估资料上验证。
 
 “车站见面之前，我写给他的那一封怎么处理了？”三段虚构的记录里，一段提到计划给弟弟写信，另一段说弟弟把信交到了我手里。要回答问题，得找到中间这句。
 
@@ -13,6 +13,8 @@
 - **只想翻原话**。本人登录后，在受信任界面查看，模型输入为零。知道具体词用 [findQuotes](quotes.md)。已经确认同一件事，优先按[时间和出处](originals.md)找。
 - **只记得大意**。新接口先在本地比较压缩向量，再按上限查原文。没有权限、出现新发言、时间条件变化，都要重新核对。相似句也可能是关于另一个人的。
 - **要助手帮忙**。由本人或可信复核者选出依据，允许一条也不选。案例里给助手的历史资料只有这句话、日期、编号和使用提醒，用 o200k_base 实测 47 tokens，162 UTF-8 字节。若选“都答不了”，发送 0 个记忆 token。这个数字不含问题、其他提示、编码器或模型回复。谁也不能从这封信猜出今天两人的关系。
+
+[0.7.0-rc.2 · 中文模型、跨应用回看、整组引用与新版实测](compact-zh.md) · Optional 2-bit storage for 384 or 512 dimensions, 4-bit by default. The current admission rules require a fresh directory and finder snapshot. A previous reader, its receipts and its in-memory index cannot be reused after a login change.
 
 ## Integration
 
@@ -94,7 +96,9 @@ A 384-dimensional row uses 192 bytes of packed residuals, 8 bytes for scale and 
 
 The first nonempty batch of history fixes the coordinate system. Below 64 rows use a zero mean. Otherwise subtract the normalized corpus mean vector (mean of unit vectors, without renormalizing the mean). Quantize the residual to 15 signed levels using its largest coordinate and rescale to the original residual length. Rank by `(q − m) · approx(v − m) − λ ‖v − m‖² / 2`. Default `cosine` sets λ to 1. For unit vectors this gives cosine up to a query constant and quantization error. Optional `adaptive` is an exploratory 384-wide E5 adjustment for repeated background. For at least 64 rows, estimate squared direction overlap on up to 128 evenly spaced residuals and reduce λ from 0.7 toward 0.2 as overlap grows. No relevance labels enter this fit. The constants were chosen during development. Incremental additions keep the original fit. If the vocabulary changes substantially, remove the snapshot, close and rebuild. A heap limits the retained candidates, but scan time is still linear in the number of packed coordinates.
 
-## What we measured
+## What we measured in 0.7.0-rc.1
+
+The tables and commands below are the original [rc.1 run](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/ca58609e921beb859b9757e42b1261af099d0dd8). Use that revision to reproduce them. The current candidate has its own [measurements and commands](compact-zh.md#reproduce).
 
 [Machine-readable results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/finder.json). Synthetic fixtures and public corpora only. No customer history. These are retrieval counts. We never scored a generated answer here.
 

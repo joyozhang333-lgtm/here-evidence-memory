@@ -12,6 +12,7 @@ import {migration} from "../content/migration.mjs";
 import {observed as finderResults} from "../content/letters.mjs";
 import {whichStory,replayData} from "../content/which-story.mjs";
 import {landing} from "../content/landing.mjs";
+import {nightPage,numbers as chineseResults,paired} from "../content/tonight.mjs";
 import {scenarios} from "../site/scenarios.js";
 import {renderBenchmarks} from "../content/benchmarks.mjs";
 import {benchmarkBoundaries} from "./benchmark-boundaries.mjs";
@@ -78,7 +79,7 @@ function build(lang) {
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
-        distribution:["clues","rounds","whose","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+        distribution:["clues","rounds","whose","compact-zh","paired-tokens","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
     const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
@@ -115,7 +116,7 @@ function build(lang) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${prefix}style.css">${path==="whose-story/"?`\n  <link rel="stylesheet" href="${prefix}which-story.css">`:""}
+  <link rel="stylesheet" href="${prefix}style.css">${path==="whose-story/"?`\n  <link rel="stylesheet" href="${prefix}which-story.css">`:""}${path==="tonight/"?`\n  <link rel="stylesheet" href="${prefix}tonight.css">`:""}
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
   <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
   ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
@@ -256,16 +257,18 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
   whichStory({lang,t,shell,...routes("whose-story/"),section,link,more,e,github});
   brandGuide({lang,t,shell,...routes("brand/"),scenarios,casePath,link,e});
   renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go:routes("benchmarks/").go,github,link});
+  nightPage({lang,t,shell,...routes("tonight/"),link,e,github,base});
 }
 build("zh");
 build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
 put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
-const published="2026-12-29T19:53:00Z";
-const modified=path=>path==="import/"?published:
-  ["","whose-story/"].includes(path)?"2026-12-29T19:26:00Z":
-  path==="benchmarks/"?"2026-12-29T19:03:00Z":
+put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
+put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
+const published="2026-12-29T21:05:00Z";
+const modified=path=>["","tonight/","benchmarks/","import/"].includes(path)?published:
+  path==="whose-story/"?"2026-12-29T19:26:00Z":
   ["compare/","guide/"].includes(path)?"2026-12-29T16:04:35Z":"2026-12-29T14:55:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -305,6 +308,12 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [今晚，还要提醒我吗？](${base}zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。
+- [One night or every night?](${base}tonight/) Cross-app history with an explicit choice. A new request for tonight need not renew a recurring reminder.
+- [检索与回看](${base}zh/tonight/#results) 试用版 0.7.0-rc.2 在 5,000 条虚构中文发言中，前五条自动找齐前后两句 13/48。已知正确关联时直接回看 24/24，不能混作自动理解。
+- [同时引用两句要多少 token？](${base}zh/tonight/#tokens) 24 组已知关联，每组两种问法。在 64 token 内完整发出 31/48，10 次放不下，7 次因人物判断被拦住。仅计记忆输入。
+- [Whole groups at different token budgets](${base}benchmarks/paired-tokens.json) 48 questions on known stories. Both quotes and both citations required. No partial sends. Includes speaker checks and budget refusals.
+- [Chinese BGE, E5 and known-source lookup](${base}benchmarks/compact-zh.json) Candidate measurements on synthetic and previously inspected public material. [Methods](${github}/blob/codex/initial-release/docs/compact-zh.md)
 - [Whose transfer was approved?](${base}whose-story/) A replay of Chinese searches on 5,000 fictional messages. The first result was about the wrong event in 22 of 48 questions. [Raw counts](${base}benchmarks/whose.json)
 - [5,000-message lab](${base}whose-story/#try-5000) Re-run 60 Chinese questions in a browser. A self-contained file compares full text and local semantic search, surfaces wrong-speaker leads and tests complete quote budgets. Offline input vectors are for invented messages only.
 - [亲自翻 5,000 条发言](${base}zh/whose-story/#try-5000) 夜班后，睡前提醒还要不要？换个说法，检查原话、出处、token 预算和撤回。

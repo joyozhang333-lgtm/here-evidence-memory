@@ -12,7 +12,7 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/compact-zh.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
     "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/packing.d.ts", "dist/packing.d.cts", "dist/finder.d.ts", "dist/finder.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.2' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -45,7 +45,7 @@ if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.1' || result.evidence.length !== 1 || 
 let time=Date.UTC(2026,0,1);
 if (timeFocus("起初怎么想的？")!=="first" || timeFocus("What is my latest decision?")!=="latest")
   throw Error("Packed time hint failed");
-const memory=createAgentMemory({clock:()=>time,store:typeof store==="undefined"?undefined:store});
+const memory=createAgentMemory({clock:()=>time,store:typeof store==="undefined"?createMemoryStore({topicIndex:true}):store});
 const owner = {tenantId:'example', userId:'member', product:'planner'};
 const planner = memory.forProduct(owner);
 const tutor = memory.forProduct({...owner, product:'tutor'});
@@ -72,15 +72,30 @@ planner.remember({sessionId:'next',turnId:'decision',text:'I decided to join the
 const plan=tutor.trace('class',{topic:'class',questionKind:'decision'});
 const event=tutor.trace('class',{topic:'class',questionKind:'outcome'});
 if(plan.next!=='use-latest'||event.next!=='check-now'||event.evidence[0]?.text!==plan.evidence[0]?.text)throw Error("Packed evidence check failed");
+const signedIn=()=>true,topic="night";
+const picks=["我想睡前读十分钟书。","后来换了夜班，我想先停一阵。"].map((text,i)=>{
+  const address={sessionId:"night",turnId:String(i),at:++time};
+  (i?tutor:planner).remember({...address,text});
+  return {...address,product:i?"tutor":"planner"};
+}).map(address=>({receipt:tutor.revisit(address,{signedIn}),index:0}));
+memory.confirmConnection(owner,picks,{topic,signedIn});
+const view=tutor.conversation(signedIn).originals(topic,{which:"all",maxReads:2});
+if(view.read()?.length!==2||view.readCount!==2)throw Error("Packed cross-product connection failed");
+const question=tutor.trace("以前睡前想读书，后来呢？",{topic,maxReads:2});
+const both=tutor.packet(question,{requireAll:true,language:"zh",format:"history"});
+if(both.evidence.length!==2||tutor.cite(both,[1]).reason!=="incomplete"||
+    tutor.cite(both,[1,2]).reason!=="resolved"||
+    tutor.packet(question,{requireAll:true,maxQuotes:1}).reason!=="budget")
+  throw Error("Packed citation coverage failed");
 `;
   for (const [type, setup] of [
-    ["module", "import {createAgentMemory,timeFocus} from 'here-evidence-memory/agent';"],
-    ["commonjs", "const {createAgentMemory,timeFocus}=require('here-evidence-memory/agent');"],
+    ["module", "import {createAgentMemory,createMemoryStore,timeFocus} from 'here-evidence-memory/agent';"],
+    ["commonjs", "const {createAgentMemory,createMemoryStore,timeFocus}=require('here-evidence-memory/agent');"],
   ]) execFileSync(process.execPath, ["--input-type="+type, "-e", setup+exerciseAgent], {cwd:consumer,stdio:"inherit"});
   if (Number(process.versions.node.split('.')[0]) >= 22 && process.getBuiltinModule?.("node:sqlite")) {
     execFileSync(process.execPath, ["--input-type=module","-e", `
 import {openSQLiteStore} from 'here-evidence-memory/sqlite';
-import {createAgentMemory,timeFocus} from 'here-evidence-memory/agent';
+import {createAgentMemory,createMemoryStore,timeFocus} from 'here-evidence-memory/agent';
 import {randomBytes} from 'node:crypto';
 const store=openSQLiteStore({filename:':memory:',layout:'compact',key:randomBytes(32)});
 ${exerciseAgent}
@@ -137,8 +152,8 @@ void [coverage, verified, eligible, context];
 `);
   execFileSync(process.execPath, [resolve(root, "node_modules/typescript/lib/tsc.js"), "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "consumer.ts"], { cwd: consumer, stdio: "inherit" });
   const typedBody = `
-import {createAgentMemory, timeFocus, type TimeFocus, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
-const mem=createAgentMemory();
+import {createAgentMemory, createMemoryStore, timeFocus, type TimeFocus, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
+const mem=createAgentMemory({store:createMemoryStore({topicIndex:true})});
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const local=handle.localFinder({products:["test"],dimensions:4,encode:({texts})=>texts.map(()=>[1,0,0,0]),isActive:()=>true});
 async function checkFinder() {
@@ -164,7 +179,7 @@ const follow=()=>handle.reviewAdjacent(literal,0,()=>[],{
 });
 const note=handle.context(history);
 const proof=handle.trace("a detail",{maxReads:64});
-const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length,requireFirst:true,format:"history"});
+const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length,requireFirst:true,requireAll:true,format:"history"});
 const displayed=handle.cite(recent,[1]);
 if(displayed.reason==="resolved")void displayed.evidence[0].use;
 const plan=handle.previewImport([],{format:"auto"});
@@ -179,6 +194,12 @@ const semantic=handle.findSessionsAsync("an earlier detail",async ({passages})=>
 const decision=handle.review(recalled,({candidates})=>candidates.map(c=>c.index));
 const scopedOwner={tenantId:"team",userId:"u"};
 const link=()=>mem.confirmTopic(scopedOwner,recalled,[0],"topic");
+const signedIn=()=>true;
+const pick=(turnId:string)=>({receipt:handle.revisit({product:"test",sessionId:"s",turnId,at:5},{signedIn}),index:0});
+const connect=()=>mem.confirmConnection(scopedOwner,[pick("a"),pick("b")],{topic:"topic",signedIn});
+const view=()=>handle.conversation(signedIn).originals("topic",{which:"all",maxReads:8}).read();
+const zh=()=>handle.localFinder({products:["test"],dimensions:512,bits:2,similarity:"adaptive",encode:()=>[],isActive:signedIn});
+void [connect,view,zh];
 const forget=()=>mem.forgetTopic(scopedOwner,"topic",brief.revision);
 void [response,history,recalled,note,thread,semantic,decision,link,forget,handle.context(brief,"zh")];
 const boundary: HEM.MemoryBoundaryOptions = { ownerId: 'local-synthetic', memoryEnabled: true };

@@ -2,6 +2,8 @@
 
 [Try the example](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#originals) · [中文演示](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#originals) · [18 local measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/originals.json)
 
+[0.7.0-rc.2 · 试试点开全部原话](compact-zh.md) · If the owner taps a known story, `originals(topic,{which:"all",maxReads:8})` includes its middle, subject to current access. If dates tie or limits would drop a message, it returns no quotes. The default remains the first and latest. A direct view is for the person. It does not approve a model answer.
+
 **中文**　用户点开“查看原话”时，应用可以直接展示时间、来源产品和完整原文。主题必须事先由业务或本人确认。例如某一份练习计划、某一个订单、某一场活动。本人问“我为什么停了这么久”，要另查经过。年初和年底都说“周三晚上留给我练琴”，也可能中途停过。请标注“目前允许查看的最早和最近两次”。不把一次经历变成人格标签，也不把一次打算写成已经发生的事。
 
 三个入口要分清。点开本人原话用 `conversation.originals`。不知道是哪件事时，用 `findSessions` 找候选，让本人核对。需要回顾过程时，按授权范围用 `trace` 查看多个日期。首尾相同也要保留各自的日期。不要把第一次回忆起某件事的时间，当作事情发生的时间。

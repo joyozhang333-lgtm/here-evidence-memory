@@ -1,0 +1,103 @@
+{
+  "scope": "24 known Chinese story pairs, two prompts per pair, fixed trusted topic, history-only input",
+  "vocabulary": "o200k_base",
+  "tiktoken": "0.12.0",
+  "messages": 5000,
+  "queries": 48,
+  "sourceReadsEach": 2,
+  "latest": {
+    "sent": 41,
+    "min": 35,
+    "p50": 39,
+    "p95": 46,
+    "max": 52
+  },
+  "complete": {
+    "sent": 41,
+    "min": 55,
+    "p50": 62,
+    "p95": 66,
+    "max": 78
+  },
+  "nightShift": {
+    "one": 39,
+    "both": 62
+  },
+  "budgets": [
+    {
+      "maxTokens": 32,
+      "both": 0,
+      "one": 0,
+      "noRoom": 41,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 48,
+      "both": 0,
+      "one": 0,
+      "noRoom": 41,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 56,
+      "both": 2,
+      "one": 0,
+      "noRoom": 39,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 60,
+      "both": 11,
+      "one": 0,
+      "noRoom": 30,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 62,
+      "both": 28,
+      "one": 0,
+      "noRoom": 13,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 64,
+      "both": 31,
+      "one": 0,
+      "noRoom": 10,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 72,
+      "both": 39,
+      "one": 0,
+      "noRoom": 2,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 80,
+      "both": 41,
+      "one": 0,
+      "noRoom": 0,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 96,
+      "both": 41,
+      "one": 0,
+      "noRoom": 0,
+      "withheld": 7
+    },
+    {
+      "maxTokens": 128,
+      "both": 41,
+      "one": 0,
+      "noRoom": 0,
+      "withheld": 7
+    }
+  ],
+  "explicitOriginals": {
+    "withheld": 7,
+    "reopened": 7,
+    "modelTokens": 0
+  }
+}

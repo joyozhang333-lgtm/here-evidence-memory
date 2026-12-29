@@ -39,12 +39,12 @@ export function practice(createAgentMemory,lang){
       journal.revoke();removed=true;
       if(prior.read()!==null)throw new Error("Stale view");
     }
-    // Looking for intervening changes is a different operation. This example
-    // has only three short, single-sentence records on one confirmed topic.
-    const receipt=reader.trace(zh?"我练琴的安排有哪些变化？":"How did my violin practice change?",
-      {topic,limit:3,maxReads:3});
-    if(!reader.isCurrent(receipt))throw new Error("Expired history");
-    return receipt.evidence.map(({product,at,text})=>({product,at,text}));
+    // Open the whole currently permitted history, never infer a middle
+    // event from matching endpoints or use a generated summary.
+    const all=chat.originals(topic,{which:"all",maxReads:3});
+    const rows=all.read();
+    if(!rows)throw new Error("Expired history");
+    return rows;
   }
   return {select,mark,close(){chat.close();}};
 }

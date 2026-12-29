@@ -127,3 +127,89 @@ test("review cannot silently undo a current correction or join unrelated leads",
   const reviewed=await reader.review(either,()=>[1]);
   assert.equal(reader.packet(reviewed).evidence[0].use,"verify");
 });
+
+test("an opt-in complete packet keeps the referent and the change together through citation",async()=>{
+  const {reader,say,trace,writer}=setup();
+  const plan="我想让你每天睡前提醒我写三件好事。";
+  const pause="最近下夜班太晚，先把这个习惯停一阵。";
+  say(1,plan);say(98,pause);
+  const request=trace("我以前那个睡前习惯，后来怎么了？");
+  const config={format:"history",language:"zh"};
+  const partial=reader.packet(request,{...config,maxQuotes:1});
+  assert.equal(partial.evidence[0].text,pause);
+  const expected=reader.packet(request,config);
+  assert.equal(expected.evidence.length,2);
+  const calls=[];
+  // An injectable monotone counter tests the exact budget boundary.
+  // The separate paired-context run uses a real model vocabulary.
+  const complete={...config,requireAll:true,countTokens:s=>{calls.push(s);return s.length;}};
+  const full=reader.packet(request,{...complete,maxTokens:expected.text.length});
+  assert.deepEqual(calls,[expected.text]);
+  assert.equal(full.tokens,full.text.length);
+  assert.equal(full.text,expected.text);
+  assert.deepEqual(full.evidence.map(r=>r.text),[pause,plan]);
+  for(const refs of [[1],[2]])assert.equal(reader.cite(full,refs).reason,"incomplete");
+  assert.equal(reader.cite(full,[2,1]).reason,"resolved");
+  assert.equal(reader.cite(expected,[1]).reason,"resolved");
+  assert.equal((await reader.review(full,()=>[0])).reason,"insufficient");
+  calls.length=0;
+  for(const opt of [{maxQuotes:1},{maxBytes:partial.bytes},{maxBytes:full.bytes-1}]){
+    const nothing=reader.packet(request,{...complete,...opt});
+    assert.equal(nothing.reason,"budget");assert.equal(nothing.bytes,0);
+    assert(!nothing.evidence.length&&!nothing.text);
+  }
+  assert.equal(calls.length,0);
+  const short=reader.packet(request,{...complete,maxTokens:full.tokens-1});
+  assert.equal(short.reason,"budget");assert.equal(short.text,"");
+  assert.deepEqual(calls,[expected.text]);
+  assert.throws(()=>reader.packet(request,{requireAll:1}),/complete/);
+  const narrowed=trace("我以前那个习惯怎么了？",{limit:1});
+  assert.equal(narrowed.omittedForBudget,1);
+  assert.equal(reader.packet(narrowed,complete).reason,"budget");
+  const inherited=Object.create({...complete,maxTokens:full.tokens-1});
+  assert.equal(reader.packet(request,inherited).reason,"budget");
+  let reads=0;
+  const fixed=reader.packet(request,{...config,get requireAll(){return ++reads===1;}});
+  assert.equal(reads,1);
+  assert.equal(reader.cite(fixed,[1]).reason,"incomplete");
+  const gone=reader.packet(request,{...complete,countTokens(){writer.revoke();return 10;}});
+  assert.equal(gone.reason,"stale");assert(!reader.isCurrent(full));
+  assert.equal(reader.cite(full,[1,2]).reason,"stale");
+});
+
+test("requiring every source protects the middle even if the endpoints say exactly the same thing",()=>{
+  const {reader,say,trace}=setup();
+  const first="我想在周三晚上练琴。";
+  say(1,first);say(6,"从下周起，我换到夜班，先停三个月。");say(99,first);
+  const full=trace("之前我练琴的安排有哪些变化？");
+  const narrow=reader.packet(full,{format:"history",language:"zh",maxQuotes:2});
+  assert.equal(narrow.evidence.length,2);
+  assert.deepEqual(narrow.evidence.map(x=>x.text),[first,first]);
+  const guarded=reader.packet(full,{format:"history",language:"zh",maxQuotes:2,requireAll:true});
+  assert.equal(guarded.reason,"budget");assert.equal(guarded.text,"");
+  const ready=reader.packet(full,{format:"history",language:"zh",maxQuotes:3,requireAll:true});
+  assert.match(ready.text,/夜班/);
+  assert.equal(reader.cite(ready,[1,2]).reason,"incomplete");
+  assert.equal(reader.cite(ready,[1,2,3]).reason,"resolved");
+});
+
+test("a complete history that cannot fit asks for refinement, not an invented answer or a silent fallback",()=>{
+  const {reader,say}=setup();
+  say(1,"我希望每天写三件好事。");say(98,"最近下夜班太晚，先把这个习惯停一阵。");
+  const chat=reader.conversation(()=>true);
+  const q="我以前那个睡前习惯，后来怎么了？";
+  const options={trace:{topic:"work"},packet:{language:"zh",format:"history",requireAll:true}};
+  const current=chat.receive(q,options);
+  assert.equal(current.packet.evidence.length,2);
+  for(const opt of [{packet:{...options.packet,maxQuotes:1}},{trace:{topic:"work",limit:1}},
+    {trace:{topic:"work",maxChars:1}},{packet:{...options.packet,maxTokens:32,countTokens:()=>50}}]){
+    const cap=chat.receive(q,{...options,...opt});
+    assert.equal(cap.action,"refine");assert.equal(cap.packet,undefined);
+  }
+  assert(!current.isCurrent());
+  let reads=0;
+  const gate=Object.create({maxQuotes:1,get requireAll(){return ++reads===1;}});
+  assert.equal(chat.receive(q,{...options,packet:gate}).action,"refine");
+  assert.equal(reads,1);
+  assert.equal(chat.receive("今天先不聊了。",options).action,"pause");
+});
