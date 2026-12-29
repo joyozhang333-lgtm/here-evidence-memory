@@ -238,9 +238,26 @@ const mismatch = /(?:我(?:刚才|这次|说|指|讲|提到|想说){1,3}的?(?:�
 const personalUpdate = /^(?:(?:其实|原来|没想到|说实话|刚才|现在|今天|最后|结果|反倒|但|可是|嗯|最近|这次|当时)[，,：:\s]*){0,3}(?:我(?:们)?(?=.{0,50}(?:以为|觉得|发现|意识到|明白|感到|感受|心情|心里|变得|说的是|指的是|哭了|笑了|想开了|释然了))|(?:还是|终于|一下子|又)?(?:哭了|松了口气|松了一口气|释然了|笑了))|^(?:(?:actually|honestly|instead|in fact|this time|right now|today)[,\s]+){0,3}i(?:'m|'ve| am| feel| felt| cried| was| thought| realised| realized)\b/iu;
 const recalls = /^(?:我(?:还|好|很)?(?:想知道|想问|问一下|想了解|想回顾|想回忆|不记得|记不清|忘了|上次说过什么)|帮我|请你|回顾|提醒我|找一下|你记得|还记得|i (?:can'?t remember|do not remember|don't remember|forget|forgot|want to know|wonder|would like to know)\b)/iu;
 
+// A plain report ("I went back", "后来我又去了") takes priority even
+// if it contains no overlap with the stored topic. Do this before any read.
+const outcomeReport=/^(?:(?:其实|说起来|后来|最后|结果|那天|之后|今天|昨晚|昨天|上周|这次|这回|最终|但是|不过)[，,：:\s]*){0,3}(?:我(?:们)?[^。！？?!\n]{0,40}(?:了|没去|没能|没进|没有去|没参加|没回|没做成)|(?:没去|没去成|去了|去过了|没进去|回去了|做完了)[。.!！…\s]*$)|^(?:(?:actually|later|eventually|finally|yesterday|today|in the end|after all|after that|last week|that day)[,\s]+){0,3}(?:i|we) (?:finally |never |actually |eventually |already |just |both |also )*(?:went|did|didn't|made|chose|started|ended|cancelled|canceled|moved|returned|stayed|missed|finished|handed|signed|tried|met|changed|stopped|decided)\b/iu;
+const outcomeQuestion=/谁|几次|多长时间|去没去|去不去|来没来|去过没有|(?:了|过)没有|^你还记得|能不能帮我查|\b(?:remind me|trying to remember|want to recall|need to know|right$)\b/iu;
+
+// Present-tense words in a single request ("where I now live") need
+// evidence. A second clause can supply an update, so keep such turns on
+// the conservative path. These cues never promote evidence to current fact.
+function asksAboutCurrentReport(prompt:string) {
+  const line=prompt.replace(/[?。.!…]+$/u,"").trim();
+  if(/[?,。.!;:\n]|可是|但是|其实|什么[都也]|改主意|更正|纠正|\b(?:but|actually|instead)\b/iu.test(line))return false;
+  if(/^(?:你?还?记得|你还知道|请问|我想知道)?我(?:现在|如今|最近|这次|今天|刚才)(?:最|更|还|比较)?(?:喜欢|偏好|住|在|想做|想去|想吃|不吃|不喝|用|选|决定|希望)[^我]{0,8}(?:什么|哪|谁|几[点时月天])[^我]{0,8}$/u.test(line))return true;
+  return /^(?:(?:do you remember|can you (?:recall|remind me)) )?(?:what|which|where|when)(?: [a-z'-]+){0,4} i now (?:prefer|like|enjoy|live|work|want|use|choose)\b/iu.test(line)||
+    /^did i (?:tell you|mention|say) (?:that )?i (?:had )?changed my mind$/iu.test(line);
+}
+
 export function turnPriority(text:string):"clarify"|"listen"|"search" {
   const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
   if(mismatch.test(prompt))return "clarify";
+  if(newInput.test(prompt)&&asksAboutCurrentReport(prompt))return "search";
   // Inverted questions contain strings such as "I feel" or "I now".
   // Remove just that occurrence, leaving any separate live update intact.
   const declaration=prompt.replace(/\bdid\s+i\s+feel\b|\b(?:did|do|would|should|can|could|will|have)\s+i\s+(?:now|just)\b/giu,"");
@@ -257,11 +274,37 @@ export function turnPriority(text:string):"clarify"|"listen"|"search" {
   return "search";
 }
 
+/** A live conversational reply and an explicit request to explore related
+ * history have different needs. A plain update can anchor a deliberate trail,
+ * but must not make an old account the default response to new information. */
+export function livePriority(text:string):"clarify"|"listen"|"search" {
+  const base=turnPriority(text);
+  if(base!=="search")return base;
+  const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  // A sentence after an actual question can itself answer or correct it.
+  // Limit this to a first-person report. A question about a prior decision
+  // ("Can you remind me whether I went?") must still reach the search path.
+  const answer=prompt.split("?").at(-1)!.trim();
+  if(answer&&answer!==prompt&&!asks.test(answer)&&!outcomeQuestion.test(answer)&&
+      !recalls.test(answer)&&reportsOutcome(answer))return "listen";
+  if(asks.test(prompt)||recalls.test(prompt)||outcomeQuestion.test(prompt))return "search";
+  return declares.test(prompt)||reportsOutcome(prompt)?"listen":"search";
+}
+
+function reportsOutcome(text:string){
+  if(outcomeReport.test(text))return true;
+  const last=text.replace(/[.!。！…\s]+$/u,"").split(/[，,。.!！;；\n]/u).at(-1)!.trim();
+  if(!last||last===text)return false;
+  const report=last.replace(/^(?:but |yet |however |不过|但是|可是|可|但)/iu,"");
+  return outcomeReport.test(report)||
+    /^(?:结果|后来|最后|最终)?(?:还是|终于|又)(?:去了|没去|没去成|做完了|没进去)$/u.test(report);
+}
+
 function stanceFor(group:Group,focus:Observation,query:string,options:BriefOptions,view:Window) {
   const {now,erasedThrough,restricted}=view;
   const check=(reason:TraceReason)=>({next:"check-now" as const,reason});
   const prompt=query.trim().normalize("NFKC").replace(/’/gu,"'");
-  if(turnPriority(prompt)!=="search"||(!asks.test(prompt)&&!recalls.test(prompt)&&declares.test(prompt)))return check("new-input");
+  if(livePriority(prompt)!=="search")return check("new-input");
   if(group.weak)return check("weak-match");
   if(group.ambiguous)return check("ambiguous");
   const inCompany=zhRelative.test(prompt)||enRelative.test(prompt);

@@ -246,6 +246,8 @@ A custom storage backend can implement `importBatch` for atomic import. Check sc
 
 Use one `conversation` per authenticated connection and chat. Call `receive` for **every** incoming message, even a private one. A new message invalidates pending replies from the same conversation before any lookup. Closing the chat or observing a failed login check closes this instance. Other chats keep their own lifetimes.
 
+For a turn where the person only wants to be heard, set `listenOnly:true`. This retires the last turn and returns `listen` without reading the memory store, even when the message resembles a question. Private mode and a detected privacy boundary still take priority and return `pause`. Neither option saves the message or authorizes a later write. Enforce the chosen boundary in every other part of your agent, including tools and logging. A later explicit search needs a new turn. Local language cues are fallible, particularly for mixed questions and updates.
+
 ```js
 // Capture this session's immutable login identity. This check must be synchronous.
 const chat = reader.conversation(() => isSameLiveSession(originalLogin));
@@ -312,6 +314,8 @@ These callbacks belong to the host. An empty result should lead to a fresh check
 
 ## Follow a lead without repeating keywords
 
+**Importing a selected subset?** Use [`findQuotes` and `reviewAdjacent`](quotes.md) with a check against the original stream. The basic example below follows the retained messages. A missing row may change the meaning of a pair.
+
 A person says “I want to get my sister a birthday present.” The next message says “I picked one. A red umbrella.” A search can find the first message and miss the second entirely, even with two matching leads allowed. The pair supports **picked**, but does not establish a purchase. Read the [example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/citations/demo.mjs) or [try changing the second turn](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift).
 
 ```ts
@@ -327,7 +331,7 @@ if (text.reason !== "ready" || !app.isCurrent(text)) return;
 // Check permission, the active conversation and the actual claim before display.
 ```
 
-- `reviewNext` accepts an original result from `findSessions` or `findSessionsAsync` on this exact handle. Supply a zero-based result index. A copied, stale, filtered or previously reviewed receipt cannot be used to extend the search. The two sources are the original lead and the next retained user turn in the same product and session. Both must be eligible at the original cutoff, fit together under the search's character limit, have clear timestamps and pass the host filter. The default maximum gap is 30 minutes. Supply a positive `maxGapMs` to change it.
+- `reviewNext` accepts an original result from `findQuotes`, `findSessions` or `findSessionsAsync` on this exact handle. Supply a zero-based result index. A copied, stale, filtered or previously reviewed receipt cannot be used to extend the search. The two sources are the original lead and the next retained user turn in the same product and session. Both must be eligible at the original cutoff, fit together under the search's character limit, have clear timestamps and pass the host filter. The default maximum gap is 30 minutes. Supply a positive `maxGapMs` to change it.
 - If both sources have different confirmed topic keys, no pair is offered. Topics are never created by this read. A missing, private or erased message may leave a gap in the stored conversation. A nearby turn could refer to a different person. The host must evaluate the relationship and the exact claim. Decline on uncertainty. Use a specific follow-up question when appropriate.
 - Selecting just one line, cutting the pair to one quote, or citing only one number withholds the pair. An approval authorizes historical evidence for review. A later change outside this search may still supersede it. Check a linked topic's revisions separately when answering about the present.
 - The extra read has its own `maxReads` allowance, default 64. Add both requests' reservations for a per-turn limit. `state:"refine"` asks for a narrower approach or index maintenance. Unsupported stores also return this state. See [optional SQLite indexing and cost](sqlite.md#following-a-source).

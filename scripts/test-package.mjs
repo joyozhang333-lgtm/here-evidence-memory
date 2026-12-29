@@ -12,7 +12,7 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
     "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.6.3' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.6.4' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -52,6 +52,8 @@ const tutor = memory.forProduct({...owner, product:'tutor'});
 planner.grant(); tutor.grant();
 planner.remember({sessionId:'s',turnId:'t',text:'I brought the watercolor notebook.'});
 if (tutor.recall('watercolor').evidence[0]?.product !== 'planner') throw Error("Agent bundle failed");
+const exact=tutor.findQuotes("Which notebook?",{containing:["notebook","watercolor"]});
+if (exact.evidence[0]?.turnId!=="t"||typeof tutor.reviewAdjacent!=="function")throw Error("Packed quote search failed");
 const sources=tutor.findSessions('watercolor');
 memory.confirmTopic(owner,sources,[0],'art');
 const originals=tutor.conversation(()=>true).originals('art',{maxReads:8});
@@ -87,6 +89,22 @@ if (restored.next!=="use-latest"||restored.evidence[0]?.turnId!=="decision")
 store.close();
 `],{cwd:consumer,stdio:"inherit"});
   }
+  // Exercise the published entry point as a new ESM consumer.
+  execFileSync(process.execPath, ["--input-type=module","-e",`
+import {createAgentMemory} from "here-evidence-memory/agent";
+const app=createAgentMemory({clock:()=>200}).forProduct({tenantId:"a",userId:"b",product:"c"});
+app.grant();
+["My old postcard from Lisbon.","I found it."].forEach((text,i)=>{
+  app.remember({sessionId:"d",turnId:"m"+i,at:i+1,text});
+});
+const leads=app.findQuotes("Where was the postcard from?",{containing:["postcard","Lisbon"]});
+const proof=await app.reviewAdjacent(leads,0,({candidates})=>candidates.map(v=>v.index),{
+  maxReads:2,isAdjacent:({product,sessionId,before,after})=>product==="c"&&sessionId==="d"&&
+    before.turnId==="m0"&&before.at===1&&after.turnId==="m1"&&after.at===2
+});
+const packet=app.packet(proof,{format:"history"});
+if(!app.isCurrent(packet)||app.cite(packet,[1,2]).reason!=="resolved")throw Error("Packed adjacent pair failed");
+`],{cwd:consumer,stdio:"inherit"});
   const dist = join(consumer, "node_modules/here-evidence-memory/dist");
   mkdirSync(join(consumer, "vendor"));
   copyFileSync(join(dist, "index.cjs"), join(consumer, "vendor/evidence-memory.cjs"));
@@ -111,6 +129,7 @@ const mem=createAgentMemory();
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
 const live=handle.conversation(()=>true);
+const now=live.receive("just listen",{listenOnly:true});
 const turn=live.receive("an earlier detail",{trace:{maxReads:64},packet:{language:"en"}});
 if(turn.isCurrent())void turn.packet?.text;
 live.close();
@@ -119,6 +138,11 @@ const history=handle.trace("an earlier detail");
 const recalled=handle.findSessions("an earlier detail",{turnsPerSession:2});
 const inspect=()=>handle.reviewNext(recalled,0,({candidates})=>candidates.map(v=>v.index),{maxReads:2});
 const buildNext=()=>handle.indexHistory({followUps:true});
+const literal=handle.findQuotes("an earlier detail",{containing:["paper","red"],order:"earliest"});
+const follow=()=>handle.reviewAdjacent(literal,0,()=>[],{
+  isAdjacent:({product,sessionId,before,after})=>product==="demo"&&sessionId==="test"&&before.at<after.at&&
+    before.turnId==="first"&&after.turnId==="second"
+});
 const note=handle.context(history);
 const proof=handle.trace("a detail",{maxReads:64});
 const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length,requireFirst:true,format:"history"});

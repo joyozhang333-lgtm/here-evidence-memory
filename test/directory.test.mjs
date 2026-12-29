@@ -184,3 +184,61 @@ if(sqlite)test("small, dense multilingual histories use a bounded encrypted filt
   other.forget("s-1","t-13");
   assert.deepEqual(again.findSessions("芦苇湾").evidence.map(x=>x.turnId),["tail"]);
 });
+
+if(sqlite)test("repeated terms can be separated without forfeiting a tighter index budget",async t=>{
+  // A small deterministic routing fixture. The integration suite also uses
+  // the normal encrypted adapter with independent keys and full restarts.
+  const {DatabaseSync}=await import("node:sqlite");
+  const {installDirectory,directory}=await import("../adapters/directory.mjs");
+  const db=new DatabaseSync(":memory:");
+  t.after(()=>db.close());
+  db.exec("CREATE TABLE hem_products(num INTEGER PRIMARY KEY,owner,product,n);"+
+    "INSERT INTO hem_products VALUES (1,1,1,200);"+
+    "CREATE TABLE hem_records(rid INTEGER PRIMARY KEY,p,identity,sealed,topic);");
+  installDirectory(db);
+  const insert=db.prepare("INSERT INTO hem_records VALUES (?,1,?,?,NULL)");
+  for(let i=1;i<=200;i++)insert.run(i,i,String(i%20));
+  const encode=(aad,value)=>Buffer.isBuffer(value)?value:Buffer.from(JSON.stringify(value));
+  const decode=(aad,bytes)=>aad.length===3?JSON.parse(Buffer.from(bytes).toString()):Buffer.from(bytes);
+  let sameLabel=false;
+  const {operations}=directory({
+    db,checkOpen(){},transact:(_db,_write,work)=>work(),
+    policy:()=>({revision:1,products:["a"]}),ownerFor:()=>1,productFor:()=>1,
+    unpack:(_owner,_product,id,text)=>({turnId:String(id),sessionId:"s",at:id,text}),
+    write:encode,read:decode,cacheSessionStats:true,
+    // A simple numeric map for this test only. The old layout assigns
+    // multiples of 8,192 to the same bucket. Full source verification is
+    // still required when no tested width can separate the terms.
+    digest(_kind,_owner,_product,word){
+      const bytes=Buffer.alloc(4);
+      bytes.writeUInt32BE(word==="all"?1:sameLabel?0:Number(word)*8192);
+      return bytes.toString("base64url");
+    }
+  });
+  const tok=text=>({length:2,words:["all",text],literals:true});
+  const build=max=>operations.indexProduct({},"a",1,5,tok,max);
+  const size=()=>db.prepare("SELECT sum(length(sealed)) AS n FROM hem_lexical").get().n;
+  const width=()=>JSON.parse(Buffer.from(db.prepare("SELECT sealed FROM hem_lexical WHERE slot=-1").get().sealed)).width;
+  function verify(wanted){
+    for(let i=0;i<20;i++){
+      let opened=0;
+      const result=operations.listContaining({},["a"],["all",String(i)],5,500,tok,n=>opened+=n);
+      assert.equal(opened,wanted);
+      assert.equal(result.records.filter(row=>row.text===String(i)).length,10);
+    }
+  }
+  assert.equal(build(),200);
+  assert(width()>8192);
+  verify(10);
+  const tight=size()-10;
+  assert.equal(build(tight),200);
+  assert(size()<=tight);
+  assert.equal(width(),8192);
+  verify(200);
+  assert.equal(build(1),0);
+  verify(200); // A failed rebuild leaves the usable directory intact.
+  sameLabel=true;
+  assert.equal(build(),200);
+  assert.equal(width(),8192);
+  verify(200);
+});

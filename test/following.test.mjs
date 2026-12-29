@@ -161,6 +161,10 @@ test("a 5,000 turn session only needs two additional reads, including after rest
   const lookup=()=>other.search({maxReads:64});
   const leads=lookup();
   assert.equal(leads.state,"ok");
+  const proof={...opts,isAdjacent:({before,after})=>before.turnId==="a"&&after.turnId==="b"};
+  const direct=other.reader.findQuotes(q,{containing:["姐姐","生日礼物"]});
+  const verified=await other.reader.reviewAdjacent(direct,0,both,proof);
+  assert.equal(verified.reason,"selected");assert.equal(verified.readCount,2);
   const found=await other.reader.reviewNext(leads,0,both,opts);
   assert.equal(found.readCount,2);assert.equal(found.reason,"selected");
   assert.deepEqual(found.evidence.map(v=>v.text),[seed,next]);
@@ -168,6 +172,8 @@ test("a 5,000 turn session only needs two additional reads, including after rest
   assert.equal((await other.reader.reviewNext(leads,0,both,{maxReads:1})).state,"refine");
   // Tail is backdated, in another connection and does not match the query.
   other.write("c","中间又说了一句话。",200);
+  assert(!other.reader.isCurrent(verified));
+  assert.equal((await other.reader.reviewAdjacent(lookup(),0,both,{...proof,maxReads:3})).reason,"insufficient");
   assert.equal((await reader.reviewNext(search(),0,both,opts)).state,"refine");
   const after=await reader.reviewNext(search(),0,both,{maxReads:3});
   assert.equal(after.readCount,3);assert.equal(after.evidence[1].turnId,"c");
@@ -223,4 +229,103 @@ test("a reviewed pair preserves the order of the exchange even on a linked topic
     assert.equal(reader.packet(pair,{format,maxBytes:packet.bytes-1}).reason,"budget");
     assert.equal(reader.cite(packet,[1,2]).reason,"resolved");
   }
+});
+
+test("retained is different from consecutive when the archive omits an intervening user turn",async()=>{
+  for(const cause of ["private","redacted","unselected","withdrawn"]){
+    const {writer,reader,search}=setup({},{skip:true});
+    const rows=[{id:"a",text:seed,at:100},{id:"break",text:"后来谈起了另一件事。",at:200},
+      {id:"b",text:next,at:300}].map(item=>({...item,role:"user",sessionId:"s"}));
+    if(cause==="private"||cause==="redacted")rows[1][cause]=true;
+    const preview=writer.previewImport(rows);
+    const result=writer.commitImport(preview,cause==="unselected"?[0,2]:undefined);
+    if(cause==="withdrawn")writer.forget("s","break");
+    assert.equal(result.inserted,cause==="withdrawn"?3:2);
+    const leads=search();
+    assert.equal((await reader.reviewNext(leads,0,both)).reason,"selected");
+    let reviewed=false;
+    const seen=[];
+    const filtered=await reader.reviewAdjacent(leads,0,()=>{reviewed=true;return both();},{
+      isAdjacent:pair=>{
+        seen.push(pair);
+        const pos=ref=>rows.findIndex(r=>r.id===ref.turnId&&r.at===ref.at);
+        return pos(pair.before)>=0&&pos(pair.after)===pos(pair.before)+1;
+      }
+    });
+    assert.equal(reviewed,false);
+    assert.equal(filtered.reason,"insufficient");
+    assert.equal(filtered.evidence.length,0);
+    assert.equal(filtered.readCount,2);
+    assert.deepEqual(seen,[{product:"journal",sessionId:"s",before:{turnId:"a",at:100},after:{turnId:"b",at:300}}]);
+    assert(Object.isFrozen(seen[0])&&Object.isFrozen(seen[0].before)&&Object.isFrozen(seen[0].after));
+    assert(!JSON.stringify(filtered).includes(next));
+  }
+});
+
+test("invalid source checks and timing limits never send text to a reviewer",async()=>{
+  const {reader,search}=setup();
+  let calls=0;
+  const decide=()=>{calls++;return both()};
+  const leads=search();
+  for(const options of [undefined,null,{},false,{isAdjacent:true}]){
+    await assert.rejects(reader.reviewAdjacent(leads,0,decide,options),TypeError);
+  }
+  for(const isAdjacent of [()=>{throw Error("offline")},()=>1,()=>"yes",()=>undefined,
+    ()=>null,async()=>true,async()=>{throw Error("asynchronous check")}]){
+    assert.equal((await reader.reviewAdjacent(leads,0,decide,{isAdjacent})).reason,"unavailable");
+  }
+  let orderCalls=0;
+  const options={isAdjacent:()=>{orderCalls++;return true}};
+  assert.equal((await reader.reviewAdjacent({...leads},0,decide,options)).reason,"stale");
+  assert.equal((await reader.reviewAdjacent(leads,0,decide,{...options,maxGapMs:100})).reason,"insufficient");
+  assert.equal((await reader.reviewAdjacent(leads,0,decide,{...options,maxReads:1})).state,"refine");
+  assert.equal((await reader.reviewAdjacent(leads,-1,decide,options)).reason,"invalid");
+  assert.equal(calls,0);
+  assert.equal(orderCalls,0);
+});
+
+test("source order stays attached through review, screening, packing, citations and confirmation",async()=>{
+  const {memory,reader,search}=setup();
+  let active=true;
+  const options={isAdjacent:pair=>active&&pair.before.turnId==="a"&&pair.after.turnId==="b"};
+  const leads=search();
+  const pair=await reader.reviewAdjacent(leads,0,both,options);
+  assert.equal(pair.reason,"selected");
+  assert.equal((await reader.review(pair,()=>[0])).reason,"insufficient");
+  const checked=reader.screen(pair,{});
+  const again=await reader.review(pair,both);
+  const packet=reader.packet(again,{format:"history",language:"zh"});
+  assert.equal(packet.reason,"ready");
+  assert.equal(reader.packet(again,{maxQuotes:1}).reason,"budget");
+  assert.equal(reader.cite(packet,[1]).reason,"incomplete");
+  const cites=reader.cite(packet,[1,2]);
+  assert.equal(cites.reason,"resolved");
+  for(const receipt of [pair,checked,again,packet,cites])assert(reader.isCurrent(receipt));
+  active=false;
+  assert.equal(reader.cite(packet,[1,2]).reason,"stale");
+  active=true;
+  for(const receipt of [pair,checked,again,packet,cites])assert(!reader.isCurrent(receipt));
+  assert.equal(reader.packet(again).reason,"stale");
+  assert.equal((await reader.review(pair,both)).reason,"stale");
+  assert.throws(()=>memory.confirmTopic(owner,cites,[0,1],"gift"),/STALE_MEMORY_POLICY/);
+  assert.equal((await reader.reviewAdjacent(leads,0,both,options)).reason,"selected");
+});
+
+test("dropping source permission during any asynchronous review or callback retires the pair",async()=>{
+  const {reader,writer,search}=setup();
+  let current=true;
+  const options={isAdjacent:()=>current};
+  assert.equal((await reader.reviewAdjacent(search(),0,async()=>{
+    await Promise.resolve();current=false;return both();
+  },options)).reason,"stale");
+  current=true;
+  const fresh=await reader.reviewAdjacent(search(),0,both,options);
+  const packet=reader.packet(fresh,{maxTokens:100,countTokens(){current=false;return 1}});
+  assert.equal(packet.reason,"stale");
+  current=true;
+  let invoked=0;
+  assert.equal((await reader.reviewAdjacent(search(),0,()=>{invoked++;return both()},{
+    isAdjacent:()=>{writer.revoke();return true}
+  })).reason,"stale");
+  assert.equal(invoked,0);
 });

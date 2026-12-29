@@ -9,7 +9,7 @@
 
 MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
-[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
+[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
 
 [Run the 5,000-turn story](https://joyozhang333-lgtm.github.io/here-evidence-memory/#sources) · [Import past chats](docs/import.md) · [Bound time, space and tokens](docs/cost.md)
 
@@ -22,6 +22,12 @@ The SDK runs locally with zero runtime dependencies. English and Chinese retriev
 [What happened between two Wednesdays?](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#originals) The same sentence in January and November hides a break in May. A signed-in person can open a known topic, check both dates and withdraw a journal’s access. To ask what happened in between, open the intervening history.
 
 With 100,000 short messages on one confirmed topic across three fictional apps, the optional SQLite date index selected **two originals**, or **one** for the latest alone. The direct viewer made no model request. First lookup after reopen took 2.08–4.96 ms on an Apple M2, excluding index construction. [Code, costs and limits](docs/originals.md).
+
+## “Did I go to the woodwork class I signed up for?”
+
+You mentioned making a desk for your daughter. The next message said “I stood outside the door for a while that day. I never went in.” [Find the desk in 5,000 messages](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/#desk). Try removing a message, then add “I did go back.” Watch which words the agent can use each time.
+
+`findQuotes` looks for a few words together in one original. `reviewAdjacent` checks the source order before offering two messages together. If the search is too broad, ask for one more detail. [Run the example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/citations/adjacent.mjs) · [Integrate it](docs/quotes.md) · [See where lookup still misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#clues)
 
 ## Try a correction, account switch or withdrawal
 
@@ -48,7 +54,7 @@ Use `turnsPerSession:2` to look for another matching lead from the same chat. Ch
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.3/here-evidence-memory-0.6.3.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz
 ```
 
 ## Share memory across apps
@@ -80,6 +86,8 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 
 **For continuity across logins and restarts**, run the SDK in a trusted service and [open an encrypted SQLite store](docs/sqlite.md). Reuse the same tenant, user and space when creating fresh handles. Login and account linking belong to your application. Keep the store, owner-level erasure and permission controls out of the model's tool list.
 
+A person can ask the agent to just listen. `chat.receive(text, {listenOnly:true})` retires any pending reply and skips storage reads for that turn. Private mode still takes precedence. The host controls storage, logs and other tools.
+
 ## Choose an entry point
 
 | Import | What it does |
@@ -91,7 +99,7 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 
 ## Keep a decision separate from its outcome
 
-[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.3, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
+[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.4, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
 
 “I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
 

@@ -98,7 +98,7 @@ function aliasMatcher(alternatives: readonly string[]) {
 }
 const standard=[...commonConcepts,...extras].map(aliasMatcher);
 export type Corpus = { documents:number; lengths:Map<string,number>; total:number; sessionCount?:number };
-export type Tokenized = { length:number; words:readonly string[] };
+export type Tokenized = { length:number; words:readonly string[]; literals?:true };
 /** Bump on any normalization, vocabulary, admission or tokenization change. */
 export const lexiconVersion=5;
 export function indexDocument(text:string):Tokenized {
@@ -238,4 +238,58 @@ export function rerank(hits:readonly Hit[],scores:readonly number[],weights=defa
     const score=features.reduce((sum,k)=>sum+weights[k]*measured[k],0);
     return {...hit,score};
   }).sort((a,b)=>b.score-a.score||latestFirst(a.record,b.record));
+}
+
+// Literal search is separate from ranking. Derive the same *necessary*
+// posting keys at both ends. They may admit stem collisions. Only the
+// complete normalized text can confirm the requested wording.
+const literalText=(text:string)=>text.normalize("NFKC").toLowerCase().replace(/’/gu,"'");
+function anchors(value:string) {
+  const words=new Set<string>();
+  for(const match of value.matchAll(/\p{Script=Han}+|[a-z0-9]+/gu)){
+    const word=match[0];
+    if(/^[a-z0-9]/u.test(word)){
+      // A common word may be part of the exact wording the person
+      // remembers even if the normal relevance ranker ignores it.
+      if(word.length>=4||word.length>=2&&!filler.has(word)&&!functional.has(word))words.add(stem(word));
+    }else{
+      const points=Array.from(word);
+      for(let i=1;i<points.length;i++)words.add(points[i-1]+points[i]);
+    }
+  }
+  return words;
+}
+/** Extend the existing postings only where mixed scripts or apostrophes
+ * would otherwise hide a literal. Preserve all lexical ranking statistics. */
+export function indexWithLiterals(text:string):Tokenized {
+  const doc=indexDocument(text);
+  const words=new Set(doc.words);
+  for(const word of anchors(literalText(text)))words.add(word);
+  return {length:doc.length,words:[...words],literals:true};
+}
+const ascii=(value:string|undefined)=>!!value&&/[a-z0-9]/u.test(value);
+function contains(value:string,phrase:string){
+  const left=ascii(phrase[0]),right=ascii(phrase.at(-1));
+  for(let i=value.indexOf(phrase);i!==-1;i=value.indexOf(phrase,i+1)){
+    if(left&&ascii(value[i-1])||right&&ascii(value[i+phrase.length]))continue;
+    return true;
+  }
+  return false;
+}
+export function quoteFilter(input:readonly string[]){
+  if(!Array.isArray(input)||!input.length||input.length>8)throw new RangeError("Expected one to eight phrases");
+  const phrases=Array.from(input,part=>{
+    if(typeof part!=="string"||part.length>128)throw new TypeError("Expected a short phrase");
+    const value=literalText(part).trim();
+    if(!value||value.length>128)throw new RangeError("Expected a short nonempty phrase");
+    return value;
+  });
+  // A subset of necessary keys remains safe. Bounding probes avoids
+  // expensive index fan-out on long pasted messages or duplicate words.
+  const all=[...new Set(phrases.flatMap(value=>[...anchors(value)]))];
+  const terms=all.length<=16?all:[...all.slice(0,8),...all.slice(-8)];
+  return {terms,phrases,matches(text:string){
+    const value=literalText(text);
+    return phrases.every(phrase=>contains(value,phrase));
+  }};
 }

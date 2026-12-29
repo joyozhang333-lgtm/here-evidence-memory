@@ -1,0 +1,1220 @@
+{
+  "system": {
+    "cpu": "Apple M2",
+    "node": "v24.14.0",
+    "sqlite": "3.51.2",
+    "platform": "darwin"
+  },
+  "notes": "Retrieval in a load fixture. No generated answers or model calls. Ranges across three independent stores, not confidence intervals. Identical queries on all three.",
+  "tokenizer": "tiktoken 0.12.0 / o200k_base",
+  "methods": "https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/quotes.md",
+  "synthetic": {
+    "method": "Repeated filler. One turn with both clues and an adjacent reply by the same person, checked against fixture order. Query, review, packet and citation locally. Count the optional history payload only.",
+    "languages": {
+      "zh": [
+        {
+          "n": 1000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 144,
+          "scanP50Ms": [
+            6.526,
+            8.916
+          ],
+          "firstMs": [
+            0.936,
+            2.538
+          ],
+          "p50Ms": [
+            0.777,
+            0.895
+          ],
+          "p95Ms": [
+            0.875,
+            1.22
+          ],
+          "fileBytes": [
+            270336,
+            270336
+          ],
+          "indexBytes": [
+            11654,
+            11664
+          ],
+          "ms": [
+            16.55,
+            24.986
+          ]
+        },
+        {
+          "n": 5000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 144,
+          "scanP50Ms": [
+            29.953,
+            33.42
+          ],
+          "firstMs": [
+            1.283,
+            4.55
+          ],
+          "p50Ms": [
+            0.906,
+            1.072
+          ],
+          "p95Ms": [
+            1.019,
+            2.423
+          ],
+          "fileBytes": [
+            1089536,
+            1097728
+          ],
+          "indexBytes": [
+            16280,
+            16288
+          ],
+          "ms": [
+            75.967,
+            441.675
+          ]
+        },
+        {
+          "n": 100000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 144,
+          "scanP50Ms": [
+            644.64,
+            677.287
+          ],
+          "firstMs": [
+            3.432,
+            16.146
+          ],
+          "p50Ms": [
+            2.635,
+            6.11
+          ],
+          "p95Ms": [
+            4.055,
+            15.777
+          ],
+          "fileBytes": [
+            20930560,
+            20975616
+          ],
+          "indexBytes": [
+            68420,
+            68442
+          ],
+          "ms": [
+            1484.265,
+            12007.166
+          ]
+        }
+      ],
+      "en": [
+        {
+          "n": 1000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 151,
+          "scanP50Ms": [
+            6.481,
+            8.742
+          ],
+          "firstMs": [
+            0.911,
+            1.304
+          ],
+          "p50Ms": [
+            0.76,
+            0.772
+          ],
+          "p95Ms": [
+            0.845,
+            1.173
+          ],
+          "fileBytes": [
+            262144,
+            266240
+          ],
+          "indexBytes": [
+            8039,
+            8041
+          ],
+          "ms": [
+            17.976,
+            19.884
+          ]
+        },
+        {
+          "n": 5000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 151,
+          "scanP50Ms": [
+            30.976,
+            76.156
+          ],
+          "firstMs": [
+            1,
+            1.55
+          ],
+          "p50Ms": [
+            0.811,
+            0.929
+          ],
+          "p95Ms": [
+            0.945,
+            3.869
+          ],
+          "fileBytes": [
+            1081344,
+            1089536
+          ],
+          "indexBytes": [
+            5795,
+            5801
+          ],
+          "ms": [
+            76.002,
+            112.715
+          ]
+        },
+        {
+          "n": 100000,
+          "reads": [
+            1,
+            2
+          ],
+          "tokens": 44,
+          "bytes": 151,
+          "scanP50Ms": [
+            735.008,
+            891.885
+          ],
+          "firstMs": [
+            3.552,
+            5.891
+          ],
+          "p50Ms": [
+            2.154,
+            2.524
+          ],
+          "p95Ms": [
+            2.603,
+            6.928
+          ],
+          "fileBytes": [
+            20877312,
+            20922368
+          ],
+          "indexBytes": [
+            43343,
+            43360
+          ],
+          "ms": [
+            1498.982,
+            1939.098
+          ]
+        }
+      ]
+    }
+  },
+  "distinct": {
+    "method": "Pinned LongMemEval-S text, deduplicated user turns. Synthetic timestamps, sessions and owners. Sample 128 messages with two exact fragments. Show five newest. No use of question or answer labels.",
+    "two": "Two phrases, 64 reads",
+    "more": "Same phrases, 256 reads",
+    "third": "First additional distinct fragment where possible, 64 reads",
+    "languages": {
+      "zh": [
+        {
+          "n": 1000,
+          "eligible": 999,
+          "unambiguous": 112,
+          "available": 127,
+          "withThird": 128,
+          "availableThree": 128,
+          "turns": 128,
+          "beforeBytes": [
+            393216,
+            393216
+          ],
+          "scanP50Ms": [
+            10.77,
+            16.714
+          ],
+          "indexed": {
+            "ms": [
+              150.723,
+              460.457
+            ],
+            "fileBytes": [
+              462848,
+              462848
+            ],
+            "indexBytes": [
+              60644,
+              60701
+            ],
+            "bodyBytes": [
+              233623,
+              233623
+            ]
+          },
+          "two": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              127,
+              127
+            ],
+            "top": [
+              118,
+              118
+            ],
+            "unique": [
+              112,
+              112
+            ],
+            "p50Reads": [
+              25,
+              25
+            ],
+            "p95Reads": [
+              39,
+              39
+            ],
+            "p50Ms": [
+              1.44,
+              3.44
+            ],
+            "p95Ms": [
+              2.085,
+              13.753
+            ],
+            "completedP50Ms": [
+              1.44,
+              3.44
+            ],
+            "completedP95Ms": [
+              2.085,
+              13.753
+            ]
+          },
+          "more": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              127,
+              127
+            ],
+            "top": [
+              118,
+              118
+            ],
+            "unique": [
+              112,
+              112
+            ],
+            "p50Reads": [
+              25,
+              25
+            ],
+            "p95Reads": [
+              39,
+              39
+            ],
+            "p50Ms": [
+              1.47,
+              5.412
+            ],
+            "p95Ms": [
+              3.321,
+              32.583
+            ],
+            "completedP50Ms": [
+              1.47,
+              5.412
+            ],
+            "completedP95Ms": [
+              3.321,
+              32.583
+            ]
+          },
+          "third": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              128,
+              128
+            ],
+            "top": [
+              125,
+              125
+            ],
+            "unique": [
+              124,
+              124
+            ],
+            "p50Reads": [
+              14,
+              14
+            ],
+            "p95Reads": [
+              21,
+              22
+            ],
+            "p50Ms": [
+              1.238,
+              2.783
+            ],
+            "p95Ms": [
+              1.75,
+              10.739
+            ],
+            "completedP50Ms": [
+              1.238,
+              2.783
+            ],
+            "completedP95Ms": [
+              1.75,
+              10.739
+            ]
+          }
+        },
+        {
+          "n": 5000,
+          "eligible": 4978,
+          "unambiguous": 98,
+          "available": 126,
+          "withThird": 127,
+          "availableThree": 127,
+          "turns": 128,
+          "beforeBytes": [
+            1781760,
+            1781760
+          ],
+          "scanP50Ms": [
+            61.066,
+            139.004
+          ],
+          "indexed": {
+            "ms": [
+              579.24,
+              761.047
+            ],
+            "fileBytes": [
+              2256896,
+              2256896
+            ],
+            "indexBytes": [
+              456784,
+              457064
+            ],
+            "bodyBytes": [
+              1175143,
+              1175143
+            ]
+          },
+          "two": {
+            "checked": [
+              127,
+              127
+            ],
+            "found": [
+              126,
+              126
+            ],
+            "top": [
+              105,
+              105
+            ],
+            "unique": [
+              98,
+              98
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              5,
+              5
+            ],
+            "p50Ms": [
+              0.396,
+              0.576
+            ],
+            "p95Ms": [
+              0.59,
+              1.735
+            ],
+            "completedP50Ms": [
+              0.396,
+              0.576
+            ],
+            "completedP95Ms": [
+              0.59,
+              1.735
+            ]
+          },
+          "more": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              126,
+              126
+            ],
+            "top": [
+              105,
+              105
+            ],
+            "unique": [
+              98,
+              98
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              7,
+              7
+            ],
+            "p50Ms": [
+              0.426,
+              0.474
+            ],
+            "p95Ms": [
+              0.765,
+              1.519
+            ],
+            "completedP50Ms": [
+              0.426,
+              0.474
+            ],
+            "completedP95Ms": [
+              0.765,
+              1.519
+            ]
+          },
+          "third": {
+            "checked": [
+              127,
+              127
+            ],
+            "found": [
+              127,
+              127
+            ],
+            "top": [
+              122,
+              122
+            ],
+            "unique": [
+              119,
+              119
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              2,
+              2
+            ],
+            "p50Ms": [
+              0.444,
+              0.53
+            ],
+            "p95Ms": [
+              0.628,
+              1.398
+            ],
+            "completedP50Ms": [
+              0.445,
+              0.532
+            ],
+            "completedP95Ms": [
+              0.628,
+              1.398
+            ]
+          }
+        },
+        {
+          "n": 50000,
+          "eligible": 49880,
+          "unambiguous": 63,
+          "available": 109,
+          "withThird": 126,
+          "availableThree": 121,
+          "turns": 128,
+          "beforeBytes": [
+            17899520,
+            17907712
+          ],
+          "scanP50Ms": [
+            488.33,
+            916.533
+          ],
+          "indexed": {
+            "ms": [
+              3795.992,
+              6845.687
+            ],
+            "fileBytes": [
+              22597632,
+              22601728
+            ],
+            "indexBytes": [
+              4374105,
+              4374488
+            ],
+            "bodyBytes": [
+              12027593,
+              12027593
+            ]
+          },
+          "two": {
+            "checked": [
+              122,
+              122
+            ],
+            "found": [
+              109,
+              109
+            ],
+            "top": [
+              81,
+              81
+            ],
+            "unique": [
+              63,
+              63
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              27,
+              27
+            ],
+            "p50Ms": [
+              0.445,
+              0.538
+            ],
+            "p95Ms": [
+              1.366,
+              2.124
+            ],
+            "completedP50Ms": [
+              0.432,
+              0.522
+            ],
+            "completedP95Ms": [
+              1.366,
+              1.959
+            ]
+          },
+          "more": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              109,
+              109
+            ],
+            "top": [
+              81,
+              81
+            ],
+            "unique": [
+              63,
+              63
+            ],
+            "p50Reads": [
+              2,
+              2
+            ],
+            "p95Reads": [
+              64,
+              64
+            ],
+            "p50Ms": [
+              0.392,
+              0.53
+            ],
+            "p95Ms": [
+              2.784,
+              3.86
+            ],
+            "completedP50Ms": [
+              0.392,
+              0.53
+            ],
+            "completedP95Ms": [
+              2.784,
+              3.86
+            ]
+          },
+          "third": {
+            "checked": [
+              126,
+              126
+            ],
+            "found": [
+              121,
+              121
+            ],
+            "top": [
+              103,
+              103
+            ],
+            "unique": [
+              95,
+              95
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              11,
+              11
+            ],
+            "p50Ms": [
+              0.49,
+              0.537
+            ],
+            "p95Ms": [
+              1.104,
+              2.685
+            ],
+            "completedP50Ms": [
+              0.489,
+              0.534
+            ],
+            "completedP95Ms": [
+              1.096,
+              2.393
+            ]
+          }
+        }
+      ],
+      "en": [
+        {
+          "n": 1000,
+          "eligible": 997,
+          "unambiguous": 84,
+          "available": 122,
+          "withThird": 126,
+          "availableThree": 128,
+          "turns": 128,
+          "beforeBytes": [
+            405504,
+            405504
+          ],
+          "scanP50Ms": [
+            15.371,
+            29.777
+          ],
+          "indexed": {
+            "ms": [
+              78.901,
+              134.836
+            ],
+            "fileBytes": [
+              446464,
+              446464
+            ],
+            "indexBytes": [
+              25127,
+              25170
+            ],
+            "bodyBytes": [
+              242015,
+              242015
+            ]
+          },
+          "two": {
+            "checked": [
+              127,
+              128
+            ],
+            "found": [
+              121,
+              122
+            ],
+            "top": [
+              91,
+              92
+            ],
+            "unique": [
+              83,
+              84
+            ],
+            "p50Reads": [
+              2,
+              2
+            ],
+            "p95Reads": [
+              14,
+              21
+            ],
+            "p50Ms": [
+              0.37,
+              0.473
+            ],
+            "p95Ms": [
+              0.911,
+              1.643
+            ],
+            "completedP50Ms": [
+              0.374,
+              0.473
+            ],
+            "completedP95Ms": [
+              0.911,
+              1.643
+            ]
+          },
+          "more": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              122,
+              122
+            ],
+            "top": [
+              92,
+              92
+            ],
+            "unique": [
+              84,
+              84
+            ],
+            "p50Reads": [
+              2,
+              2
+            ],
+            "p95Reads": [
+              14,
+              23
+            ],
+            "p50Ms": [
+              0.383,
+              0.751
+            ],
+            "p95Ms": [
+              0.976,
+              3.784
+            ],
+            "completedP50Ms": [
+              0.383,
+              0.751
+            ],
+            "completedP95Ms": [
+              0.976,
+              3.784
+            ]
+          },
+          "third": {
+            "checked": [
+              128,
+              128
+            ],
+            "found": [
+              128,
+              128
+            ],
+            "top": [
+              110,
+              110
+            ],
+            "unique": [
+              107,
+              107
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              4,
+              5
+            ],
+            "p50Ms": [
+              0.406,
+              0.684
+            ],
+            "p95Ms": [
+              0.608,
+              1.911
+            ],
+            "completedP50Ms": [
+              0.406,
+              0.684
+            ],
+            "completedP95Ms": [
+              0.608,
+              1.911
+            ]
+          }
+        },
+        {
+          "n": 5000,
+          "eligible": 4964,
+          "unambiguous": 55,
+          "available": 112,
+          "withThird": 126,
+          "availableThree": 124,
+          "turns": 128,
+          "beforeBytes": [
+            1859584,
+            1871872
+          ],
+          "scanP50Ms": [
+            67.263,
+            98.792
+          ],
+          "indexed": {
+            "ms": [
+              309.872,
+              497.141
+            ],
+            "fileBytes": [
+              2056192,
+              2060288
+            ],
+            "indexBytes": [
+              168086,
+              168147
+            ],
+            "bodyBytes": [
+              1251601,
+              1251601
+            ]
+          },
+          "two": {
+            "checked": [
+              123,
+              123
+            ],
+            "found": [
+              112,
+              112
+            ],
+            "top": [
+              72,
+              72
+            ],
+            "unique": [
+              55,
+              55
+            ],
+            "p50Reads": [
+              2,
+              2
+            ],
+            "p95Reads": [
+              19,
+              20
+            ],
+            "p50Ms": [
+              0.392,
+              0.875
+            ],
+            "p95Ms": [
+              1.529,
+              5.402
+            ],
+            "completedP50Ms": [
+              0.39,
+              0.872
+            ],
+            "completedP95Ms": [
+              1.529,
+              5.393
+            ]
+          },
+          "more": {
+            "checked": [
+              127,
+              127
+            ],
+            "found": [
+              112,
+              112
+            ],
+            "top": [
+              72,
+              72
+            ],
+            "unique": [
+              55,
+              55
+            ],
+            "p50Reads": [
+              2,
+              2
+            ],
+            "p95Reads": [
+              32,
+              32
+            ],
+            "p50Ms": [
+              0.361,
+              1.51
+            ],
+            "p95Ms": [
+              2.207,
+              16.086
+            ],
+            "completedP50Ms": [
+              0.361,
+              1.51
+            ],
+            "completedP95Ms": [
+              2.207,
+              16.086
+            ]
+          },
+          "third": {
+            "checked": [
+              127,
+              127
+            ],
+            "found": [
+              124,
+              124
+            ],
+            "top": [
+              107,
+              107
+            ],
+            "unique": [
+              94,
+              94
+            ],
+            "p50Reads": [
+              1,
+              1
+            ],
+            "p95Reads": [
+              8,
+              8
+            ],
+            "p50Ms": [
+              0.371,
+              0.859
+            ],
+            "p95Ms": [
+              0.974,
+              5.202
+            ],
+            "completedP50Ms": [
+              0.371,
+              0.859
+            ],
+            "completedP95Ms": [
+              0.974,
+              4.353
+            ]
+          }
+        },
+        {
+          "n": 50000,
+          "eligible": 49714,
+          "unambiguous": 24,
+          "available": 67,
+          "withThird": 124,
+          "availableThree": 101,
+          "turns": 128,
+          "beforeBytes": [
+            18780160,
+            18829312
+          ],
+          "scanP50Ms": [
+            854.903,
+            1135.296
+          ],
+          "indexed": {
+            "ms": [
+              4047.792,
+              7236.488
+            ],
+            "fileBytes": [
+              20451328,
+              20471808
+            ],
+            "indexBytes": [
+              1389781,
+              1389896
+            ],
+            "bodyBytes": [
+              12878313,
+              12878313
+            ]
+          },
+          "two": {
+            "checked": [
+              97,
+              97
+            ],
+            "found": [
+              66,
+              66
+            ],
+            "top": [
+              36,
+              36
+            ],
+            "unique": [
+              24,
+              24
+            ],
+            "p50Reads": [
+              8,
+              9
+            ],
+            "p95Reads": [
+              51,
+              51
+            ],
+            "p50Ms": [
+              1.466,
+              8.339
+            ],
+            "p95Ms": [
+              13.951,
+              64.77
+            ],
+            "completedP50Ms": [
+              2.243,
+              9.663
+            ],
+            "completedP95Ms": [
+              19.781,
+              68.598
+            ]
+          },
+          "more": {
+            "checked": [
+              113,
+              113
+            ],
+            "found": [
+              66,
+              66
+            ],
+            "top": [
+              36,
+              36
+            ],
+            "unique": [
+              24,
+              24
+            ],
+            "p50Reads": [
+              13,
+              14
+            ],
+            "p95Reads": [
+              160,
+              160
+            ],
+            "p50Ms": [
+              2.93,
+              16.606
+            ],
+            "p95Ms": [
+              26.721,
+              135.989
+            ],
+            "completedP50Ms": [
+              2.613,
+              14.974
+            ],
+            "completedP95Ms": [
+              26.739,
+              131.397
+            ]
+          },
+          "third": {
+            "checked": [
+              112,
+              112
+            ],
+            "found": [
+              98,
+              98
+            ],
+            "top": [
+              66,
+              66
+            ],
+            "unique": [
+              47,
+              47
+            ],
+            "p50Reads": [
+              3,
+              3
+            ],
+            "p95Reads": [
+              30,
+              30
+            ],
+            "p50Ms": [
+              1.592,
+              6.43
+            ],
+            "p95Ms": [
+              13.4,
+              50.453
+            ],
+            "completedP50Ms": [
+              1.658,
+              6.396
+            ],
+            "completedP95Ms": [
+              13.821,
+              41.639
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
