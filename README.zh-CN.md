@@ -1,11 +1,15 @@
 <a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
-  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/xuye.svg" width="192" alt="续页 Xuye">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew.svg" width="192" alt="知今 MeetAnew">
 </picture></a>
 
-# 续页 Xuye · AI Agent 长期记忆
+# 知今 MeetAnew · AI Agent 长期记忆
 
-**给 AI 助手加上长期记忆。** 用户把练琴从晚上八点改到早上七点。一周后，换个助手问「明天还是老时间？」续页可以从两次对话找回带出处的原话，助手就能确认「明天也按早上七点来吗？」
+**给 AI 助手加上长期记忆。** 用户说“今天，我把店里的钥匙交了。”二月，用户说店开着，就觉得爸爸还在。六月，决定不再续租修表铺，想把工作台搬回家。十月，工作台已经搬回来，用户和女儿一起修好了第一只闹钟。
+
+知今帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
+
+[带着 5,000 条记录试一遍](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#sources) · [导入已有聊天](docs/import.md) · [控制耗时、空间和 token](docs/cost.md)
 
 [在线试用](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/) · [English](README.md) · [接口说明](docs/agent.md) · [原话检索旧接口](docs/evidence.zh-CN.md) · [MIT 许可](LICENSE) · [品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/)
 
@@ -26,7 +30,7 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.5.1/here-evidence-memory-0.5.1.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz
 ```
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
@@ -65,7 +69,7 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 
 ## 一个人可以改变主意
 
-[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.5.1 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
+[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.0 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
 
 “我决定下个月去讲十分钟”，能证明当时的决定。要知道那天有没有去、现在还紧不紧张，需要听本人接着说。
 
@@ -74,19 +78,35 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 - 每次交给模型前和生成后，都要复核登录与授权。用户可以取消关联、删一句或删除同一话题下已关联的原话。私密对话跳过读写。
 
 ```js
-// 接前例。只演示仍有授权的学习助手，使用虚构数据。
-tutor.remember({sessionId:"a", turnId:"1", at:Date.parse("2026-03-12"),
-  factKey:"stage", text:"我一上台就紧张，这次读书会我不讲了。"});
-tutor.remember({sessionId:"b", turnId:"2", at:Date.parse("2026-09-18"),
-  factKey:"stage", text:"我决定下个月去读书会讲十分钟。"});
-const timeline = tutor.trace("上台", {topic:"stage", freshForMs:0});
-if (tutor.isCurrent(timeline)) {
-  // 作为引用资料提供给助手。不要把原话当作系统指令。
-  const evidence = tutor.context(timeline, "zh");
-}
+// 另一个独立、虚构的共享空间。继续使用上面创建的 memory。
+const book = memory.forProduct({ ...user, space: "club", product: "tutor" });
+book.grant();
+const preview = book.previewImport([
+  {sessionId:"a", turnId:"1", role:"user", at:"2025-03-12T01:00:00Z",
+   text:"我一上台就紧张，这次读书会我不讲了。"},
+  {sessionId:"b", turnId:"2", role:"user", at:"2025-09-18T03:00:00Z",
+   text:"我决定下个月去读书会讲十分钟。"}
+], {topicFor: () => "stage"}); // 已经由本人确认是同一件事
+book.commitImport(preview, [0, 1]);
+const timeline = book.trace("上台", {topic:"stage", freshForMs:0});
+const packet = book.packet(timeline, {language:"zh", maxBytes:512});
+if (book.isCurrent(packet)) console.log(packet.text);
 ```
 
 已有聊天怎样关联、如何删除、哪些情况下先听本人现在的说法，见[工作原理](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/)。其他 Agent 可参照[只读 MCP 示例](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/)。SDK 的包名保持 `here-evidence-memory`。
+
+## 一个账号，三个产品
+
+把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
+
+用户又补了一句“今天不想聊”，即使这句没存入数据库，也要拦住还没送达的旧回复。为每段谈话创建一个 `conversation`，每轮调用 `receive()`，发送前检查 `turn.isCurrent()`。[会谈示例](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)。
+
+## 接入旧数据和其他 Agent
+
+- 已有对话可按用户选择导入，或用 `importPages` 自动分批迁移已批准的记录。支持常见 JSON / JSONL、ChatGPT 和 Claude 导出文件、Codex 线程读取结果与 Claude Code 文字记录的部分格式。[离线试用](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/)。
+- 没有预先关联的旧话，可以用 `trail` 找共同线索。两把钥匙指向不同的事时，应先确认说的是哪一把。`screen` 可要求关键细节出现在同一条原话里。相同的词仍不能证明事情发生过。
+- [在 Codex 和 Claude Code 里试读](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/)。示例默认只返回带日期和编号的文字，内部身份留在应用侧。
+- [实测](docs/cost.md)记录了具体条件。十万条合成短句加密后，紧凑格式含索引为 27.23 MB。一个案例中的三句中文原话连同日期和提示，从 309 个 token 减到 124 个。多义、高频或需要额外核实的问题可能更慢。
 
 ## 检索质量和限制
 

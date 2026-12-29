@@ -5,6 +5,10 @@ import {explain} from "../content/explain.mjs";
 import {comparePage} from "../content/compare.mjs";
 import {prints} from "../content/prints.mjs";
 import {brandGuide} from "../content/brand.mjs";
+import {evidencePage} from "../content/evidence.mjs";
+import {accountGuide,packetGuide} from "../content/setup.mjs";
+import {inspector} from "./inspector.mjs";
+import {migration} from "../content/migration.mjs";
 import {landing} from "../content/landing.mjs";
 import {scenarios} from "../site/scenarios.js";
 import {renderBenchmarks} from "../content/benchmarks.mjs";
@@ -14,9 +18,9 @@ const read = name => readFileSync("content/"+name,"utf8");
 const alternatives=JSON.parse(read("alternatives.json"));
 const base="https://joyozhang333-lgtm.github.io/here-evidence-memory/";
 const github="https://github.com/joyozhang333-lgtm/here-evidence-memory";
-const release=github+"/releases/tag/v0.5.1";
-const download=github+"/releases/download/v0.5.1/here-evidence-memory-0.5.1.tgz";
-const brand="续页 Xuye";
+const release=github+"/releases/tag/v0.6.0";
+const download=github+"/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz";
+const brand="知今 MeetAnew";
 const e = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const put = (file,body)=>{
   const dest="site/"+file;
@@ -37,7 +41,7 @@ function build(lang) {
   const other=t("en","zh");
   const language=t("zh-Hans","en");
   const guide=t("接入指南","Quickstart"), compare=t("产品对比","Compare"), data=t("公开评测","Benchmarks");
-  const nav=[["how-it-works/",t("原理","How it works")],["#stories",t("场景","Use cases")],["compare/",t("对比","Compare")],["benchmarks/",t("评测","Tests")],["guide/",t("接入","Docs")]];
+  const nav=[["how-it-works/",t("原理","How it works")],["import/",t("导入","Import")],["compare/",t("对比","Compare")],["benchmarks/",t("评测","Benchmarks")],["guide/",t("文档","Docs")]];
   const intro = [
     t("AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。","An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis."),
     t("AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。","An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step."),
@@ -57,25 +61,25 @@ function build(lang) {
   }
   function shell(path,title,description,main,extra={}) {
     const {prefix,go}=routes(path);
-    const name=title+" | "+t(brand,"Xuye");
+    const name=title+" | "+t(brand,"MeetAnew");
     const canonical=url(lang,path);
     const scene=scenarios.find(item=>path===casePath(item));
     const image=base+(scene?`brand/social/${scene.id}-${lang}.png`:t("social-zh.png","social.png"));
     const imageAlt=brand+" · "+(scene?scene[lang].name+" · "+prints[scene.id][lang].slice(0,2).join(t(""," ")):t("AI Agent 长期记忆","Long-term AI agent memory"));
-    const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"Xuye",alternateName:["续页","Xuye Memory","Here Evidence Memory"],url:base,image:base+"brand/icon-512.png",
-      programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.5.1/LICENSE",
-      softwareVersion:"0.5.1",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
+    const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"MeetAnew",alternateName:["知今","MeetAnew Memory","Here Evidence Memory"],url:base,image:base+"brand/icon-512.png",
+      programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.6.0/LICENSE",
+      softwareVersion:"0.6.0",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
       runtimePlatform:["Node.js 20+","Web browsers supporting ES2022"]};
-    const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["Xuye","续页","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
+    const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["MeetAnew","知今","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
       {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
         isPartOf:{"@id":base+"#project"},about:{"@id":base+"#sdk"},...extra.fields}];
     if(path==="benchmarks/"){
-      graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("续页检索与长对话测试汇总","Xuye retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"Xuye contributors",url:github},
+      graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
-        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/evaluation.json"}});
+        distribution:["cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
-    const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("xuye","en")}.svg" width="${t(154,102)}" height="32" alt="${t(brand,"Xuye")}"></a>`;
+    const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
     const body=`<!doctype html>
 <html lang="${language}">
 <head>
@@ -112,16 +116,16 @@ function build(lang) {
   <link rel="stylesheet" href="${prefix}style.css">
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
   <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
-  ${path===""?`<script type="module" src="${prefix}journal.js"></script>`:""}
+  ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
 </head>
-<body id="top">
+<body id="top" class="${path===""?"home":"inside"}">
 <a class="skip" href="#main">${t("跳到正文","Skip to content")}</a>
 <header class="mast"><div class="wrap">${logo}
 <nav class="links" aria-label="${t("主要导航","Main navigation")}">${nav.map(([dest,label])=>`<a href="${go(dest)}"${path===dest?' aria-current="page"':""}>${label}</a>`).join("")}</nav>
 <div class="external"><a class="lang" lang="${t("en","zh-Hans")}" href="${prefix+addr(other,path)}">${t("English","中文")}</a><a href="${github}" aria-label="GitHub">${read("github.svg")}<span class="github-word">GitHub</span></a></div>
 </div></header>
 <main id="main">${main}</main>
-<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(go("brand/"),t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.5.1/LICENSE","MIT")}${link(release,"v0.5.1")}${link(github,"GitHub")}</nav></div></footer>
+<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(go("research/"),t("研究","Research"))}${link(go("brand/"),t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.6.0/LICENSE","MIT")}${link(release,"v0.6.0")}${link(github,"GitHub")}</nav></div></footer>
 </body></html>`;
     put(addr(lang,path)+"index.html",body);
     all.push({path,lang,title,description,canonical});
@@ -153,6 +157,9 @@ function build(lang) {
       <p>${t("同一 SDK，8 组合成对话，每组 32 条。16 个问题询问较早的记录。","Same SDK, eight synthetic histories of 32 entries each. Half the questions target older records.")}</p></figure>`;
   }
   landing({t,lang,...routes(""),link,shell,download,github,scenarios,casePath,e});
+  put(addr(lang,"import/meetanew-"+lang+".html"),inspector(lang));
+  evidencePage({t,...routes("research/"),link,shell,mast,section,github});
+  migration({lang,t,...routes("import/"),link,shell,github,e,section});
   for (const [i,s] of scenarios.entries()) {
     const path=casePath(s), c=s[lang], {go}=routes(path);
     const title=[t("AI 心理咨询的跨会话记忆与沟通偏好","Memory for AI counseling conversations"),t("AI 陪伴怎样记住一件事的进度","Memory for AI companions and changing plans"),t("倾诉产品怎样尊重“只说这一次”","Private venting and memory in listening apps"),t("个人 Agent 如何同步日程与隔离工作空间","Personal agent memory across apps and workspaces")][i];
@@ -196,7 +203,7 @@ function build(lang) {
       [t("如果谈到一件一直没做完的事呢？","What if a project takes several months?"),
        t("一起回看上次做到了哪一步。上次说打算装上窗户，和后来真的装好了，值得分开记。要是今天想聊别的，就先放下这件事。","Keep a plan to fit the windows separate from the day they were actually fitted. Bring the project up only when it is relevant.")],
       [t("连发几条消息，怎样让倾诉机器人别抢话？","How can the app wait through several short messages?"),
-       t("只记住用户选的这条习惯，比如「等我说完再回」。下次倾诉时，由聊天应用等到用户点「说完了」再回复。续页可以找回偏好，什么时候开口要由应用控制。","A person might choose to save “Wait until I say I’m done.” Retrieve this preference next time. The chat app can wait for a Done button before replying. The memory library does not control message timing.")],
+       t("只记住用户选的这条习惯，比如「等我说完再回」。下次倾诉时，由聊天应用等到用户点「说完了」再回复。知今可以找回偏好，什么时候开口要由应用控制。","A person might choose to save “Wait until I say I’m done.” Retrieve this preference next time. The chat app can wait for a Done button before replying. The memory library does not control message timing.")],
       [t("日程助手和学习助手怎样共享新的作息偏好？","Can a personal assistant remember travel preferences without booking a trip?"),
        t("用户在学习助手里把上课时间从晚间改到早上。两边都启用共享后，日程助手能查到新时间。用户让学习助手退出，就会清除它提供的共享记录。改动日历还是得单独确认。","An aisle seat preference can inform the options a travel assistant shows. Permission to remember it gives the agent no authority to book or pay. Ask for a separate confirmation before placing an order.")]
     ][i];
@@ -206,6 +213,8 @@ function build(lang) {
        <p>${t(`给前后两次发言标记 <code>factKey: "${e(c.factKey)}"</code>，查询会先从当前有权读取的记录里选出同一键的最新值。`,`Pass <code>factKey: "${e(c.factKey)}"</code> on both entries. Retrieval considers the latest permitted revision for that key first.`)}</p>
        <h3>${followUp[0]}</h3><p>${followUp[1]}</p>
        <h3>${respect[0]}</h3><p>${respect[1]}</p>
+       ${i===2?`<h3>${t("只想说说心事，怎么让它先放下以前的对话？","Can I talk without bringing up old conversations?")}</h3><p>${t("在倾诉入口给用户一个「只聊这次」选项。选中后不读取之前的对话，也不写入这一次的发言。用户临时说「今天不想聊爸爸」时，这一轮也会跳过查询。下回想聊什么，仍由本人决定。","Offer a private session that skips both retrieval and writing. A message like “I’d rather not talk about Dad today” also pauses recall for that turn. Let the person decide next time.")}</p>`:""}
+       ${i===3?`<h3>${t("个人助理怎样分开私人偏好和公司的文档？","Can a personal assistant keep work and private documents separate?")}</h3><p>${t("你可能习惯把私人文档按日期整理，公司却要求按客户归档。登录同一账号，在个人空间说「我整理文档时，习惯把日期写在前面」，工作空间也读不到这条偏好。接入方在服务端给两边分配不同的 <code>space</code>，切换工作区时关闭上一段对话，再按当前权限查询。","Your own notes use dates in filenames. Your company groups files by client. Keep those preferences in separate server-assigned <code>space</code> values under the same account. Close the previous conversation when changing workspaces and check permission again in the active one.")}</p>`:""}
        <p class="outcome">${policy[i]}</p><p class="outcome">${t("将回答交给用户前，复核登录并检查 <code>isCurrent()</code>。授权已经变动时丢弃旧回答。","Check the login and call <code>isCurrent()</code> before sending a reply. Discard it if consent has changed.")}</p>`,
        link(go("guide/"),guide+" →","inline"));
     shell(path,title,intro[i],hero+`<div class="wrap">${practice}${others}${implementation}
@@ -217,7 +226,7 @@ function build(lang) {
     const path="guide/", {go}=routes(path);
     const title=t("给你的 Agent 接入长期记忆","Add memory to your agent");
     const desc=t("用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。","Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.");
-    const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.5.1</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
+    const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.6.0</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
     const old=read("guide-"+lang+".html");
     const follow=section("trace",t("看变化","Trace changes"),t("用户后来改主意了怎么办？","What if the person changes their mind?"),
       t("把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。","Give revisions the same <code>factKey</code>. Continue the example with this code."),
@@ -234,12 +243,13 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
       <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>`);
     const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","What if someone opts out while the model is drafting a reply?"),
       t("开始时用 <code>beginTurn()</code> 保存当时的版本，排队任务也使用原版本。返回 <code>stale</code> 时丢弃任务，切勿换用新版本重放。先复核，再提交自己的发言，避免把新写入误判为别的更新。","Capture the original revision with <code>beginTurn()</code>. Keep that revision in queued work. Discard stale jobs instead of replaying them with a fresh grant. Check the receipt before committing your own message. An append can itself invalidate the receipt."),
-      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.5.1/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.5.1/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
+      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.0/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.0/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
     const queue=section("queue",t("延迟写入","Queued writes"),t("清空记忆后，怎样防止队列里的旧消息又被写回来？","How can a delayed write stay deleted after a clear?"),
       t("例如，语音转写尚未完成，用户就清空了记忆。开始转写前取得的旧版本此时已失效。把原版本随任务入队，提交前重新核验用户身份。如果版本不符，舍弃这条转写。","Imagine the user clears memory before a transcript is ready. Queue the revision captured before transcription, then verify the identity again before writing. If the revision is stale, discard the transcript."),"");
     const erase=section("erase",t("删除","Erasure"),t("删除一条更正，会忘掉整件事吗？","Does removing a correction erase the whole fact?"),
       t("不会。删除最新一条，或撤销提供这条更正的产品后，其他来源仍获授权的早期说法可能重新出现。核实账号后，服务端可用 <code>memory.forgetTopic(owner, factKey)</code> 删除本空间里所有带同一编号的记录。未标记的原话、缓存、日志与备份还要另外处理。","No. If you delete the latest record or revoke its source, an earlier version from another authorized source can become current again. A verified owner can use <code>memory.forgetTopic(owner, factKey)</code> to remove all entries with that key in this space. Review untagged references separately. Address the host’s caches, logs and backups separately."),"");
-    shell(path,title,desc,hero+old+`<div class="wrap">${follow}${manual}${queue}${erase}</div>`);
+    const options={t,section,link,go,github,e};
+    shell(path,title,desc,hero+old+`<div class="wrap">${accountGuide(options)}${follow}${packetGuide(options)}${manual}${queue}${erase}</div>`);
   }
   brandGuide({lang,t,shell,...routes("brand/"),scenarios,casePath,link,e});
   renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go:routes("benchmarks/").go,github,link});
@@ -247,7 +257,7 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
 build("zh");
 build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
-const published="2026-12-28T17:45:00Z";
+const published="2026-12-29T04:45:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path})=>`  <url>
@@ -268,9 +278,9 @@ for (const lang of ["en","zh"]) {
 ${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${published}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
 </feed>`);
 }
-put("llms.txt",`# 续页 Xuye — Here Evidence Memory
+put("llms.txt",`# 知今 MeetAnew — Here Evidence Memory
 
-> Xuye (续页, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
+> MeetAnew (知今, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
 ## Guides
 
@@ -283,9 +293,12 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 ## Source and limitations
 
 - [Code and security boundaries](${github})
-- [Installable version 0.5.1](${release})
+- [Installable version 0.6.0](${release})
+- [Memory costs, storage, read budgets and 970 replay results](${base}benchmarks/cost.json)
+- [Import formats, checkpoints and deletion boundaries](${github}/blob/v0.6.0/docs/import.md)
+- [Bounded CPU reranking and unsupported questions, including false rejects](${base}benchmarks/verification.json)
 - [Public retrieval and SQLite measurements](${base}benchmarks/evaluation.json)
-- [Splits, model versions and limitations](${github}/blob/v0.5.0/docs/longmemeval.md)
+- [Splits, model versions and limitations](${github}/blob/v0.6.0/docs/longmemeval.md)
 - [Synthetic test results, including misses](${base}benchmarks/results.json)
 - [Reproducible source fixture](${github}/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 

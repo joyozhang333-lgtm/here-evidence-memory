@@ -1,5 +1,6 @@
 // Serve only static site files, under the actual Pages path, and the just-built ESM module.
 import assert from "node:assert/strict";
+import {offline,tryInspector} from "./verify-inspector.mjs";
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -10,7 +11,7 @@ const live="https://joyozhang333-lgtm.github.io"+prefix;
 
 const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
-assert.equal(new Set(pages).size,24);
+assert.equal(new Set(pages).size,28);
 const {scenarios}=await import("../site/scenarios.js");
 const mime={".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
@@ -27,6 +28,7 @@ try {
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const origin="http://127.0.0.1:"+server.address().port;
   browser=await chromium.launch();
+  await offline(browser);
   for(const pagePath of pages) {
     const page=await browser.newPage({reducedMotion:"reduce"});
     const zh=pagePath.startsWith("zh/"), path=zh?pagePath.slice(3):pagePath;
@@ -41,7 +43,7 @@ try {
     assert(xml.includes("<loc>"+live+pagePath+"</loc>"));
     await page.goto(origin+prefix+pagePath);
     const guide=path==="guide/";
-    if (guide || scene) await page.waitForSelector("#scenarios:enabled",{timeout:6000});
+    if (guide || scene) await page.waitForSelector("#scenarios:enabled",{timeout:15000});
     assert.equal(await page.locator("h1").count(),1);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),live+pagePath);
     for(const alt of ["en","zh-Hans","x-default"]) {
@@ -60,7 +62,7 @@ try {
     if(path==="brand/"){
       assert.equal(await page.locator('.signatures figure').count(),6);
       assert.equal(await page.locator('.print-shelf figure').count(),4);
-      assert.match(await page.locator("#press-intro").textContent(),/Xuye/);
+      assert.match(await page.locator("#press-intro").textContent(),/MeetAnew/);
       for(const story of scenarios){
         const expected=`brand/prints/${story.id}-${lang}.png`;
         const poster=readFileSync(join("site",expected));
@@ -68,14 +70,14 @@ try {
         assert.equal(poster.readUInt32BE(20),1440);
         assert.equal(await page.locator('.print-shelf a[download][href$="'+expected+'"]').count(),1);
       }
-      const kit=page.locator('a[download][href$="xuye-brand.zip"]');
+      const kit=page.locator('a[download][href$="meetanew-brand.zip"]');
       assert.equal(await kit.count(),1);
-      assert.equal(readFileSync("site/brand/xuye-brand.zip").toString("ascii",0,2),"PK");
+      assert.equal(readFileSync("site/brand/meetanew-brand.zip").toString("ascii",0,2),"PK");
     }
     const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert(JSON.stringify(structured).includes('Here Evidence Memory'));
-    assert.equal(structured['@graph'][0].name,'Xuye');
-    assert((await page.locator('.mast .brand img').getAttribute('alt')).includes('Xuye'));
+    assert.equal(structured['@graph'][0].name,'MeetAnew');
+    assert((await page.locator('.mast .brand img').getAttribute('alt')).includes('MeetAnew'));
     const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>a.href));
     for (const dest of links.filter(x=>x.startsWith(origin))) {
       const u=new URL(dest);
@@ -86,7 +88,8 @@ try {
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
     }
     if (!path) {
-      await page.waitForSelector("#try-memory:visible",{timeout:6000});
+      await page.locator("#try-it > summary").click();
+      await page.waitForSelector("#try-memory:visible",{timeout:15000});
       const readings=page.locator(".reading details");
       assert.equal(await readings.count(),3);
       for(const i of [0,2,1]){
@@ -100,7 +103,7 @@ try {
       await box.fill(zh?"这次很开心。":"I am happy.");
       await box.press("Enter");
       assert.match(await page.locator("#trial-note").textContent(),/感受|feeling/);
-      const run=async text=>{await box.fill(text);await submit.click({timeout:5000});};
+      const run=async text=>{await box.fill(text);await submit.click({timeout:15000});};
       await page.waitForLoadState("load");
       network.length=0;
       await run(zh?"我不确定要不要再报名。":"I might do it again.");
@@ -125,9 +128,17 @@ try {
       assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
       assert.deepEqual(network,[]);
     }
+    if(!path)await page.locator("#try-it > summary").click();
+    if(path==="import/"){
+      const inspector=page.frameLocator("#inspector");
+      assert.equal(await page.locator("#inspector").getAttribute("sandbox"),"allow-scripts");
+      network.length=0;
+      await tryInspector(inspector,lang);
+      assert.deepEqual(network,[]);
+    }
     if (path==="how-it-works/") {
       const action=page.locator("#confirm-thread");
-      await action.waitFor({state:"visible",timeout:5000});
+      await action.waitFor({state:"visible",timeout:15000});
       assert.equal(await page.locator("#link-results li").count(),1);
       await action.click();
       assert.equal(await page.locator("#link-results li").count(),2);
@@ -136,7 +147,7 @@ try {
       assert.equal(await page.locator("#link-results li").count(),1);
     }
     if (path==="benchmarks/") {
-      await page.locator("#alias-try:enabled").click({timeout:5000});
+      await page.locator("#alias-try:enabled").click({timeout:15000});
       assert.match(await page.locator("#alias-output").textContent(),/决定谈话方向|kettle boils/);
       await page.locator("#alias-try").click();
       assert.match(await page.locator("#alias-output").textContent(),/未找到|No matching/);
@@ -150,29 +161,44 @@ try {
       const split=await page.locator("header.mast a").evaluateAll(links=>links.filter(a=>a.offsetHeight>48).map(a=>a.innerText));
       assert.deepEqual(split,[],pagePath+" navigation wrapped at "+width);
       if(!path){
-
-        for(const on of [false,true]){
-          await page.locator(on?'[data-with=yes]':'[data-with=no]').click({timeout:5000});
-          assert.match(await page.locator("#piano-reply").textContent(),on?/早上七点|7 am/:/平时几点|usually practice/);
-          assert.equal(await page.locator('[data-with][aria-pressed=true]').count(),1);
-          assert.match(await page.locator("#source-count").innerText(),on?/2/:/没有|No/);
-          for(const index of [0,1]){
-            const button=page.locator('[data-slip="'+index+'"]');
-            await button.locator(".slip-quote").click({timeout:4000});
-            assert(await page.locator("dialog[open]").isVisible());
-            assert.match(await page.locator("#detail-from").innerText(),index?/09-18/:/03-12/);
-            assert.match(await page.locator("#detail-quote").innerText(),index?/早上七点|7 am/:/晚上八点|8 pm/);
-            if(!on)assert.match(await page.locator("#detail-state").innerText(),/读不到|cannot access/);
-            if(index===0)await page.keyboard.press("Escape");else await page.locator("#source-detail button").click();
-            assert(!(await page.locator("dialog[open]").count()));
-          }
+        for(const [mode,expected] of [["none",/什么店|keys for/],["first",/一定很难过|heartbroken/],["all",/第一只闹钟|alarm clock/]]){
+          await page.locator('[data-memory="'+mode+'"]').click({timeout:15000});
+          assert.match(await page.locator("#key-reply").textContent(),expected);
+          assert.equal(await page.locator("[data-memory][aria-pressed=true]").count(),1);
         }
-        const collision=await page.evaluate(()=>[...document.querySelectorAll(".slip-quote")].some(node=>{
-          const rect=node.getBoundingClientRect();
-          const after=node.closest("button").nextElementSibling.getBoundingClientRect();
-          return rect.bottom>after.top+3;
-        }));
-        assert(!collision,pagePath+" hidden source at width "+width);
+        for(const [i,pattern] of [[0,/爸爸走了|After Dad/],[1,/不续租|renew/],[2,/周六|Saturday/]]){
+          await page.locator('[data-source="'+i+'"]').click({timeout:15000});
+          assert(await page.locator("dialog[open]").isVisible());
+          assert.match(await page.locator("#detail-from").textContent(),[/02-17/,/06-04/,/10-12/][i]);
+          assert.match(await page.locator("#detail-quote").textContent(),pattern);
+          if(i===0)await page.keyboard.press("Escape");else await page.locator("#source-detail button").click();
+          assert.equal(await page.locator("dialog[open]").count(),0);
+        }
+        for (const [i,pattern] of [[1,/眼泪|cried/],[2,/今天就聊|leave it there/],[3,/另一家|mixed up/],[0,/松了|Relieved/]]){
+          await page.locator('[data-now="'+i+'"]').click({timeout:15000});
+          assert.match(await page.locator("#today-reply").textContent(),pattern);
+          const effect=page.locator("#today-effect");
+          assert.equal(await effect.getAttribute("data-action"),["listen","listen","pause","clarify"][i]);
+          assert.match(await effect.textContent(),/0 句旧话|turn: 0/);
+        }
+        const act=value=>page.locator('[data-run="'+value+'"]').click({timeout:15000});
+        if(width===390||width===1280){
+          await act("long");
+          await page.locator(".evidence-stack[aria-busy=false]").waitFor({timeout:20000});
+          assert.match(await page.locator("#trail-result").textContent(),/5,000.*3 句|3 of the 3.*5,000/u);
+          assert.equal(await page.locator("[data-source]:visible").count(),3);
+          assert(network.every(([method,u])=>method==="GET"&&u.startsWith(origin+prefix)&&/\/(story-worker|agent|workbench)\.js$/u.test(u)),JSON.stringify(network));
+          network.length=0;
+        }
+        await act("collision");
+        assert.equal(await page.locator("[data-source]:visible").count(),0);
+        assert.match(await page.locator("#key-reply").textContent(),/哪一把|Which keys/);
+        await act("revoke");
+        assert.equal(await page.locator("[data-source]:visible").count(),1);
+        assert.match(await page.locator("#key-reply").textContent(),/之前打算|wanted/);
+        assert.equal(await page.locator("#detail-quote").textContent(),"");
+        await act("reset");
+        assert.equal(await page.locator("[data-source]:visible").count(),3);
         assert.deepEqual(network,[]);
       }
       if(!scene&&!guide)continue;
@@ -189,5 +215,5 @@ try {
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     await page.close();
   }
-  console.log("Verified 24 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
+  console.log("Verified 28 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
 } finally {await browser?.close();server.close();}

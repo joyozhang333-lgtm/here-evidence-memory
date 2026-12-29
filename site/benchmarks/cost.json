@@ -1,0 +1,1421 @@
+{
+  "sdk": "0.6.0",
+  "machine": {
+    "node": "v24.14.0",
+    "cpu": "Apple M2",
+    "arch": "arm64"
+  },
+  "tokens": {
+    "encoder": "o200k_base",
+    "version": "0.12.0",
+    "cases": {
+      "zh": {
+        "previous": 309,
+        "compact": 124,
+        "tight": 55,
+        "noSource": 0
+      },
+      "en": {
+        "previous": 262,
+        "compact": 99,
+        "tight": 43,
+        "noSource": 0
+      }
+    }
+  },
+  "runs": [
+    [
+      {
+        "total": 1000,
+        "sourceBytes": 77536,
+        "classic": {
+          "layout": "classic",
+          "bytes": 417792,
+          "bytesPerTurn": 417.792,
+          "historyMs": 37.813,
+          "cold": {
+            "samples": 5,
+            "p50": 10.135,
+            "p95": 31.626,
+            "first": 31.626
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.187,
+            "p95": 0.299,
+            "first": 0.299
+          },
+          "scanMs": 22.674
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 307200,
+          "bytesPerTurn": 307.2,
+          "historyMs": 28.597,
+          "cold": {
+            "samples": 9,
+            "p50": 1.432,
+            "p95": 2.433,
+            "first": 2.433
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.219,
+            "p95": 0.242,
+            "first": 0.242
+          },
+          "scanMs": 21.481,
+          "indexMs": 50.149,
+          "indexedBytes": 335872,
+          "indexBytesPerTurn": 335.872,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.906,
+            "p95": 1.098,
+            "first": 1.098
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 2.555,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.543,
+            "p95": 0.997,
+            "first": 0.997
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.513,
+            "p95": 1.143,
+            "first": 0.853
+          },
+          "commonMs": 5.133,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 5000,
+        "sourceBytes": 393403,
+        "classic": {
+          "layout": "classic",
+          "bytes": 2146304,
+          "bytesPerTurn": 429.261,
+          "historyMs": 120.358,
+          "cold": {
+            "samples": 5,
+            "p50": 41.219,
+            "p95": 43.394,
+            "first": 41.82
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.178,
+            "p95": 0.206,
+            "first": 0.216
+          },
+          "scanMs": 81.723
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 1351680,
+          "bytesPerTurn": 270.336,
+          "historyMs": 122.395,
+          "cold": {
+            "samples": 9,
+            "p50": 1.249,
+            "p95": 1.537,
+            "first": 1.537
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.189,
+            "p95": 0.208,
+            "first": 0.202
+          },
+          "scanMs": 66.04,
+          "indexMs": 183.546,
+          "indexedBytes": 1462272,
+          "indexBytesPerTurn": 292.454,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.186,
+            "p95": 0.236,
+            "first": 0.243
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.188,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.507,
+            "p95": 0.719,
+            "first": 0.565
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.475,
+            "p95": 0.63,
+            "first": 0.503
+          },
+          "commonMs": 8.531,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 20000,
+        "sourceBytes": 1588210,
+        "classic": {
+          "layout": "classic",
+          "bytes": 8642560,
+          "bytesPerTurn": 432.128,
+          "historyMs": 474.571,
+          "cold": {
+            "samples": 5,
+            "p50": 150.39,
+            "p95": 159.663,
+            "first": 154.853
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.171,
+            "p95": 0.218,
+            "first": 0.218
+          },
+          "scanMs": 266.793
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 5324800,
+          "bytesPerTurn": 266.24,
+          "historyMs": 492.574,
+          "cold": {
+            "samples": 9,
+            "p50": 1.194,
+            "p95": 1.52,
+            "first": 1.52
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.184,
+            "p95": 0.2,
+            "first": 0.2
+          },
+          "scanMs": 263.213,
+          "indexMs": 684.768,
+          "indexedBytes": 5480448,
+          "indexBytesPerTurn": 274.022,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.224,
+            "p95": 0.277,
+            "first": 0.277
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.596,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.516,
+            "p95": 0.663,
+            "first": 0.66
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.455,
+            "p95": 0.647,
+            "first": 0.535
+          },
+          "commonMs": 32.913,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 100000,
+        "sourceBytes": 7986632,
+        "classic": {
+          "layout": "classic",
+          "bytes": 43655168,
+          "bytesPerTurn": 436.552,
+          "historyMs": 3020.771,
+          "cold": {
+            "samples": 5,
+            "p50": 747.462,
+            "p95": 754.177,
+            "first": 747.462
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.165,
+            "p95": 0.193,
+            "first": 0.241
+          },
+          "scanMs": 1392.99
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 26636288,
+          "bytesPerTurn": 266.363,
+          "historyMs": 2664.149,
+          "cold": {
+            "samples": 9,
+            "p50": 1.186,
+            "p95": 1.664,
+            "first": 1.664
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.194,
+            "p95": 0.213,
+            "first": 0.206
+          },
+          "scanMs": 1316.802,
+          "indexMs": 3226.063,
+          "indexedBytes": 27250688,
+          "indexBytesPerTurn": 272.507,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.353,
+            "p95": 0.426,
+            "first": 0.461
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 3.34,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.543,
+            "p95": 0.592,
+            "first": 0.651
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.524,
+            "p95": 0.691,
+            "first": 0.539
+          },
+          "commonMs": 175.987,
+          "rankedRows": 3
+        }
+      }
+    ],
+    [
+      {
+        "total": 1000,
+        "sourceBytes": 77536,
+        "classic": {
+          "layout": "classic",
+          "bytes": 446464,
+          "bytesPerTurn": 446.464,
+          "historyMs": 37.938,
+          "cold": {
+            "samples": 5,
+            "p50": 11.7,
+            "p95": 31.414,
+            "first": 31.414
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.187,
+            "p95": 0.298,
+            "first": 0.298
+          },
+          "scanMs": 22.375
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 307200,
+          "bytesPerTurn": 307.2,
+          "historyMs": 28.961,
+          "cold": {
+            "samples": 9,
+            "p50": 1.28,
+            "p95": 1.766,
+            "first": 1.526
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.208,
+            "p95": 0.227,
+            "first": 0.233
+          },
+          "scanMs": 20.421,
+          "indexMs": 52.104,
+          "indexedBytes": 339968,
+          "indexBytesPerTurn": 339.968,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.896,
+            "p95": 1.091,
+            "first": 1.051
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 2.846,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.553,
+            "p95": 1.122,
+            "first": 1.141
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.51,
+            "p95": 0.836,
+            "first": 0.836
+          },
+          "commonMs": 3.137,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 5000,
+        "sourceBytes": 393403,
+        "classic": {
+          "layout": "classic",
+          "bytes": 2134016,
+          "bytesPerTurn": 426.803,
+          "historyMs": 112.659,
+          "cold": {
+            "samples": 5,
+            "p50": 39.246,
+            "p95": 41.336,
+            "first": 41.336
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.169,
+            "p95": 0.19,
+            "first": 0.209
+          },
+          "scanMs": 77.768
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 1339392,
+          "bytesPerTurn": 267.878,
+          "historyMs": 120.839,
+          "cold": {
+            "samples": 9,
+            "p50": 1.188,
+            "p95": 1.511,
+            "first": 1.476
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.188,
+            "p95": 0.209,
+            "first": 0.199
+          },
+          "scanMs": 64.419,
+          "indexMs": 177.903,
+          "indexedBytes": 1449984,
+          "indexBytesPerTurn": 289.997,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.179,
+            "p95": 0.201,
+            "first": 0.229
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.115,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.462,
+            "p95": 0.552,
+            "first": 0.552
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.445,
+            "p95": 0.57,
+            "first": 0.434
+          },
+          "commonMs": 8.701,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 20000,
+        "sourceBytes": 1588210,
+        "classic": {
+          "layout": "classic",
+          "bytes": 8740864,
+          "bytesPerTurn": 437.043,
+          "historyMs": 459.504,
+          "cold": {
+            "samples": 5,
+            "p50": 147.626,
+            "p95": 152.414,
+            "first": 152.414
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.167,
+            "p95": 0.21,
+            "first": 0.221
+          },
+          "scanMs": 268.514
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 5296128,
+          "bytesPerTurn": 264.806,
+          "historyMs": 479.528,
+          "cold": {
+            "samples": 9,
+            "p50": 1.197,
+            "p95": 1.522,
+            "first": 1.522
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.183,
+            "p95": 0.199,
+            "first": 0.199
+          },
+          "scanMs": 259.986,
+          "indexMs": 686.74,
+          "indexedBytes": 5447680,
+          "indexBytesPerTurn": 272.384,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.215,
+            "p95": 0.24,
+            "first": 0.271
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.613,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.488,
+            "p95": 0.614,
+            "first": 0.671
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.499,
+            "p95": 0.636,
+            "first": 0.502
+          },
+          "commonMs": 32.99,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 100000,
+        "sourceBytes": 7986632,
+        "classic": {
+          "layout": "classic",
+          "bytes": 43520000,
+          "bytesPerTurn": 435.2,
+          "historyMs": 2937.166,
+          "cold": {
+            "samples": 5,
+            "p50": 730.407,
+            "p95": 741.179,
+            "first": 741.179
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.166,
+            "p95": 0.192,
+            "first": 0.23
+          },
+          "scanMs": 1331.634
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 26591232,
+          "bytesPerTurn": 265.912,
+          "historyMs": 2643.546,
+          "cold": {
+            "samples": 9,
+            "p50": 1.211,
+            "p95": 1.643,
+            "first": 1.643
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.187,
+            "p95": 0.221,
+            "first": 0.194
+          },
+          "scanMs": 1290.441,
+          "indexMs": 3331.78,
+          "indexedBytes": 27205632,
+          "indexBytesPerTurn": 272.056,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.368,
+            "p95": 0.434,
+            "first": 0.474
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 3.299,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.543,
+            "p95": 0.632,
+            "first": 0.632
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.486,
+            "p95": 0.666,
+            "first": 0.516
+          },
+          "commonMs": 170.522,
+          "rankedRows": 3
+        }
+      }
+    ],
+    [
+      {
+        "total": 1000,
+        "sourceBytes": 77536,
+        "classic": {
+          "layout": "classic",
+          "bytes": 438272,
+          "bytesPerTurn": 438.272,
+          "historyMs": 37.695,
+          "cold": {
+            "samples": 5,
+            "p50": 9.905,
+            "p95": 31.353,
+            "first": 31.353
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.189,
+            "p95": 0.292,
+            "first": 0.292
+          },
+          "scanMs": 22.264
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 307200,
+          "bytesPerTurn": 307.2,
+          "historyMs": 28.532,
+          "cold": {
+            "samples": 9,
+            "p50": 1.193,
+            "p95": 1.622,
+            "first": 1.622
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.204,
+            "p95": 0.226,
+            "first": 0.229
+          },
+          "scanMs": 20.447,
+          "indexMs": 49.552,
+          "indexedBytes": 339968,
+          "indexBytesPerTurn": 339.968,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.938,
+            "p95": 1.296,
+            "first": 1.038
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 2.504,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.561,
+            "p95": 1.726,
+            "first": 0.871
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.491,
+            "p95": 0.787,
+            "first": 0.787
+          },
+          "commonMs": 2.694,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 5000,
+        "sourceBytes": 393403,
+        "classic": {
+          "layout": "classic",
+          "bytes": 2113536,
+          "bytesPerTurn": 422.707,
+          "historyMs": 113.654,
+          "cold": {
+            "samples": 5,
+            "p50": 39.627,
+            "p95": 42.593,
+            "first": 42.593
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.17,
+            "p95": 0.193,
+            "first": 0.223
+          },
+          "scanMs": 74.101
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 1347584,
+          "bytesPerTurn": 269.517,
+          "historyMs": 117.552,
+          "cold": {
+            "samples": 9,
+            "p50": 1.184,
+            "p95": 1.548,
+            "first": 1.548
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.186,
+            "p95": 0.207,
+            "first": 0.2
+          },
+          "scanMs": 65.443,
+          "indexMs": 179.321,
+          "indexedBytes": 1458176,
+          "indexBytesPerTurn": 291.635,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.172,
+            "p95": 0.191,
+            "first": 0.221
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 5,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.119,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.462,
+            "p95": 0.505,
+            "first": 0.544
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.459,
+            "p95": 0.59,
+            "first": 0.448
+          },
+          "commonMs": 9.179,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 20000,
+        "sourceBytes": 1588210,
+        "classic": {
+          "layout": "classic",
+          "bytes": 8736768,
+          "bytesPerTurn": 436.838,
+          "historyMs": 486.479,
+          "cold": {
+            "samples": 5,
+            "p50": 155.776,
+            "p95": 162.899,
+            "first": 162.899
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.174,
+            "p95": 0.33,
+            "first": 0.257
+          },
+          "scanMs": 272.073
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 5296128,
+          "bytesPerTurn": 264.806,
+          "historyMs": 534.325,
+          "cold": {
+            "samples": 9,
+            "p50": 1.222,
+            "p95": 1.675,
+            "first": 1.644
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.189,
+            "p95": 0.205,
+            "first": 0.199
+          },
+          "scanMs": 265.05,
+          "indexMs": 699.74,
+          "indexedBytes": 5451776,
+          "indexBytesPerTurn": 272.589,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.224,
+            "p95": 0.258,
+            "first": 0.284
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 1.643,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.534,
+            "p95": 0.716,
+            "first": 0.61
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.516,
+            "p95": 0.644,
+            "first": 0.542
+          },
+          "commonMs": 34.039,
+          "rankedRows": 3
+        }
+      },
+      {
+        "total": 100000,
+        "sourceBytes": 7986632,
+        "classic": {
+          "layout": "classic",
+          "bytes": 43589632,
+          "bytesPerTurn": 435.896,
+          "historyMs": 2961.578,
+          "cold": {
+            "samples": 5,
+            "p50": 737.709,
+            "p95": 768.423,
+            "first": 768.423
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.166,
+            "p95": 0.195,
+            "first": 0.247
+          },
+          "scanMs": 1328.722
+        },
+        "compact": {
+          "layout": "compact",
+          "bytes": 26615808,
+          "bytesPerTurn": 266.158,
+          "historyMs": 3213.513,
+          "cold": {
+            "samples": 9,
+            "p50": 1.115,
+            "p95": 1.735,
+            "first": 1.735
+          },
+          "warm": {
+            "samples": 31,
+            "p50": 0.185,
+            "p95": 0.201,
+            "first": 0.198
+          },
+          "scanMs": 1298.96,
+          "indexMs": 3360.475,
+          "indexedBytes": 27230208,
+          "indexBytesPerTurn": 272.302,
+          "broadBudget": {
+            "samples": 21,
+            "p50": 0.35,
+            "p95": 0.441,
+            "first": 0.483
+          },
+          "specificBudget": {
+            "state": "ok",
+            "readCount": 4,
+            "matchCount": 3
+          },
+          "indexedFirstMs": 3.217,
+          "freeRead": {
+            "samples": 31,
+            "p50": 0.503,
+            "p95": 0.553,
+            "first": 0.591
+          },
+          "selective": {
+            "samples": 40,
+            "p50": 0.508,
+            "p95": 0.667,
+            "first": 0.508
+          },
+          "commonMs": 180.873,
+          "rankedRows": 3
+        }
+      }
+    ]
+  ],
+  "replay": [
+    {
+      "language": "en",
+      "split": "holdout",
+      "cases": 388,
+      "withEvidence": 365,
+      "withoutEvidence": 23,
+      "admitted": 94485,
+      "all5": 317,
+      "noLead": 0,
+      "exactRankings": 388,
+      "classicBytes": 67514368,
+      "compactBytes": 53014528,
+      "indexBytes": 56176640,
+      "sourceBytes": 22505348,
+      "indexBuilt": 388,
+      "usedIndex": 386,
+      "fewerRows": 386,
+      "ms": {
+        "scan": {
+          "p50": 9.047,
+          "p95": 14.344
+        },
+        "index": {
+          "p50": 6.642,
+          "p95": 14.717
+        },
+        "build": {
+          "p50": 25.352,
+          "p95": 38.615
+        }
+      }
+    },
+    {
+      "language": "en",
+      "split": "dev",
+      "cases": 112,
+      "withEvidence": 105,
+      "withoutEvidence": 7,
+      "admitted": 27185,
+      "all5": 92,
+      "noLead": 0,
+      "exactRankings": 112,
+      "classicBytes": 19337216,
+      "compactBytes": 15261696,
+      "indexBytes": 16179200,
+      "sourceBytes": 6415986,
+      "indexBuilt": 112,
+      "usedIndex": 112,
+      "fewerRows": 112,
+      "ms": {
+        "scan": {
+          "p50": 8.342,
+          "p95": 10.768
+        },
+        "index": {
+          "p50": 6.07,
+          "p95": 11.909
+        },
+        "build": {
+          "p50": 23.157,
+          "p95": 28.29
+        }
+      }
+    },
+    {
+      "language": "zh",
+      "split": "holdout",
+      "cases": 364,
+      "withEvidence": 342,
+      "withoutEvidence": 22,
+      "admitted": 86152,
+      "all5": 295,
+      "noLead": 1,
+      "exactRankings": 364,
+      "classicBytes": 56381440,
+      "compactBytes": 47419392,
+      "indexBytes": 51937280,
+      "sourceBytes": 17348926,
+      "indexBuilt": 364,
+      "usedIndex": 240,
+      "fewerRows": 240,
+      "ms": {
+        "scan": {
+          "p50": 5.834,
+          "p95": 7.046
+        },
+        "index": {
+          "p50": 5.984,
+          "p95": 9.684
+        },
+        "build": {
+          "p50": 40.765,
+          "p95": 48.556
+        }
+      }
+    },
+    {
+      "language": "zh",
+      "split": "dev",
+      "cases": 106,
+      "withEvidence": 99,
+      "withoutEvidence": 7,
+      "admitted": 25049,
+      "all5": 92,
+      "noLead": 0,
+      "exactRankings": 106,
+      "classicBytes": 16506880,
+      "compactBytes": 13762560,
+      "indexBytes": 15077376,
+      "sourceBytes": 5009689,
+      "indexBuilt": 106,
+      "usedIndex": 76,
+      "fewerRows": 76,
+      "ms": {
+        "scan": {
+          "p50": 5.903,
+          "p95": 8.267
+        },
+        "index": {
+          "p50": 4.786,
+          "p95": 9.521
+        },
+        "build": {
+          "p50": 40.941,
+          "p95": 47.81
+        }
+      }
+    }
+  ],
+  "stories": [
+    {
+      "language": "zh",
+      "kind": "synthetic",
+      "total": 5000,
+      "layout": {
+        "classic": {
+          "bytes": 2027520,
+          "importMs": 131.38,
+          "scanMs": 134.978
+        },
+        "compact": {
+          "bytes": 1236992,
+          "importMs": 123.838,
+          "scanMs": 115.354
+        },
+        "auto": {
+          "bytes": 1339392,
+          "indexedRows": 5000,
+          "buildMs": 174.501,
+          "firstMs": 4.049,
+          "p50": 1.232,
+          "p95": 1.485,
+          "visits": 4,
+          "queries": [
+            {
+              "ms": 0.507,
+              "scanned": 1
+            },
+            {
+              "ms": 0.771,
+              "scanned": 2
+            },
+            {
+              "ms": 0.544,
+              "scanned": 2
+            },
+            {
+              "ms": 0.368,
+              "scanned": 1
+            },
+            {
+              "ms": 0.304,
+              "scanned": 0
+            },
+            {
+              "ms": 0.31,
+              "scanned": 0
+            },
+            {
+              "ms": 0.314,
+              "scanned": 0
+            },
+            {
+              "ms": 0.39,
+              "scanned": 0
+            },
+            {
+              "ms": 74.395,
+              "scanned": 5000
+            },
+            {
+              "ms": 73.984,
+              "scanned": 5000
+            }
+          ]
+        },
+        "roomy": {
+          "bytes": 1339392,
+          "indexedRows": 5000,
+          "buildMs": 158.63,
+          "firstMs": 1.833,
+          "p50": 1.101,
+          "p95": 1.182,
+          "visits": 4,
+          "queries": [
+            {
+              "ms": 0.362,
+              "scanned": 1
+            },
+            {
+              "ms": 0.583,
+              "scanned": 2
+            },
+            {
+              "ms": 0.492,
+              "scanned": 2
+            },
+            {
+              "ms": 0.354,
+              "scanned": 1
+            },
+            {
+              "ms": 0.29,
+              "scanned": 0
+            },
+            {
+              "ms": 0.281,
+              "scanned": 0
+            },
+            {
+              "ms": 0.298,
+              "scanned": 0
+            },
+            {
+              "ms": 0.366,
+              "scanned": 0
+            },
+            {
+              "ms": 62.464,
+              "scanned": 5000
+            },
+            {
+              "ms": 64.077,
+              "scanned": 5000
+            }
+          ]
+        }
+      },
+      "sourceBytes": 319235,
+      "first": {
+        "reason": "related",
+        "matched": 3,
+        "extra": 0,
+        "links": 2
+      },
+      "seedOccurrences": 1,
+      "clarified": {
+        "reason": "related",
+        "matched": 3,
+        "extra": 0,
+        "links": 2
+      },
+      "revokedSources": 0,
+      "ambiguous": "ask-which"
+    },
+    {
+      "language": "en",
+      "kind": "mixed-dev",
+      "total": 5000,
+      "layout": {
+        "classic": {
+          "bytes": 3416064,
+          "importMs": 194.409,
+          "scanMs": 181.847
+        },
+        "compact": {
+          "bytes": 1961984,
+          "importMs": 205.605,
+          "scanMs": 183.621
+        },
+        "auto": {
+          "bytes": 2162688,
+          "indexedRows": 5000,
+          "buildMs": 436.207,
+          "firstMs": 29.919,
+          "p50": 26.258,
+          "p95": 27.288,
+          "visits": 72,
+          "queries": [
+            {
+              "ms": 14.561,
+              "scanned": 43
+            },
+            {
+              "ms": 0.605,
+              "scanned": 2
+            },
+            {
+              "ms": 9.031,
+              "scanned": 73
+            },
+            {
+              "ms": 5.035,
+              "scanned": 28
+            },
+            {
+              "ms": 26.255,
+              "scanned": 88
+            },
+            {
+              "ms": 39.504,
+              "scanned": 286
+            },
+            {
+              "ms": 20.688,
+              "scanned": 76
+            },
+            {
+              "ms": 7.843,
+              "scanned": 24
+            },
+            {
+              "ms": 95.571,
+              "scanned": 649
+            },
+            {
+              "ms": 5.109,
+              "scanned": 18
+            }
+          ]
+        },
+        "roomy": {
+          "bytes": 2162688,
+          "indexedRows": 5000,
+          "buildMs": 397.704,
+          "firstMs": 26.561,
+          "p50": 25.795,
+          "p95": 27.275,
+          "visits": 72,
+          "queries": [
+            {
+              "ms": 12.809,
+              "scanned": 43
+            },
+            {
+              "ms": 0.471,
+              "scanned": 2
+            },
+            {
+              "ms": 8.821,
+              "scanned": 73
+            },
+            {
+              "ms": 4.891,
+              "scanned": 28
+            },
+            {
+              "ms": 25.512,
+              "scanned": 88
+            },
+            {
+              "ms": 40.547,
+              "scanned": 286
+            },
+            {
+              "ms": 21.31,
+              "scanned": 76
+            },
+            {
+              "ms": 7.936,
+              "scanned": 24
+            },
+            {
+              "ms": 99.555,
+              "scanned": 649
+            },
+            {
+              "ms": 5.261,
+              "scanned": 18
+            }
+          ]
+        }
+      },
+      "sourceBytes": 1168125,
+      "first": {
+        "reason": "ask-which",
+        "matched": 0,
+        "extra": 0,
+        "links": 0
+      },
+      "seedOccurrences": 3,
+      "clarified": {
+        "reason": "related",
+        "matched": 3,
+        "extra": 0,
+        "links": 2
+      },
+      "revokedSources": 0
+    },
+    {
+      "language": "zh",
+      "kind": "mixed-dev",
+      "total": 5000,
+      "layout": {
+        "classic": {
+          "bytes": 3092480,
+          "importMs": 146.666,
+          "scanMs": 209.686
+        },
+        "compact": {
+          "bytes": 1888256,
+          "importMs": 163.49,
+          "scanMs": 211.576
+        },
+        "auto": {
+          "bytes": 2691072,
+          "indexedRows": 5000,
+          "buildMs": 640.235,
+          "firstMs": 4.877,
+          "p50": 1.627,
+          "p95": 2.359,
+          "visits": 12,
+          "queries": [
+            {
+              "ms": 0.476,
+              "scanned": 1
+            },
+            {
+              "ms": 29.245,
+              "scanned": 198
+            },
+            {
+              "ms": 0.565,
+              "scanned": 2
+            },
+            {
+              "ms": 1.321,
+              "scanned": 27
+            },
+            {
+              "ms": 7.252,
+              "scanned": 124
+            },
+            {
+              "ms": 7.856,
+              "scanned": 166
+            },
+            {
+              "ms": 11.452,
+              "scanned": 236
+            },
+            {
+              "ms": 5.326,
+              "scanned": 91
+            },
+            {
+              "ms": 6.948,
+              "scanned": 121
+            },
+            {
+              "ms": 14.428,
+              "scanned": 282
+            }
+          ]
+        },
+        "roomy": {
+          "bytes": 2809856,
+          "indexedRows": 5000,
+          "buildMs": 650.123,
+          "firstMs": 2.434,
+          "p50": 1.522,
+          "p95": 1.619,
+          "visits": 12,
+          "queries": [
+            {
+              "ms": 0.32,
+              "scanned": 1
+            },
+            {
+              "ms": 28.257,
+              "scanned": 198
+            },
+            {
+              "ms": 0.661,
+              "scanned": 2
+            },
+            {
+              "ms": 1.308,
+              "scanned": 27
+            },
+            {
+              "ms": 7.306,
+              "scanned": 124
+            },
+            {
+              "ms": 7.864,
+              "scanned": 166
+            },
+            {
+              "ms": 11.235,
+              "scanned": 236
+            },
+            {
+              "ms": 4.863,
+              "scanned": 91
+            },
+            {
+              "ms": 6.458,
+              "scanned": 121
+            },
+            {
+              "ms": 13.285,
+              "scanned": 282
+            }
+          ]
+        }
+      },
+      "sourceBytes": 993085,
+      "first": {
+        "reason": "related",
+        "matched": 3,
+        "extra": 0,
+        "links": 2
+      },
+      "seedOccurrences": 1,
+      "clarified": {
+        "reason": "related",
+        "matched": 3,
+        "extra": 0,
+        "links": 2
+      },
+      "revokedSources": 0
+    }
+  ]
+}

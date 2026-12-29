@@ -218,10 +218,11 @@ if (support && isMainThread) {
     const {createAgentMemory}=await import("here-evidence-memory/agent");
     const owner={tenantId:"example",userId:"user"};
     const x=connect(),y=connect();
-    const memory=createAgentMemory({store:x,clock:()=>5000});
+    let now=5;
+    const memory=createAgentMemory({store:x,clock:()=>now});
     const local=memory.forProduct({...owner,product:"one"});
     const other=memory.forProduct({...owner,product:"two"});
-    const remote=createAgentMemory({store:y,clock:()=>5000}).forProduct({...owner,product:"two"});
+    const remote=createAgentMemory({store:y,clock:()=>now}).forProduct({...owner,product:"two"});
     local.grant();other.grant();
     const append=(writer,id,topic="book",text="I like poetry.")=>{
       const r=writer.remember({text,sessionId:"one",at:id,turnId:String(id),factKey:topic});
@@ -248,6 +249,8 @@ if (support && isMainThread) {
     assert.equal(local.trace("reading",{topic:"book",products:["one"]}).evidence.length,1);
     assert.deepEqual(trace(),after);
     remote.forget("one","5");
+    assert.equal(remote.remember({sessionId:"one",turnId:"5",at:5,text:"I like biography."}),"skipped");
+    now=6;
     append(remote,6,"book","I prefer science fiction.");
     assert.equal(trace().evidence.at(-1).turnId,"6");
     remote.revoke();

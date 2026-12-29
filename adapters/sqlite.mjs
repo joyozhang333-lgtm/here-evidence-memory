@@ -1,15 +1,27 @@
+import { installDirectory, directory } from "./directory.mjs";
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { closeSync, openSync } from "node:fs";
 import { resolve } from "node:path";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { DatabaseSync } from "node:sqlite";
 
 const format = "here-evidence-memory/sqlite/v1";
+const compactFormat = "here-evidence-memory/sqlite/v2";
+// One source per envelope. Never combine inputs from different turns or users.
+const inflationLimit = 64 * 1024 * 1024;
+function encode(value, pack) {
+  const bytes = Buffer.isBuffer(value) ? Buffer.concat([Buffer.of(1), value]) : Buffer.from(JSON.stringify(value));
+  if (!pack || bytes.length < 384 || bytes.length > inflationLimit) return bytes;
+  const compressed = deflateRawSync(bytes, { level: 3 });
+  // 0x00 cannot start a valid JSON representation.
+  return compressed.length + 1 < bytes.length ? Buffer.concat([Buffer.of(0), compressed]) : bytes;
+}
 
-function seal(key, aad, value) {
+function seal(key, aad, value, pack = false) {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   cipher.setAAD(Buffer.from(JSON.stringify([format, ...aad])));
-  const body = Buffer.concat([cipher.update(JSON.stringify(value), "utf8"), cipher.final()]);
+  const body = Buffer.concat([cipher.update(encode(value, pack)), cipher.final()]);
   return Buffer.concat([iv, cipher.getAuthTag(), body]);
 }
 
@@ -19,7 +31,8 @@ function open(key, aad, bytes) {
     cipher.setAAD(Buffer.from(JSON.stringify([format, ...aad])));
     cipher.setAuthTag(bytes.subarray(12, 28));
     const body = Buffer.concat([cipher.update(bytes.subarray(28)), cipher.final()]);
-    return JSON.parse(body.toString("utf8"));
+    const json = body[0] === 0 ? inflateRawSync(body.subarray(1), { maxOutputLength: inflationLimit }) : body;
+    return json[0] === 1 ? json.subarray(1) : JSON.parse(json.toString("utf8"));
   } catch {
     // Even a JSON parse error can quote the decrypted payload.
     throw new Error("SQLite memory record authentication failed");
@@ -38,12 +51,42 @@ function transact(db, write, operation) {
   }
 }
 
-function initialize(db, key) {
+function initialize(db, key, layout) {
   // Refuse to enroll an existing store again if its key check is missing.
   const fresh = !db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' LIMIT 1").get();
+  const compact = fresh ? layout === "compact" :
+    Boolean(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='hem_products'").get());
+  if (!fresh && layout && (layout === "compact") !== compact)
+    throw new Error("SQLite memory layout differs. Use a new file or omit layout.");
   if (fresh) db.exec(`
     CREATE TABLE hem_header (id INTEGER PRIMARY KEY CHECK(id=1), salt BLOB NOT NULL, proof BLOB NOT NULL);
     CREATE TABLE hem_policies (owner TEXT PRIMARY KEY, sealed BLOB NOT NULL) WITHOUT ROWID;
+  `);
+  if (fresh && compact) db.exec(`
+    CREATE TABLE hem_products (
+      num INTEGER PRIMARY KEY,
+      owner TEXT NOT NULL REFERENCES hem_policies(owner), product TEXT NOT NULL,
+      n INTEGER NOT NULL DEFAULT 0 CHECK(n>=0), UNIQUE(owner, product)
+    );
+    CREATE TABLE hem_records (
+      rid INTEGER PRIMARY KEY,
+      p INTEGER NOT NULL REFERENCES hem_products(num) ON DELETE CASCADE,
+      identity BLOB NOT NULL UNIQUE, topic BLOB, sealed BLOB NOT NULL
+    );
+    -- SQLite appends rowid to (p). Keep the tail range searchable even
+    -- when most records have no topic. A (p,topic) index alone forces
+    -- rescanning every row under p and an extra sort for every lookup.
+    CREATE INDEX hem_by_product ON hem_records(p);
+    CREATE INDEX hem_by_topic ON hem_records(p,topic) WHERE topic IS NOT NULL;
+    CREATE TRIGGER hem_inc AFTER INSERT ON hem_records BEGIN
+      UPDATE hem_products SET n=n+1 WHERE num=NEW.p;
+    END;
+    CREATE TRIGGER hem_dec AFTER DELETE ON hem_records BEGIN
+      UPDATE hem_products SET n=n-1 WHERE num=OLD.p;
+    END;
+  `);
+  if (fresh && compact) installDirectory(db);
+  if (fresh && !compact) db.exec(`
     CREATE TABLE hem_records (
       owner TEXT NOT NULL REFERENCES hem_policies(owner),
       product TEXT NOT NULL, identity TEXT NOT NULL, sealed BLOB NOT NULL,
@@ -53,7 +96,7 @@ function initialize(db, key) {
   const header = db.prepare("SELECT salt, proof FROM hem_header WHERE id = 1").get();
   const salt = fresh ? randomBytes(32) : header?.salt;
   if (salt?.length !== 32) throw new Error("Invalid SQLite memory header");
-  const material = Buffer.from(hkdfSync("sha256", key, salt, format, 64));
+  const material = Buffer.from(hkdfSync("sha256", key, salt, compact ? compactFormat : format, 64));
   try {
     const proof = createHmac("sha256", material.subarray(32)).update("key-check").digest();
     if (fresh) {
@@ -61,7 +104,7 @@ function initialize(db, key) {
     } else if (header.proof.length !== proof.length || !timingSafeEqual(header.proof, proof)) {
       throw new Error("Wrong SQLite memory key or invalid header");
     }
-    return material;
+    return { material, compact };
   } catch (error) {
     material.fill(0);
     throw error;
@@ -82,7 +125,9 @@ function snapshot(record) {
   return { product: id(product), sessionId: id(sessionId), turnId: id(turnId), at, text, factKey };
 }
 
-export function openSQLiteStore({ filename, key, topicIndex = true }) {
+export function openSQLiteStore({ filename, key, topicIndex = true, layout, cacheSessionStats = true }) {
+  if (layout !== undefined && layout !== "compact" && layout !== "classic")
+    throw new TypeError("Unknown SQLite memory layout");
   if (!(key instanceof Uint8Array) || key.byteLength !== 32)
     throw new TypeError("SQLite memory requires a 32-byte key");
   if (typeof filename !== "string" || !filename || filename.includes("\0"))
@@ -91,12 +136,12 @@ export function openSQLiteStore({ filename, key, topicIndex = true }) {
   // Use a host-owned private directory. Never change permissions on an existing file.
   if (path !== ":memory:") closeSync(openSync(path, "a", 0o600));
   const db = new DatabaseSync(path);
-  let material;
+  let material, compact;
   try {
     db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF; PRAGMA secure_delete=ON;");
-    transact(db, true, () => { material = initialize(db, key); });
+    transact(db, true, () => { ({material, compact} = initialize(db, key, layout)); });
     db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
-    return createStore(db, material, topicIndex);
+    return createStore(db, material, topicIndex, compact, cacheSessionStats);
   } catch (error) {
     material?.fill(0);
     db.close();
@@ -104,7 +149,7 @@ export function openSQLiteStore({ filename, key, topicIndex = true }) {
   }
 }
 
-function createStore(db, material, topicIndex) {
+function createStore(db, material, topicIndex, compact, cacheSessionStats) {
   const encryptionKey = material.subarray(0, 32);
   const lookupKey = material.subarray(32);
   const digest = (...parts) => createHmac("sha256", lookupKey).update(JSON.stringify(parts)).digest("base64url");
@@ -116,14 +161,57 @@ function createStore(db, material, topicIndex) {
   const readPolicy = db.prepare("SELECT sealed FROM hem_policies WHERE owner=?");
   const writePolicy = db.prepare(`INSERT INTO hem_policies VALUES (?, ?)
     ON CONFLICT(owner) DO UPDATE SET sealed=excluded.sealed`);
-  const countRows = db.prepare("SELECT count(*) AS n FROM hem_records WHERE owner=? AND product=?");
-  const selectRecords = db.prepare("SELECT identity, sealed FROM hem_records WHERE owner=? AND product=?");
-  const selectOne = db.prepare("SELECT sealed FROM hem_records WHERE owner=? AND product=? AND identity=?");
-  const insert = db.prepare("INSERT INTO hem_records VALUES (?, ?, ?, ?)");
-  const updateBody = db.prepare("UPDATE hem_records SET sealed=? WHERE owner=? AND product=? AND identity=?");
-  const forget = db.prepare("DELETE FROM hem_records WHERE owner=? AND product=? AND identity=?");
-  const clear = db.prepare("DELETE FROM hem_records WHERE owner=? AND product=?");
-  const purge = db.prepare("DELETE FROM hem_records WHERE owner=?");
+  const p = "(SELECT num FROM hem_products WHERE owner=? AND product=?)";
+  const where = compact ? "p=" + p : "owner=? AND product=?";
+  const ensureProduct = compact && db.prepare("INSERT OR IGNORE INTO hem_products(owner, product) VALUES (?, ?)");
+  const countRows = db.prepare(compact
+    ? "SELECT n FROM hem_products WHERE owner=? AND product=?"
+    : "SELECT count(*) AS n FROM hem_records WHERE " + where);
+  const countOf = (owner, product) => countRows.get(owner, product)?.n ?? 0;
+  const selectRecords = db.prepare("SELECT identity, sealed FROM hem_records WHERE " + where);
+  const selectTopic = compact && db.prepare("SELECT identity, sealed FROM hem_records WHERE " + where + " AND topic=?");
+  const selectOne = db.prepare("SELECT sealed FROM hem_records WHERE " + where + " AND identity=?");
+  const insert = db.prepare(compact ? "INSERT INTO hem_records(p,identity,topic,sealed) VALUES (" + p + ", ?, ?, ?)" :
+    "INSERT INTO hem_records VALUES (?, ?, ?, ?)");
+  const updateBody = db.prepare("UPDATE hem_records SET sealed=?" + (compact ? ", topic=?" : "") +
+    " WHERE " + where + " AND identity=?");
+  const forget = db.prepare("DELETE FROM hem_records WHERE " + where + " AND identity=?");
+  const clear = db.prepare("DELETE FROM " + (compact ? "hem_products" : "hem_records") + " WHERE owner=? AND product=?");
+  const purge = db.prepare("DELETE FROM " + (compact ? "hem_products" : "hem_records") + " WHERE owner=?");
+  // In the compact layout labels are linkable only within a single approved product.
+  const binary = value => Buffer.from(value, "base64url");
+  const rowId = (owner, product, row) => {
+    const identity = identityFor(owner, product, row);
+    return compact ? binary(identity) : identity;
+  };
+  const topicId = (owner, product, key) => key === undefined ? null : binary(digest("topic", owner, product, key));
+  const aad = (owner, product, identity) => ["record", owner, product,
+    compact ? Buffer.from(identity).toString("base64url") : identity];
+  function pack(owner, product, identity, row) {
+    const {sessionId, turnId, at, text, factKey} = row;
+    const value = compact ? [sessionId, turnId, at, text, factKey ?? null] : row;
+    return seal(encryptionKey, aad(owner, product, identity), value, compact);
+  }
+  function unpack(owner, product, identity, sealed, name) {
+    const value = open(encryptionKey, aad(owner, product, identity), sealed);
+    if (!compact) return value;
+    const [sessionId, turnId, at, text, factKey] = value;
+    return {product:name, sessionId, turnId, at, text, ...(factKey === null ? {} : {factKey})};
+  }
+  function appendRecord(owner, product, record, matchTime) {
+    const identity = rowId(owner, product, record);
+    const existing = selectOne.get(owner, product, identity);
+    if (existing) {
+      const source = unpack(owner, product, identity, existing.sealed, record.product);
+      return (!matchTime || source.at === record.at) && source.text === record.text && source.factKey === record.factKey ? "duplicate" : "conflict";
+    }
+    const sealed = pack(owner, product, identity, record);
+    if (compact) {
+      if (!matchTime) ensureProduct.run(owner, product);
+      insert.run(owner, product, identity, topicId(owner, product, record.factKey), sealed);
+    } else insert.run(owner, product, identity, sealed);
+    return {identity};
+  }
   let closed = false;
   function checkOpen() {
     if (closed) throw new Error("SQLite memory store is closed");
@@ -144,7 +232,7 @@ function createStore(db, material, topicIndex) {
     if (!batch.length) cache.topics.set(token, batch);
     batch.push({ product, identity });
   }
-  function listTopics(scope, products, keys) {
+  function listTopics(scope, products, keys, charge) {
     checkOpen();
     const owner = ownerFor(scope);
     const requested = new Set(products);
@@ -152,6 +240,25 @@ function createStore(db, material, topicIndex) {
     return transact(db, false, () => {
       const { products: grants, revision } = policy(owner);
       const permitted = grants.filter(n => requested.has(n)).map(n => productFor(owner, n));
+      if (compact) {
+        const records = [];
+        let count = 0;
+        for (const name of grants) {
+          if (!requested.has(name)) continue;
+          const product = productFor(owner, name);
+          count += countOf(owner, product);
+          for (const key of wanted) {
+            const topic = topicId(owner, product, id(key));
+            for (const {identity, sealed} of selectTopic.iterate(owner, product, topic)) {
+              charge?.(1);
+              const row = unpack(owner, product, identity, sealed, name);
+              if (row.factKey !== key) throw new Error("Stale SQLite memory link");
+              records.push(row);
+            }
+          }
+        }
+        return {records, count};
+      }
       const view = digest("view", owner, permitted);
       const version = dataVersion.get().data_version;
       const records = [];
@@ -159,8 +266,9 @@ function createStore(db, material, topicIndex) {
       if (index?.view !== view || index.revision !== revision || index.version !== version) {
         index = undefined;
         count = 0;
-        for (const product of permitted) count += countRows.get(owner, product).n;
+        for (const product of permitted) count += countOf(owner, product);
         if (!wanted.size) return { records, count };
+        charge?.(count);
         const fresh = { owner, view, revision, count, version, products: new Set(permitted), topics: new Map() };
         for (const product of permitted) {
           for (const { identity, sealed } of selectRecords.iterate(owner, product)) {
@@ -175,6 +283,7 @@ function createStore(db, material, topicIndex) {
         for (const key of wanted) {
           const token = digest("topic", owner, key);
           for (const { product, identity } of index.topics.get(token) ?? []) {
+            charge?.(1);
             const found = selectOne.get(owner, product, identity);
             if (!found || !permitted.includes(product)) throw new Error("Stale SQLite memory index");
             const row = open(encryptionKey, ["record", owner, product, identity], found.sealed);
@@ -188,13 +297,21 @@ function createStore(db, material, topicIndex) {
     });
   }
 
+  const lexical=compact?directory({
+    db, checkOpen, transact, policy, ownerFor, productFor, unpack, digest, selectTopic, topicId, cacheSessionStats,
+    write:(aad,value)=>seal(encryptionKey,aad,value,true),
+    read:(aad,bytes)=>open(encryptionKey,aad,bytes)
+  }):undefined;
   return {
+    layout: compact ? "compact" : "classic",
+    ...lexical?.operations,
     ...(topicIndex ? { listTopics } : {}),
     policy(scope) {
       checkOpen();
       return policy(ownerFor(scope));
     },
-    list(scope, products) {
+    supportsReadBudget:true,
+    list(scope, products, charge) {
       checkOpen();
       const owner = ownerFor(scope);
       const requested = new Set(products);
@@ -203,8 +320,9 @@ function createStore(db, material, topicIndex) {
         for (const name of policy(owner).products) {
           if (!requested.has(name)) continue;
           const product = productFor(owner, name);
+          if(charge)charge(countOf(owner,product));
           for (const { identity, sealed } of selectRecords.all(owner, product)) {
-            records.push(open(encryptionKey, ["record", owner, product, identity], sealed));
+            records.push(unpack(owner, product, identity, sealed, name));
           }
         }
         return records;
@@ -223,9 +341,39 @@ function createStore(db, material, topicIndex) {
             index.view === digest("view", owner, permitted) && index.version === dataVersion.get().data_version)
           return index.count;
         let total = 0;
-        for (const product of permitted) total += countRows.get(owner, product).n;
+        for (const product of permitted) total += countOf(owner, product);
         return total;
       });
+    },
+    importBatch(scope, expected, name, records) {
+      checkOpen();
+      const owner = ownerFor(scope), product = productFor(owner, name);
+      const abort = Symbol("cancel history import");
+      const empty = state => Object.freeze({state, inserted:0, duplicates:0});
+      let failure = "stale";
+      try {
+        const result = transact(db, true, () => {
+          const current = policy(owner);
+          if (current.revision !== expected || !current.products.includes(name)) throw abort;
+          if (compact && records.length) ensureProduct.run(owner, product);
+          let inserted = 0, duplicates = 0;
+          for (const input of records) {
+            const record = snapshot(input);
+            if (record.product !== name || (current.erasedThrough !== undefined &&
+                record.at <= current.erasedThrough)) throw abort;
+            const result = appendRecord(owner, product, record, true);
+            if (result === "conflict") { failure = "conflict"; throw abort; }
+            if (result === "duplicate") duplicates++;
+            else inserted++;
+          }
+          return Object.freeze({state:"ok", inserted, duplicates});
+        });
+        if (index?.owner === owner && result.inserted) index = undefined;
+        return result;
+      } catch (error) {
+        if (error !== abort) throw error;
+        return empty(failure);
+      }
     },
     apply(scope, expected, mutation) {
       checkOpen();
@@ -239,14 +387,9 @@ function createStore(db, material, topicIndex) {
           const record = snapshot(mutation.record);
           if (!current.products.includes(record.product)) return "stale";
           const product = productFor(owner, record.product);
-          const identity = identityFor(owner, product, record);
-          const aad = ["record", owner, product, identity];
-          const existing = selectOne.get(owner, product, identity);
-          if (existing) {
-            const source = open(encryptionKey, aad, existing.sealed);
-            return source.text === record.text && source.factKey === record.factKey ? "duplicate" : "conflict";
-          }
-          insert.run(owner, product, identity, seal(encryptionKey, aad, record));
+          const inserted = appendRecord(owner, product, record, false);
+          if (typeof inserted === "string") return inserted;
+          const identity = inserted.identity;
           appended = { key: record.factKey, product, identity };
           return "ok";
         }
@@ -258,35 +401,39 @@ function createStore(db, material, topicIndex) {
           const { targets, factKey, count, permitted } = mutation;
           const allowed = new Set(permitted.filter(name => products.has(name)));
           let observed = 0;
-          for (const name of allowed) observed += countRows.get(owner, productFor(owner, name)).n;
+          for (const name of allowed) observed += countOf(owner, productFor(owner, name));
           if (observed !== count || !targets.length) return "stale";
           if (factKey !== null) id(factKey);
           const changes = [];
           for (const target of targets) {
             if (!allowed.has(target.product)) return "stale";
             const product = productFor(owner, target.product);
-            const identity = identityFor(owner, product, target);
+            const identity = rowId(owner, product, target);
             const found = selectOne.get(owner, product, identity);
             if (!found) return "stale";
-            const aad = ["record", owner, product, identity];
-            const row = open(encryptionKey, aad, found.sealed);
+            const row = unpack(owner, product, identity, found.sealed, target.product);
             if (factKey !== null && row.factKey !== undefined && row.factKey !== factKey) return "conflict";
             if (factKey === null && row.factKey === undefined) return "conflict";
             if (factKey === null) delete row.factKey;
             else row.factKey = factKey;
-            changes.push([seal(encryptionKey, aad, row), owner, product, identity]);
+            changes.push([pack(owner, product, identity, row),
+              ...(compact ? [topicId(owner, product, row.factKey)] : []), owner, product, identity]);
           }
           for (const edit of changes) updateBody.run(...edit);
         } else if (kind === "purge") {
-          erasedThrough = undefined;
+          if (mutation.at !== undefined && (!Number.isSafeInteger(mutation.at) || mutation.at < 0))
+            throw new TypeError("Invalid deletion time");
+          erasedThrough = mutation.at === undefined ? undefined : Math.max(erasedThrough ?? 0, mutation.at);
           purge.run(owner);
           products.clear();
         } else if (kind === "forgetTopic") {
           const key = id(mutation.factKey);
           for (const name of products) {
             const product = productFor(owner, name);
-            for (const { identity, sealed } of selectRecords.all(owner, product)) {
-              const record = open(encryptionKey, ["record", owner, product, identity], sealed);
+            const matches = compact ? selectTopic.all(owner, product, topicId(owner, product, key)) :
+              selectRecords.all(owner, product);
+            for (const { identity, sealed } of matches) {
+              const record = unpack(owner, product, identity, sealed, name);
               if (record.factKey === key) forget.run(owner, product, identity);
             }
           }
@@ -296,7 +443,7 @@ function createStore(db, material, topicIndex) {
           if (kind === "grant") {
             products.add(name);
           } else if (kind === "forget") {
-            forget.run(owner, product, identityFor(owner, product, mutation));
+            forget.run(owner, product, rowId(owner, product, mutation));
           } else if (kind === "clear" || kind === "revoke") {
             clear.run(owner, product);
             if (kind === "revoke") products.delete(name);
@@ -316,6 +463,7 @@ function createStore(db, material, topicIndex) {
       });
       // Publish cache changes only after COMMIT. A different connection invalidates
       // the view through data_version, even if no row count changed.
+      if(result==="ok"&&!appended)lexical?.clearStats();
       if (result === "ok" && index?.owner === owner) {
         if (!appended) index = undefined;
         else if (index.products.has(appended.product)) {
@@ -328,6 +476,7 @@ function createStore(db, material, topicIndex) {
     close() {
       if (closed) return;
       closed = true;
+      lexical?.clearStats();
       index = undefined;
       material.fill(0);
       db.close();

@@ -100,13 +100,13 @@ try {
       const [line1,line2,caption]=prints[id][lang];
       const url=base+t("zh/","")+"use-cases/"+id+"/";
       await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${style}</style>
-      <body><header>${logo(t("xuye","en"))}<small>${s.name}　/　0${index+1}</small></header>
+      <body><header>${logo(t("meetanew","en"))}<small>${s.name}　/　0${index+1}</small></header>
       <section><h1>${esc(line1)}<br>${esc(line2)}</h1>
       <svg viewBox="0 0 150 150" stroke="#8b7355" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">${art[id]}</svg></section>
       <main><article><small>${t("上一次","Last time")}</small><p>${esc(s.first)}</p>
       <small>${t("后来","Later")}</small><p>${esc(s.updated)}</p></article><aside>${esc(caption)}</aside></main>
       <footer><div><strong>${t("给 AI 助手加上长期记忆","Long-term memory for AI agents")}</strong>
-      <small>${t("虚构对话　·　扫码试用续页开源版","Fictional example  ·  Scan to try Xuye")}</small></div>${code(url)}</footer></body></html>`);
+      <small>${t("虚构对话　·　扫码试用知今开源版","Fictional example  ·  Scan to try MeetAnew")}</small></div>${code(url)}</footer></body></html>`);
       const space=await page.evaluate(async()=>{
         await document.fonts.ready;
         const rect=selector=>document.querySelector(selector).getBoundingClientRect();

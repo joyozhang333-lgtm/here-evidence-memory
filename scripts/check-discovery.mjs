@@ -28,10 +28,11 @@ const planned = [
 // Separately written questions target the expected page within the top three sections.
 const holdout = process.argv.includes("--holdout");
 const relationships=process.argv.includes("--relationships");
-const independent = relationships || holdout || process.argv.includes("--independent");
+const continuity=process.argv.includes("--continuity");
+const independent = continuity || relationships || holdout || process.argv.includes("--independent");
 if(independent && before) throw Error("The prior site does not have these page routes");
 const questions = independent ?
-  JSON.parse(readFileSync(relationships?"content/relationship-questions.json":holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
+  JSON.parse(readFileSync(continuity?"content/continuity-questions.json":relationships?"content/relationship-questions.json":holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
 const clean = html => html.replace(/<(script|style|nav|footer|noscript)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&\w+;/g," ").replace(/\s+/g," ").trim();
 const tokens = s => {
   const out=[];
@@ -65,4 +66,4 @@ for(const zh of [true,false]){
     console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":"");
   }
 }
-console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
+console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:continuity?"continuity":relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));

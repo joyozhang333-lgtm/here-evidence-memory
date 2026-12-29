@@ -2,8 +2,18 @@
 import { rankMemories, type AgentRecord } from "./rank.js";
 export { rankMemories, type AgentRecord } from "./rank.js";
 
-import {rankSources, type SearchOptions} from "./retrieval.js";
-import {renderEvidence, traceSources, briefSources, type Brief, type BriefOptions, type Trace, type TraceOptions} from "./trace.js";
+import {chooseSeed, cues, related, trailQuery, type Trail, type TrailOptions} from "./trail.js";
+export type {Trail, TrailLink, TrailOptions} from "./trail.js";
+import {checkDetails, type ScreenedSources, type ScreenOptions} from "./screen.js";
+export type {ScreenedSources, ScreenOptions} from "./screen.js";
+import {assemble, noPacket, type ContextPacket, type PacketOptions} from "./packet.js";
+export type {ContextPacket, PacketOptions, Citation} from "./packet.js";
+import {backfill,type ReadPage,type BackfillOptions} from "./backfill.js";
+export type {BackfillReport, ReadPage, BackfillOptions} from "./backfill.js";
+import {prepareHistory, outcome, type ImportReport, type ImportOptions, type ImportResult} from "./history.js";
+export type {ImportReport, ImportOptions, ImportResult, HistoryFormat, ImportRow} from "./history.js";
+import {rankSources, shortlist, rerank, indexDocument, indexQuery, lexiconVersion, type Corpus, type Tokenized, type SearchOptions} from "./retrieval.js";
+import {turnPriority, renderEvidence, traceSources, briefSources, type Brief, type BriefOptions, type Trace, type TraceOptions} from "./trace.js";
 export {defaultSearchWeights, type SearchOptions, type SearchWeights} from "./retrieval.js";
 export {extractSignals, type Signal, type Trace, type TraceOptions, type TraceReason, type Observation, type Brief, type BriefOptions, type Thread} from "./trace.js";
 
@@ -17,16 +27,28 @@ export type MemoryMutation =
       // An owner-selected subset of whole turns from the same live read.
       targets: readonly Pick<AgentRecord,"product"|"sessionId"|"turnId">[];
       permitted: readonly string[]; count: number }
-  | { kind: "purge" };
+  | { kind: "purge"; at?:number };
 export type WriteResult = "ok" | "duplicate" | "stale" | "conflict";
+type Charge=(records:number)=>void;
 export interface MemoryStore {
+  /** A store opting in must call the meter BEFORE reading sources and propagate
+   * its exception unchanged. Counts, permissions and directory metadata are free. */
+  supportsReadBudget?:true;
   policy(scope: string): MemoryPolicy;
-  list(scope: string, products: readonly string[]): AgentRecord[];
+  list(scope: string, products: readonly string[], charge?:Charge): AgentRecord[];
   /** One authorized snapshot. count includes ALL permitted turns, even outside the requested topics. */
-  listTopics?(scope:string, products:readonly string[], topics:readonly string[]):
+  listTopics?(scope:string, products:readonly string[], topics:readonly string[],charge?:Charge):
     {records:AgentRecord[];count:number};
   /** Optional fast count for checking additions during generation. Same visibility as list(). */
   count?(scope: string, products: readonly string[]): number;
+  /** Optional encrypted lexical directory. Installing it is a host choice. */
+  indexProduct?(scope:string, product:string, revision:number, version:number, tokenize:(text:string)=>Tokenized|undefined,maxBytes?:number):number;
+  dropIndex?(scope:string, product:string, revision:number):void;
+  listMatches?(scope:string, products:readonly string[], terms:readonly string[], version:number,
+      now:number, includeRevisions:boolean, tokenize:(text:string)=>Tokenized|undefined, charge?:Charge):
+    {records:AgentRecord[];count:number;corpus:Corpus}|undefined;
+  /** Atomic history backfill. Reject stale grants, conflicting sources and erased ranges. */
+  importBatch?(scope:string, expected:number, product:string, records:readonly AgentRecord[]):ImportResult;
   /** Compare the revision and apply in ONE transaction. Never recycle a revision on erasure. */
   apply(scope: string, expected: number, mutation: MemoryMutation): WriteResult;
 }
@@ -36,10 +58,14 @@ export interface AgentTurn {
   role?: "user"; private?: boolean;
 }
 export type RecallOptions = NonNullable<Parameters<typeof rankMemories>[2]> & {
-  maxChars?: number; products?: readonly string[];
+  maxChars?: number; products?: readonly string[]; maxReads?: number;
 };
 export interface Recall {
-  readonly state: "ok" | "disabled" | "private" | "stale";
+  readonly state: "ok" | "disabled" | "private" | "stale" | "refine";
+  /** Source record reservations during a metered search. Separate from rows ranked. */
+  readonly readCount?:number;
+  /** Number of passages processed with the optional bounded reranker. */
+  readonly scored?:number;
   readonly revision: number;
   readonly evidence: readonly Readonly<AgentRecord>[];
   readonly scanned: number;
@@ -51,6 +77,9 @@ export type BatchScorer = (batch: Readonly<{question:string; passages:readonly s
 export type AsyncSearchOptions = Omit<SearchOptions,"semanticScore"> & {
   /** Number of texts passed to the scorer at once. Default 32. */
   batchSize?:number;
+  /** Score at most this many lexical hits, up to three per session. May miss paraphrases.
+   * Omit for full semantic discovery across every allowed record. */
+  rerankLimit?:number;
 };
 export type EvidenceReviewer = (input: Readonly<{
   question:string;
@@ -59,6 +88,17 @@ export type EvidenceReviewer = (input: Readonly<{
 export interface Review extends Recall {
   readonly reason: "selected" | "insufficient" | "unavailable" | "invalid" | "stale";
 }
+export type LiveOptions = {
+  private?:boolean;
+  trace?:TraceOptions;
+  packet?:PacketOptions;
+};
+export type LiveTurn = Readonly<{
+  action:"listen"|"pause"|"clarify"|"refine"|"unavailable"|"empty"|"recall";
+  /** Only ready, currently authorized memory is attached. Check again after asynchronous work. */
+  packet?:ContextPacket;
+  isCurrent:()=>boolean;
+}>;
 export interface MemoryOptions {
   store?: MemoryStore;
   clock?: () => number;
@@ -79,17 +119,34 @@ function positive(n: number) {
   if (!Number.isSafeInteger(n) || n < 1) throw new RangeError("Expected a positive integer");
   return n;
 }
+const exhausted=Symbol("Read budget exhausted");
+function meterFor(limit?:number){
+  if(limit===undefined)return;
+  const maximum=positive(limit);
+  let count=0;
+  return {
+    charge(request:number){
+      if(!Number.isSafeInteger(request)||request<0||request>maximum-count)throw exhausted;
+      count+=request;
+    },
+    get readCount(){return count;}
+  };
+}
 function source(row: Pick<AgentRecord, "product" | "sessionId" | "turnId">) {
   return JSON.stringify([row.product, row.sessionId, row.turnId]);
 }
 const refuse = /(?:别|不要|不必|不用|不想|不准|不允许|拒绝|不希望|禁止|请勿|不能|停止).{0,12}(?:记|分享|保存|共享|记录|同步|保留|传给|记入|泄露)|只告诉你|只限本次|保密|不外传|忘掉|请忘记|(?:donot|don['’]?t|never|stop|avoid)(?:ever|please)?(?:remember|save|keep|share|retain|record|store|memorize|log|sync|usemymemor)|offtherecord|forgetthis/u;
 const restricted = /(?:别|不要|不愿|不许|请勿|禁止|不能|不希望|不允许|不想|不必|不可以|不用).{0,18}(?:告诉|传给|同步|带到|看到|知道|留存|外传|透露|发给|共享|告知|存下来|用到)|仅限|只(?:能|想|可以)?(?:限|留在|放在|在这里|在这次|在本次|在这个|给你|告诉你)|不外传|不记入|私下说|就咱俩|仅本次|就这一次|这次不要用|(?:donot|don['’]?t|never|pleaseavoid).{0,14}(?:tell|disclose|share|remember|save|store|keep|record|retain|sync|log|usememory)|(?:between(?:thetwoof)?us|justbetweenyouandme|offtherecord|(?:stay|keep(?:this|it)?|remain)private|(?:this|one)(?:chat|session|conversation|app)only|only(?:for|in)this(?:chat|session|conversation|app)|no(?:memory|sharing|recording))/u;
 const sensitive = /验证码|银行卡|密码|身份证|私钥|口令|\d{7}|@[^\s@]+\.\S+|https?:\/\/|(?:api[ _-]?key|password|passcode|secret[ _-]?key|bearer\s|private[ _-]?key)/iu;
+// A boundary for this conversation is neither a permanent trait nor an
+// instruction to delete old sources. Stay out of the way on this turn only.
+const pause = /(?:不想|不愿意?|不打算|不希望|别|不要|不用|先不|暂时不|今天不|能不能不|可以不)(?:跟你|和你|再|继续|主动|总是|老是|跟我|和我|对我|来|去|让你|跟别人){0,4}(?:聊|谈|提到|提起|提及|提这|提我|提他|提她|提爸|提妈|提以前|提过去|翻旧账|说这个|说这事|说了|问我|问了|回顾|回忆|追问)|换个话题|今天先到这|到此为止|\b(?:(?:i(?:'d| would) (?:rather|prefer) not|i (?:do not|don't|don’t) want|please (?:do not|don't|don’t)|let(?:'s|’s| us) not|can we not|do not|don't|don’t) (?:to )?(?:talk|speak|ask|discuss|mention|bring (?:it |that )?up|go into|revisit|refer to)|change (?:the )?subject|let(?:'s|’s| us) leave it (?:there|at that))\b/iu;
 function privateText(text: string) {
   if (typeof text !== "string") throw new TypeError("Expected text");
   const plain = text.normalize("NFKC").toLowerCase();
   const compact = plain.replace(/[\s\u200b-\u200f\ufeff]/gu, "");
-  return !compact || refuse.test(compact) || restricted.test(compact) || sensitive.test(plain);
+  return !compact || pause.test(compact) || pause.test(plain.replace(/’/gu,"'").replace(/\s+/gu," ")) ||
+    refuse.test(compact) || restricted.test(compact) || sensitive.test(plain);
 }
 
 /** Ephemeral store for tests, browser demos and short-lived agents. */
@@ -101,11 +158,17 @@ export function createMemoryStore(): MemoryStore {
       const b = buckets.get(scope);
       return { revision: b?.revision ?? 0, products: [...(b?.products ?? [])].sort(),...(b?.erasedThrough===undefined?{}:{erasedThrough:b.erasedThrough}) };
     },
-    list(scope, products) {
+    supportsReadBudget:true,
+    list(scope, products, charge) {
       const b = buckets.get(scope);
       if (!b) return [];
       const allowed = new Set(products.filter(p => b.products.has(p)));
-      return [...b.rows.values()].filter(row => allowed.has(row.product)).map(row => ({...row}));
+      const rows:AgentRecord[]=[];
+      for(const row of b.rows.values())if(allowed.has(row.product)){
+        charge?.(1);
+        rows.push({...row});
+      }
+      return rows;
     },
     count(scope, products) {
       const b = buckets.get(scope);
@@ -114,6 +177,21 @@ export function createMemoryStore(): MemoryStore {
       let total = 0;
       for (const row of b.rows.values()) if (allowed.has(row.product)) total++;
       return total;
+    },
+    importBatch(scope, expected, product, records) {
+      const b=buckets.get(scope);
+      if(!b||b.revision!==expected||!b.products.has(product))return outcome("stale");
+      const pending=new Map<string,AgentRecord>();
+      for(const row of records){
+        if(row.product!==product||(b.erasedThrough!==undefined&&row.at<=b.erasedThrough))return outcome("stale");
+        const key=source(row);
+        const old=b.rows.get(key)??pending.get(key);
+        if(old){
+          if(old.at!==row.at||old.text!==row.text||old.factKey!==row.factKey)return outcome("conflict");
+        }else pending.set(key,{...row});
+      }
+      for(const [key,row] of pending)b.rows.set(key,row);
+      return outcome("ok",pending.size,records.length-pending.size);
     },
     apply(scope, expected, m) {
       const b: Bucket = buckets.get(scope) ?? { revision: 0, products: new Set(), rows: new Map() };
@@ -150,7 +228,7 @@ export function createMemoryStore(): MemoryStore {
       }
       if ((m.kind==="clear"||m.kind==="revoke"||m.kind==="forget"||m.kind==="forgetTopic") && m.at!==undefined)
         b.erasedThrough=Math.max(b.erasedThrough??0,time(m.at));
-      if (m.kind === "purge") { b.products.clear(); b.rows.clear(); delete b.erasedThrough; }
+      if (m.kind === "purge") { b.products.clear(); b.rows.clear(); if(m.at===undefined)delete b.erasedThrough; else b.erasedThrough=Math.max(b.erasedThrough??0,time(m.at)); }
       else if (m.kind === "forgetTopic") {
         for (const [key,row] of b.rows) if (row.factKey === m.factKey) b.rows.delete(key);
       }
@@ -175,7 +253,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     if (store.apply(scope, expected, m) !== "ok") throw new Error("STALE_MEMORY_POLICY");
     return store.policy(scope);
   }
-  type ReceiptInfo = {question:string; permitted:string[]; count:number; expires?:number; originals:AgentRecord[]};
+  type ReceiptInfo = {question:string; permitted:string[]; count:number; expires?:number; originals:AgentRecord[]; newInput?:boolean};
   const liveReads=new WeakMap<Recall,{scope:string; info:ReceiptInfo; verify:()=>boolean}>();
   function confirmTopic(owner:Omit<AgentIdentity,"product">, receipt:Recall, indices:readonly number[],
       topic:string|null) {
@@ -202,12 +280,29 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     return store.policy(scope).revision;
   }
   function forProduct(identityInput: AgentIdentity) {
-    const scope = identity(identityInput);
-    const product = id(identityInput.product);
+    const owner=Object.freeze({tenantId:identityInput.tenantId,userId:identityInput.userId,
+      space:identityInput.space,product:identityInput.product});
+    const scope = identity(owner);
+    const product = id(owner.product);
+    const imports=new WeakMap<ImportReport, readonly Readonly<AgentRecord>[]>();
     const receipts=new WeakMap<Recall,ReceiptInfo>();
     function track(receipt:Recall,info:ReceiptInfo) {
       receipts.set(receipt,info);
       liveReads.set(receipt,{scope,info,verify:()=>isCurrent(receipt)});
+    }
+    const tokenize=(text:string)=>privateText(text)?undefined:indexDocument(text);
+    /** A trusted backend may prepare a reusable lexical directory for this product.
+     * Snapshot filters that depend on time, aliases or a host callback still scan. */
+    function indexHistory(options:{maxBytes?:number}={}){
+      const maxBytes=options.maxBytes===undefined?undefined:positive(options.maxBytes);
+      const p=status();
+      if(!p.enabled)return 0;
+      if(!store.indexProduct||allow)throw new Error("INDEX_UNAVAILABLE");
+      return store.indexProduct(scope,product,p.revision,lexiconVersion,tokenize,maxBytes);
+    }
+    function dropIndex(){
+      const p=status();
+      if(p.enabled)store.dropIndex?.(scope,product,p.revision);
     }
     function size(permitted: string[]) {
       return store.count?.(scope, permitted) ?? store.list(scope, permitted).length;
@@ -221,6 +316,50 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       const p = change(scope, {kind, product,...(kind==="grant"?{}:{at:time(clock())})}, expected);
       return {enabled: p.products.includes(product), revision: p.revision};
     }
+    /** A preview cannot import, grant permission or change topic links. It contains no text. */
+    function previewImport(input:unknown, options:ImportOptions={}):ImportReport {
+      const p=policy();
+      const {report,entries}=prepareHistory(input,options,owner,p,time(clock()),row=>
+        !privateText(row.text)&&(!allow||(policy().revision===p.revision&&allow(row)===true)));
+      if(policy().revision!==p.revision)
+        return Object.freeze({...report,state:"stale",eligible:0,sessions:0,from:undefined,through:undefined});
+      if(report.state==="ready")imports.set(report,entries);
+      return report;
+    }
+    function inspectImport(report:ImportReport):readonly Readonly<AgentRecord>[] {
+      const entries=imports.get(report);
+      if(!entries||policy().revision!==report.revision)throw new Error("STALE_IMPORT");
+      if(allow)for(const row of entries){
+        if(policy().revision!==report.revision||allow(row)!==true)throw new Error("STALE_IMPORT");
+      }
+      if(policy().revision!==report.revision)throw new Error("STALE_IMPORT");
+      return entries;
+    }
+    /** Submit the original preview after approval. Scope and source content cannot be supplied here. */
+    function commitImport(report:ImportReport, selected?:readonly number[]):ImportResult {
+      const entries=imports.get(report);
+      if(!entries||policy().revision!==report.revision)return outcome("stale");
+      if(!store.importBatch)return outcome("unsupported");
+      if(selected!==undefined&&(!Array.isArray(selected)||new Set(selected).size!==selected.length))
+        throw new TypeError("Choose distinct import indices");
+      const rows=selected===undefined?entries:Array.from(selected,i=>{
+        if(!Number.isSafeInteger(i)||i<0||i>=entries.length)throw new RangeError("Invalid import index");
+        return entries[i];
+      });
+      imports.delete(report);
+      const now=time(clock());
+      for(const row of rows){
+        if(row.at>now)return outcome("restricted");
+        if(allow){
+          if(policy().revision!==report.revision)return outcome("stale");
+          if(allow(row)!==true)return outcome("restricted");
+        }
+      }
+      return store.importBatch(scope,report.revision,product,rows);
+    }
+    function importPages(read:ReadPage,options:BackfillOptions){
+      return backfill({status,previewImport,commitImport},read,options);
+    }
     function remember(turn: AgentTurn, expected?: number): WriteResult | "disabled" | "skipped" {
       const p = policy();
       if (expected !== undefined && p.revision !== expected) return "stale";
@@ -229,7 +368,9 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
           (turn.private !== undefined && turn.private !== false) || privateText(turn.text)) return "skipped";
       const now = time(clock());
       const at = turn.at === undefined ? now : time(turn.at);
-      if (at > now) return "skipped";
+      // A job retry must not restore a dated source after deletion. Undated
+      // inputs are live turns only and must use beginTurn() across async I/O.
+      if (at > now || (turn.at !== undefined && p.erasedThrough !== undefined && at <= p.erasedThrough)) return "skipped";
       const row: AgentRecord = Object.freeze({
         product, sessionId: id(turn.sessionId), turnId: id(turn.turnId), at, text: turn.text,
         ...(turn.factKey === undefined ? {} : { factKey: id(turn.factKey) })
@@ -244,13 +385,17 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     function project<T extends Recall>(
       query:string, options:SearchOptions,
       empty:(base:Recall)=>T,
-      collect:(rows:AgentRecord[], safe:SearchOptions, now:number, erasedThrough?:number, restricted?:boolean)=>
+      collect:(rows:AgentRecord[], safe:SearchOptions, now:number, erasedThrough?:number, restricted?:boolean, corpus?:Corpus)=>
         {evidence:readonly AgentRecord[];omittedForBudget:number;expires?:number;details?:object},
-      chooseTopics?:()=>readonly string[]|undefined
+      chooseTopics?:()=>readonly string[]|undefined,
+      lexical?:"sessions"|"trajectory"|readonly string[],
+      sharedMeter?:ReturnType<typeof meterFor>
     ):T {
       const {revision,products,erasedThrough}=policy();
+      const meter=sharedMeter??meterFor(options.maxReads);
+      const measured=()=>meter?{readCount:meter.readCount}:{};
       const invalid=(state:Recall["state"]):T=>empty(Object.freeze({
-        state,revision,evidence:Object.freeze([]),scanned:0,omittedForBudget:0
+        state,revision,evidence:Object.freeze([]),scanned:0,omittedForBudget:0,...measured()
       }));
       if(!products.includes(product))return invalid("disabled");
       if(privateText(query))return invalid("private");
@@ -263,9 +408,20 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       const filter=options.products===undefined?undefined:new Set(options.products.map(id));
       const permitted=products.filter(name=>!filter||filter.has(name));
       const topics=chooseTopics?.();
-      const selected=topics&&store.listTopics?.(scope,permitted,topics);
-      const raw=selected?.records??store.list(scope,permitted);
-      const count=selected?.count??raw.length;
+      const terms=lexical&&store.listMatches&&!topics&&!allow&&!options.aliases&&!options.semanticScore&&
+        since===0&&asOf===now ? (typeof lexical==="string"?indexQuery(query):lexical) : undefined;
+      if(meter&&(!store.supportsReadBudget||!store.count))return invalid("refine");
+      let raw:AgentRecord[],count:number,corpus:Corpus|undefined;
+      try {
+        const matches=terms&&store.listMatches?.(scope,permitted,terms,lexiconVersion,now,lexical==="trajectory",tokenize,meter?.charge);
+        const selected=matches??(topics&&store.listTopics?.(scope,permitted,topics,meter?.charge));
+        raw=selected?.records??store.list(scope,permitted,meter?.charge);
+        count=selected?.count??raw.length;
+        corpus=matches?.corpus;
+      }catch(error){
+        if(error===exhausted)return invalid(policy().revision===revision?"refine":"stale");
+        throw error;
+      }
       const wanted=topics?new Set(topics):undefined;
       const rows:AgentRecord[]=[];
       let restricted=false;
@@ -287,14 +443,16 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
           if(stale||policy().revision!==revision){stale=true;return 0;}
           return scorer(record,q);
         }:undefined};
-      const output=collect(rows,safe,now,erasedThrough,restricted);
+      const output=collect(rows,safe,now,erasedThrough,restricted,corpus);
       if(stale||size(permitted)!==count||policy().revision!==revision)return invalid("stale");
       const evidence=Object.freeze(output.evidence.map(row=>Object.freeze({...row})));
       const receipt=Object.freeze({state:"ok",revision,evidence,scanned:rows.length,
-        omittedForBudget:output.omittedForBudget,...output.details}) as unknown as T;
-      const included=allow?new Set(evidence.map(source)):undefined;
-      const originals=included?rows.filter(row=>included.has(source(row))):[];
-      track(receipt,{question:query,permitted,count,expires:output.expires,originals});
+        omittedForBudget:output.omittedForBudget,...measured(),...output.details}) as unknown as T;
+      const included=new Set(evidence.map(source));
+      const originals=rows.filter(row=>included.has(source(row)));
+      const newInput=turnPriority(query)!=="search"||("reason" in receipt&&receipt.reason==="new-input")||
+        ("threads" in receipt&&(receipt as unknown as Brief).threads.some(t=>t.reason==="new-input"));
+      track(receipt,{question:query,permitted,count,expires:output.expires,originals,newInput});
       return receipt;
     }
     function budget(rows:readonly AgentRecord[],opts:SearchOptions) {
@@ -314,10 +472,13 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         aliases:safe.aliases,semanticScore:safe.semanticScore
       }),safe));
     }
-    function sessions(rows:readonly AgentRecord[],query:string,options:SearchOptions) {
+    function sessions(rows:readonly AgentRecord[],query:string,options:SearchOptions,corpus?:Corpus) {
+      return uniqueSessions(rankSources(rows,query,options,corpus),options);
+    }
+    function uniqueSessions(ranked:readonly {record:AgentRecord}[],options:SearchOptions){
       const seen=new Set<string>();
       const winners:AgentRecord[]=[];
-      for(const {record} of rankSources(rows,query,options)){
+      for(const {record} of ranked){
         const session=JSON.stringify([record.product,record.sessionId]);
         if(seen.has(session))continue;
         seen.add(session);winners.push(record);
@@ -326,20 +487,64 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     }
     /** Explore earlier sessions. The best matching user turn is a citation, not a current fact. */
     function findSessions(query:string,options:SearchOptions={}):Recall {
-      return project(query,options,x=>x,(rows,safe)=>sessions(rows,query,safe));
+      return project(query,options,x=>x,(rows,safe,_now,_erased,_restricted,corpus)=>sessions(rows,query,safe,corpus),undefined,"sessions");
+    }
+    /**
+     * Find the best literal clue, then look up distinctive phrases it shares
+     * with other user turns. This suggests leads for review only. Never link
+     * topics or send this material to a model just because words overlap.
+     */
+    function trail(query:string,options:TrailOptions={}):Trail {
+      if(options.products!==undefined&&!Array.isArray(options.products))throw new TypeError("Expected products array");
+      const scopeOptions:TrailOptions={
+        products:options.products===undefined?undefined:[...options.products],
+        since:options.since,asOf:options.asOf,limit:options.limit??3,maxChars:options.maxChars??1600
+      };
+      const links=Object.freeze([]);
+      const empty=(base:Recall):Trail=>Object.freeze({...base,links,reason:"missing"});
+      const meter=meterFor(options.maxReads);
+      const lookup=trailQuery(query);
+      const primary=project<Trail>(query,scopeOptions,empty,(rows,safe,_now,_erased,_restricted,corpus)=>{
+        const picked=chooseSeed(query,rankSources(rows,lookup,safe,corpus),safe.maxChars!);
+        return {evidence:picked.row?[picked.row]:[],omittedForBudget:picked.reason==="budget"?1:0,
+          details:{links,reason:picked.reason}};
+      },undefined,indexQuery(lookup),meter);
+      if(!primary.evidence.length||scopeOptions.limit===1)return primary;
+      const seed=primary.evidence[0];
+      const keys=cues(seed);
+      if(!keys.length)return primary;
+      const stale=()=>empty(Object.freeze({state:"stale",scanned:0,revision:primary.revision,
+        evidence:Object.freeze([]),omittedForBudget:0}));
+      if(!isCurrent(primary))return stale();
+      let present=false;
+      const next=project<Trail>(query,scopeOptions,empty,(rows,safe)=>{
+        present=rows.some(r=>source(r)===source(seed)&&r.text===seed.text&&r.at===seed.at&&r.factKey===seed.factKey);
+        return related(seed,rows,keys,safe.limit!,safe.maxChars!);
+      },undefined,[...new Set(keys.map(k=>k.word))],meter);
+      if(next.state==="refine")return next;
+      if(!present||!isCurrent(primary)||!isCurrent(next))return stale();
+      const result=Object.freeze({...next,scanned:primary.scanned+next.scanned});
+      track(result,receipts.get(next)!);
+      return result;
     }
     /** Local async scoring, including per-batch revalidation and strict binding to the original rows. */
     async function findSessionsAsync(query:string,score:BatchScorer,options:AsyncSearchOptions={}):Promise<Recall> {
       let settings:SearchOptions={};
-      const snapshot=project(query,options,x=>x,(rows,safe)=>{
+      const cap=options.rerankLimit===undefined?undefined:positive(options.rerankLimit);
+      let hits:ReturnType<typeof shortlist>|undefined;
+      const snapshot=project(query,{...options,semanticScore:undefined},x=>x,(rows,safe,_now,_erased,_restricted,corpus)=>{
         settings={...safe,aliases:safe.aliases?.map(a=>[...a]),weights:safe.weights?{...safe.weights}:undefined};
+        if(cap!==undefined){
+          hits=shortlist(rows,query,settings,cap,corpus);
+          return {evidence:hits.map(h=>h.record),omittedForBudget:0,details:{scored:0}};
+        }
         return {evidence:rows,omittedForBudget:0};
-      });
+      },undefined,cap===undefined?undefined:"sessions");
       if(snapshot.state!=="ok"||!snapshot.evidence.length)return snapshot;
       const batchSize=positive(options.batchSize??32);
       const stale=():Recall=>Object.freeze({state:"stale",revision:snapshot.revision,evidence:Object.freeze([]),
         scanned:0,omittedForBudget:0});
-      const semantic=new Map<Readonly<AgentRecord>,number>();
+      const values:number[]=[];
       const all=snapshot.evidence;
       for(let offset=0;offset<all.length;offset+=batchSize){
         const rows=all.slice(offset,offset+batchSize);
@@ -357,13 +562,19 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         for(let i=0;i<rows.length;i++){
           const value:unknown=scores[i];
           if(typeof value!=="number"||!Number.isFinite(value)||value<0||value>1)throw new Error("INVALID_LOCAL_SCORES");
-          semantic.set(rows[i],value);
+          values.push(value);
         }
       }
       if(!isCurrent(snapshot))return stale();
-      const ranked=sessions(all,query,{...settings,semanticScore:row=>semantic.get(row)??0});
+      let ranked:ReturnType<typeof sessions>;
+      if(hits){
+        ranked=uniqueSessions(rerank(hits,values,settings.weights),settings);
+      }else{
+        const semantic=new Map(all.map((row,i)=>[row,values[i]]));
+        ranked=sessions(all,query,{...settings,semanticScore:row=>semantic.get(row)??0});
+      }
       if(!isCurrent(snapshot))return stale();
-      const receipt=Object.freeze({...snapshot,...ranked,evidence:Object.freeze(ranked.evidence)});
+      const receipt=Object.freeze({...snapshot,...ranked,...(hits?{scored:values.length}:{}),evidence:Object.freeze(ranked.evidence)});
       const state=receipts.get(snapshot)!;
       const included=new Set(receipt.evidence.map(source));
       track(receipt,{...state,originals:state.originals.filter(row=>included.has(source(row)))});
@@ -373,29 +584,29 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       let topic:string|undefined;
       return project<Trace>(query,options,
         base=>Object.freeze({...base,evidence:Object.freeze([]),next:"abstain",reason:"missing"}),
-        (rows,safe,now,erasedThrough,restricted)=>{
-          const result=traceSources(rows,query,{...safe,topic,freshForMs:options.freshForMs,questionKind:options.questionKind},{now,erasedThrough,restricted});
+        (rows,safe,now,erasedThrough,restricted,corpus)=>{
+          const result=traceSources(rows,query,{...safe,topic,freshForMs:options.freshForMs,questionKind:options.questionKind},{now,erasedThrough,restricted,corpus});
           const {next,reason}=result;
           return {...result,details:{next,reason}};
         },()=>{
           topic=options.topic===undefined?undefined:id(options.topic);
           return topic===undefined?undefined:[topic];
-        });
+        },"trajectory");
     }
     /** Assemble independently dated histories relevant to one question. Never store a profile. */
     function brief(query:string,options:BriefOptions={}):Brief {
       let topics:string[]|undefined;
       return project<Brief>(query,options,
         base=>Object.freeze({...base,evidence:Object.freeze([]),threads:Object.freeze([])}),
-        (rows,safe,now,erasedThrough,restricted)=>{
+        (rows,safe,now,erasedThrough,restricted,corpus)=>{
           const maxTopics=positive(options.maxTopics??3);
           return briefSources(rows,query,{...safe,topics,maxTopics,freshForMs:options.freshForMs,questionKind:options.questionKind},
-            {now,erasedThrough,restricted});
+            {now,erasedThrough,restricted,corpus});
         },()=>{
           if(options.topics!==undefined&&!Array.isArray(options.topics))throw new TypeError("Expected topics array");
           topics=options.topics?.map(id);
           return topics;
-        });
+        },"trajectory");
     }
     /** Recheck the verified login separately. A receipt only covers this handle and this read. */
     function isCurrent(receipt:Recall) {
@@ -445,9 +656,76 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       track(approved,state);
       return approved;
     }
+    /** Withhold near matches missing a named detail. Passing the screen is not proof of an answer. */
+    function screen(receipt:Recall,options:ScreenOptions={}):ScreenedSources{
+      const state=receipts.get(receipt);
+      const stale=():ScreenedSources=>Object.freeze({state:"stale",revision:0,action:"withhold",reason:"stale",
+        requirements:0,missing:0,scanned:0,omittedForBudget:0,evidence:Object.freeze([])});
+      if(!state||!isCurrent(receipt))return stale();
+      const result=checkDetails(state.question,receipt,options);
+      if(!isCurrent(receipt))return stale();
+      track(result,state);
+      return result;
+    }
+    /** Render a small model payload. Citation metadata stays on the server.
+     * Recheck isCurrent(packet) before sending and again before delivering the answer. */
+    function packet(receipt:Trace|Brief|Review,options:PacketOptions={}):ContextPacket {
+      const state=receipts.get(receipt);
+      if(!state||!isCurrent(receipt))return noPacket("stale");
+      const result=state.newInput?noPacket("new-input",receipt):
+        assemble(receipt,state.originals,options,()=>isCurrent(receipt));
+      if(!isCurrent(receipt))return noPacket("stale");
+      if(result.state==="ok")track(result,state);
+      return result;
+    }
     function context(result:Trace|Brief,language:"en"|"zh"="en") {
-      if(!isCurrent(result) || !("next" in result||"threads" in result))return "";
+      if(!isCurrent(result) || receipts.get(result)?.newInput || !("next" in result||"threads" in result))return "";
       return renderEvidence(result,language);
+    }
+    /** One live conversation on one authenticated connection. Host calls receive
+     * for every new turn, even if the user pauses memory or corrects the subject.
+     * A no-write turn still cancels delivery of an older in-flight reply. */
+    function conversation(signedIn:()=>boolean) {
+      if(typeof signedIn!=="function")throw new TypeError("Provide a current-login check");
+      let active:object|undefined;
+      let closed=false;
+      const unavailable:LiveTurn=Object.freeze({action:"unavailable",isCurrent:()=>false});
+      function receive(text:string,options:LiveOptions={}):LiveTurn {
+        if(closed)return unavailable;
+        const ticket=active={};
+        const current=()=>{
+          if(closed||active!==ticket)return false;
+          if(signedIn()!==true){
+            closed=true;
+            active=undefined;
+            return false;
+          }
+          return !closed&&active===ticket;
+        };
+        if(!current())return unavailable;
+        function result(action:LiveTurn["action"],data?:ContextPacket):LiveTurn{
+          const valid=()=>current()&&(!data||isCurrent(data))&&!closed&&active===ticket;
+          return valid()?Object.freeze({action,...(data?{packet:data}:{}),isCurrent:valid}):unavailable;
+        }
+        // Don't read policy, call the host filter or look up any old records
+        // just to respond to an explicit boundary or a present-tense correction.
+        if((options.private!==undefined&&options.private!==false)||privateText(text))return result("pause");
+        const intent=turnPriority(text);
+        if(intent!=="search")return result(intent);
+        const {trace:lookup,packet:format}=options;
+        if(!current())return unavailable;
+        const read=trace(text,lookup);
+        if(!current())return unavailable;
+        if(read.state==="refine")return result("refine");
+        if(read.state!=="ok")return unavailable;
+        if(read.reason==="ambiguous")return result("clarify");
+        const data=packet(read,format);
+        if(data.reason==="stale")return unavailable;
+        if(data.reason==="new-input")return result("listen");
+        if(data.reason!=="ready")return result("empty");
+        return result("recall",data);
+      }
+      return Object.freeze({receive,close(){closed=true;active=undefined;}});
     }
     function beginTurn() {
       const {revision,enabled} = status();
@@ -455,7 +733,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         enabled ? remember(turn,revision) : "disabled" as const});
     }
     return Object.freeze({
-      status, beginTurn, remember, recall, findSessions, findSessionsAsync, trace, brief, context, review, isCurrent,
+      status, indexHistory, dropIndex, conversation, beginTurn, remember, previewImport, inspectImport, commitImport, importPages, recall, findSessions, findSessionsAsync, trail, trace, brief, context, packet, screen, review, isCurrent,
       grant: (expected?: number) => control("grant", expected),
       revoke: (expected?: number) => control("revoke", expected),
       clear: (expected?: number) => control("clear", expected),
@@ -470,6 +748,6 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     forgetTopic: (owner:Omit<AgentIdentity,"product">,factKey:string,expected?:number) =>
       change(identity(owner), {kind:"forgetTopic",factKey:id(factKey),at:time(clock())},expected).revision,
     purge: (owner: Omit<AgentIdentity, "product">, expected?: number) =>
-      change(identity(owner), {kind:"purge"}, expected).revision,
+      change(identity(owner), {kind:"purge", at:time(clock())}, expected).revision,
   });
 }

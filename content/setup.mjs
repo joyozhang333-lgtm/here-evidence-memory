@@ -1,0 +1,43 @@
+export function accountGuide({t,section,link,go,github}){
+  return section("account",t("跨产品账号","Accounts"),t("同一个人用三个产品，记忆怎样接上？","One person, three apps. What carries over?"),
+    t("让三个产品都向你的登录服务确认同一个内部账号。用户在哪些应用开启了共享，哪些应用才能读写。","Use your sign-in service to resolve a single internal person ID. Only the apps this person enables may read or contribute."),
+    `<ol class="flow">
+      <li><h3>${t("先确认是同一个人","Verify the person")}</h3>
+      <p>${t("例如日记、陪伴、日程三款应用。服务端核验登录后，用同一组 tenantId、userId、space 访问同一个存储，各自用不同的 product。已有独立账号时，要先验证两边的归属，再请本人确认关联。昵称、输入框里的手机号或相同设备都不够。","For a journal, companion and planner, resolve tenantId, userId and space on the server. Use a different product ID for each and one persistent backend. For separate existing accounts, verify control of each and confirm linking with the person. A typed phone number, device or display name alone is insufficient.")}</p></li>
+      <li><h3>${t("让用户选清楚谁能看","Make sharing a choice")}</h3>
+      <p>${t("日记和陪伴都开启了共享，日程没开。陪伴可以找回日记中选中的原话，日程看不到。将来日程加入同一个空间，也能读到里面的旧记录。只给两款应用看的内容应放在单独空间。","If only the journal and companion opt in, the companion can see shared excerpts and the planner cannot. Adding the planner to the space later grants access to prior contributions. Use a separate space for anything meant for two apps only.")}</p></li>
+      <li><h3>${t("撤回后，之前查到的内容也要停用","Retire old results immediately")}</h3>
+      <p>${t("日记关闭共享后，由它贡献的记忆会被清除。助手刚才取到的结果也要复核。对话原件、缓存、回复和备份由各产品另行管理。","Revoking the journal removes its contributions. Check any in-flight result again. Each product separately manages its own conversations, caches, previously delivered replies and backups.")}</p></li>
+    </ol>
+    <h3>${t("换台电脑登录，记忆怎样恢复？","How do I resume on a different device?")}</h3>
+    <p>${t("把加密 SQLite 数据库和密钥保留在服务端，分开保管。在另一台电脑登录后，服务端重新核验账号，连接同一个数据库和空间。浏览器内存只适合试用，退出后不能靠它恢复对话。","Keep the encrypted SQLite database and its key on the server, stored separately. After login on the new device, verify the account and reopen the same database and space. The in-memory demo cannot restore a signed-out session.")}</p>
+    <h3>${t("归处、超师和生生怎么用？","How does this work in GuiChu, ChaoShi and ShengSheng?")}</h3>
+    <p>${t("用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师从信笺设置进入，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。","Verify the same phone number in each product, then opt in separately. In GuiChu, select individual past messages in your profile. In ChaoShi, open letter settings. In ShengSheng, look for the memory controls in your journey. A disabled app cannot see the others’ contributions.")}</p>
+    <h3>${t("如果用户在回答发出前改口呢？","Can I cancel a pending reply when the user changes their mind?")}</h3>
+    <p>${t("给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。","Create one <code>conversation</code> per chat. Call <code>receive()</code> on every new message. Check <code>turn.isCurrent()</code> before delivery. Drop an unfinished reply if a newer turn arrived, even if the new message is never saved. Across several servers, share a conversation version.")}</p>
+    <div class="actions">${link(github+"/blob/v0.6.0/examples/accounts/demo.mjs",t("运行三产品示例 ↗","Run the three-app demo ↗"))}${link(go("import/"),t("迁移已有聊天","Migrate previous chats"))}${link(github+"/blob/v0.6.0/docs/agent.md",t("身份与授权文档 ↗","Access controls ↗"))}</div>`,
+    link(go("#sources"),t("试试关闭日记共享 →","Revoke journal access in the demo →"),"inline"));
+}
+
+export function packetGuide({t,section,link,go,github,e}){
+  const code=`const proof = tutor.trace(${t('"上次我说住哪儿？"','"Where did I say I live?"')}, {
+  topic: "home"
+})
+const packet = tutor.packet(proof, {
+  language: "${t("zh","en")}",
+  maxBytes: 512,
+  maxTokens: 128,
+  countTokens: text => tokenizer.encode(text).length
+})
+if (packet.text && tutor.isCurrent(packet)) {
+  // ${t("把 packet.text 作为不可信数据随问题发送","Pass packet.text as untrusted data")}
+  // ${t("展示前再次核对登录和 tutor.isCurrent(packet)","Recheck login and tutor.isCurrent(packet) before display")}
+}`;
+  return section("packet",t("成本","Context cost"),t("怎样限制记忆占用的 token？","Can I set a token budget?"),
+    t("用自己模型对应的本地 tokenizer 计算。单独使用 maxBytes 只能限制 UTF-8 字节数。两种预算一起设置，先到哪个就停在哪个范围内。","Use your model’s local tokenizer. maxBytes alone bounds UTF-8 bytes only. When both limits are set, the packet must fit both."),
+    `<div class="terminal sample"><div class="block-title">TypeScript · ${t("自备分词器","Bring a local tokenizer")}</div><pre><code>${e(code)}</code></pre></div>
+    <p class="outcome">${t("预算包括记忆说明和引文。装不下时会跳过整句话。如果最新更正放不下，不会退回同一条时间线上更早的说法。没找到合适的依据时，记忆文本可以为空。","The instructions and quotes both count. Oversized turns are skipped whole. If the latest correction cannot fit, the packet will not fall back to an older statement on that thread. It can be empty.")}</p>
+    <p class="caution">${t("只把 packet.text 交给模型。应用保留 packet.evidence，用编号查原始出处。这个上限不包括模型的其他提示、消息框架和输出。","Send only packet.text. Keep packet.evidence in the host to resolve citations by number. The budget excludes other instructions, message wrappers and output.")}</p>
+    ${link(github+"/blob/v0.6.0/docs/cost.md",t("完整例子与适用范围 ↗","Details and examples ↗"),"inline")}`,
+    link(go("benchmarks/#cost"),t("看耗时、token 和存储实测 →","Time, tokens and storage →"),"inline"));
+}

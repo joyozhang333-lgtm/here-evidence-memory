@@ -1,25 +1,14 @@
 /** Public LongMemEval-S source retrieval diagnostic. No answer generator, no network.
  * Use only the pinned cleaned fixture. See docs/longmemeval.md for denominators.
  */
-import {createHash} from "node:crypto";
-import {createReadStream,readFileSync} from "node:fs";
+import {identify,dev,questions,when} from "./corpus.mjs";
+import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {crossLanguageSearch} from "../../examples/local-search/index.mjs";
 import {createAgentMemory} from "../../dist/agent.js";
 
 const [dataset,split="dev",scoresDir,weightsFile]=process.argv.slice(2);
 if(!dataset||!["dev","holdout"].includes(split))throw Error("Expected DATASET_JSON dev|holdout [SCORES_DIR|-] [WEIGHTS]");
-const pinned={
-  en:"d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
-  zh:"94bfa0a214aa86ca901e364b8e67c327e833914a197a1012a2e1cee186b14af3"
-};
-async function identify(file) {
-  const hash=createHash("sha256");
-  for await(const buf of createReadStream(file))hash.update(buf);
-  const digest=hash.digest("hex");
-  for(const [language,sha] of Object.entries(pinned))if(sha===digest)return language;
-  throw Error("Unexpected dataset revision");
-}
 const corpus=await identify(dataset);
 const otherFile=process.env.PAIRED_QUESTIONS;
 const language=otherFile?await identify(otherFile):corpus;
@@ -56,26 +45,6 @@ function fit(samples){
     weights.forEach((w,i)=>{weights[i]=Math.max(0,w+0.8*grad[i]);});
   }
   return Object.fromEntries(ids.map((k,i)=>[k,+weights[i].toFixed(5)]));
-}
-function dev(id){return createHash("sha256").update("hem/"+id).digest().readUInt32BE()%5===0;}
-// Iterate one question at a time on small machines. English uses indentation and Chinese is compact.
-async function* questions(file,lang){
-  let row="";
-  const delimiter=lang==="en"?"\n    },\n    {":'}, {"question_id": ';
-  for await(const chunk of createReadStream(file,{encoding:"utf8"})){
-    row+=chunk;
-    let at;
-    while((at=row.indexOf(delimiter))!==-1){
-      yield JSON.parse(row.slice(0,at).replace(/^\[\s*/,"")+"}");
-      row=(lang==="en"?"{":'{"question_id": ')+row.slice(at+delimiter.length);
-    }
-  }
-  yield JSON.parse(row.replace(/\]\s*$/,""));
-}
-function when(s){
-  const ms=Date.parse(s.replace(/\s+\(.+?\)\s+/,"T").replaceAll("/","-")+":00Z");
-  if(!Number.isFinite(ms))throw Error("Invalid timestamp");
-  return ms;
 }
 const result={split,corpus,language,pairedAll5:{},questions:0,answerable:0,abstention:0,unavailable:0,byType:{},systems:{}};
 process.on("exit",()=>reviewer?.close());
@@ -136,9 +105,11 @@ for await(const c of questions(dataset,corpus)){
     if(visited.has(r.sessionId))return false;
     visited.add(r.sessionId);return true;
   }).slice(0,LIMIT);
+  const local=reader.findSessions(question,opts);
   const systems={
     previous:control,
-    local:reader.findSessions(question,opts).evidence,
+    local:local.evidence,
+    ...(process.env.SCREEN_SOURCES==="1"?{screened:reader.screen(local,{inferDetails:true}).evidence}:{}),
     ...(score?{hybrid:reader.findSessions(question,{...opts,...semantic}).evidence}:{}),
     ...(fitted?{fitted:reader.findSessions(question,{...opts,...semantic,weights:fitted}).evidence}:{})
   };

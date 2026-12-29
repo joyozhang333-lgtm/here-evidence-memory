@@ -10,7 +10,7 @@ import { createAgentMemory } from "../dist/agent.js";
 import { openSQLiteStore } from "../adapters/sqlite.mjs";
 
 const dir=mkdtempSync(join(tmpdir(),"hem-history-"));
-const opts={filename:join(dir,"continuity.db"),key:randomBytes(32),topicIndex:!process.argv.includes("--scan")};
+const opts={filename:join(dir,"continuity.db"),key:randomBytes(32),layout:process.argv.includes("--compact")?"compact":"classic",topicIndex:!process.argv.includes("--scan")};
 const owner={tenantId:"studio",userId:"fiction",space:"personal"};
 const products=["journal","listener","planner"];
 const start=Date.UTC(2024,0,1);

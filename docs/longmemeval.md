@@ -1,10 +1,10 @@
 # Can an agent find the right conversation?
 
-The Xuye SDK returns evidence. A search hit means that the person can inspect a source. The tests here do not grade generated answers, diagnose people or establish how a real counseling session went. The SDK runs without an encoder. All models used in these diagnostics ran offline on public fixtures. No account, diary or product conversation was used.
+The MeetAnew SDK returns evidence. A search hit means that the person can inspect a source. The tests here do not grade generated answers, diagnose people or establish how a real counseling session went. The SDK runs without an encoder. All models used in these diagnostics ran offline on public fixtures. No account, diary or product conversation was used.
 
 [Report and data](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#public-sources) · [Raw aggregate counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json) · [Scope and deletion probes](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/boundaries.md)
 
-## What was measured
+## What was measured in 0.5
 
 The [LongMemEval paper](https://arxiv.org/abs/2410.10813) studies long-term conversational memory. This is a project-specific **source retrieval diagnostic** on the cleaned S fixture. It is not a submission to the answer-generation leaderboard. Do not compare these scores to end-to-end question answering.
 
@@ -87,9 +87,11 @@ The optional English reader uses a separate environment with `transformers==4.57
 
 The project [aggregation script](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/eval/aggregate.mjs) accepts a directory of summary JSON files. It expects `en-dev` and `en-holdout` with the optional reader, `zh-dev` and `zh-holdout` without it, `zh-passages-en` and `en-passages-zh` for the paired holdout runs plus their `-dev` equivalents. Supply `life-enriched` for LifeBench, `final-fast` for indexed SQLite and `final-scan` for the scan control. Add `.json` to each name. Validation checks denominators and paired counts before publishing. Keep raw model caches outside this directory.
 
-## Longevity and storage cost
+## Earlier longevity and storage test (0.5, classic layout)
 
-A second test uses encrypted SQLite, synthetic data and three approved apps. Each checkpoint closes and reopens the database, recalls five host-assigned topics with a 12-excerpt budget, checks the first turn and recent revisions, verifies every original text offset and excludes a second account. A text-only topic discovery query also has to find both ends of one history. Erasing the topic invalidates an earlier receipt and a queued write. Separate runs compare the optional in-memory index to a full scan.
+For the 0.6 layout, untagged examples, read budget and token measurements, see [the new cost study](cost.md).
+
+The earlier test uses encrypted SQLite, synthetic data and three approved apps. Each checkpoint closes and reopens the database, recalls five host-assigned topics with a 12-excerpt budget, checks the first turn and recent revisions, verifies every original text offset and excludes a second account. A text-only topic discovery query also has to find both ends of one history. Erasing the topic invalidates an earlier receipt and a queued write. Separate runs compare the optional in-memory index to a full scan.
 
 | User turns | First indexed read | Subsequent indexed median | Scan median | Free-text query with index enabled |
 | ---: | ---: | ---: | ---: | ---: |
@@ -104,3 +106,55 @@ Local Node 24.14.0 runs on a shared development machine. The medians use seven c
 REPEATS=7 node scripts/benchmark-timeline.mjs --extended
 REPEATS=7 node scripts/benchmark-timeline.mjs --extended --scan
 ```
+
+## Version 0.6. Can we read less?
+
+The current [machine-readable report](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/verification.json) adds two experiments using the same split. The aggregate 0.5 results on these questions were already public. This is exploratory evaluation, not a new blind benchmark.
+
+### Limit semantic scoring
+
+We tested several candidate counts on development questions and chose `rerankLimit:16`, up to three user turns per product-session pair. Local matching uses the original retrieval weights and complete authorized corpus statistics. E5 only receives the shortlisted passages. It can improve their order but cannot recover an unseen paraphrase. The algorithm shares no vector cache between users. The example uses a pinned local model. It is disabled by default.
+
+| Held-out run | All@5 | Turn@5 | Added / lost All@5 vs lexical | Passage count | p50 / p95 in ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| English lexical | 317/365 | 250/321 | – | 0 | – |
+| English exhaustive, cached | 337/365 | 265/321 | 21 / 1 | 94,485 | – |
+| English bounded, CPU | 325/365 | 263/321 | 9 / 1 | 5,285 | 949.4 / 3,212.1 |
+| English bounded, grouped CPU | 325/365 | 264/321 | 9 / 1 | 5,285 | 428.7 / 608.4 |
+| Chinese lexical | 295/342 | 241/301 | – | 0 | – |
+| Chinese exhaustive, cached | 316/342 | 245/301 | 21 / 0 | 86,152 | – |
+| Chinese bounded, CPU | 305/342 | 241/301 | 10 / 0 | 4,406 | 736.7 / 2,618.2 |
+| Chinese bounded, grouped CPU | 306/342 | 246/301 | 12 / 1 | 4,406 | 336.1 / 563.0 |
+
+Passage counts include unsupported questions. The scorer read 1,801,676 of 22,505,348 English UTF-8 bytes and 1,415,892 of 17,348,926 Chinese bytes. These figures omit query text, prefixes and padding. They do not estimate token billing for the downstream chat agent. Caching here is solely for comparing methods over fixed public data. The exhaustive control scores all passages once offline. Reusing those scores for the bounded comparison yields 325 and 306 complete sets. Direct CPU inference can produce different similarities when quantization and batch composition change.
+
+**Runtime protocol.** Apple M2, Node 24.14, two ONNX intra-op threads. Each timed call is `findSessionsAsync` on an already populated in-memory store, including ranking, local Python communication, tokenization and scoring. Inputs were visited once in dataset order. The first request, unsupported questions and any early exits are included. Times are from two separate runs on a shared machine. Load differed. They exclude importing conversations, SQLite access, remote APIs and generating a reply. Shortlist membership stayed fixed. The first requests with grouping took 1,218.9 ms and 1,276.6 ms. Some applications may be better served by local keyword retrieval alone.
+
+The optional `openLocalSearch({directory,byLength:true})` groups similar lengths **within one request**. A small dynamic program minimizes padded slots plus 48 slots of overhead per model invocation. The 256-token encoder limit is unchanged. Reordered results go back to the original passage indices. The example writes no embedding store.
+
+### Can the agent withhold a near miss?
+
+“What watch did my father repair?” and “Who taught my father to repair watches?” need different evidence. The lexical search returned candidates on all 23 unsupported English questions. Requiring automatically recognized details with `screen` withheld 5 of 23 but reduced All@5 from 317 to 291. The separate cautious classifier withheld 8 of 23 and reduced All@5 to 264. In translation the corresponding results were 2 of 22 with 287 complete sets and 8 of 22 with 269 complete sets. The classifier is excluded from the SDK. A search lead can still be inspected by an authorized person. Do not cite it for a claim it cannot support.
+
+The [support experiment](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/v0.6.0/examples/support) describes all thresholds, natural negatives and easier negatives made by removing labeled sessions. A question's gold label never enters the search or callback. Overlap features only measure term coverage. For a new domain keep evaluation users and histories separate. Check real unsupported questions, amended accounts, pauses and changes of mind, even if better ranking raises recall.
+
+### Reproduce the additional tests
+
+Use the pinned corpus files and E5 caches above. Run the support example's `fit` comparison and its `dev` and `holdout` commands first. Choose a fresh scratch path for the aggregate outputs. The CPU phase scores both development and held-out sets. Keep any source text and vector caches outside the public tree.
+
+```sh
+mkdir -p "$RUN/rerank"
+for lang in en zh; do
+  data="$EN"
+  if [ "$lang" = zh ]; then data="$ZH"; fi
+  for split in dev holdout; do
+    node scripts/eval/rerank.mjs "$data" "$RUN/$lang" "$split" > "$RUN/rerank/$lang-$split.json"
+  done
+  node scripts/eval/rerank.mjs "$data" "$RUN/$lang" holdout "$E5" > "$RUN/rerank/$lang-cpu.json"
+  GROUP_BY_LENGTH=1 node scripts/eval/rerank.mjs "$data" "$RUN/$lang" dev "$E5" > "$RUN/rerank/$lang-dev-grouped.json"
+  GROUP_BY_LENGTH=1 node scripts/eval/rerank.mjs "$data" "$RUN/$lang" holdout "$E5" > "$RUN/rerank/$lang-grouped.json"
+done
+node scripts/eval/verification-report.mjs "$RUN" > "$RUN/verification.json"
+```
+
+Numbers can vary with hardware and batch order. The aggregator validates fixed split sizes, count relationships and cached controls. It exports only specified numerical fields plus public method metadata.

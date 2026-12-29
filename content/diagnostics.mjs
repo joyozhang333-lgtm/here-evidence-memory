@@ -1,3 +1,4 @@
+import {verification} from "./verification.mjs";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
@@ -44,11 +45,12 @@ function diagnostics({t,lang,section,github,link}) {
     <p>${t("英文题里有 321 题还标出了具体的用户发言。使用训练排序后，265 题在前五条中找到了至少一句标注原话。另看 LifeBench 的 67 题，只看第一条时，本地检索从 40 题降到了 36 题。","Of 321 English questions with a labeled user turn, fitted retrieval returned at least one such turn for 265. On LifeBench, first-result hits fell from 40 to 36 with the new local search.")}</p>
     <h3>${t("有些问题，记录里没有答案","What if there is no answer?")}</h3>
     <p>${t("另外 23 道缺少依据的英文题，检索仍然全都给了候选。试用 MiniLM 复核可以让其中 15 道返回空，但也把 150 道有依据的题清空了。这个复核器默认关闭。接入方仍需逐句核对，证据不够就说不知道。","Retrieval still returned leads for all 23 unsupported English questions. An optional MiniLM review rejected 15, but also returned nothing on 150 supported questions. It stays off by default. Agents need to check the words before answering.")}</p>
+    ${verification({t,github,link})}
     <div class="sources">${method}${sources}${link("https://arxiv.org/abs/2410.10813","LongMemEval ↗")}${link("https://huggingface.co/datasets/justis-xu/memory-eval-zh",t("中译数据 ↗","Translations ↗"))}${link("https://huggingface.co/datasets/C1754955896/Lifebenchv2.0","LifeBench ↗")}</div>`);
-  const latency=section("timeline",t("06　重连与速度","06　After a restart"),
-    t("十万轮之后，找一句话要多久？","After 100,000 turns, how long does it take?"),
+  const latency=section("timeline",t("06　旧版记录 · v0.5.0","06　Archive · v0.5.0"),
+    t("旧版为什么要读完整个库？","Why did v0.5.0 scan the whole database?"),
     t("三款模拟应用往同一个账号写入对话。每到一个检查点，关闭加密 SQLite 数据库再打开，核对第一轮原话、后来的决定和每次引用的位置。","Three fictional apps write to the same account. We close and reopen encrypted SQLite at each checkpoint and verify the first turn, subsequent choices and exact quote offsets."),
-    `<p>${t("四个检查点都找到了第一轮和最近的变化。已知五个话题编号时，第一次读取建立索引，随后七次取中位数。自由提问没有提供编号，需要搜索全部获准记录。","All four checkpoints recovered the first turn and recent changes. A first read of five known topics builds the index. Repeat times are medians of seven reads. A separate free-text query searches all eligible records.")}</p>
+    `<div class="sources">${link("#cost",t("本版的检索数据 →","Current measurements →"))}</div><p>${t("四个检查点都找到了第一轮和最近的变化。已知五个话题编号时，第一次读取建立索引，随后七次取中位数。自由提问没有提供编号，需要搜索全部获准记录。","All four checkpoints recovered the first turn and recent changes. A first read of five known topics builds the index. Repeat times are medians of seven reads. A separate free-text query searches all eligible records.")}</p>
     <div class="table-wrap"><table><caption>${t("本机耗时，单位为毫秒","Local runtime in milliseconds")}</caption>
       <thead><tr>${[t("轮数","Turns"),t("首次读取","Cold"),t("重复读取","Warm"),t("关闭索引后重复读","Warm, no index"),t("自由提问","Free text")].map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead>
       <tbody>${storage.indexed.results.map((r,i)=>`<tr><th scope="row">${r.turns.toLocaleString("en-US")}</th>${[r.coldMs,r.medianMs,storage.scanned.results[i].medianMs,r.unkeyedQueryMs].map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>

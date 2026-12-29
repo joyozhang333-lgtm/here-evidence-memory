@@ -20,5 +20,6 @@ for (const [days,factKey,text] of [
 ]) notes.remember({at:now-days*86400000,sessionId:"s"+days,turnId:"1",factKey,text});
 
 // These two always-true callbacks are for this fixed public fixture only.
-const server=createMemoryServer({reader,signedIn:()=>true,approve:()=>true});
+const server=createMemoryServer({reader,signedIn:()=>true,approve:()=>true,
+  includeSourceIds:process.argv.includes("--show-synthetic-ids")});
 await server.connect(new StdioServerTransport());

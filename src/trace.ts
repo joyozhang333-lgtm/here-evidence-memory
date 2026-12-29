@@ -1,5 +1,5 @@
 import {latestFirst, dates, type AgentRecord} from "./rank.js";
-import {rankSources, type SearchOptions} from "./retrieval.js";
+import {rankSources, type Corpus, type SearchOptions} from "./retrieval.js";
 import type {Recall} from "./agent.js";
 
 export type Signal = Readonly<{
@@ -50,7 +50,7 @@ const uncertain = /[?？]|(?:他说|她说|朋友说|他觉得|她觉得|同事�
 const tentative = /(?:不确定|没决定|没想好|没定|未定|还没想|还没决定|还没有|还没做|不一定|说不准|不清楚|考虑|犹豫|想试|试试看|也许|可能|大概|或许|打算|准备|正在想|想要|计划|想去|想换|想辞|倾向|有意|想不想|没准)|\b(?:might|may|could|maybe|possibly|probably|unsure|uncertain|not sure|undecided|considering|thinking (?:of|about)|hope to|want to|would like to|plan to|haven't|have not|not yet|not decided)\b/iu;
 const withdrawal = /(?:不再|撤回|取消|作废|别再|不算数|算了|之前说错|收回|忘掉|不适用|暂缓)|\b(?:no longer|changed my mind about|withdraw|withdrawn|cancelled|canceled|disregard|take (?:that|it) back|no decision|not anymore)\b/iu;
 const temporary = /(?:今天|今晚|今早|这次|这回|这几天|眼下|此刻|这周|本周|暂时|目前先|仅限|先试|这一刻|刚刚|现在有点)|\b(?:today|tonight|this (?:morning|week|time|evening)|right now|just for|for now|temporar(?:y|ily)|at the moment)\b/iu;
-const past = /(?:过去|原来|那时|那会儿|以前|曾经|从前|小时候|去年|当时|上周|那天|之前|昨天|上次)|\b(?:used to|once|formerly|last (?:week|year|month|time)|yesterday|back then|at the time|previously|growing up|as a child)\b/iu;
+const past = /(?:过去|原来(?!的)|那时|那会儿|以前|曾经|从前|小时候|去年|当时|上周|那天|之前|昨天|上次)|\b(?:used to|once|formerly|last (?:week|year|month|time)|yesterday|back then|at the time|previously|growing up|as a child)\b/iu;
 // Only strong, direct first-person statements are candidates for "use-latest".
 // "My friend decided..." contains first-person grammar but is about someone else.
 const direct = /^(?:(?:现在|目前|以后|往后|更正|其实|这次|从现在起|想清楚了|关于[^，。！？,]{1,14})[，,：: ]*)?(?:我(?:现在|目前|已经|还是|终于|后来|一般|更|也|最|比较|一直|很|从今以后|以后|通常|不|刚|这次){0,4}(?:喜欢|偏好|宁愿|愿意|习惯|讨厌|希望你|希望以后|想让你|决定|确定|选了|选的是|选定|报名|答应|拒绝|签了|改主意|下定决心)|我(?:的)?(?:决定|偏好|选择)是|请(?:叫我|称呼我)|以后叫我|(?:actually[, ]+|now[, ]+)?(?:i(?:'ve| have)? (?:now |just |really |usually |finally |still |also |generally )*(?:prefer|like|love|hate|enjoy|decided|chose|chosen|confirmed|signed up|accepted|opted for|turned down|made up my mind)|i(?:'d| would) rather|my (?:preference|decision|favou?rite) (?:is|has)|(?:please )?call me)\b)/iu;
@@ -142,9 +142,9 @@ type Group = {
   ambiguous?:boolean;
 };
 
-type Window = { now:number; erasedThrough?:number; restricted?:boolean };
+type Window = { corpus?:Corpus; now:number; erasedThrough?:number; restricted?:boolean };
 
-function groupRows(rows:readonly AgentRecord[],query:string,options:BriefOptions,single:boolean) {
+function groupRows(rows:readonly AgentRecord[],query:string,options:BriefOptions,single:boolean,corpus?:Corpus) {
   const {topics,maxTopics=3}=options;
   const groups=new Map<string,AgentRecord[]>();
   for(const row of rows)if(row.factKey){
@@ -161,14 +161,15 @@ function groupRows(rows:readonly AgentRecord[],query:string,options:BriefOptions
     }
     return selected;
   }
-  const hits=rankSources(rows,query,options);
+  const hits=rankSources(rows,query,options,corpus);
   if(!hits.length)return selected;
   const best=hits[0];
   // A single unlinked history is only a set of leads. In a brief, unlinked turns
   // each stand alone so similar wording never silently links different people.
   if(single&&!best.record.factKey){
     const matches=hits.filter(m=>!m.record.factKey&&m.score>=best.score*0.55);
-    return [{rows:matches.map(m=>m.record),hit:best.record}];
+    return [{rows:matches.map(m=>m.record),hit:best.record,weak:best.confidence<0.28,
+      ambiguous:hits.some(m=>m.record.factKey&&m.score>=best.score*0.9)}];
   }
   const seen=new Set<string>();
   for(const {record,score,confidence} of hits){
@@ -183,18 +184,35 @@ function groupRows(rows:readonly AgentRecord[],query:string,options:BriefOptions
   return selected;
 }
 
+// Use the person's current statement before any older interpretation. These
+// are local cues for withholding context, never inferred emotions or labels.
+const mismatch = /(?:我(?:刚才|这次|说|指|讲|提到|想说){1,3}的?(?:是|并不是|不是)[^。！？\n]{0,7}(?:另[一外]|别的|不同)|(?:你|您)(?:刚才|好像|把[^，。！？\n]{1,14})?(?:弄混|搞混|混淆|理解错|听错|记混|认错)|(?:这|那|他|她)?不是(?:同一个|同一件|同一位|一个人|一回事|我说的)|我说的不是|我指的不是|你(?:说|想)的(?:是|应该是)另|\bi (?:meant|mean|was talking about|was referring to)(?: a| the)? (?:other|different|another|someone else|something else)|\byou(?:'ve| have)? (?:mixed|confused|mistook|misunderstood)|\b(?:not|isn't|wasn't) (?:the )?same (?:one|person|place|thing|event)|\bthat(?:'s| is) not (?:who|what) i meant)/iu;
+const personalUpdate = /^(?:(?:其实|原来|没想到|说实话|刚才|现在|今天|最后|结果|反倒|但|可是|嗯|最近|这次|当时)[，,：:\s]*){0,3}(?:我(?:们)?(?=.{0,50}(?:以为|觉得|发现|意识到|明白|感到|感受|心情|心里|变得|说的是|指的是|哭了|笑了|想开了|释然了))|(?:还是|终于|一下子|又)?(?:哭了|松了口气|松了一口气|释然了|笑了))|^(?:(?:actually|honestly|instead|in fact|this time|right now|today)[,\s]+){0,3}i(?:'m|'ve| am| feel| felt| cried| was| thought| realised| realized)\b/iu;
+const recalls = /^(?:我(?:还|好|很)?(?:想知道|想问|问一下|想了解|想回顾|想回忆|不记得|记不清|忘了|上次说过什么)|帮我|请你|回顾|提醒我|找一下|你记得|还记得|i (?:can'?t remember|do not remember|don't remember|forget|forgot|want to know|wonder|would like to know)\b)/iu;
+
+export function turnPriority(text:string):"clarify"|"listen"|"search" {
+  const prompt=text.trim().normalize("NFKC").replace(/’/gu,"'");
+  if(mismatch.test(prompt))return "clarify";
+  if(recalls.test(prompt)&&!newInput.test(prompt))return "search";
+  if(newInput.test(prompt)||(!asks.test(prompt)&&(direct.test(prompt)||firstPerson.test(prompt)&&feeling.test(prompt)||
+      personalUpdate.test(prompt)||withdrawal.test(prompt)||qualifiers.deferred.test(prompt)||qualifiers.retracted.test(prompt))))
+    return "listen";
+  return "search";
+}
+
 function stanceFor(group:Group,focus:Observation,query:string,options:BriefOptions,view:Window) {
   const {now,erasedThrough,restricted}=view;
   const check=(reason:TraceReason)=>({next:"check-now" as const,reason});
   const prompt=query.trim().normalize("NFKC").replace(/’/gu,"'");
-  if(newInput.test(prompt)||(!asks.test(prompt)&&(direct.test(prompt)||declares.test(prompt)||withdrawal.test(prompt)||qualifiers.deferred.test(prompt)||qualifiers.retracted.test(prompt))))return check("new-input");
+  if(turnPriority(prompt)!=="search"||(!asks.test(prompt)&&!recalls.test(prompt)&&declares.test(prompt)))return check("new-input");
+  if(group.weak)return check("weak-match");
+  if(group.ambiguous)return check("ambiguous");
   if((options.asOf!==undefined && options.asOf<now)||pastQuestion.test(query)||dates(query).size)
     return {next:"history-only" as const,reason:"past-query" as const};
   if(options.products!==undefined||restricted)return check("limited-scope");
   if(erasedThrough!==undefined&&focus.at<=erasedThrough)return check("erased");
   if(!focus.factKey)return check("unlinked");
-  if(group.weak)return check("weak-match");
-  if(group.ambiguous||group.rows[1]?.at===focus.at||otherSubject.test(query))return check("ambiguous");
+  if(group.rows[1]?.at===focus.at||otherSubject.test(query))return check("ambiguous");
   if(focus.kind==="self-description"||focus.kind==="feeling"||focus.kind==="reflection")
     return check("situational");
   if(focus.kind==="event"||focus.stance!=="reported")return check("unconfirmed");
@@ -257,14 +275,14 @@ function collect(groups:Group[],query:string,options:BriefOptions,view:Window){
 export function traceSources(rows:readonly AgentRecord[],query:string,options:TraceOptions,view:Window):Selected {
   const topics=options.topic===undefined?undefined:[options.topic];
   const opts={...options,topics,maxTopics:1};
-  const groups=groupRows(rows,query,opts,true);
+  const groups=groupRows(rows,query,opts,true,view.corpus);
   const {threads,expires,omittedForBudget}=collect(groups,query,opts,view);
   if(!threads.length)return absent(groups.length?"budget":"missing",omittedForBudget);
   return {...threads[0],expires};
 }
 
 export function briefSources(rows:readonly AgentRecord[],query:string,options:BriefOptions,view:Window){
-  const groups=groupRows(rows,query,options,false);
+  const groups=groupRows(rows,query,options,false,view.corpus);
   const {threads,expires,omittedForBudget}=collect(groups,query,options,view);
   return {evidence:threads.flatMap(t=>t.evidence),omittedForBudget,expires,details:{threads}};
 }

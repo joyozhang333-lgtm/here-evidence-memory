@@ -9,8 +9,8 @@ export const crossLanguageSearch=Object.freeze({
   semanticThreshold:0.7,
   weights:Object.freeze({...fitted,passage:fitted.passage/2,session:fitted.session/2,coverage:fitted.coverage/2})
 });
-export function openLocalSearch({directory,python="python3",timeoutMs=120000}){
+export function openLocalSearch({directory,python="python3",timeoutMs=120000,byLength=false}){
   if(!directory)throw Error("Provide a local E5 model directory");
-  const {close,request}=openWorker({python,script:new URL("score.py",import.meta.url),args:[directory],timeoutMs});
+  const {close,request}=openWorker({python,script:new URL("score.py",import.meta.url),args:byLength?[directory,"--by-length"]:[directory],timeoutMs});
   return {close,score:request};
 }
