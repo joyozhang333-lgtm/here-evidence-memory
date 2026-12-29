@@ -73,7 +73,86 @@
     <div class="table-wrap"><table><caption>What did the first five results contain?</caption>
       <thead><tr><th>Question</th><th>Either quote</th><th>Update</th><th>Both</th></tr></thead>
       <tbody><tr><th>Familiar clue</th><td>24 / 24</td><td>2 / 24</td><td>1 / 24</td></tr><tr><th>Rephrased</th><td>9 / 24</td><td>6 / 24</td><td>1 / 24</td></tr></tbody></table></div>
-    <p>Another 12 questions lacked sufficient evidence. Five still returned leads. Ranking alone cannot establish what happened.</p></div></section><section class="chapter" id="how-to-check"><div class="intro"><div class="kicker">Integration　/　02</div><h2>Let the person recognize the right event</h2><p>“I might move” and “They sent it back” may be about the same decision. Only link them with reliable source records or the person’s confirmation.</p></div><div><p>Only 2 searches included both quotes directly. With the relationships supplied in advance, a person who always recognized the right lead could open both quotes in 33 cases. In 15 cases there was no right lead to choose.</p>
+    <p>Another 12 questions lacked sufficient evidence. Five still returned leads. Ranking alone cannot establish what happened.</p></div></section><section id="letters" aria-labelledby="letter-title">
+    <div class="letter-head">
+      <div class="kicker">Two letters　/　Recorded search</div>
+      <h2 id="letter-title">The letter I wrote.<br>The one I received.</h2>
+      <p>Three conversations in three apps. Each mentions a letter. Read them together and you’ll find there were two.</p>
+      <p class="letter-invite">Open a question to check the quote and sample reply.</p>
+      <div class="letter-mark" aria-hidden="true">
+        <svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-9 39 33)"><path d="M5 13h68v43H5z M5 13l34 26 34-26 M5 56l24-24 M73 56L49 32"/></g>
+          <g transform="rotate(6 96 39)"><path d="M61 18h68v42H61z" fill="var(--paper)"/><path d="M61 18l34 26 34-26 M61 60l24-24 M129 60l-24-24"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="letter-pages">
+      <details name="letter-question" data-letter="changed" open>
+      <summary><span><small>My letter</small><span class="letter-wording">Before we met at the station, what did I do with the letter I wrote him?</span></span></summary>
+      <div class="letter-opening">
+        <figure><figcaption><time datetime="2025-09-26">2025 · 09 · 26</time><span>Companion</span></figcaption>
+        <blockquote>I tore up the letter. Later I met him at the station and we took the bus home together.</blockquote></figure>
+        <p class="letter-reading">You said you tore it up. I don’t know whether you ended up saying those words on the bus.</p>
+        <p class="letter-evidence">Text search missed this in the first five. Semantic search ranked it first and the letter from your brother third.</p>
+        <button type="button" class="letter-next" hidden>What if I wrote another letter today? →</button>
+      </div>
+      <div class="letter-today" hidden>
+        <figure><figcaption>Today　·　Just listen</figcaption>
+        <blockquote>I wrote another one. This time, just let me read it to you.</blockquote></figure>
+        <p class="letter-reading">Okay. I’m listening.</p>
+        <p class="letter-evidence">You chose to be heard. The earlier citation expired. No old letter went to the agent and the new letter wasn’t stored.</p>
+        <button type="button" class="letter-back">Replay the earlier question</button>
+      </div>
+    </details>
+      <details name="letter-question" data-letter="other">
+      <summary><span><small>His letter</small><span class="letter-wording">Did I get the letter my brother wrote me?</span></span></summary>
+      <div class="letter-opening">
+        <figure><figcaption><time datetime="2026-03-11">2026 · 03 · 11</time><span>Personal assistant</span></figcaption>
+        <blockquote>At the station my brother handed me the letter he’d written to me.</blockquote></figure>
+        <p class="letter-reading">Yes. This was his letter to you.</p>
+        <p class="letter-evidence">Both searches put this sentence first.</p>
+
+      </div>
+
+    </details>
+      <details name="letter-question" data-letter="prior">
+      <summary><span><small>The plan</small><span class="letter-wording">How much time did I give myself to deliver the letter to my brother?</span></span></summary>
+      <div class="letter-opening">
+        <figure><figcaption><time datetime="2025-04-16">2025 · 04 · 16</time><span>Journal</span></figcaption>
+        <blockquote>I meant to hand my brother the letter myself. I gave myself a week.</blockquote></figure>
+        <p class="letter-reading">A week. This tells us what you meant to do at the time.</p>
+        <p class="letter-evidence">Both searches put this sentence first.</p>
+
+      </div>
+
+    </details>
+      <details name="letter-question" data-letter="unknown">
+      <summary><span><small>Inside the letter</small><span class="letter-wording">Which elementary school teacher did my brother mention in his letter?</span></span></summary>
+      <div class="letter-opening">
+        <figure><figcaption><time datetime="2025-04-16">2025 · 04 · 16</time><span>Journal</span></figcaption>
+        <blockquote>I meant to hand my brother the letter myself. I gave myself a week.</blockquote></figure>
+        <p class="letter-reading">I can find a mention of receiving a letter. I don’t know which teacher, if any, it mentioned.</p>
+        <p class="letter-evidence">Both searches returned five leads. The highest semantic match still gives no teacher’s name.</p>
+
+      </div>
+
+    </details>
+    </div>
+    <div class="letter-cost">
+      <h3>What does it cost to find that line?</h3>
+      <div>
+        <p>After indexing 5,000 messages locally, semantic search opened 12 originals. Choosing the torn letter took 47 tokens for the full Chinese quote, date, citation number and guidance. The agent needs no memory text for a private lookup or a question with no support.</p>
+        <p>Across 16 stories, text search found the specified update in the first five results 4 times. Semantic search found it 11 times. Both returned leads for all 16 questions about missing details.</p>
+        <details class="letter-method">
+          <summary>How was this measured? Where did it fall short?</summary>
+          <p>Experimental in 0.7.0-rc.1. Each of the three fictional apps has its own grant. We mixed 48 fictional messages with 4,952 public translated distractors. This page translates the recorded Chinese results and displays only fictional quotes. The replies are written examples.</p>
+          <p>This test compares a plain text scan and compressed cosine search. All packed vectors were scored before opening 12 originals. We used o200k_base for the 47-token memory packet, excluding the question, embedding and reply.</p>
+          <p>On 67 eligible native Chinese LifeBench questions, text search found all relevant sessions 47 times. Compressed search found them 42 times. The stable release keeps the original search.</p>
+          <div class="sources"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/local-finder.md">Reproduce ↗</a><a href="../benchmarks/finder.json">Results (JSON)</a></div>
+        </details>
+      </div>
+    </div>
+  </section><section class="chapter" id="how-to-check"><div class="intro"><div class="kicker">Integration　/　02</div><h2>Let the person recognize the right event</h2><p>“I might move” and “They sent it back” may be about the same decision. Only link them with reliable source records or the person’s confirmation.</p></div><div><p>Only 2 searches included both quotes directly. With the relationships supplied in advance, a person who always recognized the right lead could open both quotes in 33 cases. In 15 cases there was no right lead to choose.</p>
     <p class="caution">33 is an upper bound under simulated correct selection. People can choose the wrong result, histories may be incomplete and two endpoints can miss changes in between.</p>
     <p>Get consent in each product. If a source is revoked or a new message arrives, recheck any pending reply before sending it.</p>
     <div class="sources"><a href="../benchmarks/#originals">What happened between two identical quotes?</a><a href="../guide/">Integration guide</a></div></div></section><section class="chapter" id="reproduce"><div class="intro"><div class="kicker">Reproduce　/　03</div><h2>Try it offline</h2><p>The questions and everyday background sentences are fictional. A separate storage check uses unique pairs of identifiers.</p></div><div><p>We used v0.6.4 with three simulated products. We reopened SQLite at 1,000 and 5,000 messages and repeated the same questions. The results shown here are from the second checkpoint. The English page is a translation.</p>

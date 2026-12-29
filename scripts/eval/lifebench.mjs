@@ -1,6 +1,7 @@
 // Independent native Chinese diagnostic. No answer or evaluation labels enter the SDK.
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
+import {join} from "node:path";
 import assert from "node:assert/strict";
 import {createAgentMemory} from "../../dist/agent.js";
 const bytes=readFileSync(process.argv[2]);
@@ -17,7 +18,7 @@ for(const [person,{conversation:c,qa}] of people.entries()){
   const handle=product=>io.forProduct({tenantId:"public-benchmark",userId,product});
   const reader=handle("reader"),writer=handle("source");
   reader.grant();writer.grant();
-  const ids=new Map(),stored=new Set();
+  const ids=new Map(),stored=new Set(),positions=new Map();
   let index=0;
   for(const [key,session] of Object.entries(c)){
     if(!/^session_\d+$/.test(key))continue;
@@ -33,10 +34,19 @@ for(const [person,{conversation:c,qa}] of people.entries()){
       if(writer.remember(row)==="ok"){
         results.stored++;
         stored.add(ref.id);
+        if(process.argv[4]&&!positions.has(row.text))positions.set(row.text,index-1);
       }
     }
   }
   results.chatSources+=ids.size;
+  const cache=process.argv[4]?readFileSync(join(process.argv[4],person+".bin")):null;
+  const queryCount=qa.filter(q=>q.evidence?.length&&q.evidence.every(k=>/^agent_chat\d+$/.test(k))).length;
+  if(cache)assert.equal(cache.length,(queryCount+index)*1536);
+  const vector=n=>{
+    assert(cache&&Number.isInteger(n)&&n>=0&&n<queryCount+index);
+    return Float32Array.from({length:384},(_,j)=>cache.readFloatLE(n*1536+j*4));
+  };
+  let qIndex=0;
   for(const [i,q] of qa.entries()){
     if(!q.evidence?.length||!q.evidence.every(k=>/^agent_chat\d+$/.test(k)))continue;
     results.eligible++;
@@ -78,6 +88,25 @@ for(const [person,{conversation:c,qa}] of people.entries()){
       const hybrid={...opts,semanticThreshold:0.82,semanticScore};
       test("hybrid",reader.findSessions(text,hybrid).evidence);
       test("fitted",reader.findSessions(text,{...hybrid,weights}).evidence);
+    }
+    if(cache){
+      const encode=({kind,texts})=>texts.map(s=>{
+        if(kind==="query"){assert.equal(s,text);return vector(qIndex);}
+        return vector(queryCount+positions.get(s));
+      });
+      for(const similarity of ["cosine","adaptive"]){
+        const finder=reader.localFinder({dimensions:384,encode,similarity,products:["source"],isActive:()=>true,asOf:opts.asOf});
+        try{
+          assert.equal((await finder.prepare({maxReads:index})).state,"ok");
+          for(const mixed of [false,true]){
+            const leads=await finder.find(text,{maxReads:12,limit:5,maxChars:1000000,
+              ...(mixed?{weights:{...weights,semantic:50}}:{})});
+            assert(leads.readCount<=12&&["ok","refine","private"].includes(leads.state));
+            test(similarity+(mixed?"Text":""),leads.evidence);
+          }
+        }finally{finder.close();}
+      }
+      qIndex++;
     }
     const old=test("previous",earlier);
     const now=test("local",current);

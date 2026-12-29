@@ -104,6 +104,26 @@ try {
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
     }
     if (path==="whose-story/") {
+      const letters=page.locator("#letters");
+      const questions=letters.locator("details[data-letter]");
+      assert.equal(await questions.count(),4);
+      await letters.locator(".letter-next").click();
+      assert(await letters.locator(".letter-today").isVisible());
+      assert(!await letters.locator('[data-letter="changed"] .letter-opening').isVisible());
+      assert.match(await letters.locator(".letter-today").innerText(),/只听我说|Just listen/);
+      await letters.locator(".letter-back").click();
+      assert(!await letters.locator(".letter-today").isVisible());
+      for(const [name,pattern] of [["changed",/撕掉了|tore up/],["other",/交到了我手里|handed me/],
+        ["prior",/一周|a week/],["unknown",/留了一周|a week/]]){
+        const choice=letters.locator('[data-letter="'+name+'"]');
+        if(name!=="changed")await choice.locator("summary").click();
+        assert.equal(await letters.locator("details[open]").count(),1);
+        assert.match(await choice.locator(".letter-opening blockquote").innerText(),pattern);
+        assert.equal(await choice.locator(".letter-opening blockquote").isVisible(),true);
+      }
+      assert.match(await letters.locator('[data-letter="unknown"] .letter-reading').innerText(),/不知道|don’t know/);
+      await letters.locator(".letter-method summary").click();
+      assert.match(await letters.locator(".letter-method").innerText(),/LifeBench/);
       const root=page.locator("#choose");
       await root.locator("[data-case]:enabled").first().waitFor({timeout:15000});
       const quote=root.locator("#which-note blockquote");

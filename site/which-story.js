@@ -50,6 +50,8 @@ export function replayChoice(createAgentMemory,sample) {
 export function mountWhichStory(createAgentMemory,root) {
   const {samples,labels,lang}=JSON.parse(root.querySelector("#which-input").textContent);
   const t=(zh,en)=>lang==="zh"?zh:en;
+  const envelope=root.ownerDocument?.querySelector('#letters [data-letter="changed"]');
+  if(envelope)mountLetter(createAgentMemory,envelope,t);
   const $=id=>root.querySelector("#which-"+id);
   const buttons=[...root.querySelectorAll("[data-which]")];
   const tabs=[...root.querySelectorAll("[data-case]")];
@@ -128,4 +130,45 @@ export function mountWhichStory(createAgentMemory,root) {
   now.addEventListener("click",safely(()=>finish("now")));
   revoke.addEventListener("click",safely(()=>finish("revoke")));
   draw(0);
+}
+
+// This is a separate, unscored interaction on an explicitly selected quote.
+// It demonstrates cancellation with the SDK. Ranking above is a recorded replay.
+function mountLetter(createAgentMemory,root,t){
+  const el=q=>root.querySelector(q);
+  const past=el(".letter-opening"),present=el(".letter-today");
+  const next=el(".letter-next"),back=el(".letter-back");
+  const label=el(".letter-wording"),tag=el("summary small");
+  const first=label.textContent,heading=tag.textContent;
+  function choose(today){
+    label.textContent=today?t("要从上次的事讲起吗？","Do we start with the old letter?"):first;
+    tag.textContent=today?t("今天的信","Today’s letter"):heading;
+    past.hidden=today;
+    present.hidden=!today;
+  }
+  next.addEventListener("click",()=>{
+    const memory=createAgentMemory({clock:()=>Date.UTC(2026,11,10)});
+    const writer=memory.forProduct({tenantId:"fixture",userId:"reader",product:"companion"});
+    writer.grant();
+    const chat=writer.conversation(()=>true);
+    try{
+      const at=Date.parse(el(".letter-opening time").dateTime);
+      const text=el(".letter-opening blockquote").textContent;
+      const ok=writer.remember({sessionId:"past",turnId:"one",text,at,factKey:"letter"});
+      if(ok!=="ok")throw Error();
+      const old=chat.originals("letter",{maxReads:1});
+      if(old.read()?.[0]?.text!==text)throw Error();
+      const now=chat.receive(el(".letter-today blockquote").textContent,{listenOnly:true});
+      if(!now.isCurrent()||now.action!=="listen"||now.packet||old.read()!==null)throw Error();
+      choose(true);
+      back.focus({preventScroll:true});
+      root.scrollIntoView({block:"nearest"});
+    }catch{
+      next.disabled=true;
+      next.textContent=t("示例暂时无法运行。","Example unavailable.");
+    }finally{chat.close();}
+  });
+  back.addEventListener("click",()=>{choose(false);next.focus({preventScroll:true});root.scrollIntoView({block:"nearest"});});
+  root.addEventListener("toggle",()=>{if(!root.open)choose(false);});
+  next.hidden=false;
 }

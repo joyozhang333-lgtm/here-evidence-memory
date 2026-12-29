@@ -1,4 +1,7 @@
 /** Cross-session agent memory. Identities, consent decisions and times come from the trusted host. */
+import {createLocalFinder,type LocalFinder,type LocalFinderOptions,type LocalRead,type LocalRows,type LocalSnapshot} from "./finder.js";
+export type {LocalFinder,LocalFinderOptions,LocalFindOptions,FinderBuild,EncodeLocal,LocalRead,LocalRows,LocalSnapshot,FinderCheckpoint} from "./finder.js";
+export type {LocalVector,Similarity} from "./packing.js";
 import { latestFirst, rankMemories, type AgentRecord } from "./rank.js";
 export { rankMemories, type AgentRecord } from "./rank.js";
 
@@ -41,6 +44,16 @@ export interface MemoryStore {
     {records:AgentRecord[];count:number};
   /** Optional fast count for checking additions during generation. Same visibility as list(). */
   count?(scope: string, products: readonly string[]): number;
+  /** Optional pointer reads for a volatile local finder. In one snapshot, verify
+   * the current revision and all grants. Return strictly increasing positive
+   * pointers for additions, or in the exact requested order for picks. A row
+   * must be immutable at a pointer until the revision changes. Charge each
+   * original before opening it. Return undefined for an invalid snapshot. */
+  localRows?(scope:string,revision:number,products:readonly string[],request:LocalRead,charge:Charge):LocalRows|undefined;
+  /** Optional protected checkpoint. Verify revision, reader and products
+   * atomically. A missing checkpoint returns true, a stale request false.
+   * Drop all owner's checkpoints on every policy revision change. */
+  localSnapshot?(scope:string,revision:number,product:string,request:LocalSnapshot):Uint8Array|boolean;
   /** Optional encrypted lexical directory. Installing it is a host choice. */
   indexProduct?(scope:string, product:string, revision:number, version:number, tokenize:(text:string)=>Tokenized|undefined,maxBytes?:number,followUps?:boolean,endpoints?:boolean):number;
   /** One topic, projected to its authorized first/last sources, including ties.
@@ -235,6 +248,27 @@ export function createMemoryStore(): MemoryStore {
       for (const row of b.rows.values()) if (allowed.has(row.product)) total++;
       return total;
     },
+    localRows(scope,revision,products,request,charge){
+      const b=buckets.get(scope);
+      if(!b||b.revision!==revision||products.some(p=>!b.products.has(p)))return;
+      const allowed=new Set(products);
+      const picked="pick" in request?new Set(request.pick):undefined;
+      const keys=new Map<number,string>();
+      let pointer=0,count=0;
+      // Insertion order is stable during append-only changes. A grant,
+      // relink or removal changes the revision and retires every pointer.
+      for(const key of b.rows.keys()){
+        pointer++;
+        if(!allowed.has(JSON.parse(key)[0]))continue;
+        count++;
+        if("after" in request?pointer>request.after:picked!.has(pointer))keys.set(pointer,key);
+      }
+      const order="pick" in request?request.pick:[...keys.keys()];
+      if(order.length!==keys.size)return;
+      charge(order.length);
+      const rows=order.map(pointer=>({pointer,record:{...b.rows.get(keys.get(pointer)!)!}}));
+      return {rows,count};
+    },
     importBatch(scope, expected, product, records) {
       const b=buckets.get(scope);
       if(!b||b.revision!==expected||!b.products.has(product))return outcome("stale");
@@ -306,13 +340,25 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
   function identity(i: Omit<AgentIdentity, "product">) {
     return JSON.stringify(["hem/1", id(i.tenantId), id(i.userId), id(i.space === undefined ? "default" : i.space)]);
   }
+  // The registry never owns a finder, a scope string or any of its vectors.
+  // In-process erasure/disconnect drops the buffers immediately. Other store
+  // connections are checked on every operation and before delivery.
+  const finders=new Set<WeakRef<(target:string)=>void>>();
+  function retire(scope:string) {
+    for(const ref of finders){
+      const end=ref.deref();
+      if(end)end(scope);
+      else finders.delete(ref);
+    }
+  }
   function change(scope: string, m: MemoryMutation, expected = store.policy(scope).revision) {
     if (store.apply(scope, expected, m) !== "ok") throw new Error("STALE_MEMORY_POLICY");
+    retire(scope);
     return store.policy(scope);
   }
   type ReceiptInfo = {
     question:string; permitted:string[]; count:number; expires?:number;
-    originals:AgentRecord[]; newInput?:boolean; maxChars:number; asOf:number; together?:boolean; validPair?:()=>boolean; literal?:boolean;
+    originals:AgentRecord[]; newInput?:boolean; maxChars:number; asOf:number; together?:boolean; validPair?:()=>boolean; validFinder?:()=>boolean; literal?:boolean;
     trace?:Trace|Brief; checks?:readonly ReturnType<typeof detailCheck>[];
   };
   const liveReads=new WeakMap<Recall,{scope:string; info:ReceiptInfo; verify:()=>boolean}>();
@@ -338,6 +384,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     const result=store.apply(scope,receipt.revision,{kind:"link",factKey,targets,at,permitted,count});
     if(result==="conflict")throw new Error("TOPIC_CONFLICT");
     if(result!=="ok")throw new Error("STALE_MEMORY_POLICY");
+    retire(scope);
     return store.policy(scope).revision;
   }
   function forProduct(identityInput: AgentIdentity) {
@@ -647,6 +694,45 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       track(result,receipts.get(next)!);
       return result;
     }
+    /** Optional historical search in a process-local four-bit index. This
+     * cannot support an arbitrary time-dependent per-record host filter. */
+    function localFinder(options:LocalFinderOptions):LocalFinder {
+      const {products}=options;
+      if(!Array.isArray(products)||!products.length)throw new TypeError("Provide source products");
+      const permitted=Array.from(products,id);
+      if(new Set(permitted).size!==permitted.length)throw new TypeError("Duplicate source product");
+      if(allow||!store.supportsReadBudget||!store.count||!store.localRows)
+        throw new Error("LOCAL_INDEX_UNAVAILABLE");
+      const {revision,enabled}=status();
+      function granted(){
+        const p=policy();
+        return p.revision===revision&&p.products.includes(product)&&permitted.every(name=>p.products.includes(name));
+      }
+      if(!enabled||!granted())throw new Error("LOCAL_INDEX_UNAVAILABLE");
+      const stop=(target:string)=>{if(scope===target)finder.close();};
+      const ref=new WeakRef(stop);
+      const finder:LocalFinder=createLocalFinder({
+        products:permitted,revision,permitted:granted,count:()=>size(permitted),
+        read:(request,charge)=>store.localRows!(scope,revision,permitted,request,charge),
+        snapshot:store.localSnapshot?request=>store.localSnapshot!(scope,revision,product,request):undefined,
+        clock:()=>time(clock()),
+        blocked:question=>{
+          if(privateText(question))return "private";
+          if(livePriority(question)!=="search"||/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/u.test(question))return "refine";
+        },
+        admit:row=>!privateText(row.text),
+        // Retain the weak registry target for as long as the finder lives.
+        unregister(){finders.delete(ref);return stop;},
+        track(result,question,asOf,maxChars,count,validFinder){
+          track(result,{question,asOf,maxChars,count,permitted,validFinder,
+            originals:[...result.evidence],literal:true});
+          discoveries.add(result);
+        }
+      },options);
+      for(const item of finders)if(!item.deref())finders.delete(item);
+      finders.add(ref);
+      return finder;
+    }
     /** Local async scoring, including per-batch revalidation and strict binding to the original rows. */
     async function findSessionsAsync(query:string,score:BatchScorer,options:AsyncSearchOptions={}):Promise<Recall> {
       validateDepth(options);
@@ -837,6 +923,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       // A host filter can itself observe a logout or a replacement request.
       // Check the login after it, before the final count and grant checks.
       if(afterReview&&!afterReview())return false;
+      if(snapshot.validFinder&&!snapshot.validFinder())return false;
       if(size(snapshot.permitted)!==snapshot.count)return false;
       const p=policy();
       return p.revision===receipt.revision&&p.products.includes(product);
@@ -1096,7 +1183,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         enabled ? remember(turn,revision) : "disabled" as const});
     }
     return Object.freeze({
-      status, indexHistory, dropIndex, conversation, beginTurn, remember, previewImport, inspectImport, commitImport, importPages, recall, findQuotes, findSessions, findSessionsAsync, reviewNext, reviewAdjacent, trail, trace, brief, context, packet, cite, screen, review, isCurrent,
+      status, indexHistory, dropIndex, conversation, beginTurn, remember, previewImport, inspectImport, commitImport, importPages, recall, findQuotes, findSessions, findSessionsAsync, localFinder, reviewNext, reviewAdjacent, trail, trace, brief, context, packet, cite, screen, review, isCurrent,
       grant: (expected?: number) => control("grant", expected),
       revoke: (expected?: number) => control("revoke", expected),
       clear: (expected?: number) => control("clear", expected),

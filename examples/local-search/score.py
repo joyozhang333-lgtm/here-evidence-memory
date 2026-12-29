@@ -1,4 +1,5 @@
 """Optional local multilingual E5 scorer. No network, files written or generated text."""
+import base64
 import hashlib
 import json
 import os
@@ -52,10 +53,7 @@ def partitions(lengths):
         end = start
 
 
-def score(request):
-    if len(request["passages"]) > 32:
-        raise ValueError("Use batches of up to 32 texts")
-    values = ["query: " + request["question"]] + ["passage: " + p for p in request["passages"]]
+def encode(values):
     encoded = tokenizer.encode_batch(values)
     feed = {}
     for key, attr in [("input_ids", "ids"), ("token_type_ids", "type_ids"), ("attention_mask", "attention_mask")]:
@@ -72,7 +70,20 @@ def score(request):
         for index, vector in zip(group, vectors):
             results[index] = vector
     pooled = np.stack(results)
-    normalized = pooled / np.linalg.norm(pooled, axis=1, keepdims=True).clip(min=1e-8)
+    return pooled / np.linalg.norm(pooled, axis=1, keepdims=True).clip(min=1e-8)
+
+
+def score(request):
+    if "--vectors" in sys.argv[2:]:
+        kind = request["kind"]
+        texts = request["texts"]
+        if kind not in ("query", "passage") or not 1 <= len(texts) <= (1 if kind == "query" else 32):
+            raise ValueError("Invalid local encoding batch")
+        vectors = encode([kind + ": " + s for s in texts])
+        return [base64.b64encode(v.astype("<f4").tobytes()).decode("ascii") for v in vectors]
+    if len(request["passages"]) > 32:
+        raise ValueError("Use batches of up to 32 texts")
+    normalized = encode(["query: " + request["question"]] + ["passage: " + p for p in request["passages"]])
     return [round(float(np.clip(item @ normalized[0], 0, 1)), 7) for item in normalized[1:]]
 
 

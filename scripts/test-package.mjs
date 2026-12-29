@@ -12,9 +12,9 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
     "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
-    "dist/agent.d.ts", "dist/agent.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
+    "dist/agent.d.ts", "dist/agent.d.cts", "dist/packing.d.ts", "dist/packing.d.cts", "dist/finder.d.ts", "dist/finder.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
     "dist/index.d.cts", "dist/here-evidence-memory.iife.js",
   ].sort());
@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.6.4' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -60,6 +60,8 @@ const originals=tutor.conversation(()=>true).originals('art',{maxReads:8});
 if(originals.read()?.[0]?.text!=='I brought the watercolor notebook.') throw Error("Packed original viewer failed");
 const brief=tutor.brief('watercolor',{topics:['art']});
 if (tutor.isCurrent(sources)||brief.threads.length!==1||!tutor.context(brief,'zh').includes('watercolor')) throw Error("Packed memory timeline failed");
+const finder=tutor.localFinder({products:["planner"],dimensions:2,encode:({texts})=>texts.map(()=>[1,0]),isActive:()=>true});
+finder.close();
 const erased=memory.forgetTopic(owner,'art',brief.revision);
 if (!erased||tutor.context(brief)!==''||tutor.trace('watercolor',{topic:'art'}).next!=='abstain')throw Error("Packed topic erasure failed");
 // The erased-through timestamp includes its own millisecond. Do not rely on wall-clock speed.
@@ -80,12 +82,23 @@ if(plan.next!=='use-latest'||event.next!=='check-now'||event.evidence[0]?.text!=
 import {openSQLiteStore} from 'here-evidence-memory/sqlite';
 import {createAgentMemory,timeFocus} from 'here-evidence-memory/agent';
 import {randomBytes} from 'node:crypto';
-const store=openSQLiteStore({filename:':memory:',key:randomBytes(32)});
+const store=openSQLiteStore({filename:':memory:',layout:'compact',key:randomBytes(32)});
 ${exerciseAgent}
 const otherClient=createAgentMemory({store,clock:()=>time+5}).forProduct({...owner,product:"tutor"});
 const restored=otherClient.trace("class",{topic:"class"});
 if (restored.next!=="use-latest"||restored.evidence[0]?.turnId!=="decision")
   throw Error("Packed SQLite persistence failed");
+const localParams={products:["planner"],dimensions:2,encode:({texts})=>texts.map(()=>[0,1]),isActive:()=>true,
+  snapshot:{encoderId:"package-test/v1",maxBytes:4096}};
+const first=otherClient.localFinder(localParams);
+if((await first.prepare({maxReads:8})).state!=="ok"||first.save().state!=="ok")throw Error("Packed snapshot save failed");
+first.close();
+const next=otherClient.localFinder(localParams);
+if(!(await next.prepare({maxReads:0})).restored)throw Error("Packed snapshot restore failed");
+const located=await next.find("Which lesson?",{maxReads:2});
+if(!located.evidence.length||!otherClient.isCurrent(located))throw Error("Packed local lookup failed");
+next.close();
+if(otherClient.isCurrent(located))throw Error("Packed lookup survived close");
 store.close();
 `],{cwd:consumer,stdio:"inherit"});
   }
@@ -127,6 +140,12 @@ void [coverage, verified, eligible, context];
 import {createAgentMemory, timeFocus, type TimeFocus, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
 const mem=createAgentMemory();
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
+const local=handle.localFinder({products:["test"],dimensions:4,encode:({texts})=>texts.map(()=>[1,0,0,0]),isActive:()=>true});
+async function checkFinder() {
+  const result=await local.prepare({maxReads:2});
+  if(result.state==="ok")return (await local.find("Where?",{maxReads:2})).evidence;
+}
+local.close();
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
 const live=handle.conversation(()=>true);
 const now=live.receive("just listen",{listenOnly:true});

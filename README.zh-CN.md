@@ -17,6 +17,8 @@
 
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
+[给弟弟的信，弟弟给我的信](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [试用本地语义搜索](docs/local-finder.md)。0.7.0-rc.1 源码提供了一个可选接口。换种说法更容易找到一些原话，也更容易搜到没有答案的相似句。中文原生评测有退步。稳定版仍为 0.6.4。
+
 ## 只想翻出当时的原话
 
 [两个周三之间，发生过什么？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#originals) 一月和十一月，她说了同一句话。中间有一次，她想停一阵。点开看看，撤回日记的共享，再看助手还能引用哪些话。

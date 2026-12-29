@@ -36,7 +36,7 @@ for (const format of ["esm", "cjs"]) {
   if (Object.values(result.metafile.outputs).some(o => o.imports.length)) throw new Error("Unexpected agent dependency");
 }
 const {readFileSync, writeFileSync} = await import("node:fs");
-for(const entry of ["agent","rank","retrieval","trace","history","backfill","packet","screen","trail"]) {
+for(const entry of ["agent","rank","retrieval","trace","history","backfill","packet","screen","trail","packing","finder"]) {
   const types=readFileSync("dist/"+entry+".d.ts","utf8");
   writeFileSync("dist/"+entry+".d.cts",types.replaceAll(/"(\.\/[^"]+)\.js"/g,'"$1.cjs"'));
 }
