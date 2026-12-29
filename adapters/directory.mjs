@@ -154,9 +154,27 @@ function followingSegments(threads,meta,aad,write,budget){
   return {stride,chunks,budget};
 }
 
+// Optional boundary pointers for high-frequency topics. Keep two rows on a tie
+// so the caller can decline to choose. Use observed dates, never insertion order.
+// Actual source text is read only from authenticated rows under a fresh grant.
+function rememberEnds(topics,topic,at,rid){
+  if(topic===undefined)return;
+  let e=topics.get(topic);
+  if(!e){
+    topics.set(topic,{n:1,first:at,last:at,lo:rid,hi:rid,loTie:0,hiTie:0});
+    return;
+  }
+  e.n++;
+  if(at<e.first){e.first=at;e.lo=rid;e.loTie=0;}
+  else if(at===e.first&&!e.loTie)e.loTie=rid;
+  if(at>e.last){e.last=at;e.hi=rid;e.hiTie=0;}
+  else if(at===e.last&&!e.hiTie)e.hiTie=rid;
+}
+
 export function directory({db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
   const group=db.prepare("SELECT num, n FROM hem_products WHERE owner=? AND product=?");
   const tail=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid>? ORDER BY rid");
+  const topicTail=db.prepare("SELECT rid,identity,sealed FROM hem_records WHERE p=? AND topic=? AND rid>? ORDER BY rid");
   const numberFor=db.prepare("SELECT rid FROM hem_records WHERE p=? AND identity=?");
   const one=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid=?");
   const slice=db.prepare("SELECT sealed FROM hem_lexical WHERE p=? AND slot=?");
@@ -164,8 +182,9 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
   const remove=db.prepare("DELETE FROM hem_lexical WHERE p=?");
   const sessionKey=(name,id)=>JSON.stringify([name,id]);
   // One authorized view per connection, bounded even for a very large store.
-  // This cache contains only session IDs, lengths and authenticated header bytes.
-  // No raw words, source candidates or previous search results are cached.
+  // This cache holds authenticated directory metadata (session lengths,
+  // optional time and row pointers under opaque topic IDs) and header bytes.
+  // No topic names, source content or previous search results are cached.
   let cache;
   const clearStats=()=>{cache=undefined;};
   function sessionStats(owner,revision,view,product,bytes,aad) {
@@ -174,11 +193,11 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
     const hit=cache.items.get(product);
     if(hit&&Buffer.compare(bytes,hit.sealed)===0)return hit.meta;
     const stored=read(aad,bytes);
-    const {sessions,hot=[],...rest}=stored;
+    const {sessions,hot=[],ends,...rest}=stored;
     const bySession=new Map(sessions);
     let total=0,chars=0;
     for(const [id,n] of bySession){total+=n;chars+=id.length;}
-    const meta={...rest,bySession,total,frequent:new Map(hot.map((key,i)=>[key,i+rest.slots]))};
+    const meta={...rest,bySession,total,ends:ends&&new Map(ends),frequent:new Map(hot.map((key,i)=>[key,i+rest.slots]))};
     if(hit)clearStats();
     else if(cacheSessionStats&&cache.sessions+bySession.size<=32768&&cache.chars+chars+bytes.length<=1048576){
       cache.items.set(product,{sealed:Buffer.from(bytes),meta});
@@ -195,7 +214,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
   function shard(key,slots) {
     return Buffer.from(key,"base64url").readUInt32BE(0)%slots;
   }
-  function indexProduct(scope,name,expected,version,tokenize,maxBytes,followUps){
+  function indexProduct(scope,name,expected,version,tokenize,maxBytes,followUps,endpoints){
     checkOpen();
     const owner=ownerFor(scope),product=productFor(owner,name);
     return transact(db,true,()=>{
@@ -210,12 +229,14 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       let budget=maxBytes??Math.max(4096,n*(n<1000?64:112));
       const postings=new Map(),lengths=new Map(),rows=[];
       const threads=followUps?new Map():undefined;
+      const topics=endpoints?new Map():undefined;
       let last=0,latest=0,pairs=0;
       for(const {rid,identity,sealed} of tail.iterate(num,0)){
         const row=unpack(owner,product,identity,sealed,name);
         const doc=tokenize(row.text);
         if(!doc)throw new Error("INDEX_REQUIRES_REVIEW");
         const {sessionId,at}=row;
+        if(topics)rememberEnds(topics,row.factKey,at,rid);
         if(threads){
           if(!threads.has(sessionId))threads.set(sessionId,[]);
           threads.get(sessionId).push({rid,at});
@@ -244,6 +265,18 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const build=randomBytes(16).toString("base64url");
       const aad=["search",owner,product];
       const info={version,build,last,latest,n,noSingles:noSingles&&!includeAll,sessions:[...lengths]};
+      if(topics){
+        // A short topic already costs <=3 source reads with the existing B-tree.
+        // Do not create another persistent entry for every unique import key.
+        const entries=[];
+        // Bound header growth. Other topics retain their normal indexed scan.
+        const frequent=[...topics].filter(([,e])=>e.n>=4).sort((a,b)=>b[1].n-a[1].n).slice(0,128);
+        for(const [key,e] of frequent){
+          entries.push([topicId(owner,product,key).toString("base64url"),
+            [e.first,e.lo,e.loTie,e.last,e.hi,e.hiTie]]);
+        }
+        if(entries.length)info.ends=entries;
+      }
       const following=threads&&followingSegments(threads,info,aad,write,budget);
       if(threads&&!following)return 0;
       if(following){budget=following.budget;info.stride=following.stride;}
@@ -356,6 +389,64 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       }
       if(fresh+meta.n!==n)throw new Error("Stale follow-up index");
       return rows;
+    });
+  }
+  function listEndpoints(scope,products,topic,which,now,version,charge){
+    checkOpen();
+    const owner=ownerFor(scope);
+    return transact(db,false,()=>{
+      const approved=policy(owner);
+      const allowed=approved.products.filter(name=>products.includes(name));
+      if(!allowed.length)clearStats();
+      const records=[];
+      // Compare dates across all permitted products before decrypting
+      // a single indexed source. Retain two witnesses to any tie.
+      const early=[],late=[];
+      function consider(choices,at,rid,tie,take,num,earliest){
+        const best=choices[0]?.at;
+        if(best===undefined||(earliest?at<best:at>best))choices.length=0;
+        else if(at!==best)return;
+        if(choices.length<2)choices.push({at,rid,take,num});
+        if(tie&&choices.length<2)choices.push({at,rid:tie,take,num});
+      }
+      let count=0;
+      for(const name of allowed){
+        const product=productFor(owner,name);
+        const data=group.get(owner,product);
+        if(!data)continue;
+        const {num,n}=data;
+        count+=n;
+        const key=topicId(owner,product,topic);
+        const encrypted=slice.get(num,-1);
+        const meta=encrypted&&sessionStats(owner,approved.revision,allowed,product,encrypted.sealed,
+          ["search",owner,product]);
+        // If the clock moved back, the latest indexed row can be in the future.
+        // A normal bounded scan of this one topic can still find the correct row.
+        const ends=meta&&meta.version===version&&meta.latest<=now&&meta.n<=n&&
+          meta.ends?.get(key.toString("base64url"));
+        const take=(hit,expected)=>{
+          if(!hit)throw new Error("Missing original source");
+          const row=unpack(owner,product,hit.identity,hit.sealed,name);
+          if(row.factKey!==topic||(expected!==undefined&&row.at!==expected))throw new Error("Stale SQLite memory link");
+          records.push(row);
+        };
+        if(ends){
+          if(ends.length!==6||ends.some(v=>!Number.isSafeInteger(v)||v<0)||
+              !ends[1]||!ends[4]||ends[0]>ends[3]||ends[3]>meta.latest||
+              [1,2,4,5].some(i=>ends[i]>meta.last))throw new Error("Invalid endpoint record");
+          if(which!=="latest")consider(early,ends[0],ends[1],ends[2],take,num,true);
+          if(which!=="first")consider(late,ends[3],ends[4],ends[5],take,num,false);
+        }
+        // Include every newly added turn on this topic. It could be a late
+        // import with an earlier event time, or tie a previously unique endpoint.
+        for(const hit of topicTail.iterate(num,key,ends?meta.last:0)){
+          charge(1);take(hit);
+        }
+      }
+      const winners=new Map([...early,...late].map(e=>[e.rid,e]));
+      charge(winners.size);
+      for(const {num,rid,at,take} of winners.values())take(one.get(num,rid),at);
+      return {records,count};
     });
   }
   function listMatches(scope,products,terms,version,now,includeRevisions,tokenize,charge){
@@ -476,5 +567,5 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       return {records,count,corpus:{documents:count,lengths,total,sessionCount}};
     });
   }
-  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listFollowing}};
+  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listFollowing,listEndpoints}};
 }

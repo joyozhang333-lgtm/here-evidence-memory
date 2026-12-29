@@ -146,6 +146,29 @@ try {
       await action.click();
       assert.equal(await page.locator("#link-results li").count(),1);
     }
+    if (path==="compare/") {
+      const study=page.locator("#source-budget");
+      await study.locator("fieldset").waitFor({state:"visible",timeout:10000});
+      assert.equal(await study.locator("input:checked").getAttribute("value"),"128");
+      assert.equal(await page.locator('a[href$="/benchmarks/source-comparison.json"]').count(),1);
+      const snapshots=JSON.parse(readFileSync("site/benchmarks/source-comparison.json","utf8")).results;
+      if(zh)snapshots.reverse();
+      network.length=0;
+      for(const cap of ["64","256","full","128"]){
+        await study.locator('label:has(input[value="'+cap+'"])').click();
+        const shown=study.locator("[data-cap]:visible");
+        assert.equal(await shown.getAttribute("data-cap"),cap);
+        assert.equal(await shown.locator("tbody tr").count(),5);
+        for(const name of ["langgraph","mem0","local","hybrid","fitted"]){
+          const tr=shown.locator('[data-method="'+name+'"]');
+          assert.deepEqual(await tr.locator("td strong").allTextContents(),
+            snapshots.map(r=>r.systems[name][cap==="full"?"turn5":"turn"+cap]+" / "+r.labeledTurns));
+          assert.deepEqual((await tr.locator("td small").allTextContents()).map(s=>s.split(" ").at(-1)),
+            snapshots.map(r=>(r.systems[name][cap==="full"?"tokens":"tokens"+cap]/r.questions).toFixed(1)));
+        }
+      }
+      assert.deepEqual(network,[]);
+    }
     if (path==="benchmarks/") {
       const comparison=page.locator("#token-comparison");
       await comparison.locator("fieldset:enabled").waitFor({timeout:15000});
@@ -172,6 +195,26 @@ try {
         else assert.equal(await selected.locator("blockquote").count(),0);
       }
       assert.equal(await cases.locator("tbody tr").count(),3);
+      const originals=page.locator("#originals");
+      await originals.locator("fieldset:enabled").waitFor({timeout:15000});
+      const originalList=originals.locator("[data-original-list] li");
+      const originalReset=originals.locator("[data-original-reset]");
+      assert.equal(await originalList.count(),2);
+      assert.equal(await originalList.first().locator("p").innerText(),await originalList.last().locator("p").innerText());
+      assert.notEqual(await originalList.first().locator("small").innerText(),await originalList.last().locator("small").innerText());
+      await originals.locator('label:has(input[value="all"])').click();
+      assert.equal(await originalList.count(),3);
+      assert.match(await originalList.nth(1).innerText(),/陪妈妈|Mum/);
+      await originals.locator('label:has(input[value="off"])').click();
+      assert.equal(await originalList.count(),2);
+      assert.doesNotMatch(await originals.innerText(),/陪妈妈|Mum/);
+      assert.equal(await originals.locator('input[value="all"]').isEnabled(),false);
+      assert.match(await originals.locator("[data-original-note]").innerText(),/失效|expired/);
+      await originalReset.click();
+      assert.equal(await originalList.count(),2);
+      assert.equal(await originals.locator('input[value="both"]').isChecked(),true);
+      assert.equal(await originals.locator('input[value="all"]').isEnabled(),true);
+      assert.equal(await originals.locator('a[href$="/benchmarks/originals.json"]').count(),1);
       const gift=page.locator("#gift");
       await gift.locator("fieldset:enabled").waitFor({timeout:15000});
       for(const [variant,count,content] of [["bought",2,/买了|bought/],["different",1,/选了什么|choosing/],

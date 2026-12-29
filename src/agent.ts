@@ -42,7 +42,11 @@ export interface MemoryStore {
   /** Optional fast count for checking additions during generation. Same visibility as list(). */
   count?(scope: string, products: readonly string[]): number;
   /** Optional encrypted lexical directory. Installing it is a host choice. */
-  indexProduct?(scope:string, product:string, revision:number, version:number, tokenize:(text:string)=>Tokenized|undefined,maxBytes?:number,followUps?:boolean):number;
+  indexProduct?(scope:string, product:string, revision:number, version:number, tokenize:(text:string)=>Tokenized|undefined,maxBytes?:number,followUps?:boolean,endpoints?:boolean):number;
+  /** One topic, projected to its authorized first/last sources, including ties.
+   * May return a superset. count includes every authorized row, not just the topic. */
+  listEndpoints?(scope:string, products:readonly string[], topic:string, which:OriginalPosition,
+    now:number,version:number,charge:Charge):{records:AgentRecord[];count:number}|undefined;
   /** Include the anchor and the next retained turn, including ties on either.
    * Return undefined before charging to request a bounded per-product scan. */
   listFollowing?(scope:string, seed:Readonly<AgentRecord>, charge:Charge):AgentRecord[]|undefined;
@@ -101,6 +105,21 @@ export interface CitationResult extends Recall {
   readonly reason:"resolved"|"invalid"|"incomplete"|"stale";
   readonly evidence:readonly Citation[];
 }
+export type OriginalPosition="first"|"latest"|"both";
+export type OriginalOptions=Readonly<{
+  which?:OriginalPosition;
+  products?:readonly string[];
+  maxReads?:number;
+  maxChars?:number;
+}>;
+export type OriginalQuote=Readonly<{product:string;at:number;text:string}>;
+/** A direct, authenticated source view. No question, prompt, generated claim or tool instructions. */
+export type OriginalView=Readonly<{
+  action:"show"|"empty"|"clarify"|"refine"|"unavailable";
+  readCount:number;
+  /** Call immediately before display. Returns null after invalidation or an unsuccessful lookup. */
+  read:()=>readonly OriginalQuote[]|null;
+}>;
 export type LiveOptions = {
   private?:boolean;
   trace?:TraceOptions;
@@ -311,13 +330,14 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
     const tokenize=(text:string)=>privateText(text)?undefined:indexDocument(text);
     /** A trusted backend may prepare a reusable lexical directory for this product.
      * Snapshot filters that depend on time, aliases or a host callback still scan. */
-    function indexHistory(options:{maxBytes?:number;followUps?:boolean}={}){
+    function indexHistory(options:{maxBytes?:number;followUps?:boolean;endpoints?:boolean}={}){
+      if(options.endpoints!==undefined&&typeof options.endpoints!=="boolean")throw new TypeError("Invalid endpoints option");
       if(options.followUps!==undefined&&typeof options.followUps!=="boolean")throw new TypeError("Invalid follow-up option");
       const maxBytes=options.maxBytes===undefined?undefined:positive(options.maxBytes);
       const p=status();
       if(!p.enabled)return 0;
-      if(!store.indexProduct||allow)throw new Error("INDEX_UNAVAILABLE");
-      return store.indexProduct(scope,product,p.revision,lexiconVersion,tokenize,maxBytes,options.followUps);
+      if(!store.indexProduct||allow||(options.endpoints&&!store.listEndpoints))throw new Error("INDEX_UNAVAILABLE");
+      return store.indexProduct(scope,product,p.revision,lexiconVersion,tokenize,maxBytes,options.followUps,options.endpoints);
     }
     function dropIndex(){
       const p=status();
@@ -408,7 +428,8 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         {evidence:readonly AgentRecord[];omittedForBudget:number;expires?:number;details?:object},
       chooseTopics?:()=>readonly string[]|undefined,
       lexical?:"sessions"|"trajectory"|readonly string[],
-      sharedMeter?:ReturnType<typeof meterFor>
+      sharedMeter?:ReturnType<typeof meterFor>,
+      endpoints?:OriginalPosition
     ):T {
       const {revision,products,erasedThrough}=policy();
       const meter=sharedMeter??meterFor(options.maxReads);
@@ -433,7 +454,11 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       let raw:AgentRecord[],count:number,corpus:Corpus|undefined;
       try {
         const matches=terms&&store.listMatches?.(scope,permitted,terms,lexiconVersion,now,lexical==="trajectory",tokenize,meter?.charge);
-        const selected=matches??(topics&&store.listTopics?.(scope,permitted,topics,meter?.charge));
+        // Host filters need to see every eligible original before we can
+        // identify a boundary. Narrow only for an explicit source request.
+        const edges=endpoints&&!allow&&topics?.length===1&&meter
+          ?store.listEndpoints?.(scope,permitted,topics[0],endpoints,now,lexiconVersion,meter.charge):undefined;
+        const selected=edges??matches??(topics&&store.listTopics?.(scope,permitted,topics,meter?.charge));
         raw=selected?.records??store.list(scope,permitted,meter?.charge);
         count=selected?.count??raw.length;
         corpus=matches?.corpus;
@@ -709,13 +734,17 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         },"trajectory");
     }
     /** Recheck the verified login separately. A receipt only covers this handle and this read. */
-    function isCurrent(receipt:Recall) {
+    function isCurrent(receipt:Recall) { return currentReceipt(receipt); }
+    function currentReceipt(receipt:Recall,afterReview?:()=>boolean) {
       const snapshot=receipts.get(receipt);
       if(!snapshot||receipt.state!=="ok"||policy().revision!==receipt.revision)return false;
       if(snapshot.expires!==undefined&&time(clock())>=snapshot.expires)return false;
       if(allow)for(const row of snapshot.originals) {
         if(policy().revision!==receipt.revision||allow(row)!==true)return false;
       }
+      // A host filter can itself observe a logout or a replacement request.
+      // Check the login after it, before the final count and grant checks.
+      if(afterReview&&!afterReview())return false;
       if(size(snapshot.permitted)!==snapshot.count)return false;
       const p=policy();
       return p.revision===receipt.revision&&p.products.includes(product);
@@ -870,21 +899,82 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
       let active:object|undefined;
       let closed=false;
       const unavailable:LiveTurn=Object.freeze({action:"unavailable",isCurrent:()=>false});
-      function receive(text:string,options:LiveOptions={}):LiveTurn {
-        if(closed)return unavailable;
+      function beginRequest(){
         const ticket=active={};
-        const current=()=>{
+        return ()=>{
           if(closed||active!==ticket)return false;
-          if(signedIn()!==true){
-            closed=true;
-            active=undefined;
-            return false;
+          let verified=false;
+          try{verified=signedIn()===true;}
+          finally{
+            // If verification throws, propagate it but retire the old login.
+            if(!verified){closed=true;active=undefined;}
           }
           return !closed&&active===ticket;
         };
+      }
+      /** Bind topic on the server to one subject the account holder chose
+       * to inspect. Explicit UI action only. Preserve original wording and
+       * do not convert these endpoints into an assertion about the present. */
+      function originals(topic:string,options:OriginalOptions={}):OriginalView{
+        const stop=(action:OriginalView["action"],readCount=0):OriginalView=>
+          Object.freeze({action,readCount,read:()=>null});
+        if(closed)return stop("unavailable");
+        const current=beginRequest();
+        const ticket=active;
+        if(!current())return stop("unavailable");
+        const wanted=id(topic);
+        const {which="both",maxReads=32,maxChars=2400,products}=options;
+        if(which!=="both"&&which!=="first"&&which!=="latest")throw new TypeError("Invalid date selection");
+        positive(maxReads);positive(maxChars);
+        if(!current())return stop("unavailable");
+        let tied=false;
+        const receipt=project<Recall>("show original words",{products,maxReads,maxChars},e=>e,rows=>{
+          if(!rows.length)return {evidence:[],omittedForBudget:0};
+          const ordered=rows.sort((a,b)=>a.at-b.at);
+          const last=ordered.length-1;
+          if(last>0&&((which!=="latest"&&ordered[0].at===ordered[1].at)||
+              (which!=="first"&&ordered[last].at===ordered[last-1].at))){
+            tied=true;
+            return {evidence:[],omittedForBudget:0};
+          }
+          const evidence=which==="latest"?[ordered[last]]:
+            which==="first"||last===0?[ordered[0]]:[ordered[0],ordered[last]];
+          if(evidence.reduce((n,e)=>n+e.text.length,0)>maxChars)return {evidence:[],omittedForBudget:evidence.length};
+          return {evidence,omittedForBudget:0};
+        },()=>[wanted],undefined,undefined,which);
+        const readCount=receipt.readCount??0;
+        if(!current())return stop("unavailable",readCount);
+        if(receipt.state==="refine"||receipt.omittedForBudget)return stop("refine",readCount);
+        if(!currentReceipt(receipt,current)||closed||active!==ticket)return stop("unavailable",readCount);
+        if(tied)return stop("clarify",readCount);
+        if(!receipt.evidence.length)return stop("empty",readCount);
+        const quotes=Object.freeze(receipt.evidence.map(({product,at,text})=>Object.freeze({product,at,text})));
+        let retired=false;
+        return Object.freeze({action:"show",readCount,read(){
+          if(retired)return null;
+          // Also block re-entrant reads and permanently discard this view
+          // if a policy, storage or host callback throws during delivery.
+          retired=true;
+          if(!current()||quotes.at(-1)!.at>time(clock())||
+              !currentReceipt(receipt,current)||closed||active!==ticket)return null;
+          retired=false;
+          return quotes;
+        }});
+      }
+      function receive(text:string,options:LiveOptions={}):LiveTurn {
+        if(closed)return unavailable;
+        const current=beginRequest();
+        const ticket=active;
         if(!current())return unavailable;
         function result(action:LiveTurn["action"],data?:ContextPacket):LiveTurn{
-          const valid=()=>current()&&(!data||isCurrent(data))&&!closed&&active===ticket;
+          let retired=false;
+          const valid=()=>{
+            if(retired)return false;
+            retired=true;
+            if(!current()||(data&&!currentReceipt(data,current))||closed||active!==ticket)return false;
+            retired=false;
+            return true;
+          };
           return valid()?Object.freeze({action,...(data?{packet:data}:{}),isCurrent:valid}):unavailable;
         }
         // Don't read policy, call the host filter or look up any old records
@@ -905,7 +995,7 @@ export function createAgentMemory({store = createMemoryStore(), clock = Date.now
         if(data.reason!=="ready")return result("empty");
         return result("recall",data);
       }
-      return Object.freeze({receive,close(){closed=true;active=undefined;}});
+      return Object.freeze({receive,originals,close(){closed=true;active=undefined;}});
     }
     function beginTurn() {
       const {revision,enabled} = status();

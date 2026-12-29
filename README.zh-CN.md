@@ -15,11 +15,19 @@
 
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
+## 只想翻出当时的原话
+
+[两个周三之间，发生过什么？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#originals) 一月和十一月，她说了同一句话。中间有一次，她想停一阵。点开看看，撤回日记的共享，再看助手还能引用哪些话。
+
+在三款模拟应用合计十万条短句的测试中，提前确认同一主题并建好时间索引，查首尾只读两条原文，只看最近就读一条。直接给本人展示，不调用模型。Apple M2 本机，重开 SQLite 后首次查询 2.08–4.96 毫秒，建索引时间另计。自由提问与模型作答要分开测。[接入、测量方法与边界](docs/originals.md)
+
 ## 试试用户改口、换号或撤回授权后会发生什么
 
 [AI 心理咨询](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/) · [AI 陪伴](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/) · [倾诉](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/) · [个人 Agent](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/)
 
 用 12 个虚构实例了解跨产品记忆。[比较六种方案](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/)，查看哪些场景适合原话检索、自动提取或时序图谱。
+
+[同一批原话，换成 64、128 或 256 个 token 试试](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/#same-history)。知今调过权重的版本在 365 道英文题中找齐了 337 道的相关对话。只给 64 个 token，在有用户原话标注的 321 题里，Mem0 带回 126 题的关键原话，知今调权重的版本是 122 题。另有 23 道缺少依据的英文题，五种配置都返回了候选。[方法、限制与逐题对照汇总](docs/source-comparison.md)
 
 [重放一次漏检](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#paraphrase)。同一套 SDK 回答 32 个中英文检索问题，只查最近 20 条时，有 12 题在前 3 条找到指定原话。查完整授权历史时有 24 题命中，仍漏掉 8 题。这里比较的是同一套 SDK 的两种读取范围。
 
@@ -30,7 +38,7 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.2/here-evidence-memory-0.6.2.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.3/here-evidence-memory-0.6.3.tgz
 ```
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
@@ -69,7 +77,7 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 
 ## 一个人可以改变主意
 
-[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.2 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
+[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.3 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
 
 “我决定下个月去讲十分钟”，能证明当时的决定。要知道那天有没有去、现在还紧不紧张，需要听本人接着说。
 
@@ -105,7 +113,7 @@ if (book.isCurrent(packet)) console.log(packet.text);
 
 ## 一个账号，三个产品
 
-把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
+把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
 
 用户又补了一句“今天不想聊”，即使这句没存入数据库，也要拦住还没送达的旧回复。为每段谈话创建一个 `conversation`，每轮调用 `receive()`，发送前检查 `turn.isCurrent()`。[会谈示例](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)。
 

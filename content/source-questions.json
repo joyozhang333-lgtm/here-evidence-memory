@@ -1,0 +1,18 @@
+[
+  ["知今比 Mem0 更省 token 吗？只剩 64 个 token 哪个能拿回证据？", "Mem0", "126", "122"],
+  ["对比 LangGraph 和知今怎么保证用的是同一批数据？", "LangGraph", "Mem0", "E5", "开发题"],
+  ["如果以前根本没讲过，为什么记忆系统还会搜出东西？", "23", "22", "依据", "候选"],
+  ["中文长期记忆不装向量库会差多少？", "202", "204", "128", "词句"],
+  ["积累十万条消息，能直接找出最早和最近的原话吗？", "十万|100,?000", "两条|2 条", "索引", "主题"],
+  ["只想自己看最初说的话也要把内容发给大模型吗？", "原话", "模型", "本人"],
+  ["如果手动取消日记授权，还能看到为什么中途停练琴吗？", "日记", "撤回|取消", "康复|妈妈"],
+  ["一个账号下，怎么让 AI 助手既保留以前的想法又愿意听今天的新决定？", "以前|过去|曾经|当时", "现在|今天|后来", "原话|本人"],
+  ["Which source search returned more quotes at 64 tokens, Mem0 or MeetAnew?", "Mem0", "126", "122"],
+  ["Did the test of LangGraph and Mem0 use the same embedding model as MeetAnew?", "LangGraph", "Mem0", "E5", "development"],
+  ["What happened on memory questions with no supporting evidence?", "23", "22", "unsupported|without support", "lead"],
+  ["Do I have to add vectors to search Chinese chat history?", "202", "204", "128", "lexical"],
+  ["Can I look up the earliest and latest messages after 100,000 turns?", "100,?000", "two|2 sources", "index", "topic"],
+  ["Can I read my own original messages without calling a model?", "model", "original|message|quote", "direct|person|view"],
+  ["Can an agent still explain the break in piano practice after diary access is revoked?", "journal|diary", "withdraw|revoke|disconnect", "mother|rehab|mom"],
+  ["Can the assistant keep what I said in the past but ask about what I want today?", "used to|past|then|earlier|said", "today|now|later", "words|person|ask|quote"]
+]

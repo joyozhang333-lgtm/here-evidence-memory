@@ -305,7 +305,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
   return {
     layout: compact ? "compact" : "classic",
     ...lexical?.operations,
-    ...(topicIndex ? { listTopics } : {}),
+    ...(topicIndex ? { listTopics } : {listEndpoints:undefined}),
     policy(scope) {
       checkOpen();
       return policy(ownerFor(scope));

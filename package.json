@@ -1,6 +1,6 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "MeetAnew (知今) gives AI agents long-term memory across sessions and authorized apps. Trace changes to source quotes, import history and limit context tokens.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -45,11 +45,13 @@
     "docs/sqlite.md",
     "docs/import.md",
     "docs/cost.md",
+    "docs/originals.md",
     "docs/agent.md",
     "SECURITY.md",
     "README.zh-CN.md",
     "docs/benchmark.md",
     "docs/longmemeval.md",
+    "docs/source-comparison.md",
     "docs/evidence.zh-CN.md"
   ],
   "sideEffects": [
@@ -93,6 +95,7 @@
     "site:build": "npm run build && node scripts/build-site.mjs",
     "test:site": "npm run build && node scripts/test-site.mjs",
     "brand:render": "node scripts/render-brand.mjs",
+    "benchmark:originals": "npm run build && node scripts/benchmark-originals.mjs",
     "benchmark:footprint": "npm run build && node scripts/benchmark-footprint.mjs",
     "eval:indexed": "npm run build && node scripts/eval/indexed-replay.mjs",
     "benchmark:timeline": "npm run build && node scripts/benchmark-timeline.mjs",

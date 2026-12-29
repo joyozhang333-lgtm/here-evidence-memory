@@ -1,5 +1,7 @@
 # Agent memory API
 
+An explicit view of a verified topic can use [`conversation.originals`](originals.md) to display complete dated messages to their owner. Use a separate trace to inspect intervening changes.
+
 Use the same trusted service to resolve identities for all participating apps. Only the host can authenticate the user and decide which tenant, product and space may take part. Use opaque stable identifiers. A space is a sharing group. Put personal and work records in different spaces.
 
 ## Creating handles
@@ -268,6 +270,8 @@ This is an example handler. Register it on entry to the chat and call `close` at
 This read-only helper never persists a message, edits a link or deletes a record. Manage writes and revocations separately. `turn.isCurrent()` includes the live chat check. `reader.isCurrent(packet)` alone cannot detect a correction that made no database change. A process-local guard cannot see messages on a second server. For several devices or replicas, use a shared conversation version and invalidate old jobs across them. Do not stream memory-derived text before checking delivery. A guard cannot recall text already sent to a provider or client.
 
 The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.
+
+In 0.6.3 the login check may run again after a host filter. Make it a read-only check of the same login generation, not just the account ID. If verification throws, the conversation is closed. If a delivery check returns false or throws, discard that pending answer or view permanently. Previously sent text cannot be taken back by the SDK. Clear private displays and cancel streams on access changes.
 
 ## Check the source behind a reference
 

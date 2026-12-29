@@ -4,6 +4,8 @@ The MeetAnew SDK returns evidence. A search hit means that the person can inspec
 
 [Report and data](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#public-sources) · [Raw aggregate counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json) · [Scope and deletion probes](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/boundaries.md)
 
+A [separate comparison](source-comparison.md) uses the same admitted messages, frozen vectors and labels with LangGraph and Mem0 at several token limits.
+
 ## What was measured in 0.5
 
 The [LongMemEval paper](https://arxiv.org/abs/2410.10813) studies long-term conversational memory. This is a project-specific **source retrieval diagnostic** on the cleaned S fixture. It is not a submission to the answer-generation leaderboard. Do not compare these scores to end-to-end question answering.

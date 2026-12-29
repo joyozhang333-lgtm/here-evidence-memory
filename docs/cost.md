@@ -1,5 +1,7 @@
 # What one memory lookup costs
 
+[Showing a person their own words](originals.md) can bypass generation entirely. The time and source counts there measure a direct UI lookup on one known topic, separate from the question-answering costs below.
+
 [Whole quote budgets in 0.6.1](longmemeval.md#whole-quote-budgets) compare 128 to 512 actual memory tokens, with and without a second lead from the same chat. The lower-cost `format:"history"` treats every quote as past. For protected first results set `requireFirst:true`. The synthetic SQLite and short-story timings below were recorded on 0.6.0.
 
 [中文实测](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#cost) · [Measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/cost.json) · [Index and encryption](sqlite.md)
