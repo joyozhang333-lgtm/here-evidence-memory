@@ -117,9 +117,47 @@ function filterMatches(bytes,{n,probes,width},terms,keyFor,wanted){
   }
 }
 
-export function directory({db, checkOpen, transact, policy, ownerFor, productFor, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
+// Optional, separate from word matching. An encrypted segment holds row
+// numbers only. For each retained turn keep the next row in its session.
+// Include a witness for ties, so neither import order nor an opaque ID can
+// silently decide which statement came next. Never store a copy of the text.
+function followingSegments(threads,meta,aad,write,budget){
+  const stride=Math.ceil(meta.n/512);
+  const slots=Array.from({length:stride},()=>[]);
+  for(const thread of threads.values()){
+    thread.sort((a,b)=>a.at-b.at);
+    for(let i=0;i<thread.length;i++){
+      const {rid,at}=thread[i],after=thread[i+1];
+      const targets=[];
+      if(thread[i-1]?.at===at)targets.push(thread[i-1].rid);
+      else if(after){
+        targets.push(after.rid);
+        if(after.at!==at&&thread[i+2]?.at===after.at)targets.push(thread[i+2].rid);
+      }
+      if(targets.length){
+        // Nearby turns usually have consecutive row numbers. Positive, relative
+        // steps compress well. Keep zero for the segment's end-of-list marker.
+        const steps=targets.map(value=>value>rid?(value-rid)*2-1:(rid-value)*2);
+        if(!steps.every(Number.isSafeInteger))return;
+        slots[rid%stride].push([Math.floor(rid/stride),steps]);
+      }
+    }
+  }
+  const chunks=[];
+  for(const [i,entries] of slots.entries()){
+    const slot=-2-i;
+    const bytes=write([...aad,meta.build,slot],encodeSegment(entries));
+    budget-=bytes.length;
+    if(budget<0)return;
+    chunks.push({slot,bytes});
+  }
+  return {stride,chunks,budget};
+}
+
+export function directory({db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
   const group=db.prepare("SELECT num, n FROM hem_products WHERE owner=? AND product=?");
   const tail=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid>? ORDER BY rid");
+  const numberFor=db.prepare("SELECT rid FROM hem_records WHERE p=? AND identity=?");
   const one=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid=?");
   const slice=db.prepare("SELECT sealed FROM hem_lexical WHERE p=? AND slot=?");
   const save=db.prepare("INSERT INTO hem_lexical VALUES (?, ?, ?)");
@@ -157,7 +195,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
   function shard(key,slots) {
     return Buffer.from(key,"base64url").readUInt32BE(0)%slots;
   }
-  function indexProduct(scope,name,expected,version,tokenize,maxBytes){
+  function indexProduct(scope,name,expected,version,tokenize,maxBytes,followUps){
     checkOpen();
     const owner=ownerFor(scope),product=productFor(owner,name);
     return transact(db,true,()=>{
@@ -169,14 +207,19 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       // than just scanning the compact rows. Appending remains independent.
       // A long history makes a fallback scan more expensive. Give the
       // optional directory slightly more room once 1,000 rows share it.
-      const budget=maxBytes??Math.max(4096,n*(n<1000?64:112));
+      let budget=maxBytes??Math.max(4096,n*(n<1000?64:112));
       const postings=new Map(),lengths=new Map(),rows=[];
+      const threads=followUps?new Map():undefined;
       let last=0,latest=0,pairs=0;
       for(const {rid,identity,sealed} of tail.iterate(num,0)){
         const row=unpack(owner,product,identity,sealed,name);
         const doc=tokenize(row.text);
         if(!doc)throw new Error("INDEX_REQUIRES_REVIEW");
         const {sessionId,at}=row;
+        if(threads){
+          if(!threads.has(sessionId))threads.set(sessionId,[]);
+          threads.get(sessionId).push({rid,at});
+        }
         lengths.set(sessionId,(lengths.get(sessionId)??0)+doc.length);
         latest=Math.max(at,latest);
         for(const term of doc.words){
@@ -201,13 +244,20 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const build=randomBytes(16).toString("base64url");
       const aad=["search",owner,product];
       const info={version,build,last,latest,n,noSingles:noSingles&&!includeAll,sessions:[...lengths]};
+      const following=threads&&followingSegments(threads,info,aad,write,budget);
+      if(threads&&!following)return 0;
+      if(following){budget=following.budget;info.stride=following.stride;}
+      const replace=header=>{
+        clearStats();
+        remove.run(num);
+        save.run(num,-1,header);
+        if(following)for(const {slot,bytes} of following.chunks)save.run(num,slot,bytes);
+      };
       if(includeAll){
         const filter=denseFilter({rows,pairs,postings,keyFor:word=>digest("word",owner,product,word),
           write,aad,meta:info,budget});
         if(filter){
-          clearStats();
-          remove.run(num);
-          save.run(num,-1,filter.header);
+          replace(filter.header);
           save.run(num,0,filter.body);
           return n;
         }
@@ -244,9 +294,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         if(required>budget)return 0; // Do not replace an existing valid build.
         chunks.push(bytes);
       }
-      clearStats();
-      remove.run(num);
-      save.run(num,-1,header);
+      replace(header);
       for(const [slot,bytes] of chunks.entries())save.run(num,slot,bytes);
       return n;
     });
@@ -258,6 +306,56 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       const data=productState(owner,name,expected);
       if(data)remove.run(data.num);
       clearStats();
+    });
+  }
+  function listFollowing(scope,seed,charge){
+    checkOpen();
+    const owner=ownerFor(scope),name=seed.product,product=productFor(owner,name);
+    return transact(db,false,()=>{
+      const approved=policy(owner);
+      if(!approved.products.includes(name))return [];
+      const data=group.get(owner,product);
+      if(!data)return [];
+      const {num,n}=data;
+      const aad=["search",owner,product];
+      const encrypted=slice.get(num,-1);
+      if(!encrypted)return;
+      const meta=sessionStats(owner,approved.revision,[name],product,encrypted.sealed,aad);
+      if(!meta.stride)return;
+      const anchor=numberFor.get(num,rowId(owner,product,seed));
+      if(!anchor)return [];
+      // A late import may itself be the anchor. It has no position in the
+      // encrypted directory yet. Fall back before charging any sources.
+      if(anchor.rid>meta.last)return;
+      const slot=-2-anchor.rid%meta.stride;
+      const chunk=slice.get(num,slot);
+      if(!chunk)throw new Error("Missing follow-up index segment");
+      const bytes=read([...aad,meta.build,slot],chunk.sealed);
+      const ids=new Set([anchor.rid]),steps=new Set();
+      decodeSegment(bytes,new Set([Math.floor(anchor.rid/meta.stride)]),steps);
+      for(const step of steps){
+        const rid=anchor.rid+(step%2?(step+1)/2:-step/2);
+        if(!Number.isSafeInteger(rid)||rid<1||rid>meta.last)throw new Error("Invalid follow-up record");
+        ids.add(rid);
+      }
+      const rows=[];
+      charge(ids.size+n-meta.n);
+      for(const rid of ids){
+        const hit=one.get(num,rid);
+        if(!hit)throw new Error("Missing follow-up source");
+        const row=unpack(owner,product,hit.identity,hit.sealed,name);
+        if(row.sessionId!==seed.sessionId)throw new Error("Stale follow-up index");
+        rows.push(row);
+      }
+      // The tail can contain a backdated correction, including a tie.
+      let fresh=0;
+      for(const {identity,sealed} of tail.iterate(num,meta.last)){
+        const row=unpack(owner,product,identity,sealed,name);
+        if(row.sessionId===seed.sessionId)rows.push(row);
+        fresh++;
+      }
+      if(fresh+meta.n!==n)throw new Error("Stale follow-up index");
+      return rows;
     });
   }
   function listMatches(scope,products,terms,version,now,includeRevisions,tokenize,charge){
@@ -378,5 +476,5 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       return {records,count,corpus:{documents:count,lengths,total,sessionCount}};
     });
   }
-  return {clearStats,operations:{indexProduct,dropIndex,listMatches}};
+  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listFollowing}};
 }

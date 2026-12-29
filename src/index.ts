@@ -3,7 +3,7 @@
  * Pure retrieval only: the host owns authentication, encryption, persistence,
  * consent and deletion. Matching supplied text does not authenticate history.
  */
-export const EVIDENCE_MEMORY_VERSION = "0.6.0";
+export const EVIDENCE_MEMORY_VERSION = "0.6.1";
 
 export type ObservedAtPrecision = "message" | "session-date";
 

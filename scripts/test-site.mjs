@@ -147,6 +147,35 @@ try {
       assert.equal(await page.locator("#link-results li").count(),1);
     }
     if (path==="benchmarks/") {
+      const comparison=page.locator("#token-comparison");
+      await comparison.locator("fieldset:enabled").waitFor({timeout:15000});
+      assert.equal(await comparison.locator("input:checked").getAttribute("value"),"256");
+      for(const [n,values] of [[128,[47,49,59,61]],[192,[106,111,121,131]],[384,[137,172,145,196]],
+        [512,[138,175,147,202]],[256,[126,150,140,174]]]){
+        await comparison.locator('label:has(input[value="'+n+'"])').click();
+        const chart=comparison.locator("[data-cap]:visible");
+        assert.equal(await chart.getAttribute("data-cap"),String(n));
+        const actual=await chart.locator("strong").allTextContents();
+        assert.deepEqual(actual.map(s=>parseInt(s)),values);
+        await chart.locator(".mark i").evaluateAll(bars=>{
+          if(bars.length!==4||bars.some(el=>!el.getBoundingClientRect().width))throw Error("Missing bars");
+        });
+      }
+      assert.equal(await page.locator('a[href$="/benchmarks/budgets.json"]').count(),1);
+      const gift=page.locator("#gift");
+      await gift.locator("fieldset:enabled").waitFor({timeout:15000});
+      for(const [variant,count,content] of [["bought",2,/买了|bought/],["different",1,/选了什么|choosing/],
+          ["off",0,/不引用|No journal/],["picked",2,/还不知道|don’t know/]]){
+        await gift.locator('label:has(input[value="'+variant+'"])').click();
+        const current=gift.locator('[data-variant="'+variant+'"]');
+        await current.waitFor();
+        assert.equal(await current.getAttribute("data-references"),String(count));
+        assert.match(await current.locator(".gift-reply").textContent(),content);
+        assert.equal(await current.locator(".gift-sources").isVisible(),count>0);
+        if(!count)assert.equal((await current.locator("blockquote").allTextContents()).join(""),"");
+      }
+      await gift.locator("details summary").click();
+      assert.equal(await gift.locator('a[href$="/benchmarks/continuation.json"]').count(),1);
       await page.locator("#alias-try:enabled").click({timeout:15000});
       assert.match(await page.locator("#alias-output").textContent(),/决定谈话方向|kettle boils/);
       await page.locator("#alias-try").click();

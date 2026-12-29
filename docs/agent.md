@@ -66,7 +66,7 @@ Use the question to choose a read. No background profiler or model inference run
 | Question | Read | Interpretation |
 | --- | --- | --- |
 | What is the latest value of a known fact? | `reader.recall(query)` | A candidate fact from the permitted sources. Recheck the user's current wording. |
-| When did we talk about this? | `reader.findSessions(query)` | One original user turn per matching product and session. Earlier values can appear. |
+| When did we talk about this? | `reader.findSessions(query)` | One lead by default, or two with `turnsPerSession:2`. Earlier values can appear. |
 | How did a particular decision change? | `reader.trace(query, {topic})` | Dated excerpts, chronological within one subject. |
 | Which parts of earlier conversations matter today? | `reader.brief(query, {topics})` | Several independent histories, sharing one output budget. |
 | May I use it now? | `reader.isCurrent(receipt)` | A local validity check. The host still needs a current authenticated session. |
@@ -242,4 +242,63 @@ This is an example handler. Register it on entry to the chat and call `close` at
 
 This read-only helper never persists a message, edits a link or deletes a record. Manage writes and revocations separately. `turn.isCurrent()` includes the live chat check. `reader.isCurrent(packet)` alone cannot detect a correction that made no database change. A process-local guard cannot see messages on a second server. For several devices or replicas, use a shared conversation version and invalidate old jobs across them. Do not stream memory-derived text before checking delivery. A guard cannot recall text already sent to a provider or client.
 
-The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.
+The [account demo](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs) exercises three products, separate work and personal spaces, a restart, an interrupted answer and a revocation.
+
+## Check the source behind a reference
+
+[Runnable example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/demo.mjs) · [Exact-quote measurements](longmemeval.md#whole-quote-budgets)
+
+From 0.6.1, `findSessions` and `findSessionsAsync` accept `turnsPerSession:2`. The default keeps one lead per product and session. When looking for a detail in a long exchange, a second lead can contain the actual answer. Another conversation may lose a slot. Try the default for broad history. Both modes spend the same global `limit` on individual turns. The second mode protects two distinct leading conversations when available before applying the character limit. For later positions it discounts a repeat by one quarter of the score range among the top sixteen ranked hits. No neighboring user or assistant text is added automatically.
+
+Use a trusted index of confirmed topics to check for revisions. A keyword search can miss a correction written in different words. An optional second lead alone cannot establish that two turns describe the same event or person.
+
+```js
+// The host has already verified the account and the link to this topic.
+const trace = app.trace(question, {topic:"workshop", maxReads:64});
+if (trace.state !== "ok" || !app.isCurrent(trace)) return;
+const reviewed = await app.review(trace, checkCompleteMessages);
+if (reviewed.reason !== "selected" || !app.isCurrent(reviewed)) return;
+const packet = app.packet(reviewed, {
+  language:"en", format:"history", requireFirst:true,
+  maxBytes:4096, maxTokens:256, countTokens:text => tokenizer.encode(text).length
+});
+if (!packet.text || !signedIn() || !activeTurn() || !app.isCurrent(packet)) return;
+const reply = await askForStructuredReferences(question, packet.text);
+const sources = app.cite(packet, reply.refs);
+if (sources.reason !== "resolved" || !app.isCurrent(sources)) return;
+if (!await verifyClaims(reply, sources.evidence)) return;
+if (!signedIn() || !activeTurn() || !app.isCurrent(sources)) return;
+return displayEscaped(reply, sources.evidence);
+```
+
+These callbacks belong to the host. An empty result should lead to a fresh check, a narrow clarification or a response that makes no claim about unavailable history. Respect an explicit pause. Never take an external action based solely on a source reference.
+
+- `review` takes a live receipt. For a trace or brief it restores complete turns in receipt order before exposing the index, UTC timestamp and text. The character ceiling of the original search still applies. Increase it explicitly on a new authorized read when a complete turn cannot fit. The longer `context` renderer also uses whole turns, with offsets relative to the original text.
+- A fresh disclosure, erased update, ambiguous or weak trace cannot be upgraded by a subsequent review. When a selection would leave out the latest visible revision of a selected topic from the original receipt, the review withholds it. An explicit historical trace can still inspect a permitted earlier statement. This check protects only known links and visible records within the receipt. A bare session search cannot represent an entire revision history.
+- `screen` requirements are copied on entry. They must remain true after review, packing and citation resolution. If an indispensable detail is dropped, no partial result is released. A lexical match alone cannot verify a claim.
+- `format:"history"` gives the model a single caution followed by JSON lines `[ref,"YYYYMMDD",wholeText]`. Dates are UTC. Extended years use ISO dates. All turns have `use:"historical"`. The default `"labeled"` retains individual usage labels. Neither format transmits internal source identifiers. Both include the notice and punctuation in the measured limit.
+- `requireFirst:true` returns an empty packet if the leading source cannot fit. This is useful for unlinked results when a lower-ranked substitute could be misleading. Within each explicitly linked topic the formatter always prioritizes the newest selected turn. A group whose newest turn cannot fit is omitted.
+- `cite(packet, refs)` receives a nonempty array of distinct, positive, one-based integers. Keep the original packet in the trusted service. Never reconstruct it from a client request. Only `reason:"resolved"` permits use. `invalid` rejects invented or repeated numbers, `incomplete` means a required detail or newer version is missing, and `stale` rejects the wrong handle, fabricated objects and obsolete reads. The returned frozen evidence comes directly from this packet. Only display titles, dates and source links the viewer is still authorized to open.
+- Resolution checks identity of quotes. It cannot validate an answer's interpretation, identify omitted events outside the search or prove which packet a model saw. Bind each packet to one in-flight interaction, check the account, current chat and receipt separately, and discard an invalidated answer.
+
+## Follow a lead without repeating keywords
+
+A person says “I want to get my sister a birthday present.” The next message says “I picked one. A red umbrella.” A search can find the first message and miss the second entirely, even with two matching leads allowed. The pair supports **picked**, but does not establish a purchase. Read the [example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/demo.mjs) or [try changing the second turn](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift).
+
+```ts
+// In your trusted service. The reviewer can select [0,1] or decline with [].
+// Use your own verified session and cancellation checks around every await.
+const leads = app.findSessions(question, { limit: 3, maxReads: 32 });
+if (!leads.evidence.length || !app.isCurrent(leads)) return;
+const pair = await app.reviewNext(leads, 0, localReviewer, { maxReads: 8 });
+if (pair.reason !== "selected" || !app.isCurrent(pair)) return;
+const text = app.packet(pair, { format: "history", maxBytes: 512 });
+if (text.reason !== "ready" || !app.isCurrent(text)) return;
+// Ask the model to cite both. Resolve its reference numbers using app.cite.
+// Check permission, the active conversation and the actual claim before display.
+```
+
+- `reviewNext` accepts an original result from `findSessions` or `findSessionsAsync` on this exact handle. Supply a zero-based result index. A copied, stale, filtered or previously reviewed receipt cannot be used to extend the search. The two sources are the original lead and the next retained user turn in the same product and session. Both must be eligible at the original cutoff, fit together under the search's character limit, have clear timestamps and pass the host filter. The default maximum gap is 30 minutes. Supply a positive `maxGapMs` to change it.
+- If both sources have different confirmed topic keys, no pair is offered. Topics are never created by this read. A missing, private or erased message may leave a gap in the stored conversation. A nearby turn could refer to a different person. The host must evaluate the relationship and the exact claim. Decline on uncertainty. Use a specific follow-up question when appropriate.
+- Selecting just one line, cutting the pair to one quote, or citing only one number withholds the pair. An approval authorizes historical evidence for review. A later change outside this search may still supersede it. Check a linked topic's revisions separately when answering about the present.
+- The extra read has its own `maxReads` allowance, default 64. Add both requests' reservations for a per-turn limit. `state:"refine"` asks for a narrower approach or index maintenance. Unsupported stores also return this state. See [optional SQLite indexing and cost](sqlite.md#following-a-source).

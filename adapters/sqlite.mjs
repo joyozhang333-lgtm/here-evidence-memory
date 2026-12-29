@@ -298,7 +298,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
   }
 
   const lexical=compact?directory({
-    db, checkOpen, transact, policy, ownerFor, productFor, unpack, digest, selectTopic, topicId, cacheSessionStats,
+    db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, selectTopic, topicId, cacheSessionStats,
     write:(aad,value)=>seal(encryptionKey,aad,value,true),
     read:(aad,bytes)=>open(encryptionKey,aad,bytes)
   }):undefined;

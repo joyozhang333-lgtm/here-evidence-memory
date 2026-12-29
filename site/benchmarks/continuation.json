@@ -1,0 +1,822 @@
+{
+  "sdk": "0.6.1",
+  "synthetic": true,
+  "unit": "ms",
+  "environment": {
+    "node": "24.14.0",
+    "cpu": "Apple M2",
+    "sqlite": "3.51.2"
+  },
+  "runs": [
+    {
+      "total": 1000,
+      "perChat": 25,
+      "roundNumber": 1,
+      "base": {
+        "file": 258048,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 278528,
+        "sealed": 16362,
+        "buildMs": 36.502
+      },
+      "indexed": {
+        "file": 278528,
+        "sealed": 16494,
+        "buildMs": 22.675
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 6.435,
+      "firstAfterOpenMs": 6.537,
+      "search": {
+        "samples": 101,
+        "p50": 0.234,
+        "p95": 0.361
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.32,
+        "p95": 0.405
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.725,
+        "p95": 0.957
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 1000,
+      "perChat": 1000,
+      "roundNumber": 1,
+      "base": {
+        "file": 258048,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 278528,
+        "sealed": 16230,
+        "buildMs": 22.692
+      },
+      "indexed": {
+        "file": 278528,
+        "sealed": 16340,
+        "buildMs": 21.337
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 4.994,
+      "firstAfterOpenMs": 0.883,
+      "search": {
+        "samples": 101,
+        "p50": 0.198,
+        "p95": 0.264
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.281,
+        "p95": 0.322
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.63,
+        "p95": 0.823
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 25,
+      "roundNumber": 1,
+      "base": {
+        "file": 1101824,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1130496,
+        "sealed": 21291,
+        "buildMs": 110.969
+      },
+      "indexed": {
+        "file": 1130496,
+        "sealed": 21810,
+        "buildMs": 100.836
+      },
+      "refine": false,
+      "firstReads": 3,
+      "additionalReads": 2,
+      "scanOnlyMs": 23.26,
+      "firstAfterOpenMs": 1.167,
+      "search": {
+        "samples": 101,
+        "p50": 0.326,
+        "p95": 0.716
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.289,
+        "p95": 0.698
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.783,
+        "p95": 1.702
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 5000,
+      "roundNumber": 1,
+      "base": {
+        "file": 1101824,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1130496,
+        "sealed": 20730,
+        "buildMs": 99.775
+      },
+      "indexed": {
+        "file": 1130496,
+        "sealed": 21240,
+        "buildMs": 91.733
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 23.456,
+      "firstAfterOpenMs": 0.904,
+      "search": {
+        "samples": 101,
+        "p50": 0.246,
+        "p95": 0.299
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.284,
+        "p95": 0.325
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.682,
+        "p95": 0.796
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 25,
+      "roundNumber": 1,
+      "base": {
+        "file": 21954560,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22368256,
+        "sealed": 386906,
+        "buildMs": 2100.751
+      },
+      "indexed": {
+        "file": 22384640,
+        "sealed": 399422,
+        "buildMs": 1754.073
+      },
+      "refine": false,
+      "firstReads": 2,
+      "additionalReads": 2,
+      "scanOnlyMs": 449.31,
+      "firstAfterOpenMs": 2.568,
+      "search": {
+        "samples": 101,
+        "p50": 0.634,
+        "p95": 0.756
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.304,
+        "p95": 0.339
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 1.097,
+        "p95": 1.24
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 100000,
+      "roundNumber": 1,
+      "base": {
+        "file": 21897216,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22302720,
+        "sealed": 376376,
+        "buildMs": 1710.914
+      },
+      "indexed": {
+        "file": 22315008,
+        "sealed": 386185,
+        "buildMs": 1749.001
+      },
+      "refine": false,
+      "firstReads": 2,
+      "additionalReads": 2,
+      "scanOnlyMs": 440.606,
+      "firstAfterOpenMs": 1.417,
+      "search": {
+        "samples": 101,
+        "p50": 0.606,
+        "p95": 0.72
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.301,
+        "p95": 0.343
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 1.069,
+        "p95": 1.235
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 1000,
+      "perChat": 25,
+      "roundNumber": 2,
+      "base": {
+        "file": 258048,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 278528,
+        "sealed": 16346,
+        "buildMs": 18.136
+      },
+      "indexed": {
+        "file": 278528,
+        "sealed": 16479,
+        "buildMs": 19.586
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 4.949,
+      "firstAfterOpenMs": 0.866,
+      "search": {
+        "samples": 101,
+        "p50": 0.214,
+        "p95": 0.359
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.295,
+        "p95": 0.523
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.668,
+        "p95": 1.11
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 1000,
+      "perChat": 1000,
+      "roundNumber": 2,
+      "base": {
+        "file": 258048,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 278528,
+        "sealed": 16239,
+        "buildMs": 17.277
+      },
+      "indexed": {
+        "file": 278528,
+        "sealed": 16347,
+        "buildMs": 18.645
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 4.07,
+      "firstAfterOpenMs": 0.808,
+      "search": {
+        "samples": 101,
+        "p50": 0.176,
+        "p95": 0.209
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.287,
+        "p95": 0.32
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.615,
+        "p95": 0.69
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 25,
+      "roundNumber": 2,
+      "base": {
+        "file": 1101824,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1130496,
+        "sealed": 21275,
+        "buildMs": 89.054
+      },
+      "indexed": {
+        "file": 1130496,
+        "sealed": 21797,
+        "buildMs": 86.668
+      },
+      "refine": false,
+      "firstReads": 3,
+      "additionalReads": 2,
+      "scanOnlyMs": 19.52,
+      "firstAfterOpenMs": 1.245,
+      "search": {
+        "samples": 101,
+        "p50": 0.351,
+        "p95": 0.456
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.287,
+        "p95": 0.332
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.801,
+        "p95": 0.963
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 5000,
+      "roundNumber": 2,
+      "base": {
+        "file": 1097728,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1126400,
+        "sealed": 20742,
+        "buildMs": 88.466
+      },
+      "indexed": {
+        "file": 1126400,
+        "sealed": 21250,
+        "buildMs": 90.33
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 20.412,
+      "firstAfterOpenMs": 1.002,
+      "search": {
+        "samples": 101,
+        "p50": 0.315,
+        "p95": 0.435
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.293,
+        "p95": 0.36
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.762,
+        "p95": 0.963
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 25,
+      "roundNumber": 2,
+      "base": {
+        "file": 21950464,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22364160,
+        "sealed": 386904,
+        "buildMs": 1768.342
+      },
+      "indexed": {
+        "file": 22380544,
+        "sealed": 399419,
+        "buildMs": 1833.767
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 456.884,
+      "firstAfterOpenMs": 2.332,
+      "search": {
+        "samples": 101,
+        "p50": 0.435,
+        "p95": 0.569
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.298,
+        "p95": 0.345
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.89,
+        "p95": 1.101
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 100000,
+      "roundNumber": 2,
+      "base": {
+        "file": 21934080,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22339584,
+        "sealed": 376459,
+        "buildMs": 1785.846
+      },
+      "indexed": {
+        "file": 22351872,
+        "sealed": 386269,
+        "buildMs": 1790.611
+      },
+      "refine": false,
+      "firstReads": 3,
+      "additionalReads": 2,
+      "scanOnlyMs": 452.425,
+      "firstAfterOpenMs": 1.349,
+      "search": {
+        "samples": 101,
+        "p50": 0.614,
+        "p95": 0.896
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.293,
+        "p95": 0.372
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 1.07,
+        "p95": 1.505
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 1000,
+      "perChat": 25,
+      "roundNumber": 3,
+      "base": {
+        "file": 253952,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 274432,
+        "sealed": 16358,
+        "buildMs": 22.29
+      },
+      "indexed": {
+        "file": 274432,
+        "sealed": 16490,
+        "buildMs": 20.093
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 4.12,
+      "firstAfterOpenMs": 0.932,
+      "search": {
+        "samples": 101,
+        "p50": 0.218,
+        "p95": 0.279
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.294,
+        "p95": 0.344
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.673,
+        "p95": 0.815
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 1000,
+      "perChat": 1000,
+      "roundNumber": 3,
+      "base": {
+        "file": 258048,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 278528,
+        "sealed": 16244,
+        "buildMs": 20.021
+      },
+      "indexed": {
+        "file": 278528,
+        "sealed": 16352,
+        "buildMs": 18.885
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 4.708,
+      "firstAfterOpenMs": 0.773,
+      "search": {
+        "samples": 101,
+        "p50": 0.176,
+        "p95": 0.217
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.294,
+        "p95": 0.331
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.623,
+        "p95": 0.703
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 25,
+      "roundNumber": 3,
+      "base": {
+        "file": 1101824,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1130496,
+        "sealed": 21242,
+        "buildMs": 91.3
+      },
+      "indexed": {
+        "file": 1130496,
+        "sealed": 21762,
+        "buildMs": 90.021
+      },
+      "refine": false,
+      "firstReads": 2,
+      "additionalReads": 2,
+      "scanOnlyMs": 20.873,
+      "firstAfterOpenMs": 1.04,
+      "search": {
+        "samples": 101,
+        "p50": 0.303,
+        "p95": 0.42
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.284,
+        "p95": 0.365
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.747,
+        "p95": 0.976
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 5000,
+      "perChat": 5000,
+      "roundNumber": 3,
+      "base": {
+        "file": 1101824,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 1130496,
+        "sealed": 20719,
+        "buildMs": 104.523
+      },
+      "indexed": {
+        "file": 1130496,
+        "sealed": 21227,
+        "buildMs": 90.802
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 20.668,
+      "firstAfterOpenMs": 0.883,
+      "search": {
+        "samples": 101,
+        "p50": 0.248,
+        "p95": 0.348
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.292,
+        "p95": 0.399
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 0.698,
+        "p95": 0.919
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 25,
+      "roundNumber": 3,
+      "base": {
+        "file": 21946368,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22360064,
+        "sealed": 387077,
+        "buildMs": 1796.091
+      },
+      "indexed": {
+        "file": 22376448,
+        "sealed": 399592,
+        "buildMs": 1885.971
+      },
+      "refine": false,
+      "firstReads": 2,
+      "additionalReads": 2,
+      "scanOnlyMs": 477.861,
+      "firstAfterOpenMs": 2.203,
+      "search": {
+        "samples": 101,
+        "p50": 0.592,
+        "p95": 0.704
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.298,
+        "p95": 0.403
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 1.051,
+        "p95": 1.254
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    },
+    {
+      "total": 100000,
+      "perChat": 100000,
+      "roundNumber": 3,
+      "base": {
+        "file": 21884928,
+        "sealed": 0
+      },
+      "lexical": {
+        "file": 22290432,
+        "sealed": 376279,
+        "buildMs": 2055.894
+      },
+      "indexed": {
+        "file": 22302720,
+        "sealed": 386087,
+        "buildMs": 1900.678
+      },
+      "refine": false,
+      "firstReads": 1,
+      "additionalReads": 2,
+      "scanOnlyMs": 453.409,
+      "firstAfterOpenMs": 2.041,
+      "search": {
+        "samples": 101,
+        "p50": 0.6,
+        "p95": 0.824
+      },
+      "reviewNext": {
+        "samples": 101,
+        "p50": 0.301,
+        "p95": 0.463
+      },
+      "throughPacket": {
+        "samples": 101,
+        "p50": 1.074,
+        "p95": 1.654
+      },
+      "packetBytes": 165,
+      "tokens": {
+        "version": "0.12.0",
+        "encoding": "o200k_base",
+        "count": 51
+      }
+    }
+  ]
+}

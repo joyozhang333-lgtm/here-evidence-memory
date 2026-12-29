@@ -39,12 +39,15 @@
 ## Source and limitations
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
-- [Installable version 0.6.0](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.0)
+- [Installable version 0.6.1](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.1)
+- [Review a follow-up without repeated keywords](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift): Require both complete turns from the same chat and verify local reference numbers. [Synthetic SQLite costs](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuation.json)
+- [Whole user quotes at 128, 192, 256, 384 and 512 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#quote-budget): Compare one or two turns per chat. A matching conversation can still contain the wrong quote. [16 sets of aggregate results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/budgets.json).
+- [Verify numbered citations with the original source before displaying a response](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/demo.mjs)
 - [Memory costs, storage, read budgets and 970 replay results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/cost.json)
-- [Import formats, checkpoints and deletion boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/docs/import.md)
+- [Import formats, checkpoints and deletion boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/docs/import.md)
 - [Bounded CPU reranking and unsupported questions, including false rejects](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/verification.json)
 - [Public retrieval and SQLite measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json)
-- [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/docs/longmemeval.md)
+- [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/docs/longmemeval.md)
 - [Synthetic test results, including misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/results.json)
 - [Reproducible source fixture](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 

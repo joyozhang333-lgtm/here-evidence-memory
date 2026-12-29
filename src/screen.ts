@@ -69,7 +69,9 @@ function details(query:string){
   }
   return rules;
 }
-export function checkDetails(query:string,receipt:Recall,options:ScreenOptions):ScreenedSources{
+// Compile once, then recheck exactly the same conditions after a reviewer
+// or a token budget has narrowed the original list. Keep caller objects out.
+export function detailCheck(query:string,options:ScreenOptions){
   const rules=options.inferDetails===true?details(query):[];
   if(options.required!==undefined){
     if(!Array.isArray(options.required))throw new TypeError("Expected a list of required alternatives");
@@ -82,14 +84,17 @@ export function checkDetails(query:string,receipt:Recall,options:ScreenOptions):
     }
   }
   const unique=[...new Map(rules.map(g=>[JSON.stringify(g),g])).values()];
-  const texts=receipt.evidence.map(r=>normalized(r.text));
-  const missing=unique.filter(group=>!group.some(term=>texts.some(t=>matches(t,term)))).length;
+  const sameTurn=options.sameTurn??false;
   if(options.sameTurn!==undefined&&typeof options.sameTurn!=="boolean")throw new TypeError("Expected sameTurn to be boolean");
-  const evidence=missing?Object.freeze([]):options.sameTurn
-    ?Object.freeze(receipt.evidence.filter((_,i)=>unique.every(group=>group.some(term=>matches(texts[i],term)))))
-    :receipt.evidence;
-  return Object.freeze({state:"ok",revision:receipt.revision,evidence,
-    scanned:receipt.scanned,omittedForBudget:receipt.omittedForBudget,requirements:unique.length,missing,
-    action:evidence.length?"review":"withhold",
-    reason:evidence.length?"needs-review":!texts.length?"no-source":missing?"detail-missing":"separate-turns"});
+  return (receipt:Recall):ScreenedSources=>{
+    const texts=receipt.evidence.map(r=>normalized(r.text));
+    const missing=unique.filter(group=>!group.some(term=>texts.some(t=>matches(t,term)))).length;
+    const evidence=missing?Object.freeze([]):sameTurn
+      ?Object.freeze(receipt.evidence.filter((_,i)=>unique.every(group=>group.some(term=>matches(texts[i],term)))))
+      :receipt.evidence;
+    return Object.freeze({state:"ok",revision:receipt.revision,evidence,
+      scanned:receipt.scanned,omittedForBudget:receipt.omittedForBudget,requirements:unique.length,missing,
+      action:evidence.length?"review":"withhold",
+      reason:evidence.length?"needs-review":!texts.length?"no-source":missing?"detail-missing":"separate-turns"});
+  };
 }
