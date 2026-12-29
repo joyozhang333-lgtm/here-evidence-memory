@@ -9,6 +9,8 @@
 
 MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
+[Whose transfer was approved?](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/) A cousin came first in a real search of fictional messages. [Run the offline check and try a read-only picker](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/which-story).
+
 [Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
 
 [Run the 5,000-turn story](https://joyozhang333-lgtm.github.io/here-evidence-memory/#sources) · [Import past chats](docs/import.md) · [Bound time, space and tokens](docs/cost.md)

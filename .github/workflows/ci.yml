@@ -28,6 +28,21 @@ jobs:
       - run: npm run test:package
       - run: node scripts/test-site.mjs
         if: matrix.node == 24
+      - name: Fetch the pinned public SDK for the offline check
+        if: matrix.node == 24
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.6.4 --repo joyozhang333-lgtm/here-evidence-memory \
+            --pattern "here-evidence-memory-0.6.4.tgz" --dir site/downloads/v0.6.4
+      - name: Verify the pinned offline customer kit
+        if: matrix.node == 24
+        run: |
+          python3 scripts/package-story-kit.py
+          unzip -q site/downloads/v0.6.4/meetanew-check-zh.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/meetanew-check-zh"
+          npm ci --offline --ignore-scripts --no-audit --no-fund
+          npm test
       - run: node scripts/benchmark.mjs
         if: matrix.node == 20
       - run: node scripts/benchmark.mjs --sqlite --extended

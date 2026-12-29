@@ -1,0 +1,252 @@
+{
+  "version": "0.6.4",
+  "inputsSha256": "c95e0391fe4be67eccfc9770e637273437db67b3197497aa750984e7ae65c99b",
+  "runnerSha256": "6851f8884f0ce9208f973be531940e637f13f6bbb510745050fdd8e64c58400d",
+  "stories": 24,
+  "trials": [
+    {
+      "n": 1000,
+      "indexed": 1000,
+      "results": {
+        "cue": {
+          "queries": 24,
+          "relevantFirst": 19,
+          "wrongFirst": 5,
+          "decoyFirst": 5,
+          "laterFirst": 1,
+          "earlyOnly": 22,
+          "laterInFive": 2,
+          "bothInFive": 1,
+          "anyInFive": 24,
+          "bothAfterAutoFirst": 19,
+          "bothAfterCorrectChoice": 24,
+          "refine": 0,
+          "noLeads": 0
+        },
+        "paraphrase": {
+          "queries": 24,
+          "relevantFirst": 3,
+          "wrongFirst": 18,
+          "decoyFirst": 1,
+          "laterFirst": 2,
+          "earlyOnly": 3,
+          "laterInFive": 7,
+          "bothInFive": 1,
+          "anyInFive": 10,
+          "bothAfterAutoFirst": 3,
+          "bothAfterCorrectChoice": 10,
+          "refine": 0,
+          "noLeads": 3
+        },
+        "all": {
+          "queries": 48,
+          "relevantFirst": 22,
+          "wrongFirst": 23,
+          "decoyFirst": 6,
+          "laterFirst": 3,
+          "earlyOnly": 25,
+          "laterInFive": 9,
+          "bothInFive": 2,
+          "anyInFive": 34,
+          "bothAfterAutoFirst": 22,
+          "bothAfterCorrectChoice": 34,
+          "refine": 0,
+          "noLeads": 3
+        }
+      },
+      "samples": [
+        {
+          "case": 19,
+          "ranks": [
+            926,
+            186,
+            136,
+            676,
+            876
+          ],
+          "afterSelection": [
+            186,
+            676
+          ]
+        },
+        {
+          "case": 4,
+          "ranks": [
+            776,
+            36,
+            164,
+            564,
+            804
+          ],
+          "afterSelection": [
+            36,
+            526
+          ]
+        },
+        {
+          "case": 8,
+          "ranks": [
+            816,
+            76,
+            143,
+            223,
+            703
+          ],
+          "afterSelection": [
+            76,
+            566
+          ]
+        },
+        {
+          "case": 3,
+          "ranks": [
+            766,
+            26,
+            6,
+            85,
+            485
+          ],
+          "afterSelection": [
+            26,
+            516
+          ]
+        }
+      ],
+      "missingQuestions": 12,
+      "unanswerableWithCandidates": 7,
+      "supplementsWithHistory": 0,
+      "explicitListenOrPrivateWithHistory": 0,
+      "cancelled": 24,
+      "boundaries": [
+        "new-message",
+        "logout",
+        "userId",
+        "space",
+        "tenantId",
+        "revoke-and-regrant"
+      ]
+    },
+    {
+      "n": 5000,
+      "indexed": 5000,
+      "results": {
+        "cue": {
+          "queries": 24,
+          "relevantFirst": 19,
+          "wrongFirst": 5,
+          "decoyFirst": 5,
+          "laterFirst": 1,
+          "earlyOnly": 22,
+          "laterInFive": 2,
+          "bothInFive": 1,
+          "anyInFive": 24,
+          "bothAfterAutoFirst": 19,
+          "bothAfterCorrectChoice": 24,
+          "refine": 0,
+          "noLeads": 0
+        },
+        "paraphrase": {
+          "queries": 24,
+          "relevantFirst": 4,
+          "wrongFirst": 17,
+          "decoyFirst": 1,
+          "laterFirst": 3,
+          "earlyOnly": 3,
+          "laterInFive": 6,
+          "bothInFive": 1,
+          "anyInFive": 9,
+          "bothAfterAutoFirst": 4,
+          "bothAfterCorrectChoice": 9,
+          "refine": 0,
+          "noLeads": 3
+        },
+        "all": {
+          "queries": 48,
+          "relevantFirst": 23,
+          "wrongFirst": 22,
+          "decoyFirst": 6,
+          "laterFirst": 4,
+          "earlyOnly": 25,
+          "laterInFive": 8,
+          "bothInFive": 2,
+          "anyInFive": 33,
+          "bothAfterAutoFirst": 23,
+          "bothAfterCorrectChoice": 33,
+          "refine": 0,
+          "noLeads": 3
+        }
+      },
+      "samples": [
+        {
+          "case": 19,
+          "ranks": [
+            926,
+            186,
+            136,
+            676,
+            876
+          ],
+          "afterSelection": [
+            186,
+            676
+          ]
+        },
+        {
+          "case": 4,
+          "ranks": [
+            776,
+            36,
+            164,
+            2164,
+            564
+          ],
+          "afterSelection": [
+            36,
+            526
+          ]
+        },
+        {
+          "case": 8,
+          "ranks": [
+            816,
+            76,
+            1743,
+            4943,
+            143
+          ],
+          "afterSelection": [
+            76,
+            566
+          ]
+        },
+        {
+          "case": 3,
+          "ranks": [
+            766,
+            26,
+            6,
+            85,
+            4605
+          ],
+          "afterSelection": [
+            26,
+            516
+          ]
+        }
+      ],
+      "missingQuestions": 12,
+      "unanswerableWithCandidates": 5,
+      "supplementsWithHistory": 0,
+      "explicitListenOrPrivateWithHistory": 0,
+      "cancelled": 24,
+      "boundaries": [
+        "new-message",
+        "logout",
+        "userId",
+        "space",
+        "tenantId",
+        "revoke-and-regrant"
+      ]
+    }
+  ]
+}

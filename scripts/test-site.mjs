@@ -11,7 +11,7 @@ const live="https://joyozhang333-lgtm.github.io"+prefix;
 
 const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
-assert.equal(new Set(pages).size,28);
+assert.equal(new Set(pages).size,30);
 const {scenarios}=await import("../site/scenarios.js");
 const mime={".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
@@ -102,6 +102,36 @@ try {
       const file=join("site",rel,rel===""||rel.endsWith("/")?"index.html":"");
       assert(existsSync(file),dest);
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
+    }
+    if (path==="whose-story/") {
+      const root=page.locator("#choose");
+      await root.locator("[data-case]:enabled").first().waitFor({timeout:15000});
+      const quote=root.locator("#which-note blockquote");
+      const other=root.locator('[data-which="0"]');
+      const mine=root.locator('[data-which="1"]');
+      const tabs=root.locator("[data-case]");
+      assert.equal(await tabs.count(),4);
+      for(const [i,pattern] of [/退回|sent.+back/i,/两回|twice/i,/票根|ticket stub/i,/三个月|three months/i].entries()){
+        await tabs.nth(i).click();
+        await other.click();
+        assert.equal(await quote.isVisible(),false);
+        assert.equal(await root.locator("#which-now").isVisible(),false);
+        await mine.click();
+        assert.match(await quote.innerText(),pattern);
+        await root.locator("#which-now").click();
+        assert.doesNotMatch(await quote.innerText(),pattern);
+        assert.equal(await mine.isEnabled(),false);
+        await root.locator("#which-reset").click();
+        assert.equal(await quote.textContent(),"");
+        await mine.click();
+        await root.locator("#which-revoke").click();
+        assert.doesNotMatch(await quote.innerText(),pattern);
+        assert.equal(await quote.innerText(),await mine.locator("strong").innerText());
+        assert.match(await root.locator(".which-context").innerText(),/失效|expired/);
+      }
+      await tabs.first().click();
+      await mine.click();
+      assert.match(await root.locator(".which-context").innerText(),/第 4 条|fourth/);
     }
     if (!path) {
       await page.locator("#try-it > summary").click();
@@ -334,5 +364,5 @@ try {
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     await page.close();
   }
-  console.log("Verified 28 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
+  console.log("Verified 30 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
 } finally {await browser?.close();server.close();}
