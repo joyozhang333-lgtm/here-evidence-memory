@@ -107,8 +107,8 @@ export function whichStory({t,lang,shell,go,link,section,more,e,github,prefix}){
     <script id="which-input" type="application/json">${JSON.stringify({samples,labels,lang}).replaceAll("<","\\u003c")}</script>
   </section>`;
   const data=section("test-method",t("实测　/　01","Findings　/　01"),
-    t("48 个问题，第一条有多可靠？","How reliable was the first result?"),
-    t("24 件事，每件问两次。一次沿用从前的说法，一次换个问法。每件事都放进一句相似的话，说的是另一个人。","We asked about 24 events twice, once with a familiar clue and once in different words. Every event had a similar message about someone else."),
+    t("48 个问题，第一条有多可靠？","How often was the first result about the wrong person?"),
+    t("24 件事，每件问两次。一次沿用从前的说法，一次换个问法。每件事都放进一句相似的话，说的是另一个人。","My cousin and I both applied for a transfer. We used 24 cases like this, each with a similar message about someone else. We asked twice, once with a familiar clue and once in different words."),
     `<p>${t("第一条找对事的有 23 问，找错了 22 问，还有 3 问没有结果。找错的里面，6 问正好拿到了别人的经历。","Of 48 searches, 23 led with the right event, 22 with an unrelated one and 3 returned nothing. In 6 of the wrong matches, the lead was another person’s experience.")}</p>
     <div class="table-wrap"><table><caption>${t("在前五条中能找到什么？","What did the first five results contain?")}</caption>
       <thead><tr><th>${t("问法","Question")}</th><th>${t("至少一句","Either quote")}</th><th>${t("含后续","Update")}</th><th>${t("前后都有","Both")}</th></tr></thead>

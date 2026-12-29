@@ -1,3 +1,4 @@
+import {replies} from "./replies.mjs";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {createAgentMemory,createMemoryStore} from "../dist/agent.js";
@@ -119,7 +120,7 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
       <h3>${t("从来没说过，也能搜到相似的记忆吗？","Can search suggest a memory for something I never said?")}</h3>
       <p>${t("会。另有 12 个问题，在记录里都没有答案，系统却每次都给出了相似的句子。比如搜到一句关于买票的对话，不代表你说过花了多少积分。","Yes. On 12 questions with no answer in the history, search still made suggestions every time. Finding a message about a ticket doesn’t tell you how many points it cost.")}</p>
       <h3>${t("如果已经知道是哪件事呢？","Can I see what I said without sending my conversation to an LLM?")}</h3>
-      <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","Yes. With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
+      <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","Yes. Search locally without paying for a chat API. Opening the originals sends zero tokens to the chat model. With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
       ${link(prefix+"downloads/meetanew-5000.html",t("亲自翻这 5,000 条消息，试试另一款模型 E5 →","Try a second model, E5, on these 5,000 messages →"),"inline")}
       <h3 id="cost">${t("本地搜五千条中文记忆，查一次要几毫秒？","How long does local Chinese search take from a cold start?")}</h3>
       <p>${t("在一台 Apple M2 上，已建好索引，从启动程序到第一次查完，用了 217–303 毫秒。预热后，一次检索的中位数为 4.84–4.87 毫秒。用的是中文 BGE 小模型，不含生成回复。","With a saved index of 5,000 messages and a small Chinese BGE model on an Apple M2, a fresh process took 217–303 ms through the first query. Warm searches had a median of 4.84–4.87 ms. Both exclude drafting an answer.")}</p>
@@ -170,5 +171,6 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
       </div>
     </div>
   </div></section>`;
-  shell("tonight/",title,desc,hero+explanation+evidence+cost);
+  const solo=replies({lang,t,prefix,link,github,e});
+  shell("tonight/",title,desc,hero+explanation+solo+evidence+cost);
 }

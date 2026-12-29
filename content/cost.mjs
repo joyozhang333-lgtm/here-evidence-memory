@@ -44,8 +44,8 @@ export function costChapter({lang,t,section,github,link}){
     `<h3>${t("发给模型的内容","What reaches the model")}</h3>
     <p>${t("同样三条中文原话，连同日期和使用提示，从 "+sample.previous+" 个 token 减到 "+sample.compact+" 个。只带最新一句要 "+sample.tight+" 个。没找到依据时，不附加任何记忆。原话太长放不下，就不截断它。","The same three English turns, dates and instructions fit in "+sample.compact+" tokens, down from "+sample.previous+". The latest alone takes "+sample.tight+". No match adds zero memory tokens. A turn that won’t fit is omitted whole.")}</p>
     <p class="caption">${t("用 o200k_base 实数这段文字。只算附加的记忆，不含对话本身、模型回复和消息封装。","Counted with o200k_base. Only the extra context is measured. Chat framing, the conversation and model output are excluded.")}</p>
-    <h3>${t("十万条发言，数据库占 "+c.after+" MB","How much space does encrypted SQLite use for 100,000 turns?")}</h3>
-    <p>${t("这组短句有大量重复。加密 SQLite 文件原来是 "+c.before+" MB。换成紧凑格式、再加检索索引，仍少占约 "+c.saved+"%。","A hundred thousand short, repetitive user messages take "+c.after+" MB including the search index. That is about "+c.saved+"% less space than the "+c.before+" MB classic file.")}</p>
+    <h3>${t("十万轮短消息，查一条旧记忆要多少时间和磁盘空间？","How much space does encrypted SQLite use for 100,000 turns?")}</h3>
+    <p>${t("在这组重复较多的短句里，按「修表铺」查一件旧事，预热后的中位数为 "+c.p50+" 毫秒。加密 SQLite 文件从 "+c.before+" MB 降到 "+c.after+" MB。含检索索引，少占约 "+c.saved+"%。","A hundred thousand short, repetitive user messages take "+c.after+" MB including the search index. That is about "+c.saved+"% less space than the "+c.before+" MB classic file.")}</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="${t("文件大小与读取时间","File size and retrieval times")}"><table><caption>${t("文件大小为 MB，最后一列为毫秒","File sizes in MB, final column in ms")}</caption>
       <thead><tr>${columns.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead>
       <tbody>${runs[0].map(({total},i)=>`<tr><th scope="row">${total.toLocaleString("en-US")}</th>${[

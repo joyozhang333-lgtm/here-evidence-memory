@@ -110,9 +110,9 @@ try {
       assert.equal(graph[0].softwareVersion,"0.6.4");
       assert.equal(graph.find(v=>v["@id"]===graph[2].about["@id"]).version,"0.7.0-rc.2");
       const datasets=graph.filter(v=>v["@type"]==="Dataset");
-      assert.equal(datasets.length,2);
+      assert.equal(datasets.length,3);
       for(const d of datasets){
-        assert.equal(d.version,"0.7.0-rc.2");
+        assert.equal(d.version,d.url.endsWith("#replies")?"0.7.0-rc.3":"0.7.0-rc.2");
         assert(d.url.startsWith(live+pagePath+"#"));
         assert.equal(await page.locator(new URL(d.url).hash).count(),1);
         assert.equal(await page.locator('a[href$="/'+d.distribution.contentUrl.split("/").at(-1)+'"]').count(),1);
@@ -171,6 +171,26 @@ try {
       assert.equal(await page.locator('#tokens a[href$=".tgz"]').getAttribute("href"),live+"downloads/preview/here-evidence-memory-0.7.0-rc.2.tgz");
       assert.match(await page.locator(".night-method").textContent(),/303.{0,5}342|303 of 342/);
       assert.equal(await root.locator("[data-evening-error]:visible").count(),0);
+      const story=page.locator("#replies");
+      const scene=story.locator("[data-recital]");
+      const choose=option=>scene.locator('[data-recital-action="'+option+'"]').click({timeout:8000});
+      await choose("expand");
+      assert.match(await scene.innerText(),/安心|feels safe/);
+      await choose("different");
+      assert.doesNotMatch(await scene.innerText(),/安心|feels safe/);
+      assert.match(await scene.innerText(),/室友|roommate/);
+      await choose("withdraw");
+      assert.doesNotMatch(await scene.innerText(),/室友|roommate/);
+      await choose("unsure");
+      assert.match(await scene.innerText(),/还没想好|haven’t decided/);
+      await choose("reset");await choose("expand");await choose("once");
+      assert.match(await scene.innerText(),/这一次|This time/);
+      await choose("reset");await choose("different");await choose("pause");
+      assert.equal(await scene.locator(".recital-source").count(),0);
+      assert.doesNotMatch(await scene.innerText(),/合唱团|choir/);
+      await story.locator("summary").click();
+      assert.equal(await story.locator("tbody tr").count(),6);
+      assert.equal(await story.locator("[data-solo-error]:visible").count(),0);
     }
     if (path==="whose-story/") {
       const letters=page.locator("#letters");

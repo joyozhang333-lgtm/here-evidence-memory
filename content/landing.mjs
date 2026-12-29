@@ -55,8 +55,8 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     <div><h2>${t("同一个人，换了应用呢？","What happens in a different app?")}</h2>
       ${link(go("guide/#account"),t("查看账号接入方式 →","See the account guide →"),"inline")}</div>
     <div class="argument">
-      <h3>${t("一个账号，各自同意","Can a conversation continue in a second app with the same login?")}</h3>
-      <p>${t("以归处、超师和生生为例。同一手机号验证后，三款产品能认出同一账号。只在归处和超师开启共享，生生就读不到。","Yes, when the same user opts in on both apps. GuiChu, ChaoShi and ShengSheng use a verified phone number to identify the account. If you opt in only on GuiChu and ChaoShi, ShengSheng gets no access.")}</p>
+      <h3>${t("只在一个产品点了允许，另一个能看到我的笔记吗？","Can a conversation continue in a second app with the same login?")}</h3>
+      <p>${t("不能。归处、超师和生生用同一手机号验证账号。只有两边都同意共享，才能互相查阅选中的原话。只在归处和超师开启共享，生生就读不到。","Yes, when the same user opts in on both apps. GuiChu, ChaoShi and ShengSheng use a verified phone number to identify the account. If you opt in only on GuiChu and ChaoShi, ShengSheng gets no access.")}</p>
       ${link(go("tonight/"),t("试一试。换个应用，今晚还要提醒我吗？ →","Try it. Should the new app remind me tonight? →"),"inline")}
       <h3>${t("以前的对话，可以挑着带过来","Bring in the history you choose")}</h3>
       <p>${t("“我答应主持年会，后来上台了吗？”打开旧聊天，搜“年会”。真正的答案，藏在一句没提年会的话里。你可以挑出想带走的几句，也可以授权应用批量导入。","“I agreed to host the party. Did I go on stage?” Search the old chat for “party”. The answer is in a line that never mentions it. Choose what to bring along or approve a batch import.")}</p>
@@ -81,7 +81,8 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     <p>${t("这个故事是虚构的。换成公开的 LongMemEval-S 英文题，本地检索在 365 题里有 317 题能从前五条找全相关会话。另有 23 题缺少依据，检索仍给出了线索。回答以前，得核对原话。","That story is fictional. On LongMemEval-S in English, local search found all supporting sessions in the top five for 317 of 365 questions. It also returned leads on 23 questions without an answer. Check the quotes before replying.")}</p>
     <p>${t("问“我那次调动申请有结果了吗？”排在第一的却是堂姐的好消息。","When we asked about a transfer request, the first result was about a cousin’s transfer.")} ${link(go("whose-story/"),t("看这次检索怎么认错了人 →","See whose story came first →"),"inline")}</p>
     <p>${link(go("whose-story/#letters"),t("给弟弟的信，弟弟给我的信。两封信，AI 分得清吗？ →","Two letters. I tore one up and received the other. Can an agent tell them apart? →"),"inline")}</p>
-    <p>${t("找到原话之后呢？另一次测试里，24 道有答案的中文选择题都找到了原话，小模型只答对 16 题。","What happens after retrieval? In a separate test, a small model answered 16 of 24 supported English questions with the right source.")} ${link(go("benchmarks/#answer-check"),t("看看错在哪儿","See what went wrong"),"inline")}</p>
+    <h3>${t("找到了正确原文，助手还会答错吗？","Can an AI give the wrong answer with the right source?")}</h3>
+    <p>${t("会。24 道中文选择题，原话都找到了，小模型只答对 16 题。","Yes. In a separate test, a small model answered 16 of 24 supported English questions correctly with the right source.")} ${link(go("benchmarks/#answer-check"),t("看看错在哪儿","See what went wrong"),"inline")}</p>
     <p>${t("另一次十万条短句的测试中，含索引的加密数据库占 "+memoryCost.after+" MB。发给模型的三句中文原话、日期和提示合计 124 个 token。","In a separate test, the encrypted database and index used "+memoryCost.after+" MB for 100,000 short messages. Three English quotes with dates and instructions fit in 99 tokens.")}</p>
     <p>${link(go("benchmarks/#originals"),t("只想翻出当时的原话？试试不调用模型的查法 →","Just want the original words? Open the source viewer →"),"inline")}</p>
     ${link(go("benchmarks/#cost"),t("十万轮要查多久，怎样省 token？ →","How long does recall take? →"),"inline")}</div></section>`;

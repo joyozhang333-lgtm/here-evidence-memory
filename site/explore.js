@@ -175,3 +175,10 @@ if($("tonight")){
       mountTonight(settings=>createAgentMemory({...settings,store:createMemoryStore({topicIndex:true})}),language))
     .catch(()=>{ $("tonight").querySelector("[data-evening-error]").hidden=false; });
 }
+
+if($("replies")){
+  Promise.all([import("./agent.js"),import("./reply-reader.js"),import("./solo.js")])
+    .then(([{createAgentMemory},{replyReader},{mountSolo}])=>
+      mountSolo(createAgentMemory,replyReader,language,$("replies")))
+    .catch(()=>{$("replies").querySelector("[data-solo-error]").hidden=false;});
+}

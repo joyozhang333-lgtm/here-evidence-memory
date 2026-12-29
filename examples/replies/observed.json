@@ -1,0 +1,397 @@
+{
+  "version": "0.7.0-rc.3",
+  "scope": "24 fictional changes in each of two 5000-turn backgrounds. 48 paired questions, 24 missing-detail probes. A lead is not an answer. Explicit source replies are simulated extra metadata, not text inference. All counts include rejected questions. See examples/replies/PROTOCOL.md and README.md.",
+  "node": "v24.14.0",
+  "model": "bge-small-zh-v1.5/75c43b0/onnx_q8/trunc256/cls/plain/v1",
+  "sha256": {
+    "PROTOCOL.md": "168a8ac34306ba72f4c8f3b53b24c7ec2348a92d8523b13d42f5ddd36dd3f0dc",
+    "cases.json": "9ff0e2ed6d9dafa0698c977ecac0af8c5a13dc68c8d418ff26fe5b4118049152",
+    "fixture.mjs": "cea572d7a13915b87bd99d522a6380d345c5e35bdaf7b73986f480773c532fc8",
+    "reader.mjs": "6ce7b89058a624eba7c3c8fde2a780f7d359e2bedc2eaf4e85556b605ee9a076",
+    "compare.mjs": "a21aec2708f5dd786b0a9be6bdb4ec9fe5f101c1f84d009acb42dd1f4293f352",
+    "pool.mjs": "8042f543e9b0f3530768df73a0b8bed7bd21526915739bfbddf8b00524f14ce5",
+    "reopen.mjs": "7deb9124e6357d0d1bc82e39e4f5cc9e2d9a3b3b1b93955f8a3d56227441b4b7"
+  },
+  "fictional": {
+    "admitted": 4998,
+    "admittedSpecific": 70,
+    "unavailableStories": [
+      17,
+      19
+    ],
+    "systems": {
+      "direct": {
+        "pairs": 0,
+        "prior": 38,
+        "change": 25,
+        "both": 19,
+        "other": 37,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 560,
+        "readMax": 8,
+        "perGroup": [
+          10,
+          7,
+          2
+        ],
+        "lookupMsCached": {
+          "median": 2.655,
+          "p95": 2.823
+        }
+      },
+      "extra": {
+        "pairs": 0,
+        "prior": 40,
+        "change": 27,
+        "both": 23,
+        "other": 37,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 560,
+        "readMax": 8,
+        "perGroup": [
+          10,
+          11,
+          2
+        ],
+        "added": 4,
+        "lost": 0,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 10.584,
+          "p95": 18.192
+        }
+      },
+      "none": {
+        "pairs": 493,
+        "prior": 38,
+        "change": 17,
+        "both": 11,
+        "other": 35,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 324,
+        "readMax": 6,
+        "perGroup": [
+          8,
+          3,
+          0
+        ],
+        "added": 0,
+        "lost": 8,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.688,
+          "p95": 4.005
+        }
+      },
+      "half": {
+        "pairs": 503,
+        "prior": 40,
+        "change": 28,
+        "both": 24,
+        "other": 35,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 345,
+        "readMax": 7,
+        "perGroup": [
+          11,
+          9,
+          4
+        ],
+        "added": 13,
+        "lost": 0,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.693,
+          "p95": 2.794
+        }
+      },
+      "all": {
+        "pairs": 515,
+        "prior": 44,
+        "change": 40,
+        "both": 40,
+        "other": 35,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 369,
+        "readMax": 7,
+        "perGroup": [
+          15,
+          15,
+          10
+        ],
+        "added": 29,
+        "lost": 0,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.709,
+          "p95": 2.834
+        }
+      },
+      "different": {
+        "pairs": 517,
+        "prior": 41,
+        "change": 17,
+        "both": 13,
+        "other": 41,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 343,
+        "readMax": 7,
+        "perGroup": [
+          9,
+          4,
+          0
+        ],
+        "added": 2,
+        "lost": 0,
+        "otherAdded": 6,
+        "lookupMsCached": {
+          "median": 2.707,
+          "p95": 2.825
+        }
+      }
+    }
+  },
+  "mixed": {
+    "admitted": 4998,
+    "admittedSpecific": 70,
+    "unavailableStories": [
+      17,
+      19
+    ],
+    "systems": {
+      "direct": {
+        "pairs": 0,
+        "prior": 39,
+        "change": 28,
+        "both": 23,
+        "other": 35,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 560,
+        "readMax": 8,
+        "perGroup": [
+          11,
+          9,
+          3
+        ],
+        "lookupMsCached": {
+          "median": 2.656,
+          "p95": 2.751
+        }
+      },
+      "extra": {
+        "pairs": 0,
+        "prior": 40,
+        "change": 26,
+        "both": 22,
+        "other": 34,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 560,
+        "readMax": 8,
+        "perGroup": [
+          10,
+          10,
+          2
+        ],
+        "added": 1,
+        "lost": 2,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 11.828,
+          "p95": 13.377
+        }
+      },
+      "none": {
+        "pairs": 493,
+        "prior": 38,
+        "change": 20,
+        "both": 16,
+        "other": 31,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 313,
+        "readMax": 6,
+        "perGroup": [
+          9,
+          6,
+          1
+        ],
+        "added": 0,
+        "lost": 7,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.656,
+          "p95": 2.77
+        }
+      },
+      "half": {
+        "pairs": 503,
+        "prior": 39,
+        "change": 30,
+        "both": 27,
+        "other": 31,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 335,
+        "readMax": 7,
+        "perGroup": [
+          11,
+          11,
+          5
+        ],
+        "added": 11,
+        "lost": 0,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.675,
+          "p95": 2.726
+        }
+      },
+      "all": {
+        "pairs": 515,
+        "prior": 42,
+        "change": 39,
+        "both": 39,
+        "other": 31,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 357,
+        "readMax": 7,
+        "perGroup": [
+          14,
+          15,
+          10
+        ],
+        "added": 23,
+        "lost": 0,
+        "otherAdded": 0,
+        "lookupMsCached": {
+          "median": 2.676,
+          "p95": 2.733
+        }
+      },
+      "different": {
+        "pairs": 517,
+        "prior": 40,
+        "change": 20,
+        "both": 17,
+        "other": 40,
+        "otherFirst": 8,
+        "unknownWithLeads": 24,
+        "blocked": 2,
+        "unavailable": 4,
+        "readTotal": 332,
+        "readMax": 7,
+        "perGroup": [
+          9,
+          7,
+          1
+        ],
+        "added": 1,
+        "lost": 0,
+        "otherAdded": 9,
+        "lookupMsCached": {
+          "median": 2.68,
+          "p95": 2.755
+        }
+      }
+    }
+  },
+  "reopen": [
+    {
+      "runtime": "v24.14.0",
+      "fixture": 5000,
+      "admitted": 4998,
+      "bytes": 1249280,
+      "externalInMemoryReplyPairs": 515,
+      "reps": 12,
+      "trials": 288,
+      "success": 264,
+      "noReply": 24,
+      "reads": 552,
+      "reopenFirstWithLoginCheckMs": {
+        "median": 0.9417,
+        "p95": 9.3334,
+        "n": 12
+      },
+      "warmWithLoginCheckMs": {
+        "median": 0.3883,
+        "p95": 0.5158,
+        "n": 288
+      }
+    },
+    {
+      "runtime": "v24.14.0",
+      "fixture": 5000,
+      "admitted": 4998,
+      "bytes": 1245184,
+      "externalInMemoryReplyPairs": 515,
+      "reps": 12,
+      "trials": 288,
+      "success": 264,
+      "noReply": 24,
+      "reads": 552,
+      "reopenFirstWithLoginCheckMs": {
+        "median": 0.9465,
+        "p95": 9.3165,
+        "n": 12
+      },
+      "warmWithLoginCheckMs": {
+        "median": 0.3898,
+        "p95": 0.5145,
+        "n": 288
+      }
+    },
+    {
+      "runtime": "v24.14.0",
+      "fixture": 5000,
+      "admitted": 4998,
+      "bytes": 1249280,
+      "externalInMemoryReplyPairs": 515,
+      "reps": 12,
+      "trials": 288,
+      "success": 264,
+      "noReply": 24,
+      "reads": 552,
+      "reopenFirstWithLoginCheckMs": {
+        "median": 0.944,
+        "p95": 9.4169,
+        "n": 12
+      },
+      "warmWithLoginCheckMs": {
+        "median": 0.3862,
+        "p95": 0.516,
+        "n": 288
+      }
+    }
+  ]
+}
