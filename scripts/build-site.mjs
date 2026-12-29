@@ -76,7 +76,7 @@ function build(lang) {
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
-        distribution:["clues","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+        distribution:["clues","rounds","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
     const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
@@ -294,6 +294,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 
 - [Code and security boundaries](${github})
 - [Installable version 0.6.4](${release})
+- [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
+- [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [Find a message after importing history](${base}import/#desk) Try three clues in 5,000 fictional turns. Withhold a pair when its original order cannot be confirmed.
 - [Two or three literal clues in 50,000 distinct turns](${base}benchmarks/#clues) The trial uses exact wording, not free-form questions.
 - [5,000 synthetic exchanges after repeated imports](${base}benchmarks/#rounds) Exact source recovery using unique pairs of clues across three products. [Counts](${base}benchmarks/rounds.json)

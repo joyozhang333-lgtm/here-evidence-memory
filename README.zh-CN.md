@@ -47,6 +47,8 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz
 ```
 
+[备用安装地址](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/#alternate) · [下载中文接入手册（PDF，16 页）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
 
 ```js

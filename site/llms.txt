@@ -40,6 +40,8 @@
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
 - [Installable version 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4)
+- [Alternative SDK download](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/SHA256SUMS.txt)
+- [知今产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [Find a message after importing history](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/#desk) Try three clues in 5,000 fictional turns. Withhold a pair when its original order cannot be confirmed.
 - [Two or three literal clues in 50,000 distinct turns](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#clues) The trial uses exact wording, not free-form questions.
 - [5,000 synthetic exchanges after repeated imports](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#rounds) Exact source recovery using unique pairs of clues across three products. [Counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/rounds.json)
