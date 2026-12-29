@@ -28,10 +28,12 @@ const planned = [
 // Separately written questions target the expected page within the top three sections.
 const holdout = process.argv.includes("--holdout");
 const relationships=process.argv.includes("--relationships");
+const sources=process.argv.includes("--sources");
 const continuity=process.argv.includes("--continuity");
 const independent = continuity || relationships || holdout || process.argv.includes("--independent");
 if(independent && before) throw Error("The prior site does not have these page routes");
-const questions = independent ?
+const questions = sources ? JSON.parse(readFileSync("content/source-questions.json","utf8")).map(([q,...checks])=>
+  [q,checks.map(pattern=>new RegExp(pattern,"iu"))]) : independent ?
   JSON.parse(readFileSync(continuity?"content/continuity-questions.json":relationships?"content/relationship-questions.json":holdout?"content/holdout-questions.json":"content/independent-questions.json","utf8")).map(row=>[row.question,row.path.replace(/^\//,"")]) : planned;
 const clean = html => html.replace(/<(script|style|nav|footer|noscript)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&\w+;/g," ").replace(/\s+/g," ").trim();
 const tokens = s => {
@@ -49,7 +51,7 @@ for(const zh of [true,false]){
   for(const url of pages.filter(p=>p.startsWith("zh/")===zh)){
     const html=get(url+"index.html").match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||"";
     for(const section of html.split(/(?=<h[123]\b|<details\b|<article\b)/i)){
-      const text=clean(section);
+      const text=clean(sources?section.replace(/<div data-cap="[^"]+" hidden>[^]*?<\/div>/giu," "):section);
       if(text.length>16)corpus.push({url,text,t:tokens(text)});
     }
   }
@@ -61,9 +63,9 @@ for(const zh of [true,false]){
       const f=d.t.filter(x=>x===t).length;
       return s+idf[i]*(f*2.2)/(f+1.2*(.25+.75*d.t.length/avg));
     },0)})).filter(d=>d.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
-    const hit=ranked.find(d=>independent ? d.url===topic : topic.test(d.text)&&support.test(d.text));
+    const hit=ranked.find(d=>sources ? topic.every(rule=>rule.test(d.text)) : independent ? d.url===topic : topic.test(d.text)&&support.test(d.text));
     if(hit)success++;
     console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":"");
   }
 }
-console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:continuity?"continuity":relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
+console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set:sources?"sources":continuity?"continuity":relationships?"relationships":holdout?"holdout":independent?"independent":"planned",criterion:sources?"all-clues":independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));

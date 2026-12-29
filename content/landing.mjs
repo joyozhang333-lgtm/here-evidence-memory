@@ -63,6 +63,7 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     </div></section>`;
   const comparison=`<section class="flat" id="compare">
     <div><h2>${t("和其他记忆系统有什么区别？","Which memory system fits?")}</h2>
+    ${link(go("compare/")+"#same-history",t("128 个 token 能带回哪句话？看三种检索实测","Which quotes fit in 128 tokens? Compare three implementations"),"inline")}<br>
     ${link(go("compare/"),t("查看六种方案与资料来源","Explore six alternatives and sources"),"inline")}</div>
     <div class="shortlist">
       ${[
@@ -78,6 +79,7 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     <p>${t("这个故事是虚构的。换成公开的 LongMemEval-S 英文题，本地检索在 365 题里有 317 题能从前五条找全相关会话。另有 23 题缺少依据，检索仍给出了线索。回答以前，得核对原话。","That story is fictional. On LongMemEval-S in English, local search found all supporting sessions in the top five for 317 of 365 questions. It also returned leads on 23 questions without an answer. Check the quotes before replying.")}</p>
     <p>${t("找到原话之后呢？另一次测试里，24 道有答案的中文选择题都找到了原话，小模型只答对 16 题。","What happens after retrieval? In a separate test, a small model answered 16 of 24 supported English questions with the right source.")} ${link(go("benchmarks/#answer-check"),t("看看错在哪儿","See what went wrong"),"inline")}</p>
     <p>${t("另一次十万条短句的测试中，含索引的加密数据库占 "+memoryCost.after+" MB。发给模型的三句中文原话、日期和提示合计 124 个 token。","In a separate test, the encrypted database and index used "+memoryCost.after+" MB for 100,000 short messages. Three English quotes with dates and instructions fit in 99 tokens.")}</p>
+    <p>${link(go("benchmarks/#originals"),t("只想翻出当时的原话？试试不调用模型的查法 →","Just want the original words? Open the source viewer →"),"inline")}</p>
     ${link(go("benchmarks/#cost"),t("十万轮要查多久，怎样省 token？ →","How long does recall take? →"),"inline")}</div></section>`;
   const start=`<section class="flat" id="quickstart"><div><h2>${t("接入你的 Agent","Connect your agent")}</h2><p>MIT　·　TypeScript　·　MCP</p></div>
     <div><p id="storage">${t("知今是支持中英文的开源记忆组件。接进 TypeScript 项目，或通过 MCP 让聊天机器人在新对话里引用以前的消息。要想下次登录后还能接着聊，请在服务端配置持久化存储。","Embed the library in TypeScript or connect an MCP agent with read-only access. Use a persistent store on the server to keep memory across logins.")}</p>

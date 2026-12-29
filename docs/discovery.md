@@ -15,6 +15,7 @@ node scripts/check-discovery.mjs --independent
 node scripts/check-discovery.mjs --holdout
 node scripts/check-discovery.mjs --relationships
 node scripts/check-discovery.mjs --continuity
+node scripts/check-discovery.mjs --sources
 ```
 
 The first discovery command needs Git history including `c221ed4`. The first three datasets each have eight English and eight Chinese questions. The script splits visible main content at headings, articles and expandable sections. It ranks sections in the question’s language with a BM25-style scorer over English terms and adjacent Chinese character pairs. Repeated sections from the same page can occupy multiple ranks.
@@ -69,3 +70,9 @@ The fifth set adds ten questions per language. The initial misses concerned impo
 Added the paired address example to the English and Chinese benchmark pages, including a withdrawal before the response is delivered. The HTML contains actual build-time SDK lookups and separately written explanations. Both pages link to a protocol and the same aggregate JSON. The dataset metadata and `llms.txt` point at that file.
 
 Across 28 pages the first local replay hit 16/16 planned, 16/16 independent, 16/16 earlier holdout, 23/24 relationship and 20/20 continuity probes. The relationship miss asked how to keep both sources when a person changes a career plan. After adding the job decision example to the explanation page, that group returned to 24/24. We did not alter the probes. These are known regression cases and a local ranking heuristic. They give no evidence of a search engine's position, AI citation, page indexing or traffic.
+
+### 0.6.3 · Can the reader find the actual evidence?
+
+The new English and Chinese comparison pages show both session coverage and the original words that fit under the same token cap. The benchmark pages give a separate example of showing the first and last available originals without a model. Uncapped and alternate token tables are hidden until selected, so the additional `--sources` probe ignores those panels. Each of its 16 questions requires all specified clues in one of the top three local sections. Ten initially matched. After clarifying when vectors help, a missing premise, and access to original words, the same sixteen matched. The earlier five probes returned 16/16, 16/16, 16/16, 24/24 and 20/20 respectively.
+
+These are author-written local checks on the text we publish. A match can still be an incomplete answer. This procedure does not measure a search ranking, crawl, citation by an external assistant or user acquisition.

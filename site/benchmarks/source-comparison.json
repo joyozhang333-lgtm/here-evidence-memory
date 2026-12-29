@@ -1,0 +1,670 @@
+{
+  "study": "source-comparison-v1",
+  "limits": [
+    64,
+    128,
+    256
+  ],
+  "results": [
+    {
+      "language": "en",
+      "split": "holdout",
+      "questions": 388,
+      "supported": 365,
+      "unsupported": 23,
+      "labeledTurns": 321,
+      "userTurns": 95078,
+      "admitted": 94485,
+      "mem0Candidates": 94485,
+      "queriesWithKeywordHit": 388,
+      "systems": {
+        "langgraph": {
+          "top1": 317,
+          "any5": 354,
+          "all5": 330,
+          "turn5": 251,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 126150,
+          "tokens64": 19651,
+          "turn64": 111,
+          "all64": 84,
+          "noLeadUnsupported64": 0,
+          "noLeadSupported64": 6,
+          "tokens128": 43165,
+          "turn128": 210,
+          "all128": 172,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 84681,
+          "turn256": 243,
+          "all256": 297,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "mem0": {
+          "top1": 320,
+          "any5": 348,
+          "all5": 306,
+          "turn5": 260,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 208611,
+          "tokens64": 18553,
+          "turn64": 126,
+          "all64": 79,
+          "noLeadUnsupported64": 0,
+          "noLeadSupported64": 11,
+          "tokens128": 41646,
+          "turn128": 225,
+          "all128": 166,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 86437,
+          "turn256": 248,
+          "all256": 286,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "local": {
+          "top1": 324,
+          "any5": 351,
+          "all5": 317,
+          "turn5": 250,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 135055,
+          "tokens64": 18653,
+          "turn64": 112,
+          "all64": 75,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 7,
+          "tokens128": 41307,
+          "turn128": 217,
+          "all128": 178,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 82964,
+          "turn256": 244,
+          "all256": 303,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "hybrid": {
+          "top1": 323,
+          "any5": 353,
+          "all5": 320,
+          "turn5": 256,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 140808,
+          "tokens64": 18821,
+          "turn64": 115,
+          "all64": 77,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 4,
+          "tokens128": 41819,
+          "turn128": 216,
+          "all128": 176,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 85134,
+          "turn256": 247,
+          "all256": 306,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "fitted": {
+          "top1": 333,
+          "any5": 356,
+          "all5": 337,
+          "turn5": 265,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 151947,
+          "tokens64": 19009,
+          "turn64": 122,
+          "all64": 83,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 4,
+          "tokens128": 41755,
+          "turn128": 227,
+          "all128": 178,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 84504,
+          "turn256": 258,
+          "all256": 310,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        }
+      },
+      "byType": {
+        "single-session-user": {
+          "supported": 46,
+          "labeledTurns": 46,
+          "langgraphAll5": 46,
+          "langgraphTurn5": 34,
+          "mem0All5": 46,
+          "mem0Turn5": 34,
+          "localAll5": 46,
+          "localTurn5": 32,
+          "hybridAll5": 46,
+          "hybridTurn5": 33,
+          "fittedAll5": 46,
+          "fittedTurn5": 34
+        },
+        "multi-session": {
+          "supported": 97,
+          "labeledTurns": 97,
+          "langgraphAll5": 88,
+          "langgraphTurn5": 87,
+          "mem0All5": 69,
+          "mem0Turn5": 85,
+          "localAll5": 77,
+          "localTurn5": 81,
+          "hybridAll5": 78,
+          "hybridTurn5": 86,
+          "fittedAll5": 88,
+          "fittedTurn5": 91
+        },
+        "single-session-preference": {
+          "supported": 23,
+          "labeledTurns": 23,
+          "langgraphAll5": 21,
+          "langgraphTurn5": 8,
+          "mem0All5": 15,
+          "mem0Turn5": 11,
+          "localAll5": 17,
+          "localTurn5": 12,
+          "hybridAll5": 18,
+          "hybridTurn5": 11,
+          "fittedAll5": 19,
+          "fittedTurn5": 10
+        },
+        "temporal-reasoning": {
+          "supported": 95,
+          "labeledTurns": 95,
+          "langgraphAll5": 75,
+          "langgraphTurn5": 72,
+          "mem0All5": 76,
+          "mem0Turn5": 76,
+          "localAll5": 76,
+          "localTurn5": 71,
+          "hybridAll5": 77,
+          "hybridTurn5": 72,
+          "fittedAll5": 83,
+          "fittedTurn5": 76
+        },
+        "knowledge-update": {
+          "supported": 56,
+          "labeledTurns": 56,
+          "langgraphAll5": 55,
+          "langgraphTurn5": 47,
+          "mem0All5": 54,
+          "mem0Turn5": 51,
+          "localAll5": 55,
+          "localTurn5": 51,
+          "hybridAll5": 55,
+          "hybridTurn5": 51,
+          "fittedAll5": 55,
+          "fittedTurn5": 51
+        },
+        "single-session-assistant": {
+          "supported": 48,
+          "labeledTurns": 4,
+          "langgraphAll5": 45,
+          "langgraphTurn5": 3,
+          "mem0All5": 46,
+          "mem0Turn5": 3,
+          "localAll5": 46,
+          "localTurn5": 3,
+          "hybridAll5": 46,
+          "hybridTurn5": 3,
+          "fittedAll5": 46,
+          "fittedTurn5": 3
+        }
+      },
+      "paired": {
+        "local-langgraph-all5": {
+          "both": 305,
+          "onlyFirst": 12,
+          "onlySecond": 25,
+          "neither": 23
+        },
+        "local-langgraph-turn5": {
+          "both": 220,
+          "onlyFirst": 30,
+          "onlySecond": 31,
+          "neither": 40
+        },
+        "local-langgraph-turn128": {
+          "both": 179,
+          "onlyFirst": 38,
+          "onlySecond": 31,
+          "neither": 73
+        },
+        "local-mem0-all5": {
+          "both": 301,
+          "onlyFirst": 16,
+          "onlySecond": 5,
+          "neither": 43
+        },
+        "local-mem0-turn5": {
+          "both": 237,
+          "onlyFirst": 13,
+          "onlySecond": 23,
+          "neither": 48
+        },
+        "local-mem0-turn128": {
+          "both": 194,
+          "onlyFirst": 23,
+          "onlySecond": 31,
+          "neither": 73
+        },
+        "hybrid-langgraph-all5": {
+          "both": 308,
+          "onlyFirst": 12,
+          "onlySecond": 22,
+          "neither": 23
+        },
+        "hybrid-langgraph-turn5": {
+          "both": 228,
+          "onlyFirst": 28,
+          "onlySecond": 23,
+          "neither": 42
+        },
+        "hybrid-langgraph-turn128": {
+          "both": 181,
+          "onlyFirst": 35,
+          "onlySecond": 29,
+          "neither": 76
+        },
+        "hybrid-mem0-all5": {
+          "both": 303,
+          "onlyFirst": 17,
+          "onlySecond": 3,
+          "neither": 42
+        },
+        "hybrid-mem0-turn5": {
+          "both": 243,
+          "onlyFirst": 13,
+          "onlySecond": 17,
+          "neither": 48
+        },
+        "hybrid-mem0-turn128": {
+          "both": 196,
+          "onlyFirst": 20,
+          "onlySecond": 29,
+          "neither": 76
+        },
+        "fitted-langgraph-all5": {
+          "both": 321,
+          "onlyFirst": 16,
+          "onlySecond": 9,
+          "neither": 19
+        },
+        "fitted-langgraph-turn5": {
+          "both": 245,
+          "onlyFirst": 20,
+          "onlySecond": 6,
+          "neither": 50
+        },
+        "fitted-langgraph-turn128": {
+          "both": 201,
+          "onlyFirst": 26,
+          "onlySecond": 9,
+          "neither": 85
+        },
+        "fitted-mem0-all5": {
+          "both": 306,
+          "onlyFirst": 31,
+          "onlySecond": 0,
+          "neither": 28
+        },
+        "fitted-mem0-turn5": {
+          "both": 248,
+          "onlyFirst": 17,
+          "onlySecond": 12,
+          "neither": 44
+        },
+        "fitted-mem0-turn128": {
+          "both": 212,
+          "onlyFirst": 15,
+          "onlySecond": 13,
+          "neither": 81
+        }
+      }
+    },
+    {
+      "language": "zh",
+      "split": "holdout",
+      "questions": 364,
+      "supported": 342,
+      "unsupported": 22,
+      "labeledTurns": 301,
+      "userTurns": 87166,
+      "admitted": 86152,
+      "mem0Candidates": 86152,
+      "queriesWithKeywordHit": 48,
+      "systems": {
+        "langgraph": {
+          "top1": 300,
+          "any5": 335,
+          "all5": 310,
+          "turn5": 222,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 112638,
+          "tokens64": 18413,
+          "turn64": 81,
+          "all64": 76,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 5,
+          "tokens128": 40617,
+          "turn128": 185,
+          "all128": 162,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 80701,
+          "turn256": 217,
+          "all256": 283,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "mem0": {
+          "top1": 299,
+          "any5": 334,
+          "all5": 308,
+          "turn5": 223,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 116085,
+          "tokens64": 18442,
+          "turn64": 81,
+          "all64": 75,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 5,
+          "tokens128": 40634,
+          "turn128": 184,
+          "all128": 158,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 80625,
+          "turn256": 218,
+          "all256": 280,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "local": {
+          "top1": 297,
+          "any5": 330,
+          "all5": 295,
+          "turn5": 241,
+          "noLeadUnsupported": 1,
+          "noLeadSupported": 2,
+          "tokens": 136701,
+          "tokens64": 16242,
+          "turn64": 81,
+          "all64": 67,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 29,
+          "tokens128": 37861,
+          "turn128": 202,
+          "all128": 147,
+          "noLeadUnsupported128": 1,
+          "noLeadSupported128": 2,
+          "tokens256": 77570,
+          "turn256": 230,
+          "all256": 276,
+          "noLeadUnsupported256": 1,
+          "noLeadSupported256": 2
+        },
+        "hybrid": {
+          "top1": 300,
+          "any5": 333,
+          "all5": 302,
+          "turn5": 245,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 130850,
+          "tokens64": 17282,
+          "turn64": 83,
+          "all64": 70,
+          "noLeadUnsupported64": 0,
+          "noLeadSupported64": 14,
+          "tokens128": 39628,
+          "turn128": 203,
+          "all128": 154,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 81432,
+          "turn256": 235,
+          "all256": 281,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        },
+        "fitted": {
+          "top1": 314,
+          "any5": 336,
+          "all5": 316,
+          "turn5": 245,
+          "noLeadUnsupported": 0,
+          "noLeadSupported": 0,
+          "tokens": 120187,
+          "tokens64": 17782,
+          "turn64": 88,
+          "all64": 75,
+          "noLeadUnsupported64": 1,
+          "noLeadSupported64": 11,
+          "tokens128": 39945,
+          "turn128": 204,
+          "all128": 163,
+          "noLeadUnsupported128": 0,
+          "noLeadSupported128": 0,
+          "tokens256": 81132,
+          "turn256": 239,
+          "all256": 286,
+          "noLeadUnsupported256": 0,
+          "noLeadSupported256": 0
+        }
+      },
+      "byType": {
+        "single-session-user": {
+          "supported": 43,
+          "labeledTurns": 43,
+          "langgraphAll5": 43,
+          "langgraphTurn5": 29,
+          "mem0All5": 43,
+          "mem0Turn5": 29,
+          "localAll5": 40,
+          "localTurn5": 32,
+          "hybridAll5": 43,
+          "hybridTurn5": 33,
+          "fittedAll5": 43,
+          "fittedTurn5": 32
+        },
+        "multi-session": {
+          "supported": 96,
+          "labeledTurns": 96,
+          "langgraphAll5": 86,
+          "langgraphTurn5": 79,
+          "mem0All5": 86,
+          "mem0Turn5": 79,
+          "localAll5": 77,
+          "localTurn5": 85,
+          "hybridAll5": 80,
+          "hybridTurn5": 88,
+          "fittedAll5": 87,
+          "fittedTurn5": 91
+        },
+        "single-session-preference": {
+          "supported": 22,
+          "labeledTurns": 22,
+          "langgraphAll5": 22,
+          "langgraphTurn5": 10,
+          "mem0All5": 22,
+          "mem0Turn5": 10,
+          "localAll5": 17,
+          "localTurn5": 9,
+          "hybridAll5": 17,
+          "hybridTurn5": 10,
+          "fittedAll5": 20,
+          "fittedTurn5": 10
+        },
+        "temporal-reasoning": {
+          "supported": 87,
+          "labeledTurns": 87,
+          "langgraphAll5": 68,
+          "langgraphTurn5": 59,
+          "mem0All5": 67,
+          "mem0Turn5": 60,
+          "localAll5": 71,
+          "localTurn5": 68,
+          "hybridAll5": 71,
+          "hybridTurn5": 67,
+          "fittedAll5": 75,
+          "fittedTurn5": 66
+        },
+        "knowledge-update": {
+          "supported": 49,
+          "labeledTurns": 49,
+          "langgraphAll5": 49,
+          "langgraphTurn5": 43,
+          "mem0All5": 49,
+          "mem0Turn5": 43,
+          "localAll5": 48,
+          "localTurn5": 44,
+          "hybridAll5": 49,
+          "hybridTurn5": 44,
+          "fittedAll5": 49,
+          "fittedTurn5": 43
+        },
+        "single-session-assistant": {
+          "supported": 45,
+          "labeledTurns": 4,
+          "langgraphAll5": 42,
+          "langgraphTurn5": 2,
+          "mem0All5": 41,
+          "mem0Turn5": 2,
+          "localAll5": 42,
+          "localTurn5": 3,
+          "hybridAll5": 42,
+          "hybridTurn5": 3,
+          "fittedAll5": 42,
+          "fittedTurn5": 3
+        }
+      },
+      "paired": {
+        "local-langgraph-all5": {
+          "both": 286,
+          "onlyFirst": 9,
+          "onlySecond": 24,
+          "neither": 23
+        },
+        "local-langgraph-turn5": {
+          "both": 199,
+          "onlyFirst": 42,
+          "onlySecond": 23,
+          "neither": 37
+        },
+        "local-langgraph-turn128": {
+          "both": 148,
+          "onlyFirst": 54,
+          "onlySecond": 37,
+          "neither": 62
+        },
+        "local-mem0-all5": {
+          "both": 284,
+          "onlyFirst": 11,
+          "onlySecond": 24,
+          "neither": 23
+        },
+        "local-mem0-turn5": {
+          "both": 200,
+          "onlyFirst": 41,
+          "onlySecond": 23,
+          "neither": 37
+        },
+        "local-mem0-turn128": {
+          "both": 147,
+          "onlyFirst": 55,
+          "onlySecond": 37,
+          "neither": 62
+        },
+        "hybrid-langgraph-all5": {
+          "both": 293,
+          "onlyFirst": 9,
+          "onlySecond": 17,
+          "neither": 23
+        },
+        "hybrid-langgraph-turn5": {
+          "both": 203,
+          "onlyFirst": 42,
+          "onlySecond": 19,
+          "neither": 37
+        },
+        "hybrid-langgraph-turn128": {
+          "both": 149,
+          "onlyFirst": 54,
+          "onlySecond": 36,
+          "neither": 62
+        },
+        "hybrid-mem0-all5": {
+          "both": 291,
+          "onlyFirst": 11,
+          "onlySecond": 17,
+          "neither": 23
+        },
+        "hybrid-mem0-turn5": {
+          "both": 204,
+          "onlyFirst": 41,
+          "onlySecond": 19,
+          "neither": 37
+        },
+        "hybrid-mem0-turn128": {
+          "both": 148,
+          "onlyFirst": 55,
+          "onlySecond": 36,
+          "neither": 62
+        },
+        "fitted-langgraph-all5": {
+          "both": 305,
+          "onlyFirst": 11,
+          "onlySecond": 5,
+          "neither": 21
+        },
+        "fitted-langgraph-turn5": {
+          "both": 216,
+          "onlyFirst": 29,
+          "onlySecond": 6,
+          "neither": 50
+        },
+        "fitted-langgraph-turn128": {
+          "both": 166,
+          "onlyFirst": 38,
+          "onlySecond": 19,
+          "neither": 78
+        },
+        "fitted-mem0-all5": {
+          "both": 303,
+          "onlyFirst": 13,
+          "onlySecond": 5,
+          "neither": 21
+        },
+        "fitted-mem0-turn5": {
+          "both": 217,
+          "onlyFirst": 28,
+          "onlySecond": 6,
+          "neither": 50
+        },
+        "fitted-mem0-turn128": {
+          "both": 165,
+          "onlyFirst": 39,
+          "onlySecond": 19,
+          "neither": 78
+        }
+      }
+    }
+  ]
+}

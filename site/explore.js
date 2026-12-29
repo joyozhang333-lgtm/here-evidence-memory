@@ -1,5 +1,4 @@
-const costPanel=document.querySelector("#token-comparison");
-if(costPanel){
+for(const costPanel of document.querySelectorAll("#token-comparison,#source-budget")){
   const field=costPanel.querySelector("fieldset");
   const update=()=>{
     const cap=field.querySelector("input:checked").value;
@@ -7,6 +6,7 @@ if(costPanel){
   };
   field.addEventListener("change",update);
   field.disabled=false;
+  field.hidden=false;
   update();
 }
 
@@ -144,4 +144,10 @@ async function mountGift(){
   field.addEventListener("change",()=>render().catch(()=>{field.hidden=true;panel.hidden=true;}));
   field.disabled=false;
   field.hidden=false;
+}
+
+if($("originals")){
+  Promise.all([import("./agent.js"),import("./originals.js")])
+    .then(([{createAgentMemory},{mountOriginals}])=>mountOriginals(createAgentMemory,language))
+    .catch(()=>{ $("originals").querySelector("fieldset").hidden=true; });
 }

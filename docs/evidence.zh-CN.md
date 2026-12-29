@@ -28,10 +28,10 @@ npm test
 npm pack
 ```
 
-在其他产品中安装生成的 `here-evidence-memory-0.6.2.tgz`：
+在其他产品中安装生成的 `here-evidence-memory-0.6.3.tgz`：
 
 ```sh
-npm install /path/to/here-evidence-memory-0.6.2.tgz
+npm install /path/to/here-evidence-memory-0.6.3.tgz
 ```
 
 构建输出如下，三种 JavaScript 产物均独立、无运行依赖：

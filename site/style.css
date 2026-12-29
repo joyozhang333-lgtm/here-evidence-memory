@@ -719,3 +719,39 @@ dialog blockquote { margin: 24px 0 12px -.5em; font-size: 18px; }
   #answer-check th, #answer-check td { padding: 10px 4px; }
   #answer-check th:first-child { width:34%; padding-left:0; }
 }
+
+/* Direct source view. Dates and products stay with the quotation. */
+.original-sample { margin-top: 0; }
+.original-sample ol { margin: 14px 0 18px; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+.original-sample li { padding: 3px 0 6px 21px; position: relative; }
+.original-sample li::before { content: ""; position: absolute; left: -4px; top: 13px; width: 7px; height: 7px; border: 1px solid var(--accent); background: var(--paper); border-radius: 50%; }
+.original-sample li p { font: 19px/1.7 var(--serif); margin: 3px 0; }
+:lang(en) .original-sample li p { font-family: Georgia, var(--serif); }
+.original-sample li small { margin: 0; color: var(--accent-text); }
+.original-sample .choices label:has(input:disabled) { opacity: .55; cursor: default; }
+.original-sample .share { min-height: 44px; }
+.original-stats { margin: 22px 0; }
+.original-stats > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.original-stats dt { font-size: 14px; color: var(--muted); }
+.original-stats dd { margin: 0; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* One scale per question, no winner badges. */
+.source-intro h2 { margin-block: 12px 24px; }
+.source-intro .sources { margin-top: 20px; }
+.source-score { margin: 12px 0 20px; table-layout: fixed; }
+.source-score thead th { font-size: 14px; font-weight: 500; }
+.source-score th:first-child { width: 41%; padding-left: 0; }
+.source-score td:last-child, .source-score thead th:last-child { padding-right: 0; }
+.source-score small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.source-score strong { font-weight: 500; white-space: nowrap; }
+.source-score td { font-variant-numeric: tabular-nums; }
+.source-limit { font-size: 14px; }
+@media (max-width: 460px) {
+  .source-score, .source-score thead th { font-size: 13px; }
+  .source-score td, .source-score th { padding-inline: 2px; }
+  .source-score small { font-size: 12px; }
+  .source-score th:first-child { width: 37%; }
+}
+@media print {
+  #source-budget [data-cap]:not([hidden]) caption { position: static; clip-path: none; width: auto; height: auto; }
+}

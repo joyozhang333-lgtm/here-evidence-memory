@@ -9,6 +9,6 @@ export declare function openSQLiteStore(options: {
   layout?: "classic" | "compact";
   /** Keep opaque topic references for one authorized view per connection. Default true. */
   topicIndex?: boolean;
-  /** Bounded cache of opaque session IDs and token lengths for one compact search view. Default true. */
+  /** Bounded cache of compact directory metadata, including optional topic date and row pointers. Default true. */
   cacheSessionStats?: boolean;
 }): MemoryStore & { readonly layout: "classic" | "compact"; close(): void };

@@ -1,5 +1,7 @@
 # Encrypted SQLite storage
 
+For repeated updates to a known topic, [the optional endpoint directory](originals.md) can select the first and latest available messages without scanning every original. Its sealed metadata can include opaque topic references, observation dates and row pointers.
+
 Use the optional ESM entry point `here-evidence-memory/sqlite` on a **single trusted host** with Node.js 22.13+ and the built-in `node:sqlite` module enabled. The module may emit a Node experimental warning. Other entry points do not load SQLite.
 
 ## Open a store

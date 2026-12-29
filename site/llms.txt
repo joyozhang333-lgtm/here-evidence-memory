@@ -11,7 +11,7 @@
 - [Memory for AI companions and changing plans](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/): An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step.
 - [Private venting and memory in listening apps](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/): A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory.
 - [Personal agent memory across apps and workspaces](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/): A personal agent can share a revised schedule across approved apps. Keep work and personal records in separate spaces, and ask separately before changing a calendar.
-- [Compare agent memory systems](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare MeetAnew, Mem0, Zep and Letta on one changing decision. Explore LangGraph, Hindsight and Supermemory for other needs.
+- [Compare agent memory systems](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare MeetAnew, Mem0 and LangGraph on the same user messages at 128 tokens. Explore Zep, Letta, Hindsight and Supermemory for other needs.
 - [How does an agent find one sentence in thousands of turns?](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/): MeetAnew keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent.
 - [Do you need to retrain a model to remember a person?](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/): Usually no. A new decision can go into the person’s authorized store. Retrieve it next time, even after switching the chat model.
 - [Connect another agent over MCP](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/): An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally.
@@ -28,7 +28,7 @@
 - [AI 陪伴怎样记住一件事的进度](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/): AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。
 - [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 倾诉时，用户可以只留下沟通偏好。要让这次谈话保持私密，应用应跳过检索和写入，不把具体经历送去共享。
 - [个人 Agent 如何同步日程与隔离工作空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/): 个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。
-- [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 知今、Mem0、Zep、Letta 各有什么用？用同一个人的两次决定，看看四种做法。另附 LangGraph、Hindsight 和 Supermemory 的接入取舍。
+- [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 知今、Mem0、LangGraph 查同一批用户原话，128 个 token 能带回多少依据？附 Zep、Letta、Hindsight、Supermemory 的选型与资料。
 - [聊了几千轮，助手怎么找回一句话？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/): 知今把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。
 - [记住一个人，需要重新训练模型吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/learning/): 通常不用。一个人的新决定可以写进他授权的记忆里。下次对话时再查，哪怕更换了对话模型，也能接着聊。
 - [让其他 Agent 通过 MCP 查询记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/): 支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。
@@ -39,17 +39,21 @@
 ## Source and limitations
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
-- [Installable version 0.6.2](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.2)
+- [Installable version 0.6.3](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.3)
 - [Does a correct quote lead to the right answer?](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#answer-check) A local Qwen3-1.7B reading test with known topics, 5,000 turns, three simulated products and paired translations. In the first run each language had 16/24 supported answers with the exact source under time routing. [Aggregate results and same-case replay](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/decisions.json).
 - [Review a follow-up without repeated keywords](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift): Require both complete turns from the same chat and verify local reference numbers. [Synthetic SQLite costs](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuation.json)
 - [Whole user quotes at 128, 192, 256, 384 and 512 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#quote-budget): Compare one or two turns per chat. A matching conversation can still contain the wrong quote. [16 sets of aggregate results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/budgets.json).
-- [Verify numbered citations with the original source before displaying a response](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/examples/citations/demo.mjs)
+- [Display the first and latest available words on a known topic without a model](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/docs/originals.md)
+- [Source viewer measurement on one confirmed topic, separate from answer accuracy](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/originals.json)
+- [Verify numbered citations with the original source before displaying a response](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/examples/citations/demo.mjs)
 - [Memory costs, storage, read budgets and 970 replay results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/cost.json)
-- [Import formats, checkpoints and deletion boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/docs/import.md)
+- [Import formats, checkpoints and deletion boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/docs/import.md)
 - [Bounded CPU reranking and unsupported questions, including false rejects](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/verification.json)
+- [Mem0, LangGraph and MeetAnew on matching user messages](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/#same-history) Compare raw-source retrieval, excluding hosted services and full assistant accuracy. Measure the quotes kept under 64, 128 and 256 tokens.
+- [Same-input comparison aggregates](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/source-comparison.json)
 - [Public retrieval and SQLite measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json)
-- [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.2/docs/longmemeval.md)
+- [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.3/docs/longmemeval.md)
 - [Synthetic test results, including misses](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/results.json)
 - [Reproducible source fixture](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 
-These tests measure retrieval under stated conditions. They do not evaluate clinical outcomes or compare vendor performance.
+These tests measure retrieval under stated conditions. They do not evaluate clinical outcomes or rank managed services.
