@@ -218,6 +218,20 @@ function rememberEnds(topics,topic,at,rid){
   else if(at===e.last&&!e.hiTie)e.hiTie=rid;
 }
 
+// A short, highly reused vocabulary is cheap to pack without merging
+// unrelated postings. Only occupied buckets are written. Width is already
+// part of the on-disk header and does not allocate a dense array. Candidate
+// widths are bounded so the product with at most 4,096 slots fits 32 bits.
+function disjointWidth(codes,slots,base){
+  const occupied=new Set();
+  for(const width of [base,base+1,base+3,16385,65537,262145,1048576]){
+    occupied.clear();
+    for(const code of codes)occupied.add(code%(slots*width));
+    if(occupied.size===codes.length)return width;
+  }
+  return base;
+}
+
 export function directory({db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
   const group=db.prepare("SELECT num, n FROM hem_products WHERE owner=? AND product=?");
   const tail=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid>? ORDER BY rid");
@@ -258,8 +272,8 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
     if(current.revision!==expected||!current.products.includes(name))throw new Error("STALE_MEMORY_POLICY");
     return group.get(owner,productFor(owner,name));
   }
-  function shard(key,slots) {
-    return Buffer.from(key,"base64url").readUInt32BE(0)%slots;
+  function route(key) {
+    return Buffer.from(key,"base64url").readUInt32BE(0);
   }
   function indexProduct(scope,name,expected,version,tokenize,maxBytes,followUps,endpoints){
     checkOpen();
@@ -354,31 +368,55 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       // Moderately larger chunks reduce page fragmentation in dense CJK
       // histories. Bound both the search fan-out and per-chunk decoding work.
       const slots=Math.max(1,Math.min(4096,Math.ceil(pairs/2560)));
-      const width=Math.max(hot.length?8192:32,Math.ceil(pairs/(slots*3)));
-      const segments=Array.from({length:slots},()=>new Map());
-      for(const [term,ids] of postings){
-        const index=shard(digest("word",owner,product,term),slots*width);
-        const part=segments[Math.floor(index/width)], bucket=index%width;
-        const previous=part.get(bucket);
-        if(!previous)part.set(bucket,ids);
-        else for(const id of ids)previous.push(id);
+      const base=Math.max(hot.length?8192:32,Math.ceil(pairs/(slots*3)));
+      // Limit the extra routing array to 16 KiB, with at most 128 labels
+      // per chunk on average. Prefer the original small representation when
+      // most labels point at only a few rows.
+      const repeated=base===8192&&postings.size>1&&postings.size<=Math.min(4096,slots*128)&&
+        pairs>=postings.size*8;
+      const codes=repeated?new Uint32Array(postings.size):undefined;
+      if(codes){
+        let i=0;
+        for(const word of postings.keys()){
+          codes[i++]=route(digest("word",owner,product,word));
+        }
       }
-      const meta={...info,slots,width};
-      if(hot.length) {
-        meta.hot=hot.map(([term])=>digest("word",owner,product,term));
-        for(const [,ids] of hot)segments.push(new Map([[0,ids]]));
+      const selected=codes?disjointWidth(codes,slots,base):base;
+      function pack(width){
+        const segments=Array.from({length:slots},()=>new Map());
+        let i=0;
+        for(const [term,ids] of postings){
+          const code=codes?codes[i++]:route(digest("word",owner,product,term));
+          const index=code%(slots*width);
+          const part=segments[Math.floor(index/width)], bucket=index%width;
+          const previous=part.get(bucket);
+          if(!previous)part.set(bucket,ids);
+          // A widened layout is tried only when every label is separate.
+          // Only the final, original layout can combine lists in place.
+          else for(const id of ids)previous.push(id);
+        }
+        const meta={...info,slots,width};
+        if(hot.length) {
+          meta.hot=hot.map(([term])=>digest("word",owner,product,term));
+          for(const [,ids] of hot)segments.push(new Map([[0,ids]]));
+        }
+        const header=write(aad,meta);
+        const chunks=[];
+        let required=header.length;
+        for(const [slot,entries] of segments.entries()){
+          const bytes=write([...aad,build,slot],encodeSegment([...entries]));
+          required+=bytes.length;
+          if(required>budget)return;
+          chunks.push(bytes);
+        }
+        return {header,chunks};
       }
-      const header=write(aad,meta);
-      const chunks=[];
-      let required=header.length;
-      for(const [slot,entries] of segments.entries()){
-        const bytes=write([...aad,build,slot],encodeSegment([...entries]));
-        required+=bytes.length;
-        if(required>budget)return 0; // Do not replace an existing valid build.
-        chunks.push(bytes);
-      }
-      replace(header);
-      for(const [slot,bytes] of chunks.entries())save.run(num,slot,bytes);
+      // A layout with fewer false candidates may be slightly larger.
+      // Never lose a previously viable index when the byte budget is tight.
+      const packed=pack(selected)??(selected===base?undefined:pack(base));
+      if(!packed)return 0;
+      replace(packed.header);
+      for(const [slot,bytes] of packed.chunks.entries())save.run(num,slot,bytes);
       return n;
     });
   }
@@ -553,7 +591,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
               const key=keyFor(term);
               const hot=meta.frequent.get(key);
               if(hot!==undefined){slots.set(hot,new Set([0]));continue;}
-              const index=shard(key,meta.slots*meta.width);
+              const index=route(key)%(meta.slots*meta.width);
               const slot=Math.floor(index/meta.width);
               if(!slots.has(slot))slots.set(slot,new Set());
               slots.get(slot).add(index%meta.width);

@@ -1,6 +1,6 @@
 {
   "version": "0.6.4",
-  "method": "Synthetic round trip, one user entry and one contradictory assistant reply per round. Two supplied literal clues form a unique pair. Identity, isolation and exact original source recovery only. Highest charged reads can vary with index collisions.",
+  "method": "Synthetic round trip, one user entry and one contradictory assistant reply per round. Two supplied literal clues form a unique pair. Three fresh databases with identical probes. The first run appears under results. Index payload and file sizes vary across builds. This measures identity, isolation and exact original recovery, not natural-language answers.",
   "source": "https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/scripts/benchmark-roundtrip.mjs",
   "results": [
     {
@@ -11,7 +11,9 @@
       "excluded": 1000,
       "duplicates": 1000,
       "recovered": 1000,
-      "highestReads": 3
+      "highestReads": 1,
+      "indexBytes": 23141,
+      "fileBytes": 299008
     },
     {
       "rounds": 5000,
@@ -21,10 +23,92 @@
       "excluded": 5000,
       "duplicates": 5000,
       "recovered": 5000,
-      "highestReads": 1
+      "highestReads": 1,
+      "indexBytes": 49709,
+      "fileBytes": 1228800
     }
   ],
   "controls": 3,
   "withdrawal": true,
-  "modelCalls": 0
+  "modelCalls": 0,
+  "rebuilds": [
+    [
+      {
+        "rounds": 1000,
+        "messages": 2000,
+        "visits": 50,
+        "inserted": 1000,
+        "excluded": 1000,
+        "duplicates": 1000,
+        "recovered": 1000,
+        "highestReads": 1,
+        "indexBytes": 23141,
+        "fileBytes": 299008
+      },
+      {
+        "rounds": 5000,
+        "messages": 10000,
+        "visits": 250,
+        "inserted": 5000,
+        "excluded": 5000,
+        "duplicates": 5000,
+        "recovered": 5000,
+        "highestReads": 1,
+        "indexBytes": 49709,
+        "fileBytes": 1228800
+      }
+    ],
+    [
+      {
+        "rounds": 1000,
+        "messages": 2000,
+        "visits": 50,
+        "inserted": 1000,
+        "excluded": 1000,
+        "duplicates": 1000,
+        "recovered": 1000,
+        "highestReads": 1,
+        "indexBytes": 23054,
+        "fileBytes": 299008
+      },
+      {
+        "rounds": 5000,
+        "messages": 10000,
+        "visits": 250,
+        "inserted": 5000,
+        "excluded": 5000,
+        "duplicates": 5000,
+        "recovered": 5000,
+        "highestReads": 1,
+        "indexBytes": 49741,
+        "fileBytes": 1236992
+      }
+    ],
+    [
+      {
+        "rounds": 1000,
+        "messages": 2000,
+        "visits": 50,
+        "inserted": 1000,
+        "excluded": 1000,
+        "duplicates": 1000,
+        "recovered": 1000,
+        "highestReads": 1,
+        "indexBytes": 23079,
+        "fileBytes": 299008
+      },
+      {
+        "rounds": 5000,
+        "messages": 10000,
+        "visits": 250,
+        "inserted": 5000,
+        "excluded": 5000,
+        "duplicates": 5000,
+        "recovered": 5000,
+        "highestReads": 1,
+        "indexBytes": 49724,
+        "fileBytes": 1232896
+      }
+    ]
+  ]
 }

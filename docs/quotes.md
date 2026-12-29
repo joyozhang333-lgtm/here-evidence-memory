@@ -64,6 +64,10 @@ The [round-trip test](https://github.com/joyozhang333-lgtm/here-evidence-memory/
 
 Each checkpoint rebuilds the lexical index and requests **every** entry. The second checkpoint includes the first 1,000 again. Two deliberately supplied clues, a room number and a case number, uniquely identify a source. Text, time, message ID, session ID and product must all agree. Three controls reuse the source IDs under another user, space or tenant. A final withdrawal invalidates a previous receipt, hides the removed product after restart and preserves the other account's record. [Recorded counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/rounds.json). This tests storage fidelity with precise keys. It does not test understanding, migration of untrusted roles or generated answers.
 
+### Why the read count can vary
+
+Two runs of the initial implementation both returned all 5,000 originals. The most expensive lookup opened 1 row in one build and 52 in the other. Some room and case labels shared a compact candidate list. A small vocabulary with many repetitions can now try alternative bucket widths at index build time. The directory stores only occupied buckets. If separating the lists exceeds the existing byte allowance, it retries the original layout. Exact verification and the read limit still apply. In [three new builds](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/rounds.json), the highest source-read count at both checkpoints was 1. This reflects these supplied label pairs. Requests with mixed vocabulary or nonunique clues can still read multiple rows or require refinement.
+
 ## How we measured it
 
 [Full bilingual results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#clues) · [中文实测](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#clues) · [Pinned source datasets](longmemeval.md)

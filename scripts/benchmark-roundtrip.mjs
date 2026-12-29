@@ -2,7 +2,8 @@
 // Each synthetic round consists of a user entry and a contradictory assistant
 // reply. The supplied pair of literal clues identifies exactly one user turn.
 import assert from "node:assert/strict";
-import {mkdtempSync,rmSync} from "node:fs";
+import {mkdtempSync,rmSync,statSync} from "node:fs";
+import {DatabaseSync} from "node:sqlite";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {randomBytes} from "node:crypto";
@@ -98,6 +99,11 @@ try{
     }
     assert.equal(inserted,n);assert.equal(excluded,n);assert.equal(duplicates,n);
     assert.equal(step(open=>productNames.reduce((sum,_,p)=>sum+open(p).indexHistory(),0)),n);
+    const db=new DatabaseSync(filename,{readOnly:true});
+    let indexBytes;
+    try{indexBytes=db.prepare("SELECT sum(length(sealed)) AS n FROM hem_lexical").get().n;}
+    finally{db.close();}
+    const fileBytes=statSync(filename).size;
     let recovered=0,highestReads=0;
     // Every lookup is in a different product from its writer. Repeat the
     // first thousand after the archive grows. No one-time warm in-memory copy.
@@ -120,7 +126,7 @@ try{
       }
     });
     assert.equal(recovered,n);
-    results.push({rounds:n,messages:2*n,visits:n/20,inserted,excluded,duplicates,recovered,highestReads});
+    results.push({rounds:n,messages:2*n,visits:n/20,inserted,excluded,duplicates,recovered,highestReads,indexBytes,fileBytes});
   }
   step(open=>{
     const reader=open(1),origin=open(0);
