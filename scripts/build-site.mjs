@@ -18,8 +18,8 @@ const read = name => readFileSync("content/"+name,"utf8");
 const alternatives=JSON.parse(read("alternatives.json"));
 const base="https://joyozhang333-lgtm.github.io/here-evidence-memory/";
 const github="https://github.com/joyozhang333-lgtm/here-evidence-memory";
-const release=github+"/releases/tag/v0.6.0";
-const download=github+"/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz";
+const release=github+"/releases/tag/v0.6.1";
+const download=github+"/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz";
 const brand="知今 MeetAnew";
 const e = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const put = (file,body)=>{
@@ -67,8 +67,8 @@ function build(lang) {
     const image=base+(scene?`brand/social/${scene.id}-${lang}.png`:t("social-zh.png","social.png"));
     const imageAlt=brand+" · "+(scene?scene[lang].name+" · "+prints[scene.id][lang].slice(0,2).join(t(""," ")):t("AI Agent 长期记忆","Long-term AI agent memory"));
     const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"MeetAnew",alternateName:["知今","MeetAnew Memory","Here Evidence Memory"],url:base,image:base+"brand/icon-512.png",
-      programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.6.0/LICENSE",
-      softwareVersion:"0.6.0",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
+      programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.6.1/LICENSE",
+      softwareVersion:"0.6.1",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
       runtimePlatform:["Node.js 20+","Web browsers supporting ES2022"]};
     const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["MeetAnew","知今","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
       {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
@@ -76,7 +76,7 @@ function build(lang) {
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
-        distribution:["cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
+        distribution:["budgets","continuation","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
     const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
@@ -125,7 +125,7 @@ function build(lang) {
 <div class="external"><a class="lang" lang="${t("en","zh-Hans")}" href="${prefix+addr(other,path)}">${t("English","中文")}</a><a href="${github}" aria-label="GitHub">${read("github.svg")}<span class="github-word">GitHub</span></a></div>
 </div></header>
 <main id="main">${main}</main>
-<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(go("research/"),t("研究","Research"))}${link(go("brand/"),t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.6.0/LICENSE","MIT")}${link(release,"v0.6.0")}${link(github,"GitHub")}</nav></div></footer>
+<footer><div class="wrap">${logo}<nav class="links" aria-label="${t("更多链接","Resources")}">${link(go("guide/"),guide)}${link(go("mcp/"),"MCP")}${link(go("learning/"),t("记忆与训练","Learning"))}${link(go("research/"),t("研究","Research"))}${link(go("brand/"),t("品牌素材","Brand kit"))}${link(go("feed.xml"),t("订阅","Feed"))}${link(github+"/blob/v0.6.1/LICENSE","MIT")}${link(release,"v0.6.1")}${link(github,"GitHub")}</nav></div></footer>
 </body></html>`;
     put(addr(lang,path)+"index.html",body);
     all.push({path,lang,title,description,canonical});
@@ -226,7 +226,7 @@ function build(lang) {
     const path="guide/", {go}=routes(path);
     const title=t("给你的 Agent 接入长期记忆","Add memory to your agent");
     const desc=t("用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。","Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.");
-    const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.6.0</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
+    const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.6.1</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
     const old=read("guide-"+lang+".html");
     const follow=section("trace",t("看变化","Trace changes"),t("用户后来改主意了怎么办？","What if the person changes their mind?"),
       t("把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。","Give revisions the same <code>factKey</code>. Continue the example with this code."),
@@ -243,7 +243,7 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
       <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>`);
     const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","What if someone opts out while the model is drafting a reply?"),
       t("开始时用 <code>beginTurn()</code> 保存当时的版本，排队任务也使用原版本。返回 <code>stale</code> 时丢弃任务，切勿换用新版本重放。先复核，再提交自己的发言，避免把新写入误判为别的更新。","Capture the original revision with <code>beginTurn()</code>. Keep that revision in queued work. Discard stale jobs instead of replaying them with a fresh grant. Check the receipt before committing your own message. An append can itself invalidate the receipt."),
-      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.0/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.0/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
+      `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.1/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.1/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
     const queue=section("queue",t("延迟写入","Queued writes"),t("清空记忆后，怎样防止队列里的旧消息又被写回来？","How can a delayed write stay deleted after a clear?"),
       t("例如，语音转写尚未完成，用户就清空了记忆。开始转写前取得的旧版本此时已失效。把原版本随任务入队，提交前重新核验用户身份。如果版本不符，舍弃这条转写。","Imagine the user clears memory before a transcript is ready. Queue the revision captured before transcription, then verify the identity again before writing. If the revision is stale, discard the transcript."),"");
     const erase=section("erase",t("删除","Erasure"),t("删除一条更正，会忘掉整件事吗？","Does removing a correction erase the whole fact?"),
@@ -293,12 +293,15 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 ## Source and limitations
 
 - [Code and security boundaries](${github})
-- [Installable version 0.6.0](${release})
+- [Installable version 0.6.1](${release})
+- [Review a follow-up without repeated keywords](${base}benchmarks/#gift): Require both complete turns from the same chat and verify local reference numbers. [Synthetic SQLite costs](${base}benchmarks/continuation.json)
+- [Whole user quotes at 128, 192, 256, 384 and 512 tokens](${base}benchmarks/#quote-budget): Compare one or two turns per chat. A matching conversation can still contain the wrong quote. [16 sets of aggregate results](${base}benchmarks/budgets.json).
+- [Verify numbered citations with the original source before displaying a response](${github}/blob/v0.6.1/examples/citations/demo.mjs)
 - [Memory costs, storage, read budgets and 970 replay results](${base}benchmarks/cost.json)
-- [Import formats, checkpoints and deletion boundaries](${github}/blob/v0.6.0/docs/import.md)
+- [Import formats, checkpoints and deletion boundaries](${github}/blob/v0.6.1/docs/import.md)
 - [Bounded CPU reranking and unsupported questions, including false rejects](${base}benchmarks/verification.json)
 - [Public retrieval and SQLite measurements](${base}benchmarks/evaluation.json)
-- [Splits, model versions and limitations](${github}/blob/v0.6.0/docs/longmemeval.md)
+- [Splits, model versions and limitations](${github}/blob/v0.6.1/docs/longmemeval.md)
 - [Synthetic test results, including misses](${base}benchmarks/results.json)
 - [Reproducible source fixture](${github}/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 

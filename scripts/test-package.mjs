@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.6.0' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.6.1' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -107,10 +107,14 @@ const turn=live.receive("an earlier detail",{trace:{maxReads:64},packet:{languag
 if(turn.isCurrent())void turn.packet?.text;
 live.close();
 const history=handle.trace("an earlier detail");
-const recalled=handle.findSessions("an earlier detail");
+const recalled=handle.findSessions("an earlier detail",{turnsPerSession:2});
+const inspect=()=>handle.reviewNext(recalled,0,({candidates})=>candidates.map(v=>v.index),{maxReads:2});
+const buildNext=()=>handle.indexHistory({followUps:true});
 const note=handle.context(history);
 const proof=handle.trace("a detail",{maxReads:64});
-const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length});
+const recent=handle.packet(proof,{maxTokens:128,countTokens:text=>text.length,requireFirst:true,format:"history"});
+const displayed=handle.cite(recent,[1]);
+if(displayed.reason==="resolved")void displayed.evidence[0].use;
 const plan=handle.previewImport([],{format:"auto"});
 const restore=()=>handle.commitImport(plan,[0]);
 const page=()=>handle.importPages(async cursor=>({data:[],next:null}),{authorize:()=>true,revision:1});

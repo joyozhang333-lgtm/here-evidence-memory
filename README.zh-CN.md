@@ -30,7 +30,7 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz
 ```
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
@@ -69,7 +69,7 @@ console.log(tutor.recall("我现在住在哪？").evidence.length); // 0
 
 ## 一个人可以改变主意
 
-[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.0 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
+[同一段话，换三个问题](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#timeline)。v0.6.1 的 `trace` 和 `brief` 可以通过 `questionKind` 指定需要哪类依据。询问是否做过，传 `"outcome"`。即使刚刚说过“决定去”，助手也只能引用当时的决定，不能由此断定已经去过。
 
 “我决定下个月去讲十分钟”，能证明当时的决定。要知道那天有没有去、现在还紧不紧张，需要听本人接着说。
 
@@ -95,9 +95,17 @@ if (book.isCurrent(packet)) console.log(packet.text);
 
 已有聊天怎样关联、如何删除、哪些情况下先听本人现在的说法，见[工作原理](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/)。其他 Agent 可参照[只读 MCP 示例](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/)。SDK 的包名保持 `here-evidence-memory`。
 
+## “周六的木工课，还去吗？”
+
+用户先说“我已经报名了”，几天后又说“我想周六去上木工课。可是今天收到通知，课取消了。” 如果只记前半句，助手就可能在周六提醒他出门。
+
+把 `turnsPerSession` 设为 2 可以在同一次对话里多看一条命中的原话。后一句没重复关键词时，用 `reviewNext` [连着读两句](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#gift)。用 `review` 核对整段发言，用 `cite(packet, [1])` 在应用端取回本轮编号对应的原话和日期。装不下同一话题的新说法，就放下旧说法。编号可以核对，回答有没有曲解原意还需要另行检查。
+
+[运行木工课示例](examples/citations/demo.mjs) · [比较 128 到 512 个 token 能保留多少依据](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#quote-budget) · [接入文档](docs/agent.md#check-the-source-behind-a-reference)
+
 ## 一个账号，三个产品
 
-把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
+把各产品核验过的登录身份映射到同一个内部账号。每个产品都要得到本人授权。工作和私人资料使用不同的共享空间。打开[三产品示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs)，可以复现换设备、授权、换号和撤回。
 
 用户又补了一句“今天不想聊”，即使这句没存入数据库，也要拦住还没送达的旧回复。为每段谈话创建一个 `conversation`，每轮调用 `receive()`，发送前检查 `turn.isCurrent()`。[会谈示例](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)。
 

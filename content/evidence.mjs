@@ -28,7 +28,7 @@ export function evidencePage({t,go,link,shell,mast,section,github}){
         paper("https://arxiv.org/abs/2402.17753","LoCoMo")+paper("https://arxiv.org/abs/2410.10813","LongMemEval")),
       row(t("相关的原话也可能答非所问","A related quote may still miss the answer"),
         t("在 23 道缺少依据的英文留出题上，基础检索每次都给出了相关线索。接入方还要判断这些话能否支持所问的事实。审核时只能选原话编号，也可以一条都不选。","Basic retrieval returned leads for all 23 unsupported English holdout questions. The host still needs to check whether each lead supports an answer. A reviewer selects source positions and can reject all of them."),
-        link(go("benchmarks/"),t("读完整结果 →","Read the results →"))+paper(github+"/blob/v0.6.0/src/agent.ts","review()"))
+        link(go("benchmarks/"),t("读完整结果 →","Read the results →"))+paper(github+"/blob/v0.6.1/src/agent.ts","review()"))
     ));
   const models=section("products",t("产品研究","Product references"),t("我们借鉴了什么？","What shaped our design?"),
     t("以下是公开资料能看到的做法，以及我们据此作出的取舍。各家的内部算法、性能和数据接口需要分别验证。","These are observations from public materials and our own choices. They don’t establish how any product works internally or how it scores."),

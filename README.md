@@ -9,7 +9,7 @@
 
 MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
-[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.0/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
+[Try one account across three apps](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/accounts/demo.mjs) · [Stop an unfinished reply](docs/agent.md#handle-a-correction-while-an-answer-is-being-written)
 
 [Run the 5,000-turn story](https://joyozhang333-lgtm.github.io/here-evidence-memory/#sources) · [Import past chats](docs/import.md) · [Bound time, space and tokens](docs/cost.md)
 
@@ -27,12 +27,20 @@ Explore 12 fictional examples. [Compare six alternatives](https://joyozhang333-l
 
 An enabled app can read existing authorized entries in its space by default. Separate spaces by audience, write only what the person chose and verify login and consent when switching accounts.
 
+## “Is Saturday’s class still on?”
+
+“I signed up.” Days later came another message. “I wanted to go on Saturday. The class was canceled today.” A reminder based on the first sentence alone would send the person to a canceled class.
+
+Use `turnsPerSession:2` to look for another matching lead from the same chat. Check the entire message with `review`. If the next message shares no words, [review the pair](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#gift) with `reviewNext`. Resolve numbered references on the host with `cite(packet, [1])`. If a linked update cannot fit, the earlier decision cannot take its place. Confirm the meaning separately.
+
+[Run the class example](examples/citations/demo.mjs) · [Compare 128–512 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#quote-budget) · [Verify references](docs/agent.md#check-the-source-behind-a-reference)
+
 ## Install
 
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 
 ```sh
-npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.0/here-evidence-memory-0.6.0.tgz
+npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.1/here-evidence-memory-0.6.1.tgz
 ```
 
 ## Share memory across apps
@@ -75,7 +83,7 @@ console.log(tutor.recall("Where do I live now?").evidence.length); // 0
 
 ## Keep a decision separate from its outcome
 
-[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.0, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
+[Ask three questions about the same conversation](https://joyozhang333-lgtm.github.io/here-evidence-memory/#timeline). With v0.6.1, `trace` and `brief` accept `questionKind` to restrict how a report can be used. Ask for `"outcome"` when checking whether someone followed through. A fresh decision alone cannot establish that.
 
 “I decided to give a talk next month” establishes a plan. Only the person can say whether they went or how it felt.
 

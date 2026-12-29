@@ -32,11 +32,13 @@ jobs:
         if: matrix.node == 20
       - run: node scripts/benchmark.mjs --sqlite --extended
         if: matrix.node == 24
-      - run: node examples/accounts/demo.mjs
+      - run: node examples/accounts/demo.mjs && node examples/citations/demo.mjs
         if: matrix.node == 24
       - run: node examples/import/demo.mjs && node examples/import/backfill.mjs
         if: matrix.node == 24
       - run: node scripts/benchmark-footprint.mjs
+        if: matrix.node == 24
+      - run: node scripts/benchmark-continuation.mjs
         if: matrix.node == 24
       - run: node scripts/benchmark-timeline.mjs
         if: matrix.node == 24

@@ -15,7 +15,7 @@ export function accountGuide({t,section,link,go,github}){
     <p>${t("用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师从信笺设置进入，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。","Verify the same phone number in each product, then opt in separately. In GuiChu, select individual past messages in your profile. In ChaoShi, open letter settings. In ShengSheng, look for the memory controls in your journey. A disabled app cannot see the others’ contributions.")}</p>
     <h3>${t("如果用户在回答发出前改口呢？","Can I cancel a pending reply when the user changes their mind?")}</h3>
     <p>${t("给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。","Create one <code>conversation</code> per chat. Call <code>receive()</code> on every new message. Check <code>turn.isCurrent()</code> before delivery. Drop an unfinished reply if a newer turn arrived, even if the new message is never saved. Across several servers, share a conversation version.")}</p>
-    <div class="actions">${link(github+"/blob/v0.6.0/examples/accounts/demo.mjs",t("运行三产品示例 ↗","Run the three-app demo ↗"))}${link(go("import/"),t("迁移已有聊天","Migrate previous chats"))}${link(github+"/blob/v0.6.0/docs/agent.md",t("身份与授权文档 ↗","Access controls ↗"))}</div>`,
+    <div class="actions">${link(github+"/blob/v0.6.1/examples/accounts/demo.mjs",t("运行三产品示例 ↗","Run the three-app demo ↗"))}${link(go("import/"),t("迁移已有聊天","Migrate previous chats"))}${link(github+"/blob/v0.6.1/docs/agent.md",t("身份与授权文档 ↗","Access controls ↗"))}</div>`,
     link(go("#sources"),t("试试关闭日记共享 →","Revoke journal access in the demo →"),"inline"));
 }
 
@@ -25,7 +25,8 @@ export function packetGuide({t,section,link,go,github,e}){
 })
 const packet = tutor.packet(proof, {
   language: "${t("zh","en")}",
-  maxBytes: 512,
+  maxBytes: 1024,
+  requireFirst: true,
   maxTokens: 128,
   countTokens: text => tokenizer.encode(text).length
 })
@@ -37,7 +38,13 @@ if (packet.text && tutor.isCurrent(packet)) {
     t("用自己模型对应的本地 tokenizer 计算。单独使用 maxBytes 只能限制 UTF-8 字节数。两种预算一起设置，先到哪个就停在哪个范围内。","Use your model’s local tokenizer. maxBytes alone bounds UTF-8 bytes only. When both limits are set, the packet must fit both."),
     `<div class="terminal sample"><div class="block-title">TypeScript · ${t("自备分词器","Bring a local tokenizer")}</div><pre><code>${e(code)}</code></pre></div>
     <p class="outcome">${t("预算包括记忆说明和引文。装不下时会跳过整句话。如果最新更正放不下，不会退回同一条时间线上更早的说法。没找到合适的依据时，记忆文本可以为空。","The instructions and quotes both count. Oversized turns are skipped whole. If the latest correction cannot fit, the packet will not fall back to an older statement on that thread. It can be empty.")}</p>
-    <p class="caution">${t("只把 packet.text 交给模型。应用保留 packet.evidence，用编号查原始出处。这个上限不包括模型的其他提示、消息框架和输出。","Send only packet.text. Keep packet.evidence in the host to resolve citations by number. The budget excludes other instructions, message wrappers and output.")}</p>
-    ${link(github+"/blob/v0.6.0/docs/cost.md",t("完整例子与适用范围 ↗","Details and examples ↗"),"inline")}`,
+    <p class="caution">${t("只把 packet.text 交给模型。上限不包括其他提示、消息封装和输出。","Send only packet.text. The limit excludes other instructions, message wrappers and output.")}</p>
+    <h3 id="citations">${t("它说记得，能打开原话吗？","Can I check what the person actually said?")}</h3>
+    <p>${t("“周六的木工课，我已经报名了。”隔了几天，同一个人又说“我想周六去上木工课。可是今天收到通知，课取消了。”只截取第二次发言的前半句，助手可能又会提醒你去上课。","“I signed up for the class on Saturday.” A few days later came another message. “I wanted to go on Saturday. The class was canceled today.” Quoting only the first sentence could produce a reminder for a canceled class.")}</p>
+    <p>${t("查具体细节时，把 <code>findSessions</code> 的 <code>turnsPerSession</code> 设为 2，同一次对话就能带回第二条线索。先核对两句是否在说同一件事。用 <code>review</code> 看完整发言，装不下最新变化就先不回答。","For a detail, set <code>turnsPerSession</code> to 2 in <code>findSessions</code>. Verify that both leads concern the same event. Use review to inspect complete messages. Withhold a claim if its correction cannot fit.")}</p>
+    <p>${t("如果下一句连关键词都没重复，用 <code>reviewNext</code> 让复核者一起读这两句。默认只看同一产品、同一场对话里 30 分钟内紧接着的下一条留存发言。两句必须一起通过，引用也要成对保留。","If the next turn shares no search terms, use <code>reviewNext</code> on an original search hit. The reviewer sees the hit and the next retained turn in that product and chat, within 30 minutes by default. Approve and cite both or neither.")} ${link(go("benchmarks/#gift"),t("试试红伞的例子 →","Try the umbrella example →"),"inline")}</p>
+    <p>${t("让模型只报编号，应用用 <code>tutor.cite(packet, [1])</code> 从本次结果取回原文、日期和来源。编号不在本次结果中、授权刚刚撤回，或同一话题只引了被更新的旧决定，都应停下来。核对编号后，还要检查回答有没有曲解原话。","Ask the model for reference numbers. Use <code>tutor.cite(packet, [1])</code> to resolve the quote, date and source on the server. Check for invalid references, withdrawals and missing updates. Check the meaning of the response separately.")}</p>
+    <div class="sources">${link(github+"/blob/v0.6.1/examples/citations/demo.mjs",t("运行木工课示例 ↗","Run the class example ↗"))}${link(go("benchmarks/#quote-budget"),t("试试不同 token 上限","Compare token limits"))}</div>
+    ${link(github+"/blob/v0.6.1/docs/cost.md",t("完整例子与适用范围 ↗","Details and examples ↗"),"inline")}`,
     link(go("benchmarks/#cost"),t("看耗时、token 和存储实测 →","Time, tokens and storage →"),"inline"));
 }

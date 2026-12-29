@@ -158,3 +158,71 @@ node scripts/eval/verification-report.mjs "$RUN" > "$RUN/verification.json"
 ```
 
 Numbers can vary with hardware and batch order. The aggregator validates fixed split sizes, count relationships and cached controls. It exports only specified numerical fields plus public method metadata.
+
+## Whole quote budgets
+
+The [0.6.1 experiment](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#quote-budget) measures what survives the last step before generation. [All aggregate results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/budgets.json) include development and evaluation splits. No private conversations, generated answers or clinical outcomes enter this experiment.
+
+Imagine a person mentions a birthday gift twice. The first message is a shopping list. The second says which item they chose. A session hit can still hand an agent the wrong sentence.
+
+### Three different denominators
+
+- **Sessions** measures whether every required session appears in the first five leads. The denominator is 365 English or 342 Chinese supported questions.
+- **Complete user evidence** requires at least one annotated user turn from *each* required session. We can evaluate this only when every required session has a positive user-turn annotation. This gives 295 English and 277 translated questions. A positive label in an assistant reply cannot fill the gap. An annotated question stays in the denominator even when the eligibility filter correctly skips the labeled turn. A user annotation does not prove that a claim follows or that a particular sentence is the only valid answer.
+- **Token cost** is the mean for the full held-out set, including empty packets and unsupported questions. Counts use tiktoken 0.12.0 and o200k_base on the entire formatted memory input, including punctuation, dates, instructions and reference numbers. The question, model template, tools, any local scorer and generated output are excluded. 388 English and 364 translated queries overlap and must not be added as independent evidence.
+
+### Retrieval before context assembly
+
+| Five leads | English sessions | English complete user evidence | Chinese sessions | Chinese complete user evidence |
+| --- | ---: | ---: | ---: | ---: |
+| Lexical, up to one turn per chat | 317/365 | 149/295 | 295/342 | 139/277 |
+| Lexical, up to two | 309/365 | 204/295 | 287/342 | 177/277 |
+| E5, bounded 16, one | 325/365 | 154/295 | 306/342 | 143/277 |
+| E5, bounded 16, two | 318/365 | 210/295 | 302/342 | 184/277 |
+
+The optional second lead helps the stricter metric but displaces other conversations. In 0.6.1 the default remains one. The semantic comparison replays cached scores from the pinned model. Its figures do not time a fresh model or guarantee equivalence to every CPU batch. A prior exploratory trial on the development questions compared hand-selected breadth cues, fitted passage features and simpler allocation rules. We chose the transparent repeat discount and two leading distinct chats on development data. The underlying public test sets and prior aggregate results were already known. This is exploratory, with no claim about a new customer population.
+
+### What would actually reach a model?
+
+For measurement only, the review callback selects all available leads, with the SDK's own restrictions remaining active. It cannot attach answer labels, fact keys, new words or IDs. This deliberately permissive callback would be inappropriate for providing factual answers. Each returned packet goes through `cite`. At a 256-token limit, even the two-turn lexical variant still supplied leads for all 23 unsupported English questions and 21 of 22 translated questions. A production review should reject irrelevant, insufficient or contradictory evidence.
+
+| Lexical, up to two turns per chat | English complete /295 | English mean tokens | Chinese complete /277 | Chinese mean tokens |
+| --- | ---: | ---: | ---: | ---: |
+| 128 | 61 | 103.20 | 49 | 101.93 |
+| 192 | 131 | 164.78 | 111 | 163.87 |
+| 256 | 174 | 219.83 | 150 | 216.56 |
+| 384 | 196 | 292.68 | 172 | 298.61 |
+| 512 | 202 | 314.60 | 175 | 326.56 |
+| Local breadth estimate, ceiling 384 | 190 | 255.78 | 166 | 243.53 |
+| History format, generous limits | 203 | 369.03 | 177 | 387.16 |
+| Labeled format, generous limits | 203 | 399.94 | 177 | 419.61 |
+
+These are limits, not target lengths. For the five fixed limits, set `maxQuotes:5`, `format:"history"`, `requireFirst:true`, an effectively nonbinding byte limit and the corresponding hard token limit. If the lead cannot fit, return nothing. Recheck the original text and the latest statement for a known topic. The short history format treats every entry as historical. The higher-cost labeled mode supplies richer per-quote guidance.
+
+The optional [breadth example](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.1/examples/citations/budget.mjs) looks at up to five already reviewed leads. It starts with room for two. It extends the prefix through the last substantial overlap, defined as a score at least one third as high as the best candidate’s positive score. The score is unigram coverage plus 0.3 times bigram coverage. Explicit topic keys disable this shortcut. It keeps an 8,192-byte ceiling and a 384-token ceiling. The demo cannot tell whether all needed evidence is present. On the test split it used fewer mean tokens than the 384-token option, while six fewer questions in each language retained all required annotated user turns. Do not silently discard a required quote when drawing a conclusion.
+
+### Repeat
+
+Use the pinned public files and the full cached E5 scores described earlier. Set `RUN` to a scratch directory with `en/dev.json`, `en/holdout.json`, `zh/dev.json` and `zh/holdout.json`. Install `tiktoken==0.12.0` into a separate environment. Fetch its public o200k_base vocabulary before offline evaluation. Set `TOKEN_PYTHON` to the Python executable if needed. The local counter sees at most 31 ordered subsets per question and recalculates the exact reference numbers. These diagnostic operations are outside the SDK.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+D="$RUN/budgets"
+mkdir -p "$D"
+for split in dev holdout; do
+  for method in lex e5; do
+    for lang in en zh; do
+      data="$EN"
+      if [ "$lang" = zh ]; then data="$ZH"; fi
+      scores=""
+      if [ "$method" = e5 ]; then scores="$RUN/$lang"; fi
+      for depth in 1 2; do
+        node scripts/eval/packet-cost.mjs "$data" "$split" "$depth" "$scores" > "$D/$lang-$method-$depth-$split.json"
+      done
+    done
+  done
+done
+node scripts/eval/packet-report.mjs "$D" > "$D/budgets.json"
+cmp "$D/budgets.json" site/benchmarks/budgets.json
+```

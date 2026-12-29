@@ -80,7 +80,7 @@ After backfilling a compact database, call `indexHistory` once **per participati
 
 ```js
 // In an authorized maintenance job for this product:
-const payloadBytes = journal.indexHistory({ maxBytes: 2 * 1024 * 1024 });
+const indexedRows = journal.indexHistory({ maxBytes: 2 * 1024 * 1024 });
 // In a separate user request, after resolving the current login:
 const hits = chat.findSessions("Amber Island", {limit: 5, maxReads: 64});
 if (hits.state === "refine") {
@@ -98,3 +98,32 @@ if (hits.state === "refine") {
 ## Erased history
 
 The built-in stores keep a conservative timestamp for the whole owner space after deletion, unlinking, clearing, revocation or purge. Imports and explicitly dated writes at or before this cutoff are excluded, including unrelated historical turns. Existing unrelated records remain readable under current policy. Use the real observation time and a trusted clock. Never turn a retry into a new undated write. See [imports](import.md) for restoring from an approved snapshot.
+
+## Following a source
+
+When the second turn of a conversation mentions the answer without repeating the question, the app can ask a trusted reviewer to inspect [two complete original messages](agent.md#follow-a-lead-without-repeating-keywords). For large compact stores, opt into the additional lookup when building a product's directory.
+
+```js
+const indexedRows = journal.indexHistory({ followUps: true });
+```
+
+This returns a **row count**, or zero when no new index was installed. The option is off by default. Both indexes must fit within the same encrypted payload budget. Rebuilding without the option replaces the extra lookup on success. The existing compact schema and classic format do not change. A metadata flag identifies optional encrypted segments. The default directory alone still works.
+
+Each segment records relative row positions for an original turn and its next retained turn in the same product and conversation. Tied timestamps keep enough candidates to detect ambiguity. Reads reopen the authenticated records, including new rows after the last build. No message body is copied into this lookup. Updating or deleting a source drops the affected product's directory. As with the lexical directory, file sizes and access patterns can be observable.
+
+A small fixture can use the bounded fallback without any directory. A large unindexed product, a lead in an unindexed tail, a tied timestamp or a large recent import may exhaust the follow-up budget. The caller receives no evidence. Schedule a fresh build after a bulk import. Do not remove a read limit in response to a user query.
+
+### Measured with a known lead
+
+[18 runs in JSON](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuation.json) cover 1,000, 5,000 and 100,000 short messages, one long chat or 25 turns per chat, three fresh databases each. Each fixture starts with the two Chinese turns about a birthday gift. A different authorized product asks a rare, known question after reopening. No topic link or model is used. The synthetic reviewer checks for exactly those two lines. It cannot evaluate real conversations.
+
+Across the six 100,000-turn builds on an Apple M2 with Node 24.14.0, SQLite 3.51.2 and ordered inserts, the file grew by 12–16 KiB compared with a lexical-only directory. It took 1.75–1.90 seconds to build both. Over 101 repeated warm reads per build, median time for search, review, packing and the permission check ranged from 0.89 to 1.10 ms. The p95 range was 1.10–1.65 ms. The first request **after opening** took 1.35–2.57 ms. Operating system caches were not flushed. The initial search reserved 1–3 originals. Following the lead reserved another two. Without the extra lookup, the two-read follow-up returned `refine`. Explicitly allowing the full scan took 441–478 ms for that step alone, one measurement per file.
+
+Both Chinese quotes in the history packet cost 165 UTF-8 bytes or 51 tokens with o200k_base, including the instruction, dates and reference numbers. The question, host prompts, generation, networking, login, real review costs and app-specific indexes are excluded. The 100,000 rows repeat short phrases. Out-of-order, multilingual, unique and permission-filtered histories may cost more. This is a separate fixture from [the three-app study](cost.md).
+
+```sh
+npm ci --ignore-scripts
+npm run build
+# Install tiktoken 0.12.0 and cache o200k_base for --tokens.
+node scripts/benchmark-continuation.mjs --tokens --extended --repeat
+```
