@@ -1,3 +1,4 @@
+import {myStory} from "./mine.mjs";
 import {illustrateLinks} from "./links.mjs";
 export { explain };
 function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
@@ -58,21 +59,25 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
       ]
     ]);
   page("learning/",t("记忆与训练","Learning"),t("记住一个人，需要重新训练模型吗？","Do you need to retrain a model to remember a person?"),
-    t("通常不用。一个人的新决定可以写进他授权的记忆里。下次对话时再查，哪怕更换了对话模型，也能接着聊。","Usually no. A new decision can go into the person’s authorized store. Retrieve it next time, even after switching the chat model."),[
+    t("通常不用。原话留在本人授权的数据库里，换个模型也能查。我们试着只训练助手怎么找，看看它何时能分清我和家人的经历。","Usually no. Approved messages can survive a model change. We trained the search step and checked whether it could keep two people’s experiences apart."),[
       ["continuity",t("延续","Continuity"),t("模型换了，记忆还在吗？","What survives a model change?"),
         para(t("助手今天用一个模型，下个月换另一个。只要应用还能核验同一账号，连接同一个空间和数据库，并有权解密和读取，助手就能查到仍获授权的原话。","The host keeps the account mapping, space, access policy, database and keys. If they remain available, the next model can use the same authorized records."),
           t("如果只存了“她喜欢独处”这一句总结，换个模型也看不到细节。保存“这周想自己待一会儿”的原话和日期，下一次就知道这句话说的是哪一周。","A summary such as “she likes solitude” loses the timing. The dated words “I’d like some time alone this week” keep that context intact."))],
       ["update",t("更新","Updates"),t("过去的理解，怎么帮助今天的谈话？","How can the past help without defining the present?"),
         para(t("一个人说过“我很慢热”，也可能在熟悉的场合主动发言。两句话可以同时成立。助手可以顺着这次见面的情形听下去，不必先替他下结论。","Someone who once described themselves as slow to open up may speak freely with familiar people. Both can be true. Follow what they are telling you today."),
           t("对明确的偏好和决定，应用可以给多次说法同一个编号。今天的回答如果又变了，就按今天的说法更新。没有把握时，只在和眼前话题有关的情况下轻轻确认一次。","A stable key links successive versions of an explicit preference or decision. A correction today becomes a new record. Ask for an update only if it matters to this conversation."))],
+      ["mine",t("谁的经历","Whose experience"),t("问的是我，怎么找到了姐姐的事？","I asked about my visit. Why did my sister’s come up?"),
+        myStory({t,e,github,link,prefix:routes("learning/").prefix})],
       ["train",t("训练","Training"),t("项目里应该微调什么？原话存在哪里？","Does long-term memory change the language model’s weights?"),
         para(t("把用户的原话留在有权限控制的数据库里，本人可以补充、更正或撤回。我们这次训练的是检索排序。给定一个问题和几次相似的谈话，模型学习哪种线索更有用。输入包括原句匹配、整段会话匹配、问题覆盖程度和可选的语义相似度。模型只需要学会给这些线索分配权重。","Keep messages in a store where people can correct or remove them. Permission to keep a conversation is separate from consent to use it as training data. No model updates are needed to remember someone. We fit a small search ranker to improve retrieval. Given a question and several plausible sessions, it learns how much to weight the passage, the session, query coverage and optional semantic similarity."),
           t("实验使用 LongMemEval-S 的公开样本。先固定开发集和保留集，再用开发集的相关会话和易混淆会话做成配对。模型学到的是四个数。个人的日记、咨询记录和在线演示输入均未用来训练。","The experiment uses public LongMemEval-S data. We fixed a development split and a held-out split, then paired relevant and easily confused sessions in the development split. The ranker learns four numbers. No private journals, counseling records or live demo entries were used."),
           t("如果一款产品想改进回答风格，可以另外设计合成对话，让评审者检查它有没有乱猜、遗漏更正、反复追问。用户同意助手记一件事，不能据此认定他也同意用这段话训练。","To improve conversational behavior, use separate synthetic scenarios and review for guessing, missing corrections and repetitive follow-ups. A choice to save a memory does not grant permission to train on it."))+
         `<div class="sources">${link(go("benchmarks/"),t("查看实验 →","Experiments →"))}${link(src+"scripts/eval/longmemeval.mjs",t("训练脚本 ↗","Fitting code ↗"))}${link("https://arxiv.org/abs/2410.10813","LongMemEval ↗")}</div>`],
-      ["limits",t("边界","Limits"),t("找到原话，就能回答吗？","Does finding a quote answer a question?"),
-        para(t("用户提过“我买了两张票”，助手可以核对购票数量。要回答“最后谁和我一起去的”，还缺一条证据。","The words “I bought two tickets” can establish a quantity. They cannot tell you who eventually went."),
-          t("接入方可以让本地模型或人工再核对候选原话。系统只接受所选记录的编号，无法把模型编写的文字当成用户原话。核对也可能出错。没有依据时，应明确说还不知道。","A local model or a human can review the retrieved passages. The SDK accepts only indexes into those passages, never a new quote written by the reviewer. The reviewer can still be wrong. Leave unsupported questions open."))]
+      ["limits",t("边界","Limits"),t("一年前的消息还在，助手为什么会答错？","Why did the assistant get it wrong when last year’s message is still there?"),
+        para(t("先看有没有搜到相关原话，再看后来那句有没有一起找到，最后看助手是否读对了。我们把相关原话直接给一个小模型，24 道中文选择题，它答对 16 道，选错 2 道，另外 6 道放弃作答。","Check the search results, look for a later correction, then check how the agent read the words. Given the relevant quotes, a small model answered 16 of 24 Chinese multiple-choice questions correctly, chose incorrectly twice and abstained six times."),
+          t("用户提过“我买了两张票”，助手可以核对购票数量。要回答“最后谁和我一起去的”，还缺一条证据。","The words “I bought two tickets” can establish a quantity. They cannot tell you who eventually went."),
+          t("接入方可以让本地模型或人工再核对候选原话。系统只接受所选记录的编号，无法把模型编写的文字当成用户原话。核对也可能出错。没有依据时，应明确说还不知道。","A local model or a human can review the retrieved passages. The SDK accepts only indexes into those passages, never a new quote written by the reviewer. The reviewer can still be wrong. Leave unsupported questions open."))+
+        link(go("benchmarks/#answer-check"),t("看模型读错了什么 →","Inspect the reading test →"),"inline")]
     ]);
   page("mcp/",t("接入指南","Integration"),t("让其他 Agent 通过 MCP 查询记忆","Connect another agent over MCP"),
     t("支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。","An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally."),[

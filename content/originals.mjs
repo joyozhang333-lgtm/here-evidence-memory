@@ -44,14 +44,14 @@ export function originalsChapter({lang,t,section,github,link}){
     t("改过两回主意，还能看到中间那次吗？","What happened between two Wednesdays?"),
     t("只读头尾，会以为她一直在练琴。点“看看中间”，就能回看目前仍获授权的原话、日期和出处。只给本人看，不用发给大模型。","You can read your own messages without calling a model. The viewer shows the original words, dates and sources. Open the intervening weeks to find what changed."),
     `<div class="gift original-sample">
-      <h3>${t("她一直都在练琴吗？","Did she keep playing?")}</h3>
+      <h3>${t("她一直都在练琴吗？","Can the assistant still explain the break in violin practice after diary access is revoked?")}</h3>
       <fieldset class="choices" disabled hidden><legend class="sr">${t("选择可见的原话","Choose which sources are visible")}</legend>${buttons}</fieldset>
       <div aria-live="polite" aria-atomic="true">
         <ol data-original-list>${rendered}</ol>
         <p data-original-note ${notes}>${esc(states[1][2])}</p>
       </div>
       <button class="share" type="button" data-original-reset hidden>${t("重置这个例子","Reset example")}</button>
-      <small>${t("虚构账号，在本页运行。日程助手、日记和陪伴助手最初均已获准共享。","Fictional account simulated on this page. The planner, journal and companion begin with permission to share.")}</small>
+      <small>${t("虚构账号，在本页运行。日程助手、日记和陪伴助手最初均已获准共享。","This fictional account starts with three approved apps. Choose Revoke journal. The other two apps can still show the schedule, but the reason for the break is no longer available.")}</small>
     </div>
     <p>${link((lang==="zh"?"../../zh/":"../")+"tonight/",t("两句话完全没提到同一个词，也能连起来吗？亲自选一次 →","What if two messages have no words in common? Connect them yourself →"),"inline")}</p>
     <h3>${t("只看最早和最近两句，十万条要读几条？","After 100,000 messages, how do you find the earliest and latest?")}</h3>

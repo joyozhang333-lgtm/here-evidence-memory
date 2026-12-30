@@ -84,10 +84,11 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
     <h3>${t("找到了正确原文，助手还会答错吗？","Can an AI give the wrong answer with the right source?")}</h3>
     <p>${t("会。24 道中文选择题，原话都找到了，小模型只答对 16 题。","Yes. In a separate test, a small model answered 16 of 24 supported English questions correctly with the right source.")} ${link(go("benchmarks/#answer-check"),t("看看错在哪儿","See what went wrong"),"inline")}</p>
     <p>${t("另一次十万条短句的测试中，含索引的加密数据库占 "+memoryCost.after+" MB。发给模型的三句中文原话、日期和提示合计 124 个 token。","In a separate test, the encrypted database and index used "+memoryCost.after+" MB for 100,000 short messages. Three English quotes with dates and instructions fit in 99 tokens.")}</p>
+    <p>${link(go("learning/#mine"),t("把爸妈接来住一周，还是回家住了三天？看看助手漏了哪句话 →","A week at mine or three days at theirs? See what the search missed →"),"inline")}</p>
     <p>${link(go("benchmarks/#originals"),t("只想翻出当时的原话？试试不调用模型的查法 →","Just want the original words? Open the source viewer →"),"inline")}</p>
     ${link(go("benchmarks/#cost"),t("十万轮要查多久，怎样省 token？ →","How long does recall take? →"),"inline")}</div></section>`;
   const start=`<section class="flat" id="quickstart"><div><h2>${t("接入你的 Agent","Connect your agent")}</h2><p>MIT　·　TypeScript　·　MCP</p></div>
-    <div><p id="storage">${t("知今是支持中英文的开源记忆组件。接进 TypeScript 项目，或通过 MCP 让聊天机器人在新对话里引用以前的消息。要想下次登录后还能接着聊，请在服务端配置持久化存储。","Embed the library in TypeScript or connect an MCP agent with read-only access. Use a persistent store on the server to keep memory across logins.")}</p>
+    <div><p id="storage">${t("知今是支持中英文的开源记忆组件。接进 TypeScript 项目，或通过 MCP 让聊天机器人在新对话里引用以前的消息。要想下次登录后还能接着聊，请在服务端配置持久化存储。","MeetAnew is an open-source memory library for chatbots and agents. It can show when a user said something and which app and conversation it came from. Add the TypeScript SDK or connect through read-only MCP. Use a persistent store across logins.")}</p>
     <div id="faq" class="actions">${link(go("guide/"),t("查看接入文档","Quickstart"),"button")}${link(go("mcp/"),t("试用 MCP","Try MCP"))}${link(github,"GitHub ↗")}</div></div></section>`;
   const more=`<details class="deeper" id="try-it"><summary class="wrap">${t("再试一个例子，AI 分得清「决定去」和「真的去了」吗？","Try another story. Did she give the talk, or just decide to go?")}</summary>${next}</details>`;
   shell("",title,description,hero+bridge+today+more+`<div class="wrap">${uses}${principles}${comparison}${evidence}${start}</div>`);

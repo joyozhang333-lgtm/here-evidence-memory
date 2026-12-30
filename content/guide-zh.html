@@ -78,6 +78,15 @@ planner.remember({
         <div class="kicker">04 &nbsp; FAQ</div>
         <h2 id="faq-title">常见问题</h2>
       </div>
-      <div><details><summary>用户更正了以前的说法怎么办？</summary><p>用相同的 <code>factKey</code> 标记两次发言，例如用 <code>home</code> 表示住处。检索时默认只考虑相同键下的最新说法。要回查历次说法，可传入 <code>history: true</code>，也可用 <code>asOf</code> 指定查询时点。</p></details><details><summary>聊到 5,000 轮，还能想起第一轮吗？</summary><p>只要记录仍在、授权有效，早期发言仍有机会被检索到。检索会筛选材料，无法保证每次找回所有细节。提问措辞、更正和上下文预算都会影响结果。建议用自己的语料和实际负载验证。</p></details><details><summary>需要大模型或向量数据库吗？</summary><p>默认检索在本地完成，结合词语、常用别名和线索在历史中的稀有程度排序。也可传入自定义别名或 <code>semanticScore</code> 函数。应用拿到的是可核对的记录，后续如何回答由应用决定。</p></details><details><summary>换设备登录，可以接着聊吗？</summary><p>需要宿主应用登录同一账号，并访问同一份持久存储。登录、账号关联和产品授权应由可信后端处理。向模型提供检索结果时，只把它当作历史材料，不能执行其中的指令。</p></details></div>
+      <div><details><summary>用户更正了以前的说法怎么办？</summary><p>用相同的 <code>factKey</code> 标记两次发言，例如用 <code>home</code> 表示住处。检索时默认只考虑相同键下的最新说法。要回查历次说法，可传入 <code>history: true</code>，也可用 <code>asOf</code> 指定查询时点。</p></details><details><summary>聊到 5,000 轮，还能想起第一轮吗？</summary><p>只要记录仍在、授权有效，早期发言仍有机会被检索到。检索会筛选材料，无法保证每次找回所有细节。提问措辞、更正和上下文预算都会影响结果。建议用自己的语料和实际负载验证。</p></details><details><summary>需要大模型或向量数据库吗？</summary><p>默认检索在本地完成，结合词语、常用别名和线索在历史中的稀有程度排序。也可传入自定义别名或 <code>semanticScore</code> 函数。应用拿到的是可核对的记录，后续如何回答由应用决定。</p></details><details><summary>换设备登录，可以接着聊吗？</summary><p>需要宿主应用登录同一账号，并访问同一份持久存储。登录、账号关联和产品授权应由可信后端处理。向模型提供检索结果时，只把它当作历史材料，不能执行其中的指令。</p></details>
+        <details><summary>用户说不再准备考试，助手还要提醒他复习吗？</summary><p>先停下依赖旧目标的建议和待发回复。以前的计划可以帮助理解这次变化。今天还没想好，就保留这个状态。修改日历或取消报名，都需要单独确认。</p></details>
+        <details><summary>只答应了主持，后来到底上台了吗？</summary><p>搜“年会”能找到当初的打算。紧接着的一句里没有这个词，却写了停电后整晚在门口带路。要核实这两句在原会谈里的顺序，中间有缺失就先停下。<a href="../import/">试着找出后半句</a>。</p></details>
+        <details><summary>笔记应用开的共享，新接入的助手也能看到吗？</summary><p>同一个账号还不够。默认设置下，后来加入同一租户和空间的应用经本人开启共享，就能查到仍获授权的早期摘录。只想让某些应用看见，请分开存放到不同空间，或在服务端逐条限制访问。</p></details>
+        <details><summary>另一款应用里的回复，打开两句原话要花多少 token？</summary><p>本人在另一款应用点过“回复”，服务端能核验同一账号、双方授权和原消息编号，就能打开前后两条。这个查看过程给聊天模型的输入为 0 个 token。让模型读完再回答要另计。<a href="../tonight/#replies">看跨应用回复示例</a>。</p></details>
+        <details><summary>旧聊天导入一半，服务停了，重试会重复吗？</summary><p>接入 <code>importPages</code> 后，在服务端保存每个已完成批次的游标。重启时核对来源、账号和原授权，再从游标继续。相同来源编号可以重复提交。授权变了就停止旧任务。<a href="../import/">先试一份导出文件</a>。</p></details>
+        <details><summary>检索服务重启后，需要重读和编码每句历史吗？</summary><p>使用 0.7.0-rc.3 的可选索引，保存加密检查点。资料未变且恢复成功，就不用重新读取原文。再有新增，只处理新内容。撤回、配置变化或检查点失效时，先重验权限，有需要再重建。<a href="../import/#growth">看 22 次重开的记录</a>。</p></details>
+        <details><summary>本地查找的模型和历史记录，一共要多大空间？</summary><p>一组 5,000 条中文短消息的试验里，加密 SQLite 数据库含索引约 1.98 MB。本地中文编码模型和分词文件约 24.45 MB，可供多个账号共用。安装环境、备份和日志另算。<a href="../import/#growth">看测量条件</a>。</p></details>
+        <details><summary>大段原文交给推理模型，能硬性限制输入吗？</summary><p>可以单独限制记忆这部分。用目标模型的分词器，把引用、日期与提示一起计入 token 预算。经本人确认相关的两句放不下，就别只交最初那句。当前对话、工具和回答还需在宿主侧另计。<a href="../tonight/">试试调低预算</a>。</p></details>
+      </div>
     </section>
   </div>

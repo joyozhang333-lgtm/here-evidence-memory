@@ -105,6 +105,22 @@ try {
       assert(existsSync(file),dest);
       if(u.hash) assert(readFileSync(file,"utf8").includes('id="'+u.hash.slice(1)+'"'),dest);
     }
+    if(path==="learning/"){
+      const data=structured["@graph"].find(v=>v["@type"]==="Dataset");
+      assert.equal(data.url,live+pagePath+"#mine");
+      assert.equal(data.version,"0.7.0-rc.3");
+      const part=page.locator("#mine");
+      assert.equal(await part.locator('a[href$="/benchmarks/my-story.json"]').count(),1);
+      for(const i of [90,121]){
+        const story=part.locator('[data-question="'+i+'"]');
+        assert.equal(await story.locator("blockquote:visible").count(),2);
+        await story.locator("summary").click();
+        assert.equal(await story.locator("blockquote:visible").count(),3);
+        assert(/三天|three days|发了句|texted/.test(await story.locator("details blockquote").textContent()));
+      }
+      await part.locator("[data-rank-report] summary").click();
+      assert(/295\/342/.test(await part.locator("[data-rank-report]").innerText()));
+    }
     if(path==="tonight/"){
       const graph=structured["@graph"];
       assert.equal(graph[0].softwareVersion,"0.6.4");

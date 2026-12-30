@@ -1,3 +1,4 @@
+import {mine} from "../content/mine.mjs";
 // All key information is readable even when browser JavaScript is disabled.
 import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
 import {dirname} from "node:path";
@@ -87,6 +88,16 @@ function build(lang) {
     const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["MeetAnew","知今","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
       {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
         isPartOf:{"@id":base+"#project"},about:{"@id":base+"#sdk"},...extra.fields}];
+    if(path==="learning/"){
+      graph.push({"@type":"Dataset","@id":base+"benchmarks/my-story.json#data-"+lang,
+        name:t("知今第一人称检索对照","MeetAnew personal history retrieval study"),
+        description:t("36 个虚构故事，每组 5,000 条消息。比较提问查找、提示词和 512 字节的检索参数。","36 fictional stories, 5,000 messages per history. Compare plain search, a prompt prefix and a 512-byte adjustment."),
+        isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/BAAI/bge-small-zh-v1.5"],
+        url:canonical+"#mine",version:mine.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
+        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        measurementTechnique:github+"/blob/codex/initial-release/examples/my-story/PROTOCOL.md",
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/my-story.json"}});
+    }
     if(path==="benchmarks/"){
       graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
@@ -292,7 +303,8 @@ const timeline = tutor.trace("${t('我的住处','My home')}", {
 const quotes = timeline.evidence;
 const context = tutor.context(timeline, "${lang}");</code></pre></div>
       <p>${t("这里的两次搬家会按时间排列。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。","Both moves appear in order. Supply real millisecond timestamps in <code>at</code> because simultaneous updates do not establish order. Use <code>trace()</code> for the history or <code>recall()</code> for the latest visible version of a keyed fact.")}</p>
-      <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>`);
+      <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>
+      <p>${link(go("learning/#mine"),t("如果只有原话，没有话题编号，换个问法还能找到后续吗？","What can search recover without topic IDs?"),"inline")}</p>`);
     const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","Can I withdraw a sensitive message while a reply is being written?"),
       t("开始时用 <code>beginTurn()</code> 保存当时的版本，排队任务也使用原版本。返回 <code>stale</code> 时丢弃任务，切勿换用新版本重放。先复核，再提交自己的发言，避免把新写入误判为别的更新。","Capture the original revision with <code>beginTurn()</code>. Keep that revision in queued work. Discard stale jobs instead of replaying them with a fresh grant. Check the receipt before committing your own message. An append can itself invalidate the receipt."),
       `<p>${t("先核实当前登录身份，用 <code>isCurrent(receipt)</code> 确认旧结果仍可使用。已失效就丢弃回答。私密模式应从一开始跳过检索和写入。","If permission changes before delivery, discard the draft. Text already sent to another service cannot be recalled. Before your backend uses the retrieved context, verify the login. Call <code>isCurrent(receipt)</code> again before delivery. Discard stale replies. In private mode, bypass both retrieval and storage from the start.")}</p><div class="sources">${link(github+"/blob/v0.6.4/docs/agent.md",t("完整示例","Agent API"))}${link(github+"/blob/v0.6.4/docs/sqlite.md",t("SQLite 持久化","SQLite storage"))}${link(go("benchmarks/"),data)}</div>`);
@@ -317,10 +329,12 @@ put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
 put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
 put("benchmarks/growth.json",JSON.stringify(growth,null,2));
 put("benchmarks/replies.json",JSON.stringify(replies,null,2));
+put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-29T23:42:00Z";
-const modified=(path,lang)=>["","tonight/","guide/","import/","learning/"].includes(path)||
-  (lang==="zh"&&path==="benchmarks/")||(lang==="en"&&path==="whose-story/")?published:
+const published="2026-12-30T02:58:00Z";
+const modified=(path,lang)=>["","guide/","learning/"].includes(path)||(lang==="en"&&path==="benchmarks/")?published:
+  ["tonight/","import/"].includes(path)||
+  (lang==="zh"&&path==="benchmarks/")||(lang==="en"&&path==="whose-story/")?"2026-12-29T23:42:00Z":
   ["benchmarks/","use-cases/companion/"].includes(path)||
   (lang==="zh"&&path==="compare/")?"2026-12-29T22:50:00Z":
   path==="compare/"?"2026-12-29T16:04:35Z":
@@ -365,6 +379,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
 - [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [问的是我，怎么找到了姐姐的事？](${base}zh/learning/#mine) 三组各 5,000 条输入，每次最多八条。混合背景里 72 问找齐前后原话从 35 到 40 次。公开译文的另一次测试中表现下降，保留默认查法。[逐题名次](${base}benchmarks/my-story.json)
+- [Whose experience came up?](${base}learning/#mine) A query adjustment gained six pairs and lost one across 72 questions with a mixed background. It lost ground on translated public data. Default search is unchanged. [Method](${github}/tree/codex/initial-release/examples/my-story)
 - [跨会话回复实验](${base}zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](${base}benchmarks/replies.json)和[接入示例](${github}/tree/codex/initial-release/examples/replies)。
 - [Find a reply in another app](${base}tonight/#replies) Text search alone retrieved both originals for 19 and 23 of 48 questions in two 5,000-message backgrounds. With simulated direct replies it was 40 and 39. This uses extra source metadata. Neither retrieval nor a reply proves who changed.
 - [今晚，还要提醒我吗？](${base}zh/tonight/) 跨应用点选原话，确认“这个习惯”指什么。保留暂时的变化，撤回后不再引用。

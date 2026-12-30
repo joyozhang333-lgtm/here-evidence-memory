@@ -14,7 +14,7 @@ export function workbench({lang,t,go,prefix,link,github,e}){
   const hero=`<section class="cover wrap" data-journal>
     <div class="cover-story">
       <h1>${t("给 AI 助手<br>加上长期记忆。","Give your agent<br>long-term memory.")}</h1>
-      <p class="subtitle">${t("知今帮 AI 找回原话，看见后来的变化。即使几个月没聊，你也不用从头讲起。","MeetAnew finds what you said and what changed since. Come back months later and pick up where you left off.")}</p>
+      <p class="subtitle">${t("隔了几个月，知今也能帮助手找回你说过的话，看见你后来的变化。今天怎么想，还得听你说。","MeetAnew helps your agent find what you said months ago and what changed since. How you feel today is yours to say.")}</p>
       <p class="subtitle">${t("经你同意，换个应用登录同一账号，也能接着聊。","With permission, the conversation can continue across apps on the same account.")}</p>
       ${action}
       <p class="license">${link(github,t("MIT 开源","Open source · MIT"))}<i></i>TypeScript<i></i>MCP</p>
