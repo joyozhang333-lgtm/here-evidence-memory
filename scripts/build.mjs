@@ -16,7 +16,7 @@ for (const [format, outfile] of [
     entryPoints: ["src/index.ts"], bundle: true, format, outfile,
     platform: format === "cjs" ? "node" : "browser", target: "es2022",
     ...(format === "iife" ? { globalName: "HereEvidenceMemory" } : {}),
-    banner: { js: "/*! MeetAnew (Here Evidence Memory) | MIT License */" },
+    banner: { js: "/*! Timeply (Here Evidence Memory) | MIT License */" },
     metafile: true,
   });
   for (const output of Object.values(result.metafile.outputs)) {
@@ -31,7 +31,7 @@ for (const format of ["esm", "cjs"]) {
     entryPoints: ["src/agent.ts"], bundle: true, format,
     outfile: format === "esm" ? "dist/agent.js" : "dist/agent.cjs",
     platform: "neutral", target: "es2022", metafile: true,
-    banner: { js: "/*! MeetAnew (Here Evidence Memory) | MIT License */" },
+    banner: { js: "/*! Timeply (Here Evidence Memory) | MIT License */" },
   });
   if (Object.values(result.metafile.outputs).some(o => o.imports.length)) throw new Error("Unexpected agent dependency");
 }

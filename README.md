@@ -71,7 +71,9 @@ Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ wi
 npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz
 ```
 
-[Alternative installation URL](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/#alternate) · [Download the Chinese handbook (16-page PDF)](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+[Alternative installation URL](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/#alternate) · [Timeply integration guide (8-page PDF)](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-en.pdf) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-start.sha256)
+
+[Download the starter ZIP](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-start.zip). Extract it, enter `timeply-start` and run `node start.mjs --en` on Node.js 24. Import 5,000 fictional messages, close SQLite, sign into a third app and withdraw October. Identity and approval use simulated decisions. [Measurements and limits](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/quickstart)
 
 ## Share memory across apps
 

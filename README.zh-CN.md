@@ -61,7 +61,9 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 npm install https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz
 ```
 
-[备用安装地址](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/#alternate) · [下载中文接入手册（PDF，16 页）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+[备用安装地址](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/#alternate) · [忆序接入手册（PDF，8 页）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-zh.pdf) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-start.sha256)
+
+[下载修表铺示例包](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-start.zip)。解压后进入 `timeply-start`，用 Node.js 24 运行 `node start.mjs`。把 5,000 条虚构发言写入临时 SQLite，关库重开后换应用登录，撤回十月那句话，看看还能引用什么。身份和同意由示例模拟。[测量方法与限制](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/quickstart)
 
 下面用两个虚构的产品演示。正式产品应当由服务端从已验证的登录态取得账号和产品身份。两处授权分别来自用户在各产品中的选择。
 
