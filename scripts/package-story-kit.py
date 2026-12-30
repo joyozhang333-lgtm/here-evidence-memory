@@ -1,6 +1,6 @@
 """Build the bilingual site's offline kit from reviewed source and a pinned SDK.
 
-Run from the repository root, after fetching and checking the v0.6.4 tarball.
+Use Node 24 at the repository root after checking the v0.6.4 tarball.
 Use --write-checksum only when intentionally updating the reviewed kit.
 """
 import argparse
@@ -102,11 +102,66 @@ def publish(path, checksum, payload, update):
     path.write_bytes(payload)
     print(line.decode().rstrip())
 
+def quickstart(update):
+    """Reproduce the no-install example from an immutable stable tarball."""
+    folder = Path("site/downloads")
+    name = "timeply-start.zip"
+    payload = (out / tarball).read_bytes()
+    if sha256(payload).hexdigest() != "4e07c4aa42dfc3ecb327d529a3efd501827e5ab6d39a6e6d6e0f6031bb6934b7":
+        raise ValueError("Unexpected 0.6.4 SDK")
+    inputs = {
+        tarball: payload,
+        "package.json": b'{"private":true,"type":"module"}\n',
+        "start.mjs": b'import "./examples/quickstart/check.mjs";\n',
+        "README.md": Path("examples/quickstart/README.md").read_bytes(),
+        "examples/quickstart/check.mjs": Path("examples/quickstart/check.mjs").read_bytes(),
+        "site/workbench.js": Path("site/workbench.js").read_bytes(),
+    }
+    with tarfile.open(fileobj=BytesIO(payload), mode="r:gz") as archive:
+        for path in ("LICENSE", "dist/agent.js", "adapters/sqlite.mjs", "adapters/directory.mjs"):
+            inputs[path] = archive.extractfile("package/" + path).read()
+    report = json.loads(Path("examples/quickstart/results.json").read_bytes())
+    for field, file in [("runnerSha256", "examples/quickstart/check.mjs"),
+                        ("fixtureSha256", "site/workbench.js"), ("sdkSha256", tarball)]:
+        if sha256(inputs[file]).hexdigest() != report[field]:
+            raise ValueError("Re-run the quickstart measurement after changing " + file)
+    body = bundle("timeply-start/", inputs)
+    checks = {name: body}
+    for lang in ("zh", "en"):
+        pdf = "timeply-" + lang + ".pdf"
+        checks[pdf] = (folder / pdf).read_bytes()
+        if not checks[pdf].startswith(b"%PDF-"):
+            raise ValueError("Unexpected handbook format")
+    sums = "".join(sha256(data).hexdigest() + "  " + file + "\n" for file, data in checks.items())
+    manifest = folder / "timeply-start.sha256"
+    if update:
+        (folder / name).write_bytes(body)
+        manifest.write_text(sums, encoding="utf8")
+    if (folder / name).read_bytes() != body or manifest.read_text(encoding="utf8") != sums:
+        raise ValueError("Check the example, handbooks and checksums before publishing")
+    # Execute the same files that ship. Only test the explicitly listed inputs.
+    with TemporaryDirectory() as tmp:
+        for file, data in inputs.items():
+            path = Path(tmp) / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        for args in ([], ["--en"], ["--one-read"]):
+            rows = json.loads(check_output(["node", "start.mjs", "--json", *args], cwd=tmp))
+            if [r["count"] for r in rows] != [1000, 5000]:
+                raise ValueError("Missing quickstart history")
+            for row in rows:
+                expected = {"refine": 0} if "--one-read" in args else {"ok": 3, "refine": 0}
+                if row["maxReads"] != (1 if "--one-read" in args else 128) or \
+                   len(row["evidence"]) != expected.get(row["state"]) or row["reserved"] > row["maxReads"]:
+                    raise ValueError("Read budget regression")
+    print(sums.rstrip())
+
 def preview():
     """Publish the exact reviewed rc.3 bytes while the website and docs evolve.
 
     Check a fresh offline pack against the local tree, then compare every
     runtime, adapter, type, manifest and license to the pinned download.
+    Source branding may vary only by the exact byte substitutions below.
     """
     manifest = json.loads(Path("package.json").read_bytes())
     version = manifest["version"]
@@ -161,8 +216,23 @@ def preview():
          tarfile.open(fileobj=BytesIO(payload), mode="r:gz") as new:
         if sorted(old.getnames()) != sorted(new.getnames()):
             raise ValueError("Unexpected change to the SDK layout")
+        bundles = {"package/dist/" + item for item in (
+            "agent.cjs", "agent.js", "index.js", "index.cjs", "here-evidence-memory.iife.js")}
         for name in new.getnames():
-            if name not in documents and old.extractfile(name).read() != new.extractfile(name).read():
+            if name in documents:
+                continue
+            expected_body = old.extractfile(name).read()
+            if name in bundles:
+                header = b"/*! MeetAnew (Here Evidence Memory) | MIT License */"
+                if not expected_body.startswith(header):
+                    raise ValueError("Unrecognized rc.3 banner")
+                expected_body = b"/*! Timeply (Here Evidence Memory) | MIT License */" + expected_body[len(header):]
+            if name == "package/package.json":
+                expected_body = expected_body.replace(
+                    '"description": "MeetAnew (知今) gives'.encode(),
+                    '"description": "Timeply (忆序) gives'.encode(), 1
+                ).replace(b'    "meetanew",', b'    "timeply",\n    "meetanew",', 1)
+            if expected_body != new.extractfile(name).read():
                 raise ValueError("Roll a new preview before changing " + name)
     downloads(target, package, pinned, kit)
 
@@ -200,3 +270,4 @@ if __name__ == "__main__":
     publish(migration, out / (migration.name + ".sha256"), build_import_kit(), update)
     previous_preview()
     preview()
+    quickstart(update)

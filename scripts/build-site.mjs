@@ -89,6 +89,22 @@ function build(lang) {
     const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["Timeply","忆序","Here Evidence Memory","MeetAnew","知今"],url:base,inLanguage:["zh-Hans","en"]},
       {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
         isPartOf:{"@id":base+"#project"},about:{"@id":base+"#sdk"},...extra.fields}];
+    if(path==="guide/"){
+      const sample=github+"/tree/codex/initial-release/examples/quickstart";
+      const pdf=base+"downloads/timeply-"+lang+".pdf";
+      const part={"@id":canonical+"#page"};
+      graph.push({"@type":"TechArticle","@id":pdf+"#handbook",name:t("忆序接入手册","Timeply integration guide"),
+        url:pdf,inLanguage:language,isPartOf:part,about:{"@id":base+"#sdk"},encodingFormat:"application/pdf",
+        description:t("用修表铺的故事验证接入、共享、撤回和读取上限。","Follow the repair shop story through setup, sharing, withdrawal and a bounded lookup.")});
+      graph.push({"@type":"SoftwareSourceCode","@id":canonical+"#sample",name:t("忆序本地接入示例","Timeply local starter"),
+        url:canonical+"#local",codeRepository:sample,programmingLanguage:"JavaScript",runtimePlatform:"Node.js 24",
+        isPartOf:part,about:{"@id":base+"#sdk"},encoding:{"@type":"MediaObject",contentUrl:base+"downloads/timeply-start.zip",encodingFormat:"application/zip"}});
+      graph.push({"@type":"Dataset","@id":canonical+"#read-limits",name:t("修表铺示例的读取上限测试","Repair shop read budget study"),
+        description:t("同一个中文问题。分别新建 200 份 1,000 条和 5,000 条合成发言的数据库，只测检索。","One fixed Chinese query on 200 fresh databases per size, each with 1,000 or 5,000 fictional messages. Retrieval only."),
+        url:canonical+"#local",version:"0.6.4",isPartOf:part,measurementTechnique:sample,
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/quickstart.json"}});
+    }
     if(path==="learning/"){
       graph.push({"@type":"Dataset","@id":base+"benchmarks/my-story.json#data-"+lang,
         name:t("忆序第一人称检索对照","Timeply personal history retrieval study"),
@@ -295,6 +311,18 @@ ${navigation}
     const title=t("给你的 Agent 接入长期记忆","Add memory to your agent");
     const desc=t("用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。","Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.");
     const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.6.4</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
+    const offline=`<section class="wrap local-start" id="local" aria-labelledby="local-title">
+      <div><h2 id="local-title">${t("在本机跑一遍修表铺的故事","Run the repair shop example locally")}</h2>
+      <p>${t("解压后，在 Node.js 24 环境运行 <code>node start.mjs</code>。","Unzip the kit and run <code>node start.mjs --en</code> on Node.js 24.")}</p>
+      <p>${t("用 5,000 条虚构发言，试试换应用登录和撤回。无需模型密钥。","Try changing apps and withdrawing a message in a fictional history of 5,000 lines. No model key.")}</p></div>
+      <div class="local-files"><a download href="${base}downloads/timeply-start.zip" class="local-kit">${t("下载示例包","Get starter kit")} <span aria-hidden="true">↓</span></a>
+      ${link(base+"downloads/timeply-"+lang+".pdf",t("接入手册 · PDF","Guide · PDF"))}
+      ${link(base+"downloads/timeply-start.sha256","SHA-256")}</div>
+      <details><summary>${t("查 5,000 条发言，实际读了几次？","How much of the history does it read?")}</summary>
+        <p>${t("在同一个中文问题上重建数据库 200 次。把原文读取上限设为 128，5,000 条那组每次都找齐了三句，实际读取中位数为 7 次。1,000 条那组有一次超出上限，没返回原话。只测了一个合成场景。","One Chinese question, 200 databases per size. With a cap of 128 reads, all 5,000-message trials retrieved the three lines with a median of seven source reads. One 1,000-message trial hit the cap and returned nothing. This is a single fictional scenario.")}</p>
+        ${link(base+"benchmarks/quickstart.json",t("查看测量数据","Measurements"),"inline")}　${link(github+"/tree/codex/initial-release/examples/quickstart",t("测试代码","Test code"),"inline")}
+      </details>
+    </section>`;
     const old=read("guide-"+lang+".html");
     const follow=section("trace",t("看变化","Trace changes"),t("在一个应用里更正了住址，另一个应用能看到吗？","If I move to another city, can my other assistant get the update?"),
       t("日程助手先记下杭州，后来用户说搬到了成都。两款应用经授权共享同一项记录，给两次发言标上相同的 <code>factKey</code>，学习助手就能查到更新后的城市。","The planner stores Hangzhou, then the person reports a move to Chengdu. Both apps have permission. Tag the two messages with the same <code>factKey</code> so the tutor can find the updated city."),
@@ -318,7 +346,7 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
     const erase=section("erase",t("删除","Erasure"),t("删除一条更正，会忘掉整件事吗？","Does removing a correction erase the whole fact?"),
       t("不会。删除最新一条，或撤销提供这条更正的产品后，其他来源仍获授权的早期说法可能重新出现。核实账号后，服务端可用 <code>memory.forgetTopic(owner, factKey)</code> 删除本空间里所有带同一编号的记录。未标记的原话、缓存、日志与备份还要另外处理。","No. If you delete the latest record or revoke its source, an earlier version from another authorized source can become current again. A verified owner can use <code>memory.forgetTopic(owner, factKey)</code> to remove all entries with that key in this space. Review untagged references separately. Address the host’s caches, logs and backups separately."),"");
     const options={t,section,link,go,github,e};
-    shell(path,title,desc,hero+old+`<div class="wrap">${accountGuide(options)}${follow}${packetGuide(options)}${manual}${queue}${erase}</div>`);
+    shell(path,title,desc,hero+offline+old+`<div class="wrap">${accountGuide(options)}${follow}${packetGuide(options)}${manual}${queue}${erase}</div>`);
   }
   whichStory({lang,t,shell,...routes("whose-story/"),section,link,more,e,github});
   brandGuide({lang,t,shell,...routes("brand/"),scenarios,casePath,link,e});
@@ -328,6 +356,7 @@ const context = tutor.context(timeline, "${lang}");</code></pre></div>
 build("zh");
 build("en");
 put("benchmarks/results.json",JSON.stringify(results,null,2));
+put("benchmarks/quickstart.json",readFileSync("examples/quickstart/results.json","utf8"));
 put("benchmarks/finder.json",JSON.stringify(finderResults,null,2));
 put("benchmarks/whose.json",JSON.stringify(replayData,null,2));
 put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
@@ -382,7 +411,9 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Code and security boundaries](${github})
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
-- [忆序产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [忆序接入手册](${base}downloads/timeply-zh.pdf) · [Timeply integration guide](${base}downloads/timeply-en.pdf) · [SHA-256](${base}downloads/timeply-start.sha256)
+- [Run the example offline](${base}downloads/timeply-start.zip) Node.js 24, stable SDK 0.6.4. The supplied fictional archive is imported twice, closed, reopened in another app and tested after withdrawal. Access decisions are simulated. [Measured read limits](${base}benchmarks/quickstart.json) on one repeated question.
+- [中文本地接入示例](${base}zh/guide/#local) 在解压后的 timeply-start 文件夹内运行 node start.mjs。覆盖 1,000 和 5,000 条合成发言，不需要模型密钥。
 - [问的是我，怎么找到了姐姐的事？](${base}zh/learning/#mine) 三组各 5,000 条输入，每次最多八条。混合背景里 72 问找齐前后原话从 35 到 40 次。公开译文的另一次测试中表现下降，保留默认查法。[逐题名次](${base}benchmarks/my-story.json)
 - [Whose experience came up?](${base}learning/#mine) A query adjustment gained six pairs and lost one across 72 questions with a mixed background. It lost ground on translated public data. Default search is unchanged. [Method](${github}/tree/codex/initial-release/examples/my-story)
 - [跨会话回复实验](${base}zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](${base}benchmarks/replies.json)和[接入示例](${github}/tree/codex/initial-release/examples/replies)。

@@ -50,6 +50,11 @@ try {
     if (guide || scene) await page.waitForSelector("#scenarios:enabled",{timeout:15000});
     if (guide) {
       const downloads=live+"downloads/v0.6.4/";
+      const example=page.locator("#local");
+      assert.equal(await example.locator("code").textContent(),zh?"node start.mjs":"node start.mjs --en");
+      assert.equal(await example.locator("a[download]").getAttribute("href"),live+"downloads/timeply-start.zip");
+      assert.equal(await example.locator('a[href$=".pdf"]').getAttribute("href"),live+"downloads/timeply-"+lang+".pdf");
+      assert.equal(await example.locator('a[href$=".sha256"]').getAttribute("href"),live+"downloads/timeply-start.sha256");
       const mirror=page.locator("#alternate");
       await mirror.locator("summary").click();
       const install=mirror.locator("#mirror-install");
@@ -97,6 +102,16 @@ try {
     const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert(JSON.stringify(structured).includes('Here Evidence Memory'));
     assert.equal(structured['@graph'][0].name,'Timeply');
+    if(guide){
+      const type=name=>structured["@graph"].find(v=>v["@type"]===name);
+      const kit=page.locator("#local");
+      for(const target of [type("Dataset").distribution.contentUrl,type("TechArticle").url,type("SoftwareSourceCode").encoding.contentUrl]){
+        assert.equal(await kit.locator('a[href="'+target+'"]').count(),1);
+      }
+      await kit.locator("summary").click();
+      assert(await kit.locator('a[href$="quickstart.json"]').isVisible());
+      assert.equal(readFileSync("site/benchmarks/quickstart.json","utf8"),readFileSync("examples/quickstart/results.json","utf8"));
+    }
     assert((await page.locator('.mast .brand img').getAttribute('alt')).includes('Timeply'));
     const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>a.href));
     for (const dest of links.filter(x=>x.startsWith(origin))) {
