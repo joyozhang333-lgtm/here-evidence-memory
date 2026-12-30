@@ -250,6 +250,13 @@ main, header, footer { overflow-wrap: anywhere; }
 .thread > div + div { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .vignette + .vignette, .lessons article+article { padding-top: 24px; border-top: 1px solid var(--line); margin-top: 24px; }
 .vignette h3, .lessons h3 { font-weight: 600; }
+#mine .vignette { margin-top: 22px; }
+#mine .proof-views { margin: 12px 0 16px; }
+#mine details p { padding: 0 0 16px; }
+#mine details p + p { margin-top: 0; }
+#mine .deeper > summary { padding: 14px 0; }
+#mine .deeper + .deeper, #mine [data-rank-report] { border-top: 0; }
+#mine .proof-views small { text-wrap: balance; }
 .vignette blockquote { line-height: 1.65; margin-block: 14px; border-left: 2px solid var(--light); padding: 14px 18px; background: var(--wash); }
 .table-wrap { overflow-x: auto; margin-block: 24px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -410,7 +417,7 @@ footer .links { flex-wrap: wrap; gap: 0 22px; }
 }
 /* Reading pages use the same baseline and left rail as the conversation. */
 .jump { display: flex; flex-wrap: wrap; gap: 4px 36px; margin: -8px 0 28px; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.jump a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 15px; }
 .paper,.pick-table article { padding-block: 56px; }
 .paper .terminal { margin-bottom: 20px; }
 .paper p + .inline { margin-top: 20px; }
