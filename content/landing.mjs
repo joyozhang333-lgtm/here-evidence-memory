@@ -34,8 +34,8 @@ function landing({t,lang,go,prefix,link,shell,download,github,scenarios,casePath
   }).join("");
   const next=`<section class="journal-sheet" id="timeline"><div class="journal-columns">
     <div class="story-intro">
-      <h2>${t("九月决定去讲，十月去了吗？","In March, she wanted to skip the talk. What changed?")}</h2>
-      <p>${t("她决定去讲十分钟。只看这三次谈话，助手能回答哪些问题？","By September she was ready to try. How much can an agent tell from three conversations?")}</p>
+      <h2>${t("九月决定去讲，十月去了吗？","She decided to give a talk. Did she actually go?")}</h2>
+      <p>${t("她决定去讲十分钟。只看这三次谈话，助手能回答哪些问题？","A promise in September tells us her plan. Check the three messages to see what happened next, and what is still unknown.")}</p>
       <div class="reading">${checks}</div>
       <small>${t("回复是示例。点开问题，看看原话能说明什么。","Replies are illustrative. Open a question to see what the sources support.")}</small>
     </div>

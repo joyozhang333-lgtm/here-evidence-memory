@@ -1,3 +1,4 @@
+import {buildDemos} from "./build-demos.mjs";
 import {mine} from "../content/mine.mjs";
 // All key information is readable even when browser JavaScript is disabled.
 import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
@@ -179,7 +180,7 @@ function build(lang) {
   <link rel="stylesheet" href="${prefix}timeply.css">
   ${path===""?`<link rel="stylesheet" href="${prefix}instrument.css">`:""}
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
-  <script type="module" src="${prefix}nav.js"></script>\n  <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
+  <script type="module" src="${prefix}nav.js"></script>\n  <script type="module" src="${prefix}${path==="guide/"?"demo":path===""?"controls":"explore"}.js"></script>
   ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
 </head>
 <body id="top" class="${path===""?"home":"inside"}">
@@ -295,8 +296,8 @@ ${navigation}
     const desc=t("用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。","Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.");
     const hero=`<section class="hero"><div class="wrap"><div><p class="kicker">SDK · v0.6.4</p><h1>${title}</h1><p class="lead">${desc}</p><div class="actions">${link("#quickstart",t("开始安装","Get started"),"button")}${link(go("mcp/"),t("通过 MCP 接入 →","Connect over MCP →"))}</div></div>${read("demo-"+lang+".html")}</div></section>`;
     const old=read("guide-"+lang+".html");
-    const follow=section("trace",t("看变化","Trace changes"),t("用户后来改主意了怎么办？","What if the person changes their mind?"),
-      t("把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。","Give revisions the same <code>factKey</code>. Continue the example with this code."),
+    const follow=section("trace",t("看变化","Trace changes"),t("在一个应用里更正了住址，另一个应用能看到吗？","If I move to another city, can my other assistant get the update?"),
+      t("日程助手先记下杭州，后来用户说搬到了成都。两款应用经授权共享同一项记录，给两次发言标上相同的 <code>factKey</code>，学习助手就能查到更新后的城市。","The planner stores Hangzhou, then the person reports a move to Chengdu. Both apps have permission. Tag the two messages with the same <code>factKey</code> so the tutor can find the updated city."),
       `<div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>${t("复制","Copy")}</span></button></div><pre><code id="trace-example">planner.remember({
   sessionId: "02", turnId: "2",
   text: "${t('我搬到了成都。','I moved to Chengdu.')}", factKey: "home"
@@ -306,7 +307,7 @@ const timeline = tutor.trace("${t('我的住处','My home')}", {
 });
 const quotes = timeline.evidence;
 const context = tutor.context(timeline, "${lang}");</code></pre></div>
-      <p>${t("这里的两次搬家会按时间排列。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。","Both moves appear in order. Supply real millisecond timestamps in <code>at</code> because simultaneous updates do not establish order. Use <code>trace()</code> for the history or <code>recall()</code> for the latest visible version of a keyed fact.")}</p>
+      <p>${t("问「我现在住哪儿」，查到成都。问「搬家前住哪儿」，沿时间线能找到杭州。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。","A current-city lookup returns Chengdu. The timeline also shows the previous city, Hangzhou. Supply real millisecond timestamps in <code>at</code> because simultaneous updates do not establish order. Use <code>trace()</code> for the history or <code>recall()</code> for the latest visible version of a keyed fact.")}</p>
       <p>${t("默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。","By default only a recent, unambiguous, keyed preference or decision can qualify for use-latest. The 30-day window is adjustable with <code>freshForMs</code>. Feelings and self-descriptions stay tied to their date.")}</p>
       <p>${link(go("learning/#mine"),t("如果只有原话，没有话题编号，换个问法还能找到后续吗？","What can search recover without topic IDs?"),"inline")}</p>`);
     const manual=section("before-send",t("生成与撤权","In flight"),t("授权在生成过程中改变了怎么办？","Can I withdraw a sensitive message while a reply is being written?"),
@@ -335,8 +336,9 @@ put("benchmarks/growth.json",JSON.stringify(growth,null,2));
 put("benchmarks/replies.json",JSON.stringify(replies,null,2));
 put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-30T12:10:00Z";
-const modified=()=>published;
+const published="2026-12-30T12:55:00Z";
+const updated=new Set(["","brand/","guide/","whose-story/","import/"]);
+const modified=path=>updated.has(path)?published:"2026-12-30T12:10:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path,lang})=>`  <url>
@@ -362,6 +364,8 @@ put("llms.txt",`# 忆序 Timeply — Here Evidence Memory
 > Timeply (忆序, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
 ## Guides
+
+- [Offline demo in English](${base}downloads/timeply-en.html) and [中文离线演示](${base}downloads/timeply-zh.html) · Single-file browser examples using fictional data. Open one on a laptop, search 5,000 messages and withdraw a quote. No login or model key.
 
 ${all.filter(x=>x.lang==="en").map(x=>`- [${x.title}](${x.canonical}): ${x.description}`).join("\n")}
 
@@ -421,4 +425,5 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Reproducible source fixture](${github}/blob/codex/initial-release/scripts/benchmark-boundaries.mjs)
 
 These tests measure retrieval under stated conditions. They do not evaluate clinical outcomes or rank managed services.`);
+await buildDemos(put);
 console.log("Verified",all.length,"static pages with bilingual alternates and benchmark data.");

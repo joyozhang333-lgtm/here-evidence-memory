@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../instrument.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Timeply","alternateName":["忆序","Timeply Memory","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/icon-512.png","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE","softwareVersion":"0.6.4","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"忆序 Timeply","alternateName":["Timeply","忆序","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#page","name":"给 AI 助手加上长期记忆","description":"忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}}]}</script>
   <script type="module" src="../nav.js"></script>
-  <script type="module" src="../explore.js"></script>
+  <script type="module" src="../controls.js"></script>
   <script type="module" src="../story.js"></script><script type="module" src="../journal.js"></script>
 </head>
 <body id="top" class="home">
@@ -76,7 +76,7 @@
       </div>
     </div>
     <noscript><p class="wrap">以下是静态示例。开启 JavaScript 可在本机重新运行检索。</p></noscript>
-    <div class="offlink"><a href="../downloads/meetanew-5000.html">离线检索工具 ↗</a></div>
+    <div class="offlink"><a href="../downloads/timeply-zh.html" download data-standalone>下载离线演示 ↓</a></div>
   </section><section class="bridge" id="sources">
     <div class="wrap">
       <div class="story-head">
@@ -152,7 +152,7 @@
       </div>
       <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="../brand/symbol.svg"><p id="today-reply">松了一口气。你想接着说说那一刻吗？</p></div>
       <p id="today-effect" hidden aria-live="polite"></p>
-      <small>本机实测查阅次数。回复为示例。</small>
+      <small>选择「今天不想聊爸爸」，这次回话就跳过记忆检索。查阅次数由本机实测，回复为示例。</small>
     </div>
   </section><details class="deeper wrap" id="try-it"><summary>再试一个例子。决定去演讲，后来真的去了吗？</summary><section class="journal-sheet" id="timeline"><div class="journal-columns">
     <div class="story-intro">

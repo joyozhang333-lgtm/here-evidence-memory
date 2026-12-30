@@ -1,0 +1,19 @@
+[
+  ["把网页下载到电脑带去给同事看，没网能现场跑哪段？","离线","虚构|演示","HTML","5,?000"],
+  ["早就删了的一次发言，客服又从老备份补进来怎么办？","撤回|删除","时间|日期","导入|补录","早于|旧|界限|之前"],
+  ["两个人轮流用一个登录，机器能知道我换人了吗？","身份|谁","账号","访客|共用|独立","个人|记忆"],
+  ["翻到去年的一句话，能不能告诉我它到底出自哪个聊天窗口？","原话|原文","会话|对话","日期|时间","来源|应用|出处"],
+  ["一条线索同时像我家和隔壁的事，它会怎么接着问？","确认|哪一把|哪家|澄清","两|两个|另一","钥匙|店"],
+  ["旧话里只有打算，怎么防止助手说得像我已经做完了？","打算|计划|决定","后来|结果|真的","不知|不能|确认|证据|原话"],
+  ["我刚改口，上一条生成到一半的回答会自动作废吗？","发送|发出|生成","草稿|失效|丢弃","核对|复核|isCurrent|stale"],
+  ["旧的会谈里写着‘你看起来很内向’，怎么保证系统不会一直这么看我？","性格|人格|标签|诊断","今天|现在|当时|变化","确认|问|用户|本人"],
+
+  ["What is the easiest way to show a working memory demo on a plane?","offline","HTML","5,?000","download|file|browser"],
+  ["Can the same user export accidentally undo a deletion when we backfill a second time?","delet|eras|revok","import|backfill","date|time|cutoff|older"],
+  ["How do I keep the next person who borrows my laptop out of my personal memories?","account|identity","guest|separate|person","keyboard|device|sign|login|profil"],
+  ["If I challenge what the bot claims, which parts of the source can I inspect myself?","quote|original|source","date|time","session|conversation","app|product|source"],
+  ["What if two different places have the same clue and I never say which one I mean?","two|both|another","keys|shops|store","ask|which|clarif"],
+  ["How would it tell wanting to do something from actually going through with it?","plan|decided|decision|intention","went|happened|did|result","cannot|ask|unknown|don.t|confirm|can.t|evidence"],
+  ["Can you stop the next words from being sent after I change my mind halfway through an answer?","send|deliver|response|reply","discard|draft|stale|isCurrent","permission|recheck|check|revoke"],
+  ["Will the assistant keep treating me as shy because of a comment I made in school?","personality|diagnos|trait|label","now|today|current|change","person|user|ask|quote"]
+]

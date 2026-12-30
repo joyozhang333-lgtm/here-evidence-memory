@@ -26,6 +26,8 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
     <p>${t("同一批次的文件一起选择，工具会按编号核对。两份文件里完全相同的会话只保留一份。发现编号中间有缺口或同一会话出现不同版本，会暂停。工具无法判断最后一份是否漏选，也不能验证文件属于谁。","If an export has several parts, select them together. Exact duplicate conversations count once. A gap between part numbers or competing versions stops the preview. The tool cannot verify ownership or tell if the last part is missing.")}</p>
     <h3>${t("离线预览支持多大的 ZIP？","What is the ZIP data limit for the offline preview?")}</h3>
     <p>${t("限制按对话数据计算。常规 ZIP 支持未压缩或 DEFLATE 的对话 JSON。解压后的对话文件合计最多 32 MiB，最多 64 份。更大的数据库可分批迁移。","The limit applies to conversation data. A standard ZIP may contain up to 64 files and 32 MiB of uncompressed conversation JSON. Stored and DEFLATE entries are supported. Use a batch import for larger histories.")} ${link(github+"/tree/codex/initial-release/examples/import",t("查看文件接入示例","See the file adapter"))}</p>
+    <h3>${t("旧聊天里，助手的猜测会被记成我说的话吗？","Will a chatbot’s guesses become part of my profile during migration?")}</h3>
+    <p>${t("助手问过「你是不是一直害怕上台？」不等于用户承认自己害怕。导入工具按消息角色跳过助手的问答，只接收能识别为用户发言的文字。如果用户引用了助手的话，或多人共用一个账号，角色标签仍分不出是谁说的。导入前请本人逐条确认。","An assistant asking “Have you always been afraid of public speaking?” is no evidence that you are. The importer skips assistant messages and keeps only text identified as coming from a user. A user may quote the bot or share an account. In those cases, review the originals before saving.")}</p>
     <h3>${t("每种来源会跳过什么？","Which messages are excluded by source?")}</h3>
     <dl class="imports">${list.map(([name,body,url])=>`<div><dt>${link(url,name+" ↗")}</dt><dd>${body}</dd></div>`).join("")}</dl>`);
   const kit=base+"downloads/preview/0.7.0-rc.3/meetanew-import.zip";

@@ -38,7 +38,7 @@ export function workbench({lang,t,go,prefix,link,e}){
       </div>
     </div>
     <noscript><p class="wrap">${t("以下是静态示例。开启 JavaScript 可在本机重新运行检索。","Static example. Enable JavaScript to rerun the search locally.")}</p></noscript>
-    <div class="offlink">${link(prefix+"downloads/meetanew-5000.html",t("离线检索工具 ↗","Offline lab (中文) ↗"))}</div>
+    <div class="offlink"><a href="${prefix}downloads/timeply-${lang}.html" download data-standalone>${t("下载离线演示 ↓","Download offline demo ↓")}</a></div>
   </section>`;
   function quote(m){
     let s=e(m[lang]);
@@ -112,7 +112,7 @@ export function workbench({lang,t,go,prefix,link,e}){
       </div>
       <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="${prefix}brand/symbol.svg"><p id="today-reply">${copy.follow[0][1]}</p></div>
       <p id="today-effect" hidden aria-live="polite"></p>
-      <small>${t("本机实测查阅次数。回复为示例。","Local read count. Illustrative responses.")}</small>
+      <small>${t("选择「今天不想聊爸爸」，这次回话就跳过记忆检索。查阅次数由本机实测，回复为示例。","Choose “I’d rather not talk about Dad today” to skip retrieval for this reply. Reads are measured locally. Replies are examples.")}</small>
     </div>
   </section>`;
   return {hero,bridge,today};
