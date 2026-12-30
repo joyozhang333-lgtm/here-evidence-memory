@@ -1,14 +1,14 @@
 :root {
   color-scheme:light dark;
-  --paper:#faf8f5; --ink:#2c2a27; --muted:#6b6560; --line:#e5dfd6; --wash:#f0ece6;
-  --accent:#8b7355; --accent-text:#7a6449;
-  --serif:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;
+  --paper:#ffffff; --ink:#111215; --muted:#5b606a; --line:#e1e4e9; --wash:#f6f7f9;
+  --accent:#1659e6; --accent-text:#0e53da;
+  --serif:-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media(prefers-color-scheme:dark) {
   :root{
-    --paper:#24211e; --ink:#f0ece6; --muted:#c0b8ad; --line:#514c45;
-    --wash:#302c28; --accent-text:#d4b892;
+    --paper:#101113; --ink:#f6f7f9; --muted:#b1b7c2; --line:#33363c;
+    --wash:#191b1f; --accent-text:#90b5ff;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -19,7 +19,7 @@ button,select{cursor:pointer;}
 button:disabled{cursor:default;opacity:.5;}
 button:enabled:hover{color:var(--accent-text);}
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-h1,h2,h3,.brand{font-family:var(--serif);font-weight:500;}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:610;letter-spacing:-.026em}
 h1,h2,h3{line-height:1.5;text-wrap:balance;}
 h1{font-size:clamp(29px,2.68vw,39px);}
 h2{font-size:clamp(21px,1.76vw,26px);}
@@ -58,9 +58,9 @@ header{border-bottom:1px solid var(--line);}
 .versions button{font-size:14px;color:var(--muted);border-bottom:1px solid transparent;}
 .versions button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--ink);}
 .compare{margin-top:42px;border-top:1px solid var(--line);padding-top:28px;}
-.modes{gap:0;width:fit-content;max-width:100%;background:var(--wash);border-radius:4px;}
+.modes{gap:0;width:fit-content;max-width:100%;background:var(--wash);border-radius:10px;}
 .modes button{padding:7px 17px;font-size:15px;white-space:nowrap;}
-.modes [aria-pressed=true],.modes [aria-pressed=true]:enabled:hover{background:var(--ink);color:var(--paper);border-radius:4px;}
+.modes [aria-pressed=true],.modes [aria-pressed=true]:enabled:hover{background:var(--ink);color:var(--paper);border-radius:10px;}
 .meter{font-size:16px;margin-top:20px;}
 #cost{margin-top:6px;max-width:26em;}
 .help-note{margin-top:28px;}
@@ -146,3 +146,5 @@ dialog p,dialog ul{font-size:15px;line-height:1.9;margin-top:14px;}
   #chart-label>span{font-size:12px;}
   .lead h2{font-size:17px;}
 }
+
+@media(prefers-color-scheme:dark){.brand svg{filter:invert(1)}}

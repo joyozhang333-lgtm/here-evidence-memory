@@ -2,7 +2,7 @@ import {deskSection} from "./desk.mjs";
 export function migration({base,lang,t,go,link,shell,github,e,section}){
   const file="meetanew-"+lang+".html";
   const title=t("怎样把旧聊天导入 AI 助手？","How to import an agent’s chat history");
-  const description=t("知今可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。","Open a chat export ZIP, numbered JSON parts or one JSONL file locally. Select original messages by date or keyword. Migrate an approved account history in batches.");
+  const description=t("忆序可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。","Open a chat export ZIP, numbered JSON parts or one JSONL file locally. Select original messages by date or keyword. Migrate an approved account history in batches.");
   const hero=`<section class="wrap migrate" id="preview">
     <div>
       <h1>${t("换了助手，<br>以前的对话怎么办？","New assistant.<br>What about the old chats?")}</h1>
@@ -21,7 +21,7 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
     [t("你自己的产品","Your own product"),t("提供带会话 ID、消息 ID、发言角色、原始时间和正文的 JSON 数组或 JSONL。每份文件只放同一个人的数据。","Send JSON or JSONL with session ID, message ID, role, original time and text. Use one person per file."),github+"/blob/codex/initial-release/docs/import.md"]
   ];
   const formats=section("formats",t("格式","Formats"),t("ChatGPT、Claude、Codex 和 Claude Code 的旧对话，哪些可以导入？","Which chat exports can I import?"),
-    t("要把多年前的聊天搬进自己的机器人，先拿到本人授权。用上面的工具打开 ChatGPT 或 Claude 导出文件，检查哪些原话能导入、哪些被跳过。知今不会登录第三方服务或扫描你的电脑。下表是测试过的格式。","Moving an old chat archive to a new assistant? Supported sources include selected text from ChatGPT and Claude exports. Review skipped messages first. Formats can change. MeetAnew cannot sign in to another service or scan your files."),
+    t("要把多年前的聊天搬进自己的机器人，先拿到本人授权。用上面的工具打开 ChatGPT 或 Claude 导出文件，检查哪些原话能导入、哪些被跳过。忆序不会登录第三方服务或扫描你的电脑。下表是测试过的格式。","Moving an old chat archive to a new assistant? Supported sources include selected text from ChatGPT and Claude exports. Review skipped messages first. Formats can change. Timeply cannot sign in to another service or scan your files."),
     `<h3 id="archives">${t("ChatGPT 导出的对话分成了几份，怎么选？","How do I select numbered ChatGPT export files?")}</h3>
     <p>${t("同一批次的文件一起选择，工具会按编号核对。两份文件里完全相同的会话只保留一份。发现编号中间有缺口或同一会话出现不同版本，会暂停。工具无法判断最后一份是否漏选，也不能验证文件属于谁。","If an export has several parts, select them together. Exact duplicate conversations count once. A gap between part numbers or competing versions stops the preview. The tool cannot verify ownership or tell if the last part is missing.")}</p>
     <h3>${t("离线预览支持多大的 ZIP？","What is the ZIP data limit for the offline preview?")}</h3>
@@ -53,9 +53,11 @@ export function migration({base,lang,t,go,link,shell,github,e,section}){
     t("可以。用用户授权时的账号、数据快照和版本启动任务。每次读取和写入前都要复核。公司已有的登录系统负责认人。","Yes, if you control the archive. Start with a verified account, a snapshot the user approved and the original permission revision. Recheck them before each read and write. This does not sign in to another provider."),
     `<div class="terminal sample"><div class="block-title">TypeScript · ${t("接入示意","Integration sketch")}</div><pre><code>${e(code)}</code></pre></div>
       <h3>${t("聊天记录导入中断，重跑会保存两份吗？","Will restarting a paginated backfill duplicate my chat history?")}</h3>
-      <p>${t("只要沿用原来的会话和消息编号，同一条消息就只存一份。我们在 5,000 条测试记录中模拟断线，重启后重复读了 250 条，最后库里仍是 5,000 条。","Keep the same conversation and message IDs when you resume an interrupted database import. In a 5,000-message test we simulated a disconnect and replayed 250 records. The final count was still 5,000.")}</p>
+      <p>${t("只要沿用原来的会话和消息编号，同一条消息就只存一份。我们在 5,000 条测试记录中模拟断线，重启后重复读了 250 条，最后库里仍是 5,000 条。","Importing a chat archive twice stores one copy of each message if the source IDs are stable. To restart an interrupted database import, keep the original conversation and message IDs. In a 5,000-message test we simulated a disconnect and replayed 250 records. The final count was still 5,000.")}</p>
       <p class="outcome">${t("每页单独保存。同一编号的内容变了，整页暂停，先核对来源。用户撤回授权后，旧任务失效。","A page commits as a unit. If the same ID has different content, the whole page stops for review. Revocation invalidates the old job.")} ${link(github+"/blob/v0.6.4/examples/import/backfill.mjs",t("运行断线示例 ↗","Replay the interruption ↗"),"inline")}</p>
       <p class="caution">${t("上面的 archive、grants、jobs 由客户服务端提供。请先生成只含获准记录的固定快照。实时新消息和后台迁移共用稳定的来源编号。","The archive, grants and jobs services belong to the host. Start from an approved, stable snapshot. Use the same source IDs for live writes and migration.")}</p>
+      <h3>${t("删掉一句话，再导入旧备份，它会回来吗？","Can an old backup undo a deletion?")}</h3>
+      <p>${t("不会，前提是使用原始时间戳和同一个共享空间。删除或撤回会设置时间界限。之后补录时，时间早于或等于这个界限的发言都不能再导入。其他产品尚未导入的旧话也受影响，已经保留的其他记录仍在。请保留来源日期，核对跳过的条数。","The SDK blocks dated imports at or before the last deletion or revocation in that shared space. This also affects older messages from other apps that were never imported. Other retained entries stay available. Keep the original timestamps and review skipped rows.")}</p>
       <h3>${t("换个应用登录，刚导入的记录还在吗？","What happens on the next sign-in?")}</h3>
       <p>${t("下载自检包，在电脑上用虚构账号试一次。四份文件共 5,000 轮，只留用户写的 5,000 条。换到另一个已授权应用，搜“外婆”，能看到坐渡轮的心愿、改坐火车的决定和留下来的两张票。再导一次不会重复。撤回后，即使重新授权，原来那一包也不能把这些话带回来。","Run the offline kit with a fictional account. From four files spanning 5,000 turns it keeps 5,000 user messages. A second authorized app finds Grandma’s ferry plan, the switch to a train and the two tickets she kept. A replay adds no copies. Withdrawal prevents the old archive from restoring those messages, even after a new grant.")}</p>
       <p class="caution">${t("含与本页配套的 0.7.0-rc.3 试用版 SDK 和离线预览。用 Node.js 24 还可以验证三款应用间的原话关联。","Includes matching 0.7.0-rc.3 candidate software and offline previews. With Node.js 24 you can also check three linked messages across apps.")}</p>

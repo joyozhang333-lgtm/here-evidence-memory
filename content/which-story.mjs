@@ -81,7 +81,7 @@ export function whichStory({t,lang,shell,go,link,section,more,e,github,prefix}){
   const fallback=({product,at,text},j)=>`<button type="button" class="which-source" data-which="${j}" aria-pressed="false" disabled>
     <span>0${j+1}</span><span><small>${new Date(at).toISOString().slice(0,10)} · ${e(labels[product])}</small><strong>${e(text)}</strong></span><span aria-hidden="true">↗</span></button>`;
   const title=t("AI 记得原话，能分清说的是谁吗？","Whose story did the assistant remember?");
-  const desc=t("问自己的调动结果，第一条却找到了堂姐。重放知今在 5,000 条中文消息中的真实检索顺序，看看如何核对当事人、后续和今天的变化。","Ask about your transfer and the first result is about your cousin. Replay a search across 5,000 fictional Chinese messages. Check the person, what happened next and what has changed today.");
+  const desc=t("问自己的调动结果，第一条却找到了堂姐。重放忆序在 5,000 条中文消息中的真实检索顺序，看看如何核对当事人、后续和今天的变化。","Ask about your transfer and the first result is about your cousin. Replay a search across 5,000 fictional Chinese messages. Check the person, what happened next and what has changed today.");
   const panel=`<section class="which-demo" id="choose" aria-labelledby="which-question">
     <div class="which-copy">
       <p class="kicker">${t("记忆实测　·　说的是谁","Memory test · Whose story?")}</p>

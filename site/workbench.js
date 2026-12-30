@@ -17,6 +17,7 @@ export const story={
       none:"什么店？你愿意讲讲吗？",
       first:"那家修表铺一直让你觉得爸爸还在。交了钥匙，你一定很难过吧。",
       all:"我想起你和女儿在爸爸那张工作台上修好的第一只闹钟。今天把钥匙交出去，心里是什么滋味？",
+      recent:"我记得你后来把爸爸的工作台搬回家了。今天交了钥匙，感觉怎么样？",
       limited:"我只知道你之前打算把工作台搬回家。后来怎么样了？",
       clarify:"你说的是哪一把钥匙？"
     },
@@ -37,6 +38,7 @@ export const story={
       none:"What were the keys for?",
       first:"The shop made you feel close to your dad. You must be heartbroken.",
       all:"I remember the first alarm clock you and your daughter fixed at your dad’s workbench. How did it feel to hand back the keys today?",
+      recent:"I remember you brought your dad’s workbench home. How did it feel to return the keys?",
       limited:"You wanted to take the workbench home. How did that go?",
       clarify:"Which keys did you hand back?"
     },
@@ -80,11 +82,18 @@ export function explainRecall(reader,lang){
   const match=reader.trail(copy.user);
   const evidence=reader.isCurrent(match)?match.evidence:[];
   const rows=memories.map(m=>evidence.find(v=>v.sessionId===m.sessionId&&v.turnId===m.turnId&&v.text===m[lang]));
-  const mode=match.reason==="ask-which"?"clarify":rows.every(Boolean)?"all":rows[1]?"limited":"none";
+  const mode=match.reason==="ask-which"?"clarify":rows.every(Boolean)?"all":rows[1]&&rows[2]?"recent":rows[1]?"limited":"none";
   return {reply:copy.reply[mode],mode,match,rows};
 }
-export function runStory(createAgentMemory,lang,{shared=true,collision=false,total=3}={}){
-  const mem=createAgentMemory({clock:()=>day});
+export function runStory(createAgentMemory,lang,options={}){
+  return openStory(createAgentMemory,lang,options).read();
+}
+
+// Each run owns a real store. A new search, a single deletion and product
+// revocation use that same store, including when the history lives in a worker.
+export function openStory(createAgentMemory,lang,{shared=true,collision=false,total=3,removed=[]}={}){
+  let now=day;
+  const mem=createAgentMemory({clock:()=>now});
   const owner={tenantId:"demo",userId:"sample",space:"personal"};
   const app=product=>mem.forProduct({...owner,product});
   const journal=app("journal"),companion=app("companion"),reader=app("listener");
@@ -96,9 +105,50 @@ export function runStory(createAgentMemory,lang,{shared=true,collision=false,tot
     const done=output.commitImport(preview);
     if(done.state!=="ok"||done.inserted!==preview.examined)throw Error("Demo history must be admissible");
   }
-  if(collision)companion.remember({text:story[lang].collision,sessionId:"another-shop",turnId:"2",at:day-1});
+  const gone=new Set(removed);
+  const remove=i=>{
+    const {product,sessionId,turnId}=memories[i];
+    app(product).forget(sessionId,turnId);
+    gone.add(i);
+  };
+  let extra=1;
+  const addKey=()=>{
+    // An extra message is a new turn today. A backdated import would be blocked by an earlier deletion.
+    now+=1;
+    const inserted=companion.remember({text:story[lang].collision,sessionId:"another-shop",turnId:String(++extra),at:now});
+    if(inserted!=="ok")throw Error("Unable to load second key");
+  };
+  for(const i of gone)remove(i);
+  if(collision)addKey();
   if(!shared)journal.revoke();
-  return explainRecall(reader,lang);
+  function read(){
+    return {...explainRecall(reader,lang),state:{total,shared,collision,removed:[...gone]}};
+  }
+  function edit(action){
+    const before=read();
+    const forget=/^forget-([012])$/.exec(action);
+    if(forget&&!before.rows[Number(forget[1])])throw Error("Source is unavailable");
+    if(action==="collision"){
+      if(collision||gone.has(1))throw Error("Second key is unavailable");
+      addKey();
+      collision=true;
+    }else if(action==="drop-key"){
+      if(!collision)throw Error("No second key to remove");
+      companion.forget("another-shop",String(extra));
+      collision=false;
+    }else if(action==="revoke"){
+      // Both keys belong to the companion. Journal access cannot disambiguate them.
+      journal.revoke();
+      shared=false;
+    }else if(forget){
+      remove(Number(forget[1]));
+    }else throw Error("Unknown fixture edit");
+    if(reader.isCurrent(before.match))throw Error("A previous search is still usable after the edit");
+    const after=read();
+    if(after.rows.some((row,i)=>row&&(gone.has(i)||(!shared&&row.product==="journal"))))throw Error("Unapproved result");
+    return after;
+  }
+  return {read,edit};
 }
 
 // A second, deliberately small demo of a live correction interrupting

@@ -1,6 +1,6 @@
 export function evidencePage({t,go,link,shell,mast,section,github}){
   const title=t("AI 记得过去，怎样看待今天的你？","How should an agent use what you said months ago?");
-  const summary=t("“我当时不想见人”和“我是一个不爱见人的人”，差了多远？知今把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。","There’s a distance between “I didn’t want company that day” and “I’m someone who dislikes company.” MeetAnew keeps the quote, date and source together. What’s true today is still yours to say.");
+  const summary=t("“我当时不想见人”和“我是一个不爱见人的人”，差了多远？忆序把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。","There’s a distance between “I didn’t want company that day” and “I’m someone who dislikes company.” Timeply keeps the quote, date and source together. What’s true today is still yours to say.");
   const paper=(url,name)=>link(url,name+" ↗");
   const row=(heading,body,sources)=>`<article><h3>${heading}</h3><p>${body}</p><div class="sources">${sources}</div></article>`;
   const bibliography=(...rows)=>`<div class="studies">${rows.join("")}</div>`;
@@ -8,7 +8,7 @@ export function evidencePage({t,go,link,shell,mast,section,github}){
     t("二月的原话是“只要这家修表铺还开着，他就还在”。这句话没有说，以后关了店就一定会难过。","In February, keeping the repair shop open made Dad feel close. That tells us little about how handing back the keys felt ten months later."),
     bibliography(
       row(t("一时的状态，能代表性格吗？","Does one moment establish a trait?"),
-        t("Fleeson 的三项日常追踪研究发现，同一个人在两三周里的表现可能有很大的变化，整体倾向仍可相对稳定。知今据此把感受和自我描述留在它发生的那天。","In three experience-sampling studies, Fleeson found substantial variation within people over two to three weeks, alongside stable tendencies. Our design keeps feelings and self-descriptions attached to the day they were reported."),
+        t("Fleeson 的三项日常追踪研究发现，同一个人在两三周里的表现可能有很大的变化，整体倾向仍可相对稳定。忆序据此把感受和自我描述留在它发生的那天。","In three experience-sampling studies, Fleeson found substantial variation within people over two to three weeks, alongside stable tendencies. Our design keeps feelings and self-descriptions attached to the day they were reported."),
         paper("https://pubmed.ncbi.nlm.nih.gov/11414368/","Fleeson, 2001")),
       row(t("过往的了解有什么用？","What is the past good for?"),
         t("Bleidorn 等人汇总了人格的纵向研究，讨论了稳定与变化如何并存。我们的选择是保留变化的来路。上次的谈话可以帮助手问得具体一点，用户这次的纠正必须能改变回答。","Bleidorn and colleagues reviewed longitudinal evidence of both stability and change. We keep earlier statements so an agent can ask a more specific question. A correction today has to change what it says."),
@@ -39,11 +39,11 @@ export function evidencePage({t,go,link,shell,mast,section,github}){
         paper("https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",t("工程文章","Engineering notes"))),
       row("Codex",t("Codex 会从符合条件的旧对话里生成本地记忆，也提供导入和核对步骤。我们保留逐条预览，并在写入时重查原来的授权。","Codex can build local memories from eligible chats and provides a reviewed import flow. We keep a line-by-line preview and revalidate the original permissions at commit."),
         paper("https://learn.chatgpt.com/docs/customization/memories",t("记忆","Memories"))+paper("https://learn.chatgpt.com/docs/import",t("导入","Import"))),
-      row("Claude Code",t("Claude Code 先读简短的记忆入口，细节按需打开。知今发给模型的是少量完整原话，应用保留编号到原消息的对应关系。","Claude Code starts with a short memory index and reads individual notes on demand. Our packet contains a few whole quotes. The host keeps the mapping to their original messages."),
+      row("Claude Code",t("Claude Code 先读简短的记忆入口，细节按需打开。忆序发给模型的是少量完整原话，应用保留编号到原消息的对应关系。","Claude Code starts with a short memory index and reads individual notes on demand. Our packet contains a few whole quotes. The host keeps the mapping to their original messages."),
         paper("https://code.claude.com/docs/en/memory",t("记忆文档","Memory docs"))),
       row("Today",t("Today.ai 把日常经历、关系和持续的目标放在一起。我们关心一个目标如何变成行动，或者被本人搁下。这里的 Today 指 today.ai。","Today.ai connects daily life, relationships and recurring goals. We follow what happened to a plan, including when someone decided to set it aside. This reference is to today.ai."),
         paper("https://today.ai/","Today.ai"))
     ),link(go("compare/"),t("对比六种记忆方案 →","Compare six memory systems →"),"inline"));
-  const note=t("这些研究帮助我们提出设计问题。论文作者与所列产品没有为知今背书。这里的例子是虚构的，不能用来评估心理治疗效果或诊断任何人。","The research informs design decisions. The authors and products do not endorse MeetAnew. Fictional examples cannot establish therapeutic outcomes or diagnose a person.");
+  const note=t("这些研究帮助我们提出设计问题。论文作者与所列产品没有为忆序背书。这里的例子是虚构的，不能用来评估心理治疗效果或诊断任何人。","The research informs design decisions. The authors and products do not endorse Timeply. Fictional examples cannot establish therapeutic outcomes or diagnose a person.");
   shell("research/",title,summary,mast(t("设计依据","Research notes"),title,summary)+`<div class="wrap"><nav class="jump">${link("#change",t("人怎样变化","Change"))}${link("#retrieval",t("AI 怎样读","Retrieval"))}${link("#products",t("参考产品","Products"))}</nav>${about}${evidence}${models}<p class="study-note">${note}</p></div>`);
 }

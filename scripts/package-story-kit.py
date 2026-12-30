@@ -103,10 +103,10 @@ def publish(path, checksum, payload, update):
     print(line.decode().rstrip())
 
 def preview():
-    """Build a candidate tarball from the same checkout, with no install or lifecycle hooks.
+    """Publish the exact reviewed rc.3 bytes while the website and docs evolve.
 
-    npm versions can produce different gzip envelopes. Verify the unpacked paths
-    and file contents before offering the exact local bytes and their checksums.
+    Check a fresh offline pack against the local tree, then compare every
+    runtime, adapter, type, manifest and license to the pinned download.
     """
     manifest = json.loads(Path("package.json").read_bytes())
     version = manifest["version"]
@@ -137,8 +137,34 @@ def preview():
             expected.remove(item)
     if expected:
         raise ValueError("Candidate SDK is incomplete")
-    kit = build_import_kit((version, package, payload))
-    downloads(target, package, payload, kit)
+    kit = (target / "meetanew-import.zip").read_bytes()
+    if sha256(kit).hexdigest() != "5a1aaead27ceed7e08fd83cca59dbb8610532cbfe35d0f32db619907cac9ae09":
+        raise ValueError("The archived rc.3 kit changed")
+    with ZipFile(BytesIO(kit)) as frozen:
+        pinned = frozen.read("meetanew-import/" + package)
+        if sha256(pinned).hexdigest() != "70448e57e4efc85dcacee46df8b253cb7e505bd9a31396db61765f7a3838610f":
+            raise ValueError("The archived rc.3 package changed")
+        current = build_import_kit((version, package, pinned))
+        with ZipFile(BytesIO(current)) as local:
+            if local.namelist() != frozen.namelist():
+                raise ValueError("Unexpected change to the import kit layout")
+            for name in local.namelist():
+                if name in ("meetanew-import/README.md", "meetanew-import/meetanew-zh.html",
+                            "meetanew-import/meetanew-en.html"):
+                    continue  # These are the original offline instructions and inspectors.
+                if local.read(name) != frozen.read(name):
+                    raise ValueError("Roll a new preview before changing " + name)
+    documents = {"package/" + name for name in (
+        "README.md", "README.zh-CN.md", "docs/import.md",
+        "docs/longmemeval.md", "docs/source-comparison.md")}
+    with tarfile.open(fileobj=BytesIO(pinned), mode="r:gz") as old, \
+         tarfile.open(fileobj=BytesIO(payload), mode="r:gz") as new:
+        if sorted(old.getnames()) != sorted(new.getnames()):
+            raise ValueError("Unexpected change to the SDK layout")
+        for name in new.getnames():
+            if name not in documents and old.extractfile(name).read() != new.extractfile(name).read():
+                raise ValueError("Roll a new preview before changing " + name)
+    downloads(target, package, pinned, kit)
 
 def previous_preview():
     """Preserve the exact public rc.2 downloads at the original unversioned URLs."""

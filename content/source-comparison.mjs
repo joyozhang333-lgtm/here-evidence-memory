@@ -30,9 +30,9 @@ export function sourceComparison({lang,t,go,link,github}){
   const methods=[
     ["langgraph","LangGraph",t("向量检索","Cosine")],
     ["mem0","Mem0",t("保留原话","Raw messages")],
-    ["local",t("知今","MeetAnew"),t("只查词句","Lexical")],
-    ["hybrid",t("知今","MeetAnew"),t("词句与向量","Hybrid")],
-    ["fitted",t("知今","MeetAnew"),t("混合检索，调过权重","Hybrid, fitted")]
+    ["local",t("忆序","Timeply"),t("只查词句","Lexical")],
+    ["hybrid",t("忆序","Timeply"),t("词句与向量","Hybrid")],
+    ["fitted",t("忆序","Timeply"),t("混合检索，调过权重","Hybrid, fitted")]
   ];
   const langs=lang==="zh"?[zh,en]:[en,zh];
   const label=r=>r===zh?t("中文译题","Translated"):t("英文原题","English");
@@ -67,18 +67,18 @@ export function sourceComparison({lang,t,go,link,github}){
     <div class="sources">${link(github+"/blob/v0.6.3/docs/source-comparison.md",t("复现实验 ↗","Reproduce ↗"))}${link((lang==="zh"?"../../":"../")+"benchmarks/source-comparison.json",t("查看汇总数据","Aggregate data"))}</div></div>
     <div class="argument"><h3>${t("能找齐相关的聊天吗？","Did it find all the right chats?")}</h3>
       ${table("sessions")}
-      <p>${t("英文 365 道有依据的问题里，知今调过权重的版本找齐了 337 道，仍漏掉 28 道。中文译题与英文原题重叠，两组分开看。","The fitted MeetAnew option found every required chat on 337 of 365 supported English questions. It missed at least one on 28. The Chinese set overlaps with the English and is reported separately.")}</p>
+      <p>${t("英文 365 道有依据的问题里，忆序调过权重的版本找齐了 337 道，仍漏掉 28 道。中文译题与英文原题重叠，两组分开看。","The fitted Timeply option found every required chat on 337 of 365 supported English questions. It missed at least one on 28. The Chinese set overlaps with the English and is reported separately.")}</p>
       <h3>${t("长度有限，还能拿到原话吗？","What fits when space is tight?")}</h3>
       <p>${t("这里只看标出了用户原话的题。按顺序放入整句，放不下的跳过。生产环境还要检查日期、授权和后来的更正。","Only questions with labeled user turns qualify. We keep whole messages that fit in rank order. A real app must also check dates, access and later corrections.")}</p>
       ${figure}
       <h3>${t("上下文预算只剩 64 个 token，哪种记忆库能带回更多有用的原话？","Who kept more quotes at 64 tokens?")}</h3>
-      <p>${t("英文题限制到 64 个 token 时，Mem0 带回了 126 题的关键原话，知今调过权重的版本带回了 122 题。放宽到 128 个 token，知今找到 227 题，Mem0 找到 225 题。在这两个版本之间，只有知今找到的有 15 题，只有 Mem0 找到的有 13 题。","With 64 tokens on the English questions, Mem0 kept a labeled quote on 126 questions and fitted MeetAnew on 122. At 128 tokens the latter led by just two. Each found quotes that the other missed.")}</p>
+      <p>${t("让两套系统从同一批聊天里给机器人挑原话。英文题限制到 64 个 token 时，Mem0 带回了 126 题的关键原话，忆序调过权重的版本带回了 122 题。放宽到 128 个 token，忆序找到 227 题，Mem0 找到 225 题。在这两个版本之间，只有忆序找到的有 15 题，只有 Mem0 找到的有 13 题。","With 64 tokens on the English questions, Mem0 kept a labeled quote on 126 questions and fitted Timeply on 122. At 128 tokens the latter led by just two. Each found quotes that the other missed.")}</p>
       <h3>${t("查中文聊天记录，需要向量库吗？","Does Chinese chat history need vectors?")}</h3>
-      <p>${t("可以先不用。只查词句，知今在 128 个 token 内带回了 301 道中文译题中 202 道的关键原话。加向量、调权重后是 204 道。对话里常用不同的说法谈同一件事时，再用自己的数据试试混合检索。","Try lexical search first. With 128 tokens, it kept a labeled quote for 202 of 301 translated questions. Adding vectors and fitting the weights raised that to 204. Test the hybrid approach on your own messages if people often rephrase the same idea.")}</p>
+      <p>${t("可以先不用。只查词句，忆序在 128 个 token 内带回了 301 道中文译题中 202 道的关键原话。加向量、调权重后是 204 道。对话里常用不同的说法谈同一件事时，再用自己的数据试试混合检索。","Try lexical search first. With 128 tokens, it kept a labeled quote for 202 of 301 translated questions. Adding vectors and fitting the weights raised that to 204. Test the hybrid approach on your own messages if people often rephrase the same idea.")}</p>
       <h3>${t("以前没说过的事，为什么也会搜出来？","Why do results appear with no supporting evidence?")}</h3>
-      <p>${t("记忆系统能搜出相关话题，里面却未必有答案。比如只说过修表，没说过跟谁学的。测试中有 23 道英文题和 22 道中文译题没有答案依据。五种配置在英文题里每次都给了候选，中文也只有知今的纯词句检索留空了 1 次。找到相似的原话后，助手仍要核对能不能据此回答。","Someone might mention repairing a watch without saying who taught them. All five memory searches returned leads on every one of 23 unsupported English questions. Across 22 unsupported translated questions, only lexical MeetAnew returned an empty list, once. An agent has to check whether they actually support an answer.")}</p>
+      <p>${t("记忆系统能搜出相关话题，里面却未必有答案。比如只说过修表，没说过跟谁学的。测试中有 23 道英文题和 22 道中文译题没有答案依据。五种配置在英文题里每次都给了候选，中文也只有忆序的纯词句检索留空了 1 次。找到相似的原话后，助手仍要核对能不能据此回答。","Someone might mention repairing a watch without saying who taught them. All five memory searches returned leads on every one of 23 unsupported English questions. Across 22 unsupported translated questions, only lexical Timeply returned an empty list, once. An agent has to check whether they actually support an answer.")}</p>
       <h3>${t("三套开源实现是怎么测的？","Did all three searches use the same data?")}</h3>
-      <p class="source-limit">${t("本项目自测。三者使用同一批经知今筛选的用户发言。LangGraph 用 InMemoryStore，Mem0 用本地 Qdrant，关闭自动提炼，关键词组件默认按英文处理。带向量的版本共用 E5。知今有一组权重在英文开发题上调整过。这里只测找出处，托管服务和最终回答另需验证。","Measured by this project on user messages admitted by the SDK. LangGraph used InMemoryStore. Mem0 used local Qdrant, raw writes and default English keyword processing. All vector options used the same E5 embeddings. One MeetAnew configuration was fitted on English development data. Hosted products and answer generation fall outside this test.")}</p>
+      <p class="source-limit">${t("本项目自测。三者使用同一批经忆序筛选的用户发言。LangGraph 用 InMemoryStore，Mem0 用本地 Qdrant，关闭自动提炼，关键词组件默认按英文处理。带向量的版本共用 E5。忆序有一组权重在英文开发题上调整过。这里只测找出处，托管服务和最终回答另需验证。","Measured by this project on user messages admitted by the SDK. LangGraph used InMemoryStore. Mem0 used local Qdrant, raw writes and default English keyword processing. All vector options used the same E5 embeddings. One Timeply configuration was fitted on English development data. Hosted products and answer generation fall outside this test.")}</p>
       ${link(go("benchmarks/")+"#answer-check",t("模型看了原话，答对了多少？ →","How often did the model answer correctly? →"),"inline")}
     </div></section>`;
 }

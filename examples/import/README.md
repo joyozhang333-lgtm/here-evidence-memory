@@ -1,4 +1,4 @@
-# 把旧对话带过来 · MeetAnew import kit
+# 把旧对话带过来 · Timeply import kit
 
 [个人预览](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) · [Offline kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.3/meetanew-import.zip) · [SHA-256](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.3/meetanew-import.zip.sha256) · [Integration](#integration)
 

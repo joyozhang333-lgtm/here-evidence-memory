@@ -56,7 +56,7 @@ export function replies({lang,t,prefix,link,github,e}){
           <p>${e(change.other.text)}</p></div><p>${t("你当时说独唱就算了。这一次，自己想试试吗？","You passed on a solo then. Do you want to try it this time?")}</p></noscript>
       </div>
       <p class="night-side" data-solo-error hidden>${t("暂时没能打开这段对话。下方可以看检索实验。","This example could not load. The results are still available below.")}</p>
-      <p class="night-side">${t("虚构故事。原话由浏览器里的知今读取，账号与回复关系是模拟的。助手的话是示例。","A fictional conversation. MeetAnew reads the messages in this browser. Sign-ins and reply links are simulated. Assistant lines are illustrative.")}</p>
+      <p class="night-side">${t("虚构故事。原话由浏览器里的忆序读取，账号与回复关系是模拟的。助手的话是示例。","A fictional conversation. Timeply reads the messages in this browser. Sign-ins and reply links are simulated. Assistant lines are illustrative.")}</p>
       <details class="reply-method" id="reply-study">
         <summary>${t("换个聊天窗口，AI 还能找到后来的回复吗？","What helps an agent find a follow-up in a different chat?")}</summary>
         <p>${t("如果当时点过“回复”，原应用可以保留两条消息的编号。用同一账号、双方都授权，就能从那篇日记打开十月的原话。没有可靠的编号，只能搜线索，再请本人核实。","When someone taps Reply, the original app can keep both message IDs. With one verified account and permission in both apps, you can open the October reply from the March entry. Without that link, search gives you leads to check.")}</p>
@@ -67,7 +67,7 @@ export function replies({lang,t,prefix,link,github,e}){
           <tbody>${rows}</tbody>
         </table>
         <p>${t("虚构背景里重复的日常很多。混合背景换用公开对话译文。四句搜索每句最多多读一条直接回复。每个故事都点过回复时有 40 次和 39 次找齐，靠的是写入时多留了一条线索。两句因隐私措辞未存，仍计作没找到。","The fictional background repeats everyday phrases. The mixed one uses translated public conversations. Each of four hits can open one linked message. Recovering 40 and 39 pairs depends on additional reply metadata. Two replies were withheld by a privacy filter. We still counted their questions.")}</p>
-        <p>${t("回复里完全可能在讲室友。换成这种回复，混合背景中有 9 问多带出了另一个人的经历。另有 24 问没有指定答案，24 问都搜出了线索。知今只把原话展开给本人看，不替人认定谁改变了。","A reply can be about a roommate. In the mixed background that switch brought someone else’s story into view on nine additional questions. All 24 questions without a specified answer also returned leads. Only the account holder sees the originals. A reply link cannot establish who changed.")}</p>
+        <p>${t("回复里完全可能在讲室友。换成这种回复，混合背景中有 9 问多带出了另一个人的经历。另有 24 问没有指定答案，24 问都搜出了线索。忆序只把原话展开给本人看，不替人认定谁改变了。","A reply can be about a roommate. In the mixed background that switch brought someone else’s story into view on nine additional questions. All 24 questions without a specified answer also returned leads. Only the account holder sees the originals. A reply link cannot establish who changed.")}</p>
         <p>${t("本人已经选中原话时，打开一对只读两句，不给聊天模型发消息。Apple M2 本地加密库三轮复测，中位约 0.39 毫秒。回复编号在内存里，模拟核验登录，未计网络和生成时间。","When you select an original, opening its reply takes two message reads with no text sent to a chat model. Three local runs with encrypted SQLite on an Apple M2 took about 0.39 ms at the median. Reply IDs were in memory and login checks simulated. Network and generation time are excluded.")}</p>
         <div class="night-links">
           ${link(source,t("接入与复测代码","Integration and replay"),"inline")}

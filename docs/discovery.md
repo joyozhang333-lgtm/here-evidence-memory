@@ -1,6 +1,6 @@
 # Finding an answer in the published documentation
 
-The website serves HTML at stable English and Simplified Chinese URLs. Its visible copy, canonical links, translations, JSON-LD, sitemap, Atom feeds and optional `llms.txt` directory come from the same build. The project has no search service or embedded analytics. Browser examples use synthetic data. Fonts may load from Google Fonts.
+The website serves HTML at stable English and Simplified Chinese URLs. Its visible copy, canonical links, translations, JSON-LD, sitemap, Atom feeds and optional `llms.txt` directory come from the same build. The project has no search service or embedded analytics. Browser examples use synthetic data. The current website uses local system fonts. The logotype uses outlined glyphs.
 
 ## Rebuild and check
 
@@ -16,6 +16,8 @@ node scripts/check-discovery.mjs --holdout
 node scripts/check-discovery.mjs --relationships
 node scripts/check-discovery.mjs --continuity
 node scripts/check-discovery.mjs --sources
+node scripts/check-discovery.mjs --adoption
+node scripts/check-discovery.mjs --paraphrase
 ```
 
 The first discovery command needs Git history including `c221ed4`. The first three datasets each have eight English and eight Chinese questions. The script splits visible main content at headings, articles and expandable sections. It ranks sections in the question’s language with a BM25-style scorer over English terms and adjacent Chinese character pairs. Repeated sections from the same page can occupy multiple ranks.
@@ -36,7 +38,7 @@ Share the canonical page for a use case or benchmark. The short text file named 
 
 ## Previous site measurements, 0.5.x
 
-The Chinese name is 知今 and the Latin wordmark is MeetAnew. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
+At the time, the Chinese name was 知今 and the Latin wordmark was MeetAnew. The SDK, repository, install URLs and earlier articles use Here Evidence Memory. Preserve the original URLs. The home page and structured data explain the name change. The site serves the original example and the source dates in HTML, then loads the local SDK to let a visitor change the permission and inspect the source. Open Graph images and a [brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew-brand.zip) are public. Run `npm run brand:render` on a system with Chinese fonts and the zip CLI to regenerate the raster exports and archive.
 
 The [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a) informed the focus on visible answers, examples and original measurements. The 24 pages include bilingual guides to the architecture, learning, MCP and [brand assets](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/). Run `npm run brand:posters` with Chinese fonts and Chromium to regenerate the English and Chinese case posters from the same example turns. Their QR codes point directly to the individual examples without any tracking redirect. Citation targets include the methodology, aggregate counts, raw software tests and first-party competitor documentation. There is no special text served only to bots. A successful [IndexNow submission](https://www.indexnow.org/documentation) only confirms notification of the URL change.
 
@@ -122,3 +124,36 @@ The earlier 132 probes still reached their expected page or supporting section. 
 An offline check on those final 16 questions compared the same 248 Chinese and 257 English sections under three retrieval methods. The default lexical ranker matched 3/8 and 4/8. Multilingual E5 small matched 2/8 and 4/8. Combining the two ranked lists matched 4/8 and 5/8. We kept the questions, sections, labels and three-result limit unchanged. The optional comparison encodes overlapping windows of 180 Chinese code points or 96 space-separated English terms, half-window stride, 16 passages at a time, and uses each section's maximum cosine. It fuses the first 12 sections of each list by adding `1 / (10 + rank)` with rank starting at one. The clue check covers the full section. A clue can fall outside the best window.
 
 A string match can still lack the answer. These measurements cover local retrieval, not traffic, external search results, model citations or user memory accuracy.
+
+## Timeply · a question in a person's own words
+
+The name changed from MeetAnew to Timeply. The npm package still uses `here-evidence-memory`. Keep old incoming links and versioned downloads working. The current tutorials and browser inspectors can change. The 0.6.4, rc.2 and rc.3 archives keep their original instructions, names and hashes. The build compares the executable files in rc.3 against a fresh offline pack.
+
+The refreshed site has 16 Chinese and 16 English pages. The canonical URLs stay in the same directory. The landing page includes a synthetic retrieval trace and cites the steps in readable HTML. Turning off JavaScript preserves the explanation. Running the local SDK or withdrawing an individual source requires JavaScript. The quoted replies are editorial examples.
+
+### How easy is the answer to find?
+
+The older 228 questions include several different checks. Some require the intended page, others require several clues within one section. The current pages match those checks for all 228. They have been used while editing.
+
+We wrote 24 more questions about switching products, permissions, partner integration and token budgets. We used these questions to improve the copy. We then wrote 16 different questions and left the answers unchanged for a separate check.
+
+| Author-written set | Lexical | Multilingual E5 small | Combined ranks |
+| --- | ---: | ---: | ---: |
+| Adoption, before editing | 12/24 | 13/24 | 14/24 |
+| Adoption, after editing | 24/24 | 21/24 | 24/24 |
+| Different phrasing, no edits to match the questions | 8/16 | 7/16 | 9/16 |
+
+Each cell counts questions where one of the first three sections met all its regular expressions. The 16 include eight questions in each language. With lexical matching, six misses had a section outside the first three and two had no section meeting every requirement. The latter asked about changing a city across apps and separating the speaker from another person. A missing match can mean the words differ. A matching section can still fail to answer a question. For instance, a common account cannot confirm who is typing.
+
+These small local checks cannot establish search visibility, generative citations, correct answers or the quality of the memory engine. No customer traffic, messages or analytics were involved.
+
+```sh
+for set in planned continuity relationships holdout independent owners field archives quotes night transfer reader sources adoption paraphrase
+do
+  node scripts/check-discovery.mjs "--$set"
+done
+
+# Optional. Use the local E5 model and Python environment linked above.
+node scripts/check-discovery.mjs --adoption --e5 "$E5"
+node scripts/check-discovery.mjs --paraphrase --e5 "$E5"
+```

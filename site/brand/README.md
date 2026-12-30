@@ -1,23 +1,23 @@
-# 知今 MeetAnew
+# 忆序 Timeply
 
-知今是一套开源的 AI Agent 长期记忆系统。它让助手在新对话中找回用户以前说过的话，标出原话的出处，看到一个决定后来怎样改变。
+忆序是一套开源的 AI Agent 长期记忆系统。它能找回用户说过的原话、时间和出处，让助手知道后来发生了什么变化。今天怎么想，仍要听本人说。
 
-知今，记得曾经的你，也愿意重新认识今天的你。英文名 MeetAnew。两道年轮留出一个开口，圆点是此刻正在说话的人。
+「忆」是原话，「序」是先后。Time 是时间，ply 是一层。标识由三页错开的记录组成，轮廓是字母 T。
 
-## 素材
+## 使用标识
 
-- `meetanew.svg` 是中英文组合标，`zh.svg` 和 `en.svg` 适用于单语场合。字标已经转成矢量轮廓。
+- `timeply.svg` 是中英文组合标，`zh.svg` 和 `en.svg` 分别适用于单语场合。字标已经转为矢量轮廓。
 - `symbol.svg` 是独立图形。浅底用原色或 `ink.svg`，深底用 `reverse.svg`。单色图形另有 `symbol-ink.svg` 与 `symbol-reverse.svg`。
-- `meetanew.png` 和 `symbol.png` 背景透明。`icon-180.png`、`icon-512.png` 适用于方形图标。分享图分别是 `social-zh.png` 和 `social.png`。
-- 图标建议不小于 16 px。组合标建议至少 128 px 宽，四周保留标识高度四分之一的空白。保持原比例，避免拉伸、加投影或填满开口。
-- 使用暖褐 `#8b7355`、墨色 `#2c2a27` 和纸色 `#faf8f5`。字标采用 Noto Serif SC 600 的轮廓，调整了字距与中英文字面大小。
+- `timeply.png` 和 `symbol.png` 背景透明。`icon-180.png`、`icon-512.png` 适用于方形图标。横版分享图是 `social-zh.png` 和 `social.png`。`axis.webp` 是官网上使用的三维插图。
+- 图标建议不小于 16 px，组合标建议至少 128 px 宽。留白至少为标识高度的四分之一。保持原比例，保留三页之间的空隙。
+- 钴蓝 `#1659e6` 标记找到的记录。字标用石墨 `#111215` 和白色 `#ffffff`。字体轮廓取自 Inter 与 Noto Sans SC（SIL OFL 1.1）。
 
-## MeetAnew
+## Timeply
 
-MeetAnew is an open-source memory system for AI agents. It retrieves earlier conversations with sources, so an agent can see when someone changed their mind. Our two open growth rings leave room for a dot, the person speaking today. Both the Chinese name 知今 and the English name MeetAnew refer to meeting that person again.
+Timeply is an open-source long-term memory system for AI agents. Trace a change back to the person’s own words, retrieve the sources across approved apps and check permission before sending a reply.
 
-Use `meetanew.svg` for the bilingual signature, `en.svg` or `zh.svg` for a single language and `symbol.svg` at small sizes. Use solid ink on light paper and the reversed version on dark surfaces. Keep the aspect ratio and a quarter of the symbol height clear on each side. Allow at least 16 px for the symbol and 128 px for the full signature. Lettering uses outlines of [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) at weight 600 with custom spacing and optical sizing.
+Three offset sheets form the T. Use `timeply.svg` for the bilingual signature, `en.svg` or `zh.svg` for a single language and `symbol.svg` at small sizes. Keep the aspect ratio and clear space equal to at least a quarter of the mark height. The logo uses outlines of Inter and Noto Sans SC (SIL OFL 1.1).
 
 [中文官网](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/) · [English](https://joyozhang333-lgtm.github.io/here-evidence-memory/) · [Source](https://github.com/joyozhang333-lgtm/here-evidence-memory)
 
-The SDK and repository keep the name `here-evidence-memory` for compatibility.
+Formerly MeetAnew (知今). The SDK and repository keep the name `here-evidence-memory` for compatibility.

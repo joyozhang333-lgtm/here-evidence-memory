@@ -1,8 +1,13 @@
-// Only includes the fictional built-in fixture. No user text is sent to this worker.
+// Fixed fictional history only. No chat text is supplied by the page.
 import {createAgentMemory} from "./agent.js";
-import {runStory} from "./workbench.js";
+import {openStory} from "./workbench.js";
+let current;
 self.onmessage=({data})=>{
   const start=performance.now();
-  const {mode,rows,match}=runStory(createAgentMemory,data==="zh"?"zh":"en",{total:5000});
-  self.postMessage({mode,rows,match,ms:Math.ceil(performance.now()-start)});
+  const load=data.action==="long";
+  if(load)current=openStory(createAgentMemory,data.lang==="zh"?"zh":"en",{
+    total:5000,shared:data.shared,collision:data.collision,removed:data.removed
+  });
+  const {mode,rows,state}=load?current.read():current.edit(data.action);
+  self.postMessage({mode,rows,state,ms:Math.ceil(performance.now()-start)});
 };

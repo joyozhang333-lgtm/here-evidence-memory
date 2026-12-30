@@ -1,4 +1,4 @@
-# Connect MeetAnew to another agent
+# Connect Timeply to another agent
 
 Run `npm ci --ignore-scripts` and `npm run build` from the repository root. Each example uses synthetic data. The SDK never needs a model to store or retrieve a source.
 
