@@ -4,6 +4,8 @@
 
 ## Guides
 
+- [Offline demo in English](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-en.html) and [中文离线演示](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-zh.html) · Single-file browser examples using fictional data. Open one on a laptop, search 5,000 messages and withdraw a quote. No login or model key.
+
 - [Long-term memory for AI agents](https://joyozhang333-lgtm.github.io/here-evidence-memory/): Timeply is an open-source memory system for AI agents. Retrieve a person’s words after a new login, cite past conversations and follow changes across apps they approve.
 - [How should an agent use what you said months ago?](https://joyozhang333-lgtm.github.io/here-evidence-memory/research/): There’s a distance between “I didn’t want company that day” and “I’m someone who dislikes company.” Timeply keeps the quote, date and source together. What’s true today is still yours to say.
 - [How to import an agent’s chat history](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/): Open a chat export ZIP, numbered JSON parts or one JSONL file locally. Select original messages by date or keyword. Migrate an approved account history in batches.

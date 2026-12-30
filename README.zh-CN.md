@@ -9,6 +9,8 @@
 
 忆序帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
 
+[下载中文离线演示](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-zh.html) · 用电脑浏览器打开保存的 HTML 文件。试查 5,000 条虚构消息，撤回十月那句，再看助手还能说什么。无需注册或模型密钥。
+
 [我答应主持年会。那天晚上，我上台了吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) 试试只勾前三句，搜“年会”。关键的一句并没有这个词。展开前后文，再决定哪些话要一起带走。[下载 0.7.0-rc.3，查看逐条写入 5,000 次的实测](docs/growth.md)
 
 [**“先把这个习惯停一阵”，说的是哪件事？**](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/) 选一句原话，换个应用，再关掉一次共享。用 5,000 条虚构中文消息问了 48 次，自动搜索在前五条找齐前后两句的有 13 次。点开本人已经正确关联的事，24 组都能直接找齐。[下载试用版、复现实测，看看漏掉了什么](docs/compact-zh.md)。

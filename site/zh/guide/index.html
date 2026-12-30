@@ -171,6 +171,8 @@ planner.remember({
       <li><h3>AI 还在写回复，现在取消分享来得及吗？</h3>
       <p>可以拦下还没发出的部分。撤回日记授权后，日记分享的记忆会被清除。应用发送前应再核对授权，丢弃失效的草稿。已发出的内容无法收回。对话原件、缓存与备份由各产品另行管理。</p></li>
     </ol>
+    <h3 id="speaker">家里人共用一个账号，能分清是谁在说话吗？</h3>
+    <p>不能。验证登录只证明账号有访问权。把设备借给别人时，应用应先切换独立身份或开启访客模式，暂停读写个人记忆。已经混在一起的记录，先请本人挑选，再导入。</p>
     <h3 id="reply">隔了几个月，能把一句话和当时的回复一起翻出来吗？</h3>
     <p>可以。比如接着“我报名了”回了句“后来没去”。如果本人点过“回复”，源应用可以记下两条消息的编号。先核对两头的账号、权限、空间和日期，再从各自的出处读原话。忆序提供接入示例。回复可能在讲室友，只能先给本人核对。旧聊天没有这层关系时，不能凭时间接近偷偷连上。</p>
     <div class="archive-links"><a href="../../zh/tonight/#replies" class="inline">打开合唱团的故事 →</a>
@@ -182,10 +184,10 @@ planner.remember({
     <h3>归处、超师和生生怎么用？</h3>
     <p>用同一手机号分别验证登录，再到各自的记忆设置开启共享。归处在个人中心里，可以从过去的会谈中挑选自己的文字。超师在「我的」里打开「共享记忆」，生生从「心路历程」里的「生生的记忆」进入。只开一边，另一边就读不到。</p>
     <h3 id="listen">助手总提起以前说过的事，能只聊今天吗？</h3>
-    <p>可以。让应用在这一轮传入 <code>listenOnly: true</code>，暂停查阅历史。私密对话还要跳过保存。想重新谈起时，再从本人选择的原话开始。</p>
+    <p>可以。用户说「今天不想再提这件事」，应用就能在回话时用 <code>listenOnly: true</code> 跳过历史检索。还要把相关内容从正在生成的草稿、摘要和其他上下文里移开。私密对话同时跳过保存。暂停一次不会删除旧记录。</p>
     <h3>如果用户在回答发出前改口呢？</h3>
     <p>给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。</p>
-    <div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs">运行三产品示例 ↗</a><a href="../../zh/import/">迁移已有聊天</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/agent.md">身份与授权文档 ↗</a></div></div></section><section class="chapter" id="trace"><div class="intro"><div class="kicker">看变化</div><h2>用户后来改主意了怎么办？</h2><p>把同一件事的每次说法标成同一个 <code>factKey</code>。接着在上面的示例中运行右侧代码。</p></div><div><div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>复制</span></button></div><pre><code id="trace-example">planner.remember({
+    <div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs">运行三产品示例 ↗</a><a href="../../zh/import/">迁移已有聊天</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/agent.md">身份与授权文档 ↗</a></div></div></section><section class="chapter" id="trace"><div class="intro"><div class="kicker">看变化</div><h2>在一个应用里更正了住址，另一个应用能看到吗？</h2><p>日程助手先记下杭州，后来用户说搬到了成都。两款应用经授权共享同一项记录，给两次发言标上相同的 <code>factKey</code>，学习助手就能查到更新后的城市。</p></div><div><div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>复制</span></button></div><pre><code id="trace-example">planner.remember({
   sessionId: "02", turnId: "2",
   text: "我搬到了成都。", factKey: "home"
 });
@@ -194,7 +196,7 @@ const timeline = tutor.trace("我的住处", {
 });
 const quotes = timeline.evidence;
 const context = tutor.context(timeline, "zh");</code></pre></div>
-      <p>这里的两次搬家会按时间排列。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。</p>
+      <p>问「我现在住哪儿」，查到成都。问「搬家前住哪儿」，沿时间线能找到杭州。相同时间的记录不能证明先后，接入时请传入真实的毫秒时间 <code>at</code>。<code>trace()</code> 用来回看变化，<code>recall()</code> 用来查询一项事实在当前授权下的最新说法。</p>
       <p>默认只有最近 30 天内明确、没有冲突且标有话题编号的部分偏好和决定，才会建议优先用最近一次说法。感受和自我描述只表示当时的情况。用 <code>freshForMs</code> 调整期限。</p>
       <p><a href="../../zh/learning/#mine" class="inline">如果只有原话，没有话题编号，换个问法还能找到后续吗？</a></p></div></section><section class="chapter" id="packet"><div class="intro"><div class="kicker">成本</div><h2>怎样给记忆输入设置 token 上限？</h2><p>用模型对应的本地分词器计算，把记忆输入的预算交给 <code>maxTokens</code>。单独使用 maxBytes 只能限制 UTF-8 字节数。两种预算一起设置，先到哪个就停在哪个范围内。</p><a href="../../zh/benchmarks/#cost" class="inline">看耗时、token 和存储实测 →</a></div><div><div class="terminal sample"><div class="block-title">TypeScript · 自备分词器</div><pre><code>const proof = tutor.trace(&quot;上次我说住哪儿？&quot;, {
   topic: &quot;home&quot;

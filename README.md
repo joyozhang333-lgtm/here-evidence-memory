@@ -9,6 +9,8 @@
 
 Timeply retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
+[Try the demo offline](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-en.html) · Save the single HTML file and open it in a desktop browser. Search 5,000 fictional messages, withdraw the October quote, then check what the agent can still say. No registration or model key.
+
 [I agreed to host the party. Did I get on stage?](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) Pick the first three lines. Search for “party”. Open the other selection in the same chat to see what the search missed. [Download 0.7.0-rc.3 and replay 5,000 incremental writes](docs/growth.md)
 
 [**Which habit did I pause?**](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/) Choose an original message, sign back into a different app, then revoke one source. On 48 questions about fictional Chinese messages, local search put both sides of a change in the first five 13 times. Opening a correctly linked story retrieved all 24 pairs. [Try the candidate SDK, see input costs and reproduce the misses](docs/compact-zh.md).

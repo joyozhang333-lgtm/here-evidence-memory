@@ -1,5 +1,6 @@
 // Serve only static site files, under the actual Pages path, and the just-built ESM module.
 import assert from "node:assert/strict";
+import {verifyDemos} from "./verify-demos.mjs";
 import {verifyLab} from "../examples/search-lab/test-browser.mjs";
 import {offline,tryInspector} from "./verify-inspector.mjs";
 import { createServer } from "node:http";
@@ -29,6 +30,7 @@ try {
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const origin="http://127.0.0.1:"+server.address().port;
   browser=await chromium.launch();
+  await verifyDemos(browser);
   await offline(browser);
   await verifyLab(browser);
   for(const pagePath of pages) {
@@ -259,7 +261,7 @@ try {
       assert.match(await root.locator(".which-context").innerText(),/第 4 条|fourth/);
     }
     if (!path) {
-      assert.equal(await page.locator('.cover a[href$="/meetanew-5000.html"]').count(),1);
+      assert.equal(await page.locator('.cover a[data-standalone][download][href$="/timeply-'+lang+'.html"]').count(),1);
       await page.locator(".strip img").evaluate(i=>i.decode());
       assert.equal(await page.locator(".strip img").evaluate(i=>i.naturalWidth),2560);
       const pin=i=>page.locator('[data-layer="'+i+'"]');

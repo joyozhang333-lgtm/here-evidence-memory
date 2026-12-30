@@ -1,3 +1,4 @@
+import {createSearchWorker} from "./create-worker.js";
 import {handoff} from "./handoff.js";
 import {createAgentMemory,createMemoryStore} from "./agent.js";
 import {openStory,story,memories,followToday} from "./workbench.js";
@@ -233,7 +234,7 @@ function run(action){
       if(action==="long")stop();
       busy(true);
       el("trail-result").textContent=action==="long"?t("正在本机载入并检索 5,000 条虚构发言…","Loading and searching 5,000 fictional messages on this device…"):t("正在复查可用原话…","Rechecking available quotes…");
-      const job=worker??=new Worker(new URL("./story-worker.js",import.meta.url),{type:"module"});
+      const job=worker??=createSearchWorker();
       taskTimer=setTimeout(()=>{if(job===worker)failure();},30000);
       job.onmessage=event=>{
         if(worker!==job)return;
