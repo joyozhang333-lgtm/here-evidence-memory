@@ -22,7 +22,7 @@ export function inspector(lang){
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>${t("知今 MeetAnew · 本地导入预览","MeetAnew · Local import preview")}</title>
+<title>${t("忆序 Timeply · 本地导入预览","Timeply · Local import preview")}</title>
 <style>${css}</style>
 </head>
 <body>

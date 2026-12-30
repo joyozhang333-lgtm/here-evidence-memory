@@ -1,13 +1,13 @@
 <a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
-  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew.svg" width="192" alt="知今 MeetAnew">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/timeply.svg" width="192" alt="忆序 Timeply">
 </picture></a>
 
-# 知今 MeetAnew · AI Agent 长期记忆
+# 忆序 Timeply · AI Agent 长期记忆
 
 **给 AI 助手加上长期记忆。** 用户说“今天，我把店里的钥匙交了。”二月，用户说店开着，就觉得爸爸还在。六月，决定不再续租修表铺，想把工作台搬回家。十月，工作台已经搬回来，用户和女儿一起修好了第一只闹钟。
 
-知今帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
+忆序帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
 
 [我答应主持年会。那天晚上，我上台了吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) 试试只勾前三句，搜“年会”。关键的一句并没有这个词。展开前后文，再决定哪些话要一起带走。[下载 0.7.0-rc.3，查看逐条写入 5,000 次的实测](docs/growth.md)
 
@@ -22,6 +22,8 @@
 TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检索，无需调用模型、上传原话或配置向量数据库。也可以用自己的同义词表或本地相似度函数补充检索。
 
 [给弟弟的信，弟弟给我的信](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [试用本地语义搜索](docs/local-finder.md)。0.7.0-rc.3 源码提供了一个可选接口。换种说法更容易找到一些原话，也更容易搜到没有答案的相似句。中文原生评测有退步。稳定版仍为 0.6.4。
+
+[![在浏览器里运行 5,000 轮示例](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/axis.webp)](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/)
 
 ## 只想翻出当时的原话
 
@@ -41,13 +43,15 @@ TypeScript 编写，零运行依赖，支持中文和英文。默认在本地检
 
 用 12 个虚构实例了解跨产品记忆。[比较六种方案](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/)，查看哪些场景适合原话检索、自动提取或时序图谱。
 
-[同一批原话，换成 64、128 或 256 个 token 试试](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/#same-history)。知今调过权重的版本在 365 道英文题中找齐了 337 道的相关对话。只给 64 个 token，在有用户原话标注的 321 题里，Mem0 带回 126 题的关键原话，知今调权重的版本是 122 题。另有 23 道缺少依据的英文题，五种配置都返回了候选。[方法、限制与逐题对照汇总](docs/source-comparison.md)
+[同一批原话，换成 64、128 或 256 个 token 试试](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/#same-history)。忆序调过权重的版本在 365 道英文题中找齐了 337 道的相关对话。只给 64 个 token，在有用户原话标注的 321 题里，Mem0 带回 126 题的关键原话，忆序调权重的版本是 122 题。另有 23 道缺少依据的英文题，五种配置都返回了候选。[方法、限制与逐题对照汇总](docs/source-comparison.md)
 
 [重放一次漏检](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/#paraphrase)。同一套 SDK 回答 32 个中英文检索问题，只查最近 20 条时，有 12 题在前 3 条找到指定原话。查完整授权历史时有 24 题命中，仍漏掉 8 题。这里比较的是同一套 SDK 的两种读取范围。
 
 同一空间内的获准应用默认可以读取该空间已有的获准记录。请按接收范围划分空间，只保存用户选择的内容。用户切换账号时，重新核对身份和授权。
 
 ## 安装与接入
+
+旧名知今 MeetAnew。仓库地址、包名 `here-evidence-memory` 和已发布版本不变。
 
 在 Node.js 20 及以上版本中，从 GitHub Release 安装已经构建好的包。
 

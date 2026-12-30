@@ -1,13 +1,13 @@
 <a href="https://joyozhang333-lgtm.github.io/here-evidence-memory/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/reverse.svg">
-  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/meetanew.svg" width="192" alt="知今 MeetAnew">
+  <img src="https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/timeply.svg" width="192" alt="忆序 Timeply">
 </picture></a>
 
-# MeetAnew 知今 · Long-term memory for AI agents
+# Timeply 忆序 · Long-term memory for AI agents
 
 **Give your agent long-term memory.** “I handed back the keys today.” In February the user said that keeping the repair shop open made Dad feel close. In June came a decision to let the lease expire. By October the workbench was home. The user and their daughter had fixed their first alarm clock together.
 
-MeetAnew retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
+Timeply retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
 [I agreed to host the party. Did I get on stage?](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) Pick the first three lines. Search for “party”. Open the other selection in the same chat to see what the search missed. [Download 0.7.0-rc.3 and replay 5,000 incremental writes](docs/growth.md)
 
@@ -24,6 +24,8 @@ MeetAnew retrieves the original words, dates and sources. Only the person can sa
 The SDK runs locally with zero runtime dependencies. English and Chinese retrieval work without an API key, a vector database or an LLM. Supply a local similarity score to combine semantic and lexical matches. The library never makes a network request.
 
 [Two letters, in opposite directions](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/#letters) · [Try the optional local finder](docs/local-finder.md). The 0.7.0-rc.3 source includes a bounded local semantic search. It helped some paraphrases but returned unsupported leads and lost coverage in a native Chinese benchmark. The stable archive remains 0.6.4.
+
+[![Try a 5,000-turn search in your browser](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/axis.webp)](https://joyozhang333-lgtm.github.io/here-evidence-memory/)
 
 ## Open the original words without a model
 
@@ -43,7 +45,7 @@ You mentioned making a desk for your daughter. The next message said “I stood 
 
 Explore 12 fictional examples. [Compare six alternatives](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/) for source retrieval, fact extraction and temporal graphs.
 
-[Compare the same messages at 64, 128 and 256 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/#same-history). Fitted MeetAnew found all required conversations on 337/365 English questions. At 64 tokens Mem0 kept a labeled quote on 126/321 and fitted MeetAnew on 122/321. All five setups returned leads for all 23 unsupported English questions. [Method, limits and paired results](docs/source-comparison.md).
+[Compare the same messages at 64, 128 and 256 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/#same-history). Fitted Timeply found all required conversations on 337/365 English questions. At 64 tokens Mem0 kept a labeled quote on 126/321 and fitted Timeply on 122/321. All five setups returned leads for all 23 unsupported English questions. [Method, limits and paired results](docs/source-comparison.md).
 
 [Replay a miss](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#paraphrase). On 32 bilingual questions, the same SDK found the intended quote in the top three 12 times with a 20-record window and 24 times with all authorized history. Eight questions still missed. This measures retrieval on synthetic data.
 
@@ -58,6 +60,8 @@ Use `turnsPerSession:2` to look for another matching lead from the same chat. Ch
 [Run the class example](examples/citations/demo.mjs) · [Compare 128–512 tokens](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#quote-budget) · [Verify references](docs/agent.md#check-the-source-behind-a-reference)
 
 ## Install
+
+Previously MeetAnew (知今). The repository, package name `here-evidence-memory` and existing releases are unchanged.
 
 Use Node.js 20+ for the SDK. The optional SQLite adapter needs Node.js 22.13+ with built-in SQLite. The GitHub release includes an installable package and checksums.
 

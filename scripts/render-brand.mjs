@@ -6,15 +6,15 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 const browser=await chromium.launch();
-const working=mkdtempSync(join(tmpdir(),"meetanew-art-"));
+const working=mkdtempSync(join(tmpdir(),"timeply-art-"));
 try{
   for(const [name,asset,size,height,white] of [
     ["icon-180","symbol",180,180,true],["icon-512","symbol",512,512,true],
-    ["symbol","symbol",1024,1024,false],["meetanew","meetanew",3464,512,false],
+    ["symbol","symbol",1024,1024,false],["timeply","timeply",2824,512,false],
   ]){
     const page=await browser.newPage({viewport:{width:size,height}});
     const svg=readFileSync(`site/brand/${asset}.svg`,"utf8");
-    await page.setContent(`<style>body{display:grid;place-items:center;margin:0;height:100vh;background:${white?"#faf8f5":"transparent"}}svg{width:${white?"74%":"100%"};display:block}</style>${svg}`);
+    await page.setContent(`<style>body{display:grid;place-items:center;margin:0;height:100vh;background:${white?"#ffffff":"transparent"}}svg{width:${white?"74%":"100%"};display:block}</style>${svg}`);
     await page.screenshot({path:`site/brand/${name}.png`,omitBackground:!white});
     await page.close();
   }
@@ -25,27 +25,29 @@ try{
     page.setDefaultTimeout(12000);
     await page.goto(pathToFileURL(resolve(zh?"site/zh/index.html":"site/index.html")).href);
     await page.addStyleTag({content:`
-      body { height:630px; overflow:hidden; }
-      .mast,footer,.skip,main > :not(.cover),.cover-story > :not(h1),.answer-modes,.bench-links {display:none}
-      .cover { width:1040px; height:630px; padding:0; grid-template-columns:445px 535px; gap:60px; }
-      .cover-story { padding: 0; }
-      .cover-story::before { content:""; display:block; width:${zh?220:158}px; height:52px; margin-bottom:48px;
-        background:url("${pathToFileURL(resolve("site/brand/"+(zh?"meetanew":"en")+".svg")).href}") no-repeat left center / contain; }
-      .cover h1 { font-size:42px; margin:0; }
-      .cover-story::after { content:"${zh?"开源记忆系统　 ·　TypeScript　 ·　MCP":"Open source    /    TypeScript    /    MCP"}"; display:block; margin-top:44px; color:var(--muted); font-size:17px; }
-      .bench-still { width:100%; max-width:446px; }
-      .key-quote { font-size:24px; padding-bottom:28px; border-bottom:1px solid var(--line) }
-      .key-reply { font-size:18px; margin:24px auto 0; min-height:0 }
-      .key-reply img {margin-top:5px}
+      body {height:630px;overflow:hidden}
+      header.mast .wrap {border:0;justify-content:center;padding:38px 0 0}
+      .mast .wrap>*:not(.brand),footer,.skip,main>:not(.cover),.query,.pitch .actions,.strip .pin,.peek,.offlink {display:none}
+      header.mast .wrap .brand img {height:39px}
+      header.mast {border:none}
+      .cover .wrap {width:1100px}
+      .cover .pitch{padding-top:40px}
+      .cover .pitch h1 {font-size:${zh?70:57}px;letter-spacing:${zh?"-.032em":"-.052em"}}
+      .pitch>p{font-size:25px;margin:17px auto 0}
+      .strip,.query+.strip{width:1200px;margin:5px auto 0}
     `});
-    await page.evaluate(async()=>{await document.fonts.ready;});
+    await page.evaluate(async()=>{
+      await document.fonts.ready;
+      await Promise.all([...document.querySelectorAll(".brand img,.strip img")].map(img=>img.decode()));
+      if(document.querySelector(".strip").getBoundingClientRect().bottom>637)throw Error("Review landscape crop");
+    });
     await page.screenshot({path:`site/social${zh?"-zh":""}.png`});
     await page.close();
   }
   const files=["LICENSE","site/social.png","site/social-zh.png",
-    ...["README.md","symbol.svg","symbol-ink.svg","symbol-reverse.svg","meetanew.svg","zh.svg","en.svg","ink.svg","reverse.svg","icon-180.png","icon-512.png","symbol.png","meetanew.png"].map(x=>"site/brand/"+x)];
+    ...["README.md","axis.webp","symbol.svg","symbol-ink.svg","symbol-reverse.svg","timeply.svg","zh.svg","en.svg","ink.svg","reverse.svg","icon-180.png","icon-512.png","symbol.png","timeply.png"].map(x=>"site/brand/"+x)];
   execFileSync("zip",["-q","-X","-j",join(working,"brand.zip"),...files]);
-  copyFileSync(join(working,"brand.zip"),"site/brand/meetanew-brand.zip");
+  copyFileSync(join(working,"brand.zip"),"site/brand/timeply-brand.zip");
 }finally{
   await browser.close();
   rmSync(working,{recursive:true,force:true});

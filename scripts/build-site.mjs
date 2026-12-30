@@ -35,7 +35,7 @@ const base="https://joyozhang333-lgtm.github.io/here-evidence-memory/";
 const github="https://github.com/joyozhang333-lgtm/here-evidence-memory";
 const release=github+"/releases/tag/v0.6.4";
 const download=github+"/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz";
-const brand="知今 MeetAnew";
+const brand="忆序 Timeply";
 const e = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const put = (file,body)=>{
   const dest="site/"+file;
@@ -76,44 +76,44 @@ function build(lang) {
   }
   function shell(path,title,description,main,extra={}) {
     const {prefix,go}=routes(path);
-    const name=title+" | "+t(brand,"MeetAnew");
+    const name=title+" | "+t(brand,"Timeply");
     const canonical=url(lang,path);
     const scene=scenarios.find(item=>path===casePath(item));
     const image=base+(scene?`brand/social/${scene.id}-${lang}.png`:t("social-zh.png","social.png"));
     const imageAlt=brand+" · "+(scene?scene[lang].name+" · "+prints[scene.id][lang].slice(0,2).join(t(""," ")):t("AI Agent 长期记忆","Long-term AI agent memory"));
-    const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"MeetAnew",alternateName:["知今","MeetAnew Memory","Here Evidence Memory"],url:base,image:base+"brand/icon-512.png",
+    const product={"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":base+"#sdk",name:"Timeply",alternateName:["忆序","Timeply Memory","Here Evidence Memory","MeetAnew","知今"],url:base,image:base+"brand/icon-512.png",
       programmingLanguage:"TypeScript",codeRepository:github,license:github+"/blob/v0.6.4/LICENSE",
       softwareVersion:"0.6.4",downloadUrl:download,applicationCategory:"DeveloperApplication",operatingSystem:"Cross-platform",
       runtimePlatform:["Node.js 20+","Web browsers supporting ES2022"]};
-    const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["MeetAnew","知今","Here Evidence Memory"],url:base,inLanguage:["zh-Hans","en"]},
+    const graph=[product,{"@type":"WebSite","@id":base+"#project",name:brand,alternateName:["Timeply","忆序","Here Evidence Memory","MeetAnew","知今"],url:base,inLanguage:["zh-Hans","en"]},
       {"@type":extra.type||"WebPage","@id":canonical+"#page",name:title,description,inLanguage:language,url:canonical,image,
         isPartOf:{"@id":base+"#project"},about:{"@id":base+"#sdk"},...extra.fields}];
     if(path==="learning/"){
       graph.push({"@type":"Dataset","@id":base+"benchmarks/my-story.json#data-"+lang,
-        name:t("知今第一人称检索对照","MeetAnew personal history retrieval study"),
+        name:t("忆序第一人称检索对照","Timeply personal history retrieval study"),
         description:t("36 个虚构故事，每组 5,000 条消息。比较提问查找、提示词和 512 字节的检索参数。","36 fictional stories, 5,000 messages per history. Compare plain search, a prompt prefix and a 512-byte adjustment."),
         isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/BAAI/bge-small-zh-v1.5"],
         url:canonical+"#mine",version:mine.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
-        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},
         measurementTechnique:github+"/blob/codex/initial-release/examples/my-story/PROTOCOL.md",
         distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/my-story.json"}});
     }
     if(path==="benchmarks/"){
-      graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("知今检索与长对话测试汇总","MeetAnew retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+      graph.push({"@type":"Dataset","@id":canonical+"#evaluation",name:t("忆序检索与长对话测试汇总","Timeply retrieval and long-history measurements"),description,url:canonical,creator:{"@type":"Organization",name:"Timeply contributors",url:github},
         isPartOf:{"@id":canonical+"#page"},isBasedOn:["https://arxiv.org/abs/2410.10813","https://huggingface.co/datasets/justis-xu/memory-eval-zh","https://huggingface.co/datasets/C1754955896/Lifebenchv2.0"],
         distribution:["clues","rounds","whose","compact-zh","paired-tokens","budgets","continuation","decisions","cost","evaluation","verification","results"].map(key=>({"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}))});
     }
     if(path==="import/"){
       const preview=base+"#sdk-"+growth.version;
       graph[2].about={"@id":preview};
-      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"MeetAnew "+growth.version,version:growth.version,
+      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"Timeply "+growth.version,version:growth.version,
         codeRepository:github,programmingLanguage:"TypeScript",license:github+"/blob/codex/initial-release/LICENSE",
         url:growth.methods});
       graph.push({"@type":"Dataset","@id":base+"benchmarks/growth.json#data-"+lang,
         name:t("逐条写入与直接回看原话","Incremental indexing and next-message lookup"),
         description:t("在 1,000 条和 5,000 条发言时比较检索顺序。另用 48 问检查同一会话和不同会话里的变化。","Compare rankings at 1,000 and 5,000 messages. A separate 48-question test moves updates between conversations."),
         url:canonical+"#growth",version:growth.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
-        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},measurementTechnique:growth.methods,
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},measurementTechnique:growth.methods,
         distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/growth.json"}});
     }
     if(path==="tonight/"){
@@ -121,28 +121,29 @@ function build(lang) {
       const preview=base+"#sdk-0.7.0-rc.2";
       graph[2].about={"@id":preview};
       graph.push({"@type":"Dataset","@id":base+"benchmarks/replies.json#data-"+lang,
-        name:t("知今跨会话回复检索实验","MeetAnew cross-session reply experiment"),
+        name:t("忆序跨会话回复检索实验","Timeply cross-session reply experiment"),
         description:t("24 个虚构故事，两组各 5,000 条中文输入。比较纯文字查找和已有直接回复关系时找齐两句话的次数。","24 invented stories in two 5,000-message backgrounds. Compare text retrieval with explicit reply metadata, counting both original statements."),
         url:canonical+"#replies",version:replies.version,inLanguage:language,isPartOf:{"@id":canonical+"#page"},
-        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},
         measurementTechnique:github+"/blob/codex/initial-release/examples/replies/PROTOCOL.md",
         distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/replies.json"}});
-      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"MeetAnew 0.7.0-rc.2",version:"0.7.0-rc.2",
+      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"Timeply 0.7.0-rc.2",version:"0.7.0-rc.2",
         codeRepository:github+"/tree/"+build,programmingLanguage:"TypeScript",license:github+"/blob/"+build+"/LICENSE",
         url:github+"/blob/"+build+"/docs/compact-zh.md"});
       for(const [key,anchor,label,scope] of [
-        ["compact-zh","results",t("知今中文检索与跨应用回看","MeetAnew Chinese search and cross-app recall"),
+        ["compact-zh","results",t("忆序中文检索与跨应用回看","Timeply Chinese search and cross-app recall"),
           t("5,000 条虚构消息。自动检索 48 问，另测已知关联的 24 组原话。","5,000 fictional messages, 48 automatic searches and a separate test of 24 already linked pairs.")],
-        ["paired-tokens","tokens",t("知今中文记忆输入预算","MeetAnew Chinese memory input budgets"),
+        ["paired-tokens","tokens",t("忆序中文记忆输入预算","Timeply Chinese memory input budgets"),
           t("已知主题的 48 个问题，按 o200k_base 计数，只计记忆输入。","48 questions on known topics. Counts use o200k_base and include only the memory input.")]
       ])graph.push({"@type":"Dataset","@id":base+"benchmarks/"+key+".json#data-"+lang,name:label,description:scope,
         url:canonical+"#"+anchor,version:"0.7.0-rc.2",inLanguage:language,isPartOf:{"@id":canonical+"#page"},
-        creator:{"@type":"Organization",name:"MeetAnew contributors",url:github},
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},
         measurementTechnique:github+"/blob/"+build+"/docs/compact-zh.md",
         distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}});
     }
     if(path) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:brand,item:url(lang,"")},{"@type":"ListItem",position:2,name:title,item:canonical}]});
-    const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("meetanew","en")}.svg" width="${t(216,165)}" height="32" alt="${t(brand,"MeetAnew")}"></a>`;
+    const logo=`<a class="brand" href="${go("")}"><img src="${prefix}brand/${t("timeply","en")}.svg" width="${t(177,130)}" height="32" alt="${t(brand,"Timeply")}"></a>`;
+    const navigation=`<nav class="links" aria-label="${t("主要导航","Main navigation")}">${nav.map(([dest,label])=>`<a href="${go(dest)}"${path===dest?' aria-current="page"':""}>${label}</a>`).join("")}</nav>`;
     const body=`<!doctype html>
 <html lang="${language}">
 <head>
@@ -173,18 +174,19 @@ function build(lang) {
   <meta name="twitter:image:alt" content="${e(imageAlt)}">
   <link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${prefix}brand/icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${prefix}style.css">${path==="whose-story/"?`\n  <link rel="stylesheet" href="${prefix}which-story.css">`:""}${path==="tonight/"?`\n  <link rel="stylesheet" href="${prefix}tonight.css">`:""}
+  ${path===""?`<link rel="preload" as="image" href="${prefix}brand/axis.webp" fetchpriority="high">`:""}
+  ${path!==""?`<link rel="stylesheet" href="${prefix}style.css">`:""}${path==="whose-story/"?`<link rel="stylesheet" href="${prefix}which-story.css">`:""}${path==="tonight/"?`<link rel="stylesheet" href="${prefix}tonight.css">`:""}
+  <link rel="stylesheet" href="${prefix}timeply.css">
+  ${path===""?`<link rel="stylesheet" href="${prefix}instrument.css">`:""}
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
-  <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
+  <script type="module" src="${prefix}nav.js"></script>\n  <script type="module" src="${prefix}${path==="guide/"?"demo":"explore"}.js"></script>
   ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
 </head>
 <body id="top" class="${path===""?"home":"inside"}">
 <a class="skip" href="#main">${t("跳到正文","Skip to content")}</a>
 <header class="mast"><div class="wrap">${logo}
-<nav class="links" aria-label="${t("主要导航","Main navigation")}">${nav.map(([dest,label])=>`<a href="${go(dest)}"${path===dest?' aria-current="page"':""}>${label}</a>`).join("")}</nav>
+${navigation}
+<details class="mobile"><summary aria-label="${t("菜单","Menu")}"><i></i></summary>${navigation}</details>
 <div class="external"><a class="lang" lang="${t("en","zh-Hans")}" href="${prefix+addr(other,path)}">${t("English","中文")}</a><a href="${github}" aria-label="GitHub">${read("github.svg")}<span class="github-word">GitHub</span></a></div>
 </div></header>
 <main id="main">${main}</main>
@@ -251,8 +253,8 @@ function build(lang) {
       t("下面是根据原话写的示例回复，接入方可以用自己的模型生成回答。","These are written examples of how an app could use evidence. The SDK retrieves records and leaves the response to the host."),
       c.more.map(x=>`<article class="vignette"><h3>${e(x.title)}</h3><blockquote>${e(x.before)}</blockquote><p>${e(x.after)}</p><p class="caution">${e(x.guard)}</p></article>`).join(""));
     const followUp=[
-      [t("下次咨询怎样接上上回的话题？","How can a counseling chatbot pick up a conversation next week?"),
-       t("上次说“今天不想见人”，下次可以先问是否想继续聊那天的事。如果愿意，再引述带日期的原话。别把一次感受存成性格或诊断。","If a person said “I didn't want to see anyone today,” ask if they want to revisit that day. Only then bring back the dated quote. Keep a passing feeling out of any diagnosis or permanent profile.")],
+      [t("说过一句「不想出门」，咨询机器人以后都这样看我吗？","How can a counseling chatbot pick up a conversation next week?"),
+       t("那句原话说的是当时。下一次可以问「那天你想待在家里。今天怎么样？」来访者有自己的答案。一次感受不能用来判断性格或做诊断。","If a person said “I don’t want to go out today,” ask if they want to revisit that day. Only then bring back the dated quote. Keep a passing feeling out of any diagnosis or permanent profile.")],
       [t("换设备后，陪伴 AI 怎么记住用户喜欢的称呼？","Can a companion remember a preferred name across devices?"),
        t("征得同意后，将“以后叫我小满”写入服务端的持久化存储，例如加密 SQLite。新设备登录后，由服务端核对账号并连接同一个空间。只存在浏览器内存里的偏好无法随登录恢复。","With permission, save “Call me Sam” in a persistent store such as encrypted SQLite on the server. Verify the new login and reconnect to the same space. A preference kept only in browser memory will not follow a person to another device.")],
       [t("倾诉过的事，什么时候适合再提？","When should a listening app bring up an earlier story?"),
@@ -266,7 +268,7 @@ function build(lang) {
       [t("如果谈到一件一直没做完的事呢？","What if a project takes several months?"),
        t("一起回看上次做到了哪一步。上次说打算装上窗户，和后来真的装好了，值得分开记。要是今天想聊别的，就先放下这件事。","Keep a plan to fit the windows separate from the day they were actually fitted. Bring the project up only when it is relevant.")],
       [t("连发几条消息，怎样让倾诉机器人别抢话？","How can the app wait through several short messages?"),
-       t("只记住用户选的这条习惯，比如「等我说完再回」。下次倾诉时，由聊天应用等到用户点「说完了」再回复。知今可以找回偏好，什么时候开口要由应用控制。","A person might choose to save “Wait until I say I’m done.” Retrieve this preference next time. The chat app can wait for a Done button before replying. The memory library does not control message timing.")],
+       t("只记住用户选的这条习惯，比如「等我说完再回」。下次倾诉时，由聊天应用等到用户点「说完了」再回复。忆序可以找回偏好，什么时候开口要由应用控制。","A person might choose to save “Wait until I say I’m done.” Retrieve this preference next time. The chat app can wait for a Done button before replying. The memory library does not control message timing.")],
       [t("日程助手和学习助手怎样共享新的作息偏好？","Can a personal assistant remember travel preferences without booking a trip?"),
        t("用户在学习助手里把上课时间从晚间改到早上。两边都启用共享后，日程助手能查到新时间。用户让学习助手退出，就会清除它提供的共享记录。改动日历还是得单独确认。","An aisle seat preference can inform the options a travel assistant shows. Permission to remember it gives the agent no authority to book or pay. Ask for a separate confirmation before placing an order.")]
     ][i];
@@ -275,6 +277,8 @@ function build(lang) {
       `<h3>${t("把同一件事的两次说法连起来","Identify revisions explicitly")}</h3>
        <p>${t(`给前后两次发言标记 <code>factKey: "${e(c.factKey)}"</code>，查询会先从当前有权读取的记录里选出同一键的最新值。`,`Pass <code>factKey: "${e(c.factKey)}"</code> on both entries. Retrieval considers the latest permitted revision for that key first.`)}</p>
        <h3>${followUp[0]}</h3><p>${followUp[1]}</p>
+       ${i===1?`<h3>${t("换了昵称，怎么让陪伴助手改口？","How can a virtual friend stop using an old nickname?")}</h3>
+       <p>${t("如果小满后来想让你叫她阿禾，先确认说的是她自己。应用可以给两次明确的称呼偏好使用同一个 <code>factKey</code>。日常称呼用最新一条。她问「你以前叫我什么」时，再查仍获授权的旧记录。","If Sam asks to be called Ash, first check who the new name refers to. Use one <code>factKey</code> for their two confirmed choices. Use Ash for greetings. Look up older, still-approved names only if they ask about the change.")}</p>`:""}
        <h3>${respect[0]}</h3><p>${respect[1]}</p>
        ${i===1?`<h3>${t("上个月希望多问，今天觉得吃不消，陪伴时听哪一次？","What if the questions I wanted last month feel like too much today?")}</h3><p>${t("先听今天的。“好，我先陪你坐一会儿。”这一刻不必再追问。上次的偏好可以留着当背景，但今天的回应不需要照搬。等本人愿意继续，再确认下次想怎样聊。","Honor today’s request. “Okay. I can sit with you for a while.” A past preference can provide context. Wait until the person wants to continue before asking what would help next time.")}</p>`:""}${i===2?`<h3>${t("只想说说心事，怎么让它先放下以前的对话？","Can I talk without bringing up old conversations?")}</h3><p>${t("在倾诉入口给用户一个「只聊这次」选项。选中后不读取之前的对话，也不写入这一次的发言。用户临时说「今天不想聊爸爸」时，这一轮也会跳过查询。下回想聊什么，仍由本人决定。","Offer a private session that skips both retrieval and writing. A message like “I’d rather not talk about Dad today” also pauses recall for that turn. Let the person decide next time.")}</p>`:""}
        ${i===3?`<h3>${t("个人助理怎样分开私人偏好和公司的文档？","Can a personal assistant keep work and private documents separate?")}</h3><p>${t("你可能习惯把私人文档按日期整理，公司却要求按客户归档。登录同一账号，在个人空间说「我整理文档时，习惯把日期写在前面」，工作空间也读不到这条偏好。接入方在服务端给两边分配不同的 <code>space</code>，切换工作区时关闭上一段对话，再按当前权限查询。","Your own notes use dates in filenames. Your company groups files by client. Keep those preferences in separate server-assigned <code>space</code> values under the same account. Close the previous conversation when changing workspaces and check permission again in the active one.")}</p>`:""}
@@ -331,16 +335,8 @@ put("benchmarks/growth.json",JSON.stringify(growth,null,2));
 put("benchmarks/replies.json",JSON.stringify(replies,null,2));
 put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-30T02:58:00Z";
-const modified=(path,lang)=>["","guide/","learning/"].includes(path)||(lang==="en"&&path==="benchmarks/")?published:
-  ["tonight/","import/"].includes(path)||
-  (lang==="zh"&&path==="benchmarks/")||(lang==="en"&&path==="whose-story/")?"2026-12-29T23:42:00Z":
-  ["benchmarks/","use-cases/companion/"].includes(path)||
-  (lang==="zh"&&path==="compare/")?"2026-12-29T22:50:00Z":
-  path==="compare/"?"2026-12-29T16:04:35Z":
-  path==="use-cases/listening/"?"2026-12-29T21:44:00Z":
-  path==="whose-story/"?"2026-12-29T19:26:00Z":
-  "2026-12-29T14:55:00Z";
+const published="2026-12-30T12:10:00Z";
+const modified=()=>published;
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path,lang})=>`  <url>
@@ -361,9 +357,9 @@ for (const lang of ["en","zh"]) {
 ${all.filter(item=>item.lang===lang&&item.path).reverse().map(x=>`<entry><title>${e(x.title)}</title><link href="${x.canonical}"/><id>${x.canonical}</id><updated>${modified(x.path,x.lang)}</updated><summary>${e(x.description)}</summary></entry>`).join("\n")}
 </feed>`);
 }
-put("llms.txt",`# 知今 MeetAnew — Here Evidence Memory
+put("llms.txt",`# 忆序 Timeply — Here Evidence Memory
 
-> MeetAnew (知今, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
+> Timeply (忆序, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
 ## Guides
 
@@ -375,10 +371,14 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 
 ## Source and limitations
 
+- [What changed in the name?](${base}brand/) Timeply (忆序), formerly MeetAnew (知今). Published downloads retain their original names and checksums.
+- [Turn sharing off or switch accounts](${base}#api) Browser example with synthetic users. Access to approved sources depends on account identity, space and product grants.
+- [Independent three-app integration results](${base}benchmarks/#deployment) Separate service on synthetic data. Complete and exact sets are reported separately. No independent replication is implied.
+
 - [Code and security boundaries](${github})
 - [Installable version 0.6.4](${release})
 - [Alternative SDK download](${base}downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](${base}downloads/v0.6.4/SHA256SUMS.txt)
-- [知今产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [忆序产品与接入手册（中文 PDF）](${base}downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [问的是我，怎么找到了姐姐的事？](${base}zh/learning/#mine) 三组各 5,000 条输入，每次最多八条。混合背景里 72 问找齐前后原话从 35 到 40 次。公开译文的另一次测试中表现下降，保留默认查法。[逐题名次](${base}benchmarks/my-story.json)
 - [Whose experience came up?](${base}learning/#mine) A query adjustment gained six pairs and lost one across 72 questions with a mixed background. It lost ground on translated public data. Default search is unchanged. [Method](${github}/tree/codex/initial-release/examples/my-story)
 - [跨会话回复实验](${base}zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](${base}benchmarks/replies.json)和[接入示例](${github}/tree/codex/initial-release/examples/replies)。
@@ -413,7 +413,7 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Memory costs, storage, read budgets and 970 replay results](${base}benchmarks/cost.json)
 - [Import formats, checkpoints and deletion boundaries](${github}/blob/v0.6.4/docs/import.md)
 - [Bounded CPU reranking and unsupported questions, including false rejects](${base}benchmarks/verification.json)
-- [Mem0, LangGraph and MeetAnew on matching user messages](${base}compare/#same-history) Compare raw-source retrieval, excluding hosted services and full assistant accuracy. Measure the quotes kept under 64, 128 and 256 tokens.
+- [Mem0, LangGraph and Timeply on matching user messages](${base}compare/#same-history) Compare raw-source retrieval, excluding hosted services and full assistant accuracy. Measure the quotes kept under 64, 128 and 256 tokens.
 - [Same-input comparison aggregates](${base}benchmarks/source-comparison.json)
 - [Public retrieval and SQLite measurements](${base}benchmarks/evaluation.json)
 - [Splits, model versions and limitations](${github}/blob/v0.6.4/docs/longmemeval.md)

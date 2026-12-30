@@ -1,4 +1,4 @@
-# Bring old conversations into MeetAnew
+# Bring old conversations into Timeply
 
 [0.7.0-rc.3 · 逐条写入、找回下一句 / Incremental writes and the next quote](growth.md)
 

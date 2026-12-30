@@ -3,129 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>给 AI 助手加上长期记忆 | 知今 MeetAnew</title>
-  <meta name="description" content="知今 MeetAnew 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
+  <title>给 AI 助手加上长期记忆 | 忆序 Timeply</title>
+  <meta name="description" content="忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/">
   <link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/">
   <link rel="sitemap" type="application/xml" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/sitemap.xml">
-  <link rel="alternate" type="application/atom+xml" title="知今 MeetAnew" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="忆序 Timeply" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="知今 MeetAnew">
+  <meta property="og:site_name" content="忆序 Timeply">
   <meta property="og:url" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="给 AI 助手加上长期记忆 | 知今 MeetAnew">
-  <meta property="og:description" content="知今 MeetAnew 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
+  <meta property="og:title" content="给 AI 助手加上长期记忆 | 忆序 Timeply">
+  <meta property="og:description" content="忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
   <meta property="og:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="知今 MeetAnew · AI Agent 长期记忆">
+  <meta property="og:image:alt" content="忆序 Timeply · AI Agent 长期记忆">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="给 AI 助手加上长期记忆 | 知今 MeetAnew"><meta name="twitter:description" content="知今 MeetAnew 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
+  <meta name="twitter:title" content="给 AI 助手加上长期记忆 | 忆序 Timeply"><meta name="twitter:description" content="忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。">
   <meta name="twitter:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
-  <meta name="twitter:image:alt" content="知今 MeetAnew · AI Agent 长期记忆">
+  <meta name="twitter:image:alt" content="忆序 Timeply · AI Agent 长期记忆">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../brand/icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"MeetAnew","alternateName":["知今","MeetAnew Memory","Here Evidence Memory"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/icon-512.png","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE","softwareVersion":"0.6.4","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"知今 MeetAnew","alternateName":["MeetAnew","知今","Here Evidence Memory"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#page","name":"给 AI 助手加上长期记忆","description":"知今 MeetAnew 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}}]}</script>
+  <link rel="preload" as="image" href="../brand/axis.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="../timeply.css">
+  <link rel="stylesheet" href="../instrument.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Timeply","alternateName":["忆序","Timeply Memory","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/icon-512.png","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE","softwareVersion":"0.6.4","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"忆序 Timeply","alternateName":["Timeply","忆序","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#page","name":"给 AI 助手加上长期记忆","description":"忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk"}}]}</script>
+  <script type="module" src="../nav.js"></script>
   <script type="module" src="../explore.js"></script>
   <script type="module" src="../story.js"></script><script type="module" src="../journal.js"></script>
 </head>
 <body id="top" class="home">
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap"><a class="brand" href="../zh/"><img src="../brand/meetanew.svg" width="216" height="32" alt="知今 MeetAnew"></a>
+<header class="mast"><div class="wrap"><a class="brand" href="../zh/"><img src="../brand/timeply.svg" width="177" height="32" alt="忆序 Timeply"></a>
 <nav class="links" aria-label="主要导航"><a href="../zh/how-it-works/">原理</a><a href="../zh/import/">导入</a><a href="../zh/compare/">对比</a><a href="../zh/benchmarks/">评测</a><a href="../zh/guide/">文档</a></nav>
+<details class="mobile"><summary aria-label="菜单"><i></i></summary><nav class="links" aria-label="主要导航"><a href="../zh/how-it-works/">原理</a><a href="../zh/import/">导入</a><a href="../zh/compare/">对比</a><a href="../zh/benchmarks/">评测</a><a href="../zh/guide/">文档</a></nav></details>
 <div class="external"><a class="lang" lang="en" href="../">English</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg>
 <span class="github-word">GitHub</span></a></div>
 </div></header>
-<main id="main"><section class="cover wrap" data-journal>
-    <div class="cover-story">
-      <h1>给 AI 助手<br>加上长期记忆。</h1>
-      <p class="subtitle">隔了几个月，知今也能帮助手找回你说过的话，看见你后来的变化。今天怎么想，还得听你说。</p>
-      <p class="subtitle">经你同意，换个应用登录同一账号，也能接着聊。</p>
-      <div class="actions"><a href="../zh/guide/" class="button">接入你的 Agent</a><a href="../downloads/meetanew-5000.html">试查 5,000 条消息 →</a></div>
-      <p class="license"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">MIT 开源</a><i></i>TypeScript<i></i>MCP</p>
-    </div>
-    <article class="bench" id="demo" aria-label="修表铺的故事">
-      <img class="bench-still" src="../workbench.svg" width="480" height="232" alt="修好的双铃闹钟，旁边是店里的铜钥匙" fetchpriority="high">
-      <blockquote class="key-quote">“今天，我把店里的钥匙交了。”</blockquote>
-      <div class="answer-modes" role="group" aria-label="对比三种回复">
-        <button type="button" data-memory="none" aria-pressed="false" disabled>没有记忆</button><button type="button" data-memory="first" aria-pressed="false" disabled>只记得最初</button><button type="button" data-memory="all" aria-pressed="true" disabled>接入知今</button>
-      </div>
-      <div class="key-reply" aria-live="polite" aria-atomic="true">
-        <img src="../brand/symbol.svg" width="23" height="23" alt="" id="reply-icon">
-        <p id="key-reply">我想起你和女儿在爸爸那张工作台上修好的第一只闹钟。今天把钥匙交出去，心里是什么滋味？</p>
-      </div>
-      <div class="bench-links">
-        <a href="#sources" id="inspect-story">查看 3 句原话 ↓</a>
-        <span>虚构案例，回复为示例</span>
-      </div>
-    </article>
-  </section><section class="bridge" id="sources"><div class="wrap">
-    <div class="bridge-intro">
-      <h2>只说了钥匙，<br>怎么想起了闹钟？</h2>
-      <p>知今先找到六月那句带「钥匙」的话，再沿着「修表铺」和「工作台」，找回二月和十月的两段对话。</p>
-      <p>这三句话没有预先打标签。你可以在这里用开源代码重跑一次。</p>
-      <div class="bridge-controls" role="group" aria-label="更改查找条件" hidden>
-        <button type="button" data-run="long">放进 5,000 轮里再找</button>
-        <button type="button" data-run="collision">再加一把钥匙</button>
-        <button type="button" data-run="revoke">关闭日记共享</button>
-        <button type="button" data-run="reset" hidden>还原示例</button>
+<main id="main"><section class="cover" data-journal>
+    <div class="pitch wrap">
+      <h1>给 AI 助手<span>加上长期记忆。</span></h1>
+      <p>从几千轮对话里找回原话和出处，<span>跟上用户后来的改变。</span></p>
+      <div class="actions">
+        <a href="../zh/guide/" class="button">接入忆序</a>
+        <button class="play" type="button" data-run="long" disabled><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.6q0-.6.6-.25l5 3.25q.6.4 0 .8l-5 3.25q-.6.35-.6-.25Z" fill="currentColor"/></svg>试查 5,000 条消息</button>
       </div>
     </div>
-    <div class="evidence-stack">
-      <ol class="evidence-notes" id="evidence-notes"><li data-quote="0">
-      <button type="button" data-source="0" disabled aria-haspopup="dialog">
-        <small><time datetime="2026-02-17T11:09:00Z">2 月 17 日</time><span>日记</span><span class="source-arrow" aria-hidden="true">↗</span></small>
-        <span class="original-words">爸爸走了以后，我总觉得，只要这家<mark>修表铺</mark>还开着，他就还在。</span>
-        <span class="sr">查看出处</span>
-      </button>
-    </li><li data-quote="1">
-      <button type="button" data-source="1" disabled aria-haspopup="dialog">
-        <small><time datetime="2026-06-04T12:36:00Z">6 月 4 日</time><span>陪伴助手</span><span class="source-arrow" aria-hidden="true">↗</span></small>
-        <span class="original-words"><mark>修表铺</mark>的<mark>钥匙</mark>还在我这儿。合同到期我不续租了，爸爸的<mark>工作台</mark>我想搬回家。</span>
-        <span class="sr">查看出处</span>
-      </button>
-    </li><li data-quote="2">
-      <button type="button" data-source="2" disabled aria-haspopup="dialog">
-        <small><time datetime="2026-10-12T13:12:00Z">10 月 12 日</time><span>日记</span><span class="source-arrow" aria-hidden="true">↗</span></small>
-        <span class="original-words"><mark>工作台</mark>搬回家了。周六，我和女儿一起修好了第一只闹钟。</span>
-        <span class="sr">查看出处</span>
-      </button>
-    </li></ol>
-      <div class="trail-status" aria-live="polite" aria-atomic="true">
-        <p id="trail-result">找回 3 句原话。点开可以查看时间和来源。</p>
-        <a class="inline" href="../zh/how-it-works/#trail">查看检索原理 →</a>
+    <div class="axis" id="demo">
+      <div class="query"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m12.3 12.3 5.4 5.4"/></svg>
+        <span>用户说</span><q>今天，我把店里的钥匙交了。</q>
       </div>
-    </div></div>
+      <div class="strip" role="group" aria-label="点开任意蓝色记录，查阅原话">
+        <img width="2560" height="757" alt="" src="../brand/axis.webp" fetchpriority="high">
+        <button class="pin" type="button" data-layer="0" aria-controls="peek" aria-pressed="false" disabled>
+    <span><time datetime="2026-02-17T11:09:00Z">2 月 17 日</time><b>修表铺</b></span><i aria-hidden="true"></i>
+  </button><button class="pin" type="button" data-layer="1" aria-controls="peek" aria-pressed="true" disabled>
+    <span><time datetime="2026-06-04T12:36:00Z">6 月 4 日</time><b>钥匙</b></span><i aria-hidden="true"></i>
+  </button><button class="pin" type="button" data-layer="2" aria-controls="peek" aria-pressed="false" disabled>
+    <span><time datetime="2026-10-12T13:12:00Z">10 月 12 日</time><b>闹钟</b></span><i aria-hidden="true"></i>
+  </button>
+      </div>
+      <div class="peek" id="peek" aria-live="polite" aria-atomic="true">
+        <p id="peek-info">陪伴助手   /   6 月 4 日   /    第 4 轮</p>
+        <blockquote id="peek-quote">“修表铺的钥匙还在我这儿。合同到期我不续租了，爸爸的工作台我想搬回家。”</blockquote>
+        <p id="peek-why"></p>
+        <a class="trace" href="#sources">看助手怎样回答 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <noscript><p class="wrap">以下是静态示例。开启 JavaScript 可在本机重新运行检索。</p></noscript>
+    <div class="offlink"><a href="../downloads/meetanew-5000.html">离线检索工具 ↗</a></div>
+  </section><section class="bridge" id="sources">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="caption">今天，用户发来一句话</p>
+        <h2>“今天，我把店里的钥匙交了。”</h2>
+      </div>
+      <article class="bench" aria-label="对比三种回复">
+        <div class="answer-modes" role="group" aria-label="记忆范围">
+          <button type="button" data-memory="none" aria-pressed="false" disabled>没有记忆</button><button type="button" data-memory="first" aria-pressed="false" disabled>只记得最初</button><button type="button" data-memory="all" aria-pressed="true" disabled>接入忆序</button>
+        </div>
+        <div class="key-reply" aria-live="polite" aria-atomic="true">
+          <img src="../brand/symbol.svg" width="24" height="24" alt="" id="reply-icon">
+          <p id="key-reply">我想起你和女儿在爸爸那张工作台上修好的第一只闹钟。今天把钥匙交出去，心里是什么滋味？</p>
+        </div>
+        <div class="bench-links">
+          <a href="#path" id="inspect-story">查看 3 句原话 ↓</a>
+          <small>虚构故事 · 回复为示例</small>
+        </div>
+      </article>
+      <div class="inspector" id="path">
+        <div class="bridge-intro">
+          <h2 id="trail-title">只说了钥匙，<br>怎么想起了闹钟？</h2>
+          <p id="trail-explain">先找到六月提过「钥匙」的原话。同一句里还有「修表铺」和「工作台」。沿着这两个词，一头找到二月的旧店，一头找到十月修好的闹钟。</p>
+          <div class="bridge-controls" role="group" aria-label="改变检索条件" hidden>
+            <button type="button" data-run="collision">再加一把钥匙</button>
+            <button type="button" data-run="drop-key" hidden>移除第二把钥匙</button>
+            <button type="button" data-run="revoke">关闭日记共享</button>
+            <button type="button" data-run="reset" hidden>还原示例</button>
+          </div>
+          <a class="inline" href="../zh/how-it-works/#trail">查看检索算法 →</a>
+        </div>
+        <div class="evidence-stack">
+          <div class="trail-status" aria-live="polite" aria-atomic="true"><p id="trail-result">找回 3 句原话。点开核对出处，或撤回其中一句。</p></div>
+          <ol class="evidence-notes" id="evidence-notes"><li data-quote="0">
+    <button type="button" data-source="0" disabled aria-haspopup="dialog">
+      <small><time datetime="2026-02-17T11:09:00Z">2 月 17 日</time><span>日记</span><span class="source-arrow" aria-hidden="true">↗</span></small>
+      <span class="original-words">爸爸走了以后，我总觉得，只要这家<mark>修表铺</mark>还开着，他就还在。</span>
+      <span class="sr">查看出处</span>
+    </button>
+  </li><li data-quote="1">
+    <button type="button" data-source="1" disabled aria-haspopup="dialog">
+      <small><time datetime="2026-06-04T12:36:00Z">6 月 4 日</time><span>陪伴助手</span><span class="source-arrow" aria-hidden="true">↗</span></small>
+      <span class="original-words"><mark>修表铺</mark>的<mark>钥匙</mark>还在我这儿。合同到期我不续租了，爸爸的<mark>工作台</mark>我想搬回家。</span>
+      <span class="sr">查看出处</span>
+    </button>
+  </li><li data-quote="2">
+    <button type="button" data-source="2" disabled aria-haspopup="dialog">
+      <small><time datetime="2026-10-12T13:12:00Z">10 月 12 日</time><span>日记</span><span class="source-arrow" aria-hidden="true">↗</span></small>
+      <span class="original-words"><mark>工作台</mark>搬回家了。周六，我和女儿一起修好了第一只闹钟。</span>
+      <span class="sr">查看出处</span>
+    </button>
+  </li></ol>
+          <small>浏览器运行开源 SDK。三句话没有预先标注话题。</small>
+        </div>
+      </div>
+    </div>
     <dialog id="source-detail" aria-labelledby="detail-heading">
       <div><h2 id="detail-heading">那天说过的话</h2>
-        <form method="dialog"><button aria-label="关闭" autofocus>×</button></form></div>
+        <form method="dialog"><button id="close-source" aria-label="关闭" autofocus>×</button></form></div>
       <p id="detail-from"></p><blockquote id="detail-quote"></blockquote><p id="detail-state"></p>
+      <button type="button" id="forget-source">撤回这句，重新查找</button>
     </dialog>
   </section><section class="today wrap" id="today">
     <div>
-      <h2>交了钥匙，一定很难过吗？</h2>
-      <p>二月，你说店开着，就觉得爸爸还在。十个月过去了，今天交出钥匙的感受，只有你自己知道。</p>
-      <a href="../zh/research/" class="inline">为什么要给今天留余地 →</a>
+      <h2>记得那时候。<br>也听听今天。</h2>
+      <p>十个月前，你说店开着就像爸爸还在。今天交出钥匙，是难过，还是松了一口气？旧话能解释这家店为什么重要。今天的感受，要听你自己说。</p>
+      <a href="../zh/research/" class="inline">人会怎么变？看研究依据 →</a>
     </div>
     <div class="replies">
-      <p>换一句今天的回答，看看助手怎么接。</p>
-      <div role="group" aria-label="今天的回答">
+      <p>试着换一句今天的回答</p>
+      <div class="now-options" role="group" aria-label="今天的回答">
         <button type="button" data-now="0" aria-pressed="true" disabled>其实，我松了一口气。</button><button type="button" data-now="1" aria-pressed="false" disabled>我以为准备好了，还是哭了。</button><button type="button" data-now="2" aria-pressed="false" disabled>今天不想聊爸爸。</button><button type="button" data-now="3" aria-pressed="false" disabled>我说的是另一家店。</button>
       </div>
       <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="../brand/symbol.svg"><p id="today-reply">松了一口气。你想接着说说那一刻吗？</p></div>
       <p id="today-effect" hidden aria-live="polite"></p>
-      <p class="paused-example">选“今天不想聊爸爸”，助手就暂停查阅。这一轮不把旧话发给模型。下次你自己问起时，仍能查看获准的原话。</p>
-      <small>查阅次数来自本机运行。回复为示例，实际由接入的 AI 生成。</small>
-      <div class="archive-links"><a href="../zh/tonight/#replies" class="inline">再试一段。收到独唱邀请，助手该替我回绝吗？ →</a></div>
+      <small>本机实测查阅次数。回复为示例。</small>
     </div>
-  </section><details class="deeper" id="try-it"><summary class="wrap">再试一个例子，AI 分得清「决定去」和「真的去了」吗？</summary><section class="journal-sheet" id="timeline"><div class="wrap">
+  </section><details class="deeper wrap" id="try-it"><summary>再试一个例子。决定去演讲，后来真的去了吗？</summary><section class="journal-sheet" id="timeline"><div class="journal-columns">
     <div class="story-intro">
       <h2>九月决定去讲，十月去了吗？</h2>
       <p>她决定去讲十分钟。只看这三次谈话，助手能回答哪些问题？</p>
@@ -141,38 +170,63 @@
         <div id="trial-result" aria-live="polite" hidden><strong id="trial-title"></strong><blockquote id="trial-quote"></blockquote><span id="trial-from" class="byline"></span><details id="trial-full" hidden><summary>看完整原话</summary><p></p></details><p id="trial-note"></p><button type="reset">清空并重试</button></div>
       </form>
     </div>
-  </div></section></details><div class="wrap"><section class="flat" id="stories"><h2>哪些产品能用？</h2><div>
-    <a class="use-row" href="../zh/use-cases/counseling/"><strong>AI 心理咨询</strong><span>上次没谈完的那句话，下次还想聊吗？</span><b aria-hidden="true">↗</b></a><a class="use-row" href="../zh/use-cases/companion/"><strong>AI 陪伴</strong><span>小木船的帆缝好了，舷窗还在琢磨。</span><b aria-hidden="true">↗</b></a><a class="use-row" href="../zh/use-cases/listening/"><strong>倾诉</strong><span>只记住“等我说完再回”，那天的心事不保存。</span><b aria-hidden="true">↗</b></a><a class="use-row" href="../zh/use-cases/personal-agent/"><strong>个人 Agent</strong><span>排练改到上午，日程助手能查到新的时间。</span><b aria-hidden="true">↗</b></a>
-  </div></section><section class="flat" id="api">
-    <div><h2>同一个人，换了应用呢？</h2>
-      <a href="../zh/guide/#account" class="inline">查看账号接入方式 →</a></div>
-    <div class="argument">
-      <h3>只在一个产品点了允许，另一个能看到我的笔记吗？</h3>
-      <p>不能。归处、超师和生生用同一手机号验证账号。只有两边都同意共享，才能互相查阅选中的原话。只在归处和超师开启共享，生生就读不到。</p>
-      <a href="../zh/tonight/" class="inline">试一试。换个应用，今晚还要提醒我吗？ →</a>
-      <h3>以前的对话，可以挑着带过来</h3>
-      <p>“我答应主持年会，后来上台了吗？”打开旧聊天，搜“年会”。真正的答案，藏在一句没提年会的话里。你可以挑出想带走的几句，也可以授权应用批量导入。</p>
-      <div class="archive-links"><a href="../zh/import/" class="inline">打开年会故事 →</a>
-        <a href="../zh/import/#desk" class="inline">导入后，能找回哪句？</a></div>
-    </div></section><section class="flat" id="compare">
-    <div><h2>和其他记忆系统有什么区别？</h2>
-    <a href="../zh/compare/#same-history" class="inline">128 个 token 能带回哪句话？看三种检索实测</a><br>
-    <a href="../zh/compare/" class="inline">查看六种方案与资料来源</a></div>
-    <div class="shortlist">
-      <div><h3>知今 MeetAnew</h3><p>在自己的应用里保存用户原话，追踪变化，回复前再查一次授权。</p></div><div><h3>Mem0</h3><p>从对话中自动提炼偏好和事实。也可关闭推断，保留原文。</p></div><div><h3>Zep / Graphiti</h3><p>把人、事和关系放到时间线上，查询某段关系在什么时候成立。</p></div><div><h3>Letta</h3><p>让多个 Agent 一起维护可编辑的记忆文件。</p></div>
-    </div></section><section class="flat" id="research"><div><h2>半年后换个聊天窗口，AI 还知道我说过什么吗？</h2>
-    <a href="../zh/benchmarks/#rounds" class="inline">看 5,000 轮对话怎么逐条核对</a></div>
-    <div><p>我们把修表铺的三句原话放进 5,000 条发言，关掉数据库再打开。只用「钥匙」这个线索，找到了第一轮的修表铺，也找到了后来修好的闹钟。</p>
-    <p>这个故事是虚构的。换成公开的 LongMemEval-S 英文题，本地检索在 365 题里有 317 题能从前五条找全相关会话。另有 23 题缺少依据，检索仍给出了线索。回答以前，得核对原话。</p>
-    <p>问“我那次调动申请有结果了吗？”排在第一的却是堂姐的好消息。 <a href="../zh/whose-story/" class="inline">看这次检索怎么认错了人 →</a></p>
-    <p><a href="../zh/whose-story/#letters" class="inline">给弟弟的信，弟弟给我的信。两封信，AI 分得清吗？ →</a></p>
-    <h3>找到了正确原文，助手还会答错吗？</h3>
-    <p>会。24 道中文选择题，原话都找到了，小模型只答对 16 题。 <a href="../zh/benchmarks/#answer-check" class="inline">看看错在哪儿</a></p>
-    <p>另一次十万条短句的测试中，含索引的加密数据库占 27.23 MB。发给模型的三句中文原话、日期和提示合计 124 个 token。</p>
-    <p><a href="../zh/learning/#mine" class="inline">把爸妈接来住一周，还是回家住了三天？看看助手漏了哪句话 →</a></p>
-    <p><a href="../zh/benchmarks/#originals" class="inline">只想翻出当时的原话？试试不调用模型的查法 →</a></p>
-    <a href="../zh/benchmarks/#cost" class="inline">十万轮要查多久，怎样省 token？ →</a></div></section><section class="flat" id="quickstart"><div><h2>接入你的 Agent</h2><p>MIT　·　TypeScript　·　MCP</p></div>
-    <div><p id="storage">知今是支持中英文的开源记忆组件。接进 TypeScript 项目，或通过 MCP 让聊天机器人在新对话里引用以前的消息。要想下次登录后还能接着聊，请在服务端配置持久化存储。</p>
-    <div id="faq" class="actions"><a href="../zh/guide/" class="button">查看接入文档</a><a href="../zh/mcp/">试用 MCP</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub ↗</a></div></div></section></div></main>
-<footer><div class="wrap"><a class="brand" href="../zh/"><img src="../brand/meetanew.svg" width="216" height="32" alt="知今 MeetAnew"></a><nav class="links" aria-label="更多链接"><a href="../zh/guide/">接入指南</a><a href="../zh/mcp/">MCP</a><a href="../zh/learning/">记忆与训练</a><a href="../zh/research/">研究</a><a href="../zh/brand/">品牌素材</a><a href="../zh/feed.xml">订阅</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4">v0.6.4</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
+  </div></section></details><section id="method" class="method wrap">
+    <h2>几千轮对话，<br>只带回这次需要的几句。</h2>
+    <div class="steps"><div>
+      <div class="diagram" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="29" height="35" rx="5"/><path d="M15 15h15M15 21h10M15 27h6"/><path stroke="var(--accent)" d="M29 28v15l5-4 5 4V28z" fill="var(--paper)"/></svg></div><h3>原话和出处一起存</h3><p>用户选中的话连同日期、应用、会话和轮次一起保存。如果第一条搜到的是堂姐的好消息，要先核对这次问的是谁。</p><a href="../zh/import/" class="inline">导入旧对话 →</a>
+    </div><div>
+      <div class="diagram" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26h13l7-12h14M19 26l7 11h14"/><circle cx="6" cy="26" r="4" fill="var(--paper)"/><circle cx="40" cy="14" r="4" fill="var(--paper)"/><circle cx="40" cy="37" r="4" fill="var(--tint)" stroke="var(--accent)"/></svg></div><h3>沿线索找回前后两句</h3><p>问今天的安排，优先找最新确认。问怎么改的，就把前后两次原话一起找出来。事情对不上，先请用户确认。</p><a href="../zh/how-it-works/" class="inline">看检索过程 →</a>
+    </div><div>
+      <div class="diagram" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="19" width="32" height="23" rx="6"/><path d="M15 19v-5a9 9 0 0 1 18 0v5"/><path d="m18 30 4 4 8-8" stroke="var(--accent)"/></svg></div><h3>回复前，再查一次授权</h3><p>只把符合 token 预算的原话交给 AI。生成回复时如果用户撤回授权，应用复查后就能拦下旧回复。</p><a href="../zh/guide/#account" class="inline">查看接入代码 →</a>
+    </div></div>
+  </section><section id="api" class="connection">
+    <div class="wrap">
+      <div class="connection-head">
+        <h2>一个账号，三款应用。<br>谁能看到这句话？</h2>
+        <p>归处、超师和生生通过验证手机号认出同一账号。用户决定哪些原话能在产品之间共享，可以随时撤回。</p>
+      </div>
+      <div class="relay">
+        <div class="relay-controls" role="group" aria-label="更改授权与账号">
+          <button type="button" data-account="two" aria-pressed="true" disabled>只开两款</button><button type="button" data-account="all" aria-pressed="false" disabled>三款都开</button><button type="button" data-account="other" aria-pressed="false" disabled>生生换账号</button><button type="button" data-account="revoke" aria-pressed="false" disabled>归处撤回</button>
+        </div>
+        <div class="relay-readout" aria-live="polite" aria-atomic="true">
+          <blockquote>“以后给我建议前，先问问我想不想听。”</blockquote>
+          <ol><li data-app="0" data-found="true"><strong>归处</strong><b>账号 A</b><span>已分享</span></li><li data-app="1" data-found="true"><strong>超师</strong><b>账号 A</b><span>能查到</span></li><li data-app="2" data-found="false"><strong>生生</strong><b>账号 A</b><span>未授权</span></li></ol>
+          <p id="account-help">只有归处和超师已获同意。生生暂时不能查到这句话。</p>
+        </div>
+        <small>用虚构账号在本机运行 SDK。接入自己的产品时，由服务器验证身份。</small>
+      </div>
+      <div class="links-row">
+        <a href="../zh/guide/#account">多产品账号怎么接 →</a>
+        <a href="../zh/tonight/">换个应用再问一次 →</a>
+      </div>
+    </div>
+  </section><div class="wrap"><section class="split" id="stories">
+    <h2>换一次对话，<br>哪些事值得记住？</h2>
+    <div class="uses"><a href="../zh/use-cases/counseling/"><strong>AI 心理咨询</strong><span>上次的话还没说完。重开会谈，先问今天想不想接着聊。</span><b aria-hidden="true">↗</b></a><a href="../zh/use-cases/companion/"><strong>AI 陪伴</strong><span>船帆已经缝好了。下次再问，记得问还没装的舷窗。</span><b aria-hidden="true">↗</b></a><a href="../zh/use-cases/listening/"><strong>倾诉</strong><span>记住「等我说完再回」。那天倾诉的事可以不保存。</span><b aria-hidden="true">↗</b></a><a href="../zh/use-cases/personal-agent/"><strong>个人 Agent</strong><span>排练改到上午，日程助手也能拿到改期的那条消息。</span><b aria-hidden="true">↗</b></a></div>
+  </section><section class="split" id="compare">
+    <div><h2>哪种记忆系统<br>适合你的产品？</h2>
+      <a href="../zh/compare/" class="inline">对比六种方案 →</a></div>
+    <div class="choices"><div><h3>忆序 Timeply</h3><p>需要回到用户的原话，追踪哪句话后来变了，发出回复前复查授权。</p></div><div><h3>Mem0</h3><p>希望模型自动提炼偏好与事实。也可以关闭推断，保留原话。</p></div><div><h3>Zep / Graphiti</h3><p>关心人、事和关系在某个时间点如何关联。</p></div><div><h3>Letta</h3><p>让多个 Agent 一起维护可编辑的记忆文件。</p></div>
+      <a href="../zh/compare/#same-history" class="inline">给同一批原话，64 个 token 能带回多少？ →</a></div></section></div><section id="research">
+    <div class="wrap">
+      <div class="score-head"><h2>能记住多少？<br>我们把漏掉的也算进去。</h2>
+        <p>开源实测，5,000 条中文合成发言。24 件事的前后两句已正确关联，每件事换两种问法。</p>
+      </div>
+      <dl class="numbers">
+       <div><dt>41<span> / 48</span></dt><dd>80 token 内送齐两句。另 7 次因人物不清，暂不发送。</dd></div>
+       <div><dt>62<span> tokens</span></dt><dd>送齐时的记忆输入中位数。只计算记忆部分。</dd></div>
+       <div><dt>2<span> 次</span></dt><dd>已知关联后每次读取两条原话。只回看原话无需调用对话模型。</dd></div>
+      </dl>
+      <div class="links-row"><a href="../zh/tonight/#tokens">核对 48 次结果 →</a><a href="../zh/benchmarks/#deployment">另看三款产品的联测 →</a></div>
+      <div class="split questions"><div><h2>最难的几件事</h2>
+        <a href="../zh/learning/#mine" class="inline">模型怎样学会分清谁的事 →</a></div>
+        <div><details name="limits"><summary>换个聊天窗口，半年前说的事还在吗？</summary><p>可以，前提是用户允许保存，应用也配置了持久化存储。新窗口登录同一账号，聊天机器人就能按这次的问题查早先的消息。只在内存里试跑，重启后不会保留。</p><a href="../zh/guide/#account" class="inline">查看跨会话配置 →</a></details><details name="limits"><summary>忘了最初怎么问的，可以翻回原话吗？</summary><p>可以。只要记录仍获授权，在手机上也能打开原文，查看第一句和中间几次改口的日期、应用和会话。只回看原话时，不用把内容发给大模型。</p><a href="../zh/benchmarks/#originals" class="inline">打开原话查看器 →</a></details><details name="limits"><summary>换个说法，还能找到吗？</summary><p>有时会漏。LongMemEval-S 英文题里，本地文字检索在 365 题里有 317 题能从前五条找全相关会话。还有 23 题在历史里没有答案，系统仍给出了线索。</p><a href="../zh/compare/#same-history" class="inline">对比三套检索实现 →</a></details><details name="limits"><summary>用户改了决定，几十个 token 能让模型看懂吗？</summary><p>“最近下夜班太晚，先把这个习惯停一阵。”只看这一句，助手不知道应该停掉哪条提醒。把一月约好的睡前日记也带上，记忆部分从 39 增到 62 个 token。两句需要一起引用时，如果预算放不下，就先不发。</p><a href="../zh/tonight/#tokens" class="inline">动手调节上限 →</a></details><details name="limits"><summary>十万条记录和索引要占多大磁盘空间？</summary><p>在一组短消息上，含索引的加密 SQLite 文件从 43.59 MB 缩至 27.23 MB。备份和可选模型另算。另一组中文检索测试中，BGE 小模型和分词器单独占 24.45 MB。</p><a href="../zh/benchmarks/#cost" class="inline">看存储与延迟实测 →</a></details><details name="limits"><summary>找到了原话，AI 就一定答得对吗？</summary><p>检索有时会把堂姐申请调动的好消息排在我的申请前面。即使准备好正确原文，一次小模型测试也只答对了 24 道中文选择题里的 16 道。</p><a href="../zh/benchmarks/#answer-check" class="inline">查看答错的题 →</a></details></div>
+      </div>
+    </div>
+  </section><section class="start wrap" id="quickstart"><h2>把忆序接进你的 Agent。</h2>
+    <p id="storage">忆序是开源的中英文聊天机器人记忆组件。接入后，新对话可以直接引用以前的消息，标出当时的日期、应用和轮次。</p>
+    <p class="stack">JavaScript 与 TypeScript 可直接使用，无需向量库。<br>多个产品共用同一账号的长期记忆，要在服务端验证身份、保存授权，也可通过 MCP 只读查询。</p>
+    <div id="faq" class="actions"><a href="../zh/guide/" class="button">开始接入</a><a href="../zh/import/#desk">导入历史对话</a><a href="../zh/mcp/">MCP</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub ↗</a></div></section></main>
+<footer><div class="wrap"><a class="brand" href="../zh/"><img src="../brand/timeply.svg" width="177" height="32" alt="忆序 Timeply"></a><nav class="links" aria-label="更多链接"><a href="../zh/guide/">接入指南</a><a href="../zh/mcp/">MCP</a><a href="../zh/learning/">记忆与训练</a><a href="../zh/research/">研究</a><a href="../zh/brand/">品牌素材</a><a href="../zh/feed.xml">订阅</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4">v0.6.4</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
 </body></html>

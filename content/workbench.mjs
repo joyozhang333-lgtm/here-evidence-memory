@@ -1,39 +1,44 @@
 import {memories,story,runStory} from "../site/workbench.js";
 import {createAgentMemory} from "../dist/agent.js";
 
-export function workbench({lang,t,go,prefix,link,github,e}){
+export function workbench({lang,t,go,prefix,link,e}){
   const copy=story[lang];
   const found=runStory(createAgentMemory,lang);
   const {links}=found.match;
   if(found.mode!=="all"||links.length!==2||!copy.phrases.every(p=>links.some(l=>l.phrase===p))||
       runStory(createAgentMemory,lang,{shared:false}).mode!=="limited"||
       runStory(createAgentMemory,lang,{collision:true}).mode!=="clarify")throw Error("Review the untagged case: "+lang);
-  const primary=t("接入你的 Agent","Get started");
-  const action=`<div class="actions">${link(go("guide/"),primary,"button")}${link(prefix+"downloads/meetanew-5000.html",t("试查 5,000 条消息 →","5k chat lab (中文) →"))}</div>`;
-  const modes=[["none",t("没有记忆","No memory")],["first",t("只记得最初","First chat only")],["all",t("接入知今","MeetAnew")]];
-  const hero=`<section class="cover wrap" data-journal>
-    <div class="cover-story">
-      <h1>${t("给 AI 助手<br>加上长期记忆。","Give your agent<br>long-term memory.")}</h1>
-      <p class="subtitle">${t("隔了几个月，知今也能帮助手找回你说过的话，看见你后来的变化。今天怎么想，还得听你说。","MeetAnew helps your agent find what you said months ago and what changed since. How you feel today is yours to say.")}</p>
-      <p class="subtitle">${t("经你同意，换个应用登录同一账号，也能接着聊。","With permission, the conversation can continue across apps on the same account.")}</p>
-      ${action}
-      <p class="license">${link(github,t("MIT 开源","Open source · MIT"))}<i></i>TypeScript<i></i>MCP</p>
+  const modes=[["none",t("没有记忆","No memory")],["first",t("只记得最初","First chat only")],["all",t("接入忆序","Timeply")]];
+  const labels=[copy.phrases[0],t("钥匙","Keys"),t("闹钟","Clock")];
+  const pins=memories.map((row,i)=>`<button class="pin" type="button" data-layer="${i}" aria-controls="peek" aria-pressed="${i===1}" disabled>
+    <span><time datetime="${row.at}">${copy.dates[i]}</time><b>${e(labels[i])}</b></span><i aria-hidden="true"></i>
+  </button>`).join("");
+  const hero=`<section class="cover" data-journal>
+    <div class="pitch wrap">
+      <h1>${t("给 AI 助手<span>加上长期记忆。</span>","Give your agent <span>long-term memory.</span>")}</h1>
+      <p>${t("从几千轮对话里找回原话和出处，<span>跟上用户后来的改变。</span>","Find what someone actually said, where they said it and what changed since.")}</p>
+      <div class="actions">
+        ${link(go("guide/"),t("接入忆序","Get started"),"button")}
+        <button class="play" type="button" data-run="long" disabled><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.6q0-.6.6-.25l5 3.25q.6.4 0 .8l-5 3.25q-.6.35-.6-.25Z" fill="currentColor"/></svg>${t("试查 5,000 条消息","Try 5,000 messages")}</button>
+      </div>
     </div>
-    <article class="bench" id="demo" aria-label="${t("修表铺的故事","The repair shop")}">
-      <img class="bench-still" src="${prefix}workbench.svg" width="480" height="232" alt="${t("修好的双铃闹钟，旁边是店里的铜钥匙","A repaired alarm clock and an old brass key")}" fetchpriority="high">
-      <blockquote class="key-quote">${t("“","“")}${e(copy.user)}”</blockquote>
-      <div class="answer-modes" role="group" aria-label="${t("对比三种回复","Compare three replies")}">
-        ${modes.map(([id,label])=>`<button type="button" data-memory="${id}" aria-pressed="${id==="all"}" disabled>${label}</button>`).join("")}
+    <div class="axis" id="demo">
+      <div class="query"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m12.3 12.3 5.4 5.4"/></svg>
+        <span>${t("用户说","Message")}</span><q>${e(copy.user)}</q>
       </div>
-      <div class="key-reply" aria-live="polite" aria-atomic="true">
-        <img src="${prefix}brand/symbol.svg" width="23" height="23" alt="" id="reply-icon">
-        <p id="key-reply">${e(found.reply)}</p>
+      <div class="strip" role="group" aria-label="${t("点开任意蓝色记录，查阅原话","Select a blue record to read the source")}">
+        <img width="2560" height="757" alt="" src="${prefix}brand/axis.webp" fetchpriority="high">
+        ${pins}
       </div>
-      <div class="bench-links">
-        <a href="#sources" id="inspect-story">${t("查看 3 句原话 ↓","See the 3 sources ↓")}</a>
-        <span>${t("虚构案例，回复为示例","Fictional story · Sample replies")}</span>
+      <div class="peek" id="peek" aria-live="polite" aria-atomic="true">
+        <p id="peek-info">${copy.names[memories[1].product]}   /   ${copy.dates[1]}   /    ${t("第 4 轮","Turn 4")}</p>
+        <blockquote id="peek-quote">“${e(found.rows[1].text)}”</blockquote>
+        <p id="peek-why"></p>
+        <a class="trace" href="#sources">${t("看助手怎样回答","See the agent’s reply")} <span aria-hidden="true">↓</span></a>
       </div>
-    </article>
+    </div>
+    <noscript><p class="wrap">${t("以下是静态示例。开启 JavaScript 可在本机重新运行检索。","Static example. Enable JavaScript to rerun the search locally.")}</p></noscript>
+    <div class="offlink">${link(prefix+"downloads/meetanew-5000.html",t("离线检索工具 ↗","Offline lab (中文) ↗"))}</div>
   </section>`;
   function quote(m){
     let s=e(m[lang]);
@@ -43,53 +48,71 @@ export function workbench({lang,t,go,prefix,link,github,e}){
     return s;
   }
   const sourceList=memories.map((m,i)=>`<li data-quote="${i}">
-      <button type="button" data-source="${i}" disabled aria-haspopup="dialog">
-        <small><time datetime="${m.at}">${copy.dates[i]}</time><span>${copy.names[m.product]}</span><span class="source-arrow" aria-hidden="true">↗</span></small>
-        <span class="original-words">${quote(m)}</span>
-        <span class="sr">${t("查看出处","Source details")}</span>
-      </button>
-    </li>`).join("");
-  const bridge=`<section class="bridge" id="sources"><div class="wrap">
-    <div class="bridge-intro">
-      <h2>${t("只说了钥匙，<br>怎么想起了闹钟？","How did a key lead<br>to an alarm clock?")}</h2>
-      <p>${t("知今先找到六月那句带「钥匙」的话，再沿着「修表铺」和「工作台」，找回二月和十月的两段对话。","The keys appear in June’s chat. Two phrases in that same message lead to February’s repair shop and October’s workbench.")}</p>
-      <p>${t("这三句话没有预先打标签。你可以在这里用开源代码重跑一次。","No topic tags were added. Try the open-source search here in your browser.")}</p>
-      <div class="bridge-controls" role="group" aria-label="${t("更改查找条件","Try a different history")}" hidden>
-        <button type="button" data-run="long">${t("放进 5,000 轮里再找","Try 5,000 turns")}</button>
-        <button type="button" data-run="collision">${t("再加一把钥匙","Add a second key")}</button>
-        <button type="button" data-run="revoke">${t("关闭日记共享","Revoke journal access")}</button>
-        <button type="button" data-run="reset" hidden>${t("还原示例","Reset")}</button>
+    <button type="button" data-source="${i}" disabled aria-haspopup="dialog">
+      <small><time datetime="${m.at}">${copy.dates[i]}</time><span>${copy.names[m.product]}</span><span class="source-arrow" aria-hidden="true">↗</span></small>
+      <span class="original-words">${quote(m)}</span>
+      <span class="sr">${t("查看出处","Source details")}</span>
+    </button>
+  </li>`).join("");
+  const bridge=`<section class="bridge" id="sources">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="caption">${t("今天，用户发来一句话","A message arrives today")}</p>
+        <h2>“${e(copy.user)}”</h2>
+      </div>
+      <article class="bench" aria-label="${t("对比三种回复","Compare three replies")}">
+        <div class="answer-modes" role="group" aria-label="${t("记忆范围","Available history")}">
+          ${modes.map(([id,label])=>`<button type="button" data-memory="${id}" aria-pressed="${id==="all"}" disabled>${label}</button>`).join("")}
+        </div>
+        <div class="key-reply" aria-live="polite" aria-atomic="true">
+          <img src="${prefix}brand/symbol.svg" width="24" height="24" alt="" id="reply-icon">
+          <p id="key-reply">${e(found.reply)}</p>
+        </div>
+        <div class="bench-links">
+          <a href="#path" id="inspect-story">${t("查看 3 句原话 ↓","See the 3 sources ↓")}</a>
+          <small>${t("虚构故事 · 回复为示例","Fictional story · Sample replies")}</small>
+        </div>
+      </article>
+      <div class="inspector" id="path">
+        <div class="bridge-intro">
+          <h2 id="trail-title">${t("只说了钥匙，<br>怎么想起了闹钟？","How did a key lead<br>to an alarm clock?")}</h2>
+          <p id="trail-explain">${t("先找到六月提过「钥匙」的原话。同一句里还有「修表铺」和「工作台」。沿着这两个词，一头找到二月的旧店，一头找到十月修好的闹钟。","“Keys” finds the June message. Two phrases in that one line lead back to February’s repair shop and ahead to October’s workbench.")}</p>
+          <div class="bridge-controls" role="group" aria-label="${t("改变检索条件","Try a different history")}" hidden>
+            <button type="button" data-run="collision">${t("再加一把钥匙","Add another key")}</button>
+            <button type="button" data-run="drop-key" hidden>${t("移除第二把钥匙","Remove second key")}</button>
+            <button type="button" data-run="revoke">${t("关闭日记共享","Revoke journal access")}</button>
+            <button type="button" data-run="reset" hidden>${t("还原示例","Reset")}</button>
+          </div>
+          <a class="inline" href="${go('how-it-works/#trail')}">${t("查看检索算法 →","Read the algorithm →")}</a>
+        </div>
+        <div class="evidence-stack">
+          <div class="trail-status" aria-live="polite" aria-atomic="true"><p id="trail-result">${t("找回 3 句原话。点开核对出处，或撤回其中一句。","3 matches. Open a quote to check the source or remove it.")}</p></div>
+          <ol class="evidence-notes" id="evidence-notes">${sourceList}</ol>
+          <small>${t("浏览器运行开源 SDK。三句话没有预先标注话题。","Your browser runs the open-source SDK. No topic tags were added.")}</small>
+        </div>
       </div>
     </div>
-    <div class="evidence-stack">
-      <ol class="evidence-notes" id="evidence-notes">${sourceList}</ol>
-      <div class="trail-status" aria-live="polite" aria-atomic="true">
-        <p id="trail-result">${t("找回 3 句原话。点开可以查看时间和来源。","3 sources found. Open a quote to see when and where it was written.")}</p>
-        <a class="inline" href="${go('how-it-works/#trail')}">${t("查看检索原理 →","See the retrieval method →")}</a>
-      </div>
-    </div></div>
     <dialog id="source-detail" aria-labelledby="detail-heading">
       <div><h2 id="detail-heading">${t("那天说过的话","In their own words")}</h2>
-        <form method="dialog"><button aria-label="${t("关闭","Close")}" autofocus>×</button></form></div>
+        <form method="dialog"><button id="close-source" aria-label="${t("关闭","Close")}" autofocus>×</button></form></div>
       <p id="detail-from"></p><blockquote id="detail-quote"></blockquote><p id="detail-state"></p>
+      <button type="button" id="forget-source">${t("撤回这句，重新查找","Remove this quote and search again")}</button>
     </dialog>
   </section>`;
   const today=`<section class="today wrap" id="today">
     <div>
-      <h2>${t("交了钥匙，一定很难过吗？","Does handing back the keys have to hurt?")}</h2>
-      <p>${t("二月，你说店开着，就觉得爸爸还在。十个月过去了，今天交出钥匙的感受，只有你自己知道。","In February, you said that keeping the shop open made it feel like Dad was still there. Ten months later, only you can say what it means to give back the keys.")}</p>
-      ${link(go('research/'),t("为什么要给今天留余地 →","Read the research →"),"inline")}
+      <h2>${t("记得那时候。<br>也听听今天。","Remember then.<br>Listen now.")}</h2>
+      <p>${t("十个月前，你说店开着就像爸爸还在。今天交出钥匙，是难过，还是松了一口气？旧话能解释这家店为什么重要。今天的感受，要听你自己说。","In February, the shop kept your dad close. Today, handing back the keys might bring grief or relief. The history tells us why the shop mattered. Only you can say what it means now.")}</p>
+      ${link(go('research/'),t("人会怎么变？看研究依据 →","Why leave room for change? →"),"inline")}
     </div>
     <div class="replies">
-      <p>${t("换一句今天的回答，看看助手怎么接。","Choose what you’d say today.")}</p>
-      <div role="group" aria-label="${t("今天的回答","Your answer today")}">
+      <p>${t("试着换一句今天的回答","Choose what you’d say today")}</p>
+      <div class="now-options" role="group" aria-label="${t("今天的回答","Your answer today")}">
         ${copy.follow.map(([line],i)=>`<button type="button" data-now="${i}" aria-pressed="${!i}" disabled>${line}</button>`).join("")}
       </div>
       <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="${prefix}brand/symbol.svg"><p id="today-reply">${copy.follow[0][1]}</p></div>
       <p id="today-effect" hidden aria-live="polite"></p>
-      <p class="paused-example">${t("选“今天不想聊爸爸”，助手就暂停查阅。这一轮不把旧话发给模型。下次你自己问起时，仍能查看获准的原话。","Choose “I’d rather not talk about Dad today” and the assistant skips history this turn. If you ask later, it can still look up the messages you chose to share.")}</p>
-      <small>${t("查阅次数来自本机运行。回复为示例，实际由接入的 AI 生成。","Your browser checks the lookup count. Replies are illustrative. Your agent writes the answer.")}</small>
-      <div class="archive-links">${link(go("tonight/#replies"),t("再试一段。收到独唱邀请，助手该替我回绝吗？ →","Another story. Should my assistant turn down a solo for me? →"),"inline")}</div>
+      <small>${t("本机实测查阅次数。回复为示例。","Local read count. Illustrative responses.")}</small>
     </div>
   </section>`;
   return {hero,bridge,today};

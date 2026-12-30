@@ -14,7 +14,7 @@ const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
 assert.equal(new Set(pages).size,32);
 const {scenarios}=await import("../site/scenarios.js");
-const mime={".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
+const mime={".webp":"image/webp",".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
   const url=new URL(req.url,"http://localhost");
   const file=url.pathname.slice(prefix.length) + (url.pathname.endsWith("/")?"index.html":"");
@@ -80,7 +80,7 @@ try {
     if(path==="brand/"){
       assert.equal(await page.locator('.signatures figure').count(),6);
       assert.equal(await page.locator('.print-shelf figure').count(),4);
-      assert.match(await page.locator("#press-intro").textContent(),/MeetAnew/);
+      assert.match(await page.locator("#press-intro").textContent(),/Timeply/);
       for(const story of scenarios){
         const expected=`brand/prints/${story.id}-${lang}.png`;
         const poster=readFileSync(join("site",expected));
@@ -88,14 +88,14 @@ try {
         assert.equal(poster.readUInt32BE(20),1440);
         assert.equal(await page.locator('.print-shelf a[download][href$="'+expected+'"]').count(),1);
       }
-      const kit=page.locator('a[download][href$="meetanew-brand.zip"]');
+      const kit=page.locator('a[download][href$="timeply-brand.zip"]');
       assert.equal(await kit.count(),1);
-      assert.equal(readFileSync("site/brand/meetanew-brand.zip").toString("ascii",0,2),"PK");
+      assert.equal(readFileSync("site/brand/timeply-brand.zip").toString("ascii",0,2),"PK");
     }
     const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert(JSON.stringify(structured).includes('Here Evidence Memory'));
-    assert.equal(structured['@graph'][0].name,'MeetAnew');
-    assert((await page.locator('.mast .brand img').getAttribute('alt')).includes('MeetAnew'));
+    assert.equal(structured['@graph'][0].name,'Timeply');
+    assert((await page.locator('.mast .brand img').getAttribute('alt')).includes('Timeply'));
     const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>a.href));
     for (const dest of links.filter(x=>x.startsWith(origin))) {
       const u=new URL(dest);
@@ -260,6 +260,24 @@ try {
     }
     if (!path) {
       assert.equal(await page.locator('.cover a[href$="/meetanew-5000.html"]').count(),1);
+      await page.locator(".strip img").evaluate(i=>i.decode());
+      assert.equal(await page.locator(".strip img").evaluate(i=>i.naturalWidth),2560);
+      const pin=i=>page.locator('[data-layer="'+i+'"]');
+      for(const [i,words,source] of [[0,/爸爸走了|After Dad/,/日记|Journal/],[2,/周六|Saturday/,/日记|Journal/],[1,/不续租|renew/,/陪伴助手|Companion/]]){
+        await pin(i).click();
+        assert.match(await page.locator("#peek-quote").textContent(),words);
+        assert.match(await page.locator("#peek-info").textContent(),source);
+        assert.equal(await pin(i).getAttribute("aria-pressed"),"true");
+      }
+      await pin(1).press("ArrowLeft");
+      assert.equal(await pin(0).getAttribute("aria-pressed"),"true");
+      await pin(0).press("ArrowRight");
+      for(const [id,seen] of [["all","111"],["other","110"],["revoke","000"],["two","110"]]){
+        await page.locator('[data-account="'+id+'"]').click();
+        assert.equal(await page.locator("[data-app]").evaluateAll(apps=>apps.map(el=>Number(el.dataset.found==="true")).join("")),seen);
+        if(id==="other")assert.match(await page.locator('[data-app="2"] b').textContent(),/ B/);
+        if(id==="revoke")assert.match(await page.locator("#account-help").textContent(),/复核|final check/);
+      }
       await page.locator("#try-it > summary").click();
       await page.waitForSelector("#try-memory:visible",{timeout:15000});
       const readings=page.locator(".reading details");
@@ -452,6 +470,20 @@ try {
       const split=await page.locator("header.mast a").evaluateAll(links=>links.filter(a=>a.offsetHeight>48).map(a=>a.innerText));
       assert.deepEqual(split,[],pagePath+" navigation wrapped at "+width);
       if(!path){
+        if(width===320||width===390){
+          const dropdown=page.locator(".mast .mobile");
+          await dropdown.locator("summary").click();
+          assert.equal(await dropdown.locator("nav a:visible").count(),5);
+          await page.keyboard.press("Escape");
+          assert.equal(await dropdown.locator("nav a:visible").count(),0);
+        }
+        const targets=page.locator(".strip button:visible");
+        assert.equal(await targets.count(),3);
+        assert(await targets.evaluateAll(arr=>arr.every(n=>{
+          const b=n.getBoundingClientRect();
+          const caption=n.querySelector("span").getBoundingClientRect();
+          return b.width>=44&&b.height>=44&&caption.left>=0&&caption.right<=innerWidth;
+        })));
         for(const [mode,expected] of [["none",/什么店|keys for/],["first",/一定很难过|heartbroken/],["all",/第一只闹钟|alarm clock/]]){
           await page.locator('[data-memory="'+mode+'"]').click({timeout:15000});
           assert.match(await page.locator("#key-reply").textContent(),expected);
@@ -462,7 +494,7 @@ try {
           assert(await page.locator("dialog[open]").isVisible());
           assert.match(await page.locator("#detail-from").textContent(),[/02-17/,/06-04/,/10-12/][i]);
           assert.match(await page.locator("#detail-quote").textContent(),pattern);
-          if(i===0)await page.keyboard.press("Escape");else await page.locator("#source-detail button").click();
+          if(i===0)await page.keyboard.press("Escape");else await page.locator("#close-source").click();
           assert.equal(await page.locator("dialog[open]").count(),0);
         }
         for (const [i,pattern] of [[1,/眼泪|cried/],[2,/今天就聊|leave it there/],[3,/另一家|mixed up/],[0,/松了|Relieved/]]){
@@ -472,7 +504,11 @@ try {
           assert.equal(await effect.getAttribute("data-action"),["listen","listen","pause","clarify"][i]);
           assert.match(await effect.textContent(),/0 句旧话|turn: 0/);
         }
-        const act=value=>page.locator('[data-run="'+value+'"]').click({timeout:15000});
+        const idle=()=>page.locator(".evidence-stack[aria-busy=false]").waitFor({timeout:20000});
+        const act=async value=>{
+          await page.locator('[data-run="'+value+'"]').click({timeout:15000});
+          await idle();
+        };
         if(width===390||width===1280){
           await act("long");
           await page.locator(".evidence-stack[aria-busy=false]").waitFor({timeout:20000});
@@ -481,13 +517,45 @@ try {
           assert(network.every(([method,u])=>method==="GET"&&u.startsWith(origin+prefix)&&/\/(story-worker|agent|workbench)\.js$/u.test(u)),JSON.stringify(network));
           network.length=0;
         }
+        if(width===390||width===1280||width===320){
+          const remove=async i=>{
+            await page.locator('[data-source="'+i+'"]').click();
+            await page.locator("#forget-source").click();
+            await idle();
+            assert.equal(await page.locator("#detail-quote").textContent(),"");
+            assert.equal(await page.locator('[data-layer="'+i+'"]').isVisible(),false);
+            return page.locator(".strip").getAttribute("data-mask");
+          };
+          assert.equal(await remove(2),"110");
+          assert.match(await page.locator("#key-reply").textContent(),/之前打算|wanted/);
+          assert.equal(await remove(1),"000");
+          assert.equal(await page.locator("#peek-quote").textContent(),"");
+          await act("reset");
+          assert.equal(await remove(0),"011");
+          assert.match(await page.locator("#key-reply").textContent(),/搬回家了|brought/);
+          assert.equal(await page.locator('[data-memory="first"]').isDisabled(),true);
+          await act("reset");
+        }
         await act("collision");
         assert.equal(await page.locator("[data-source]:visible").count(),0);
+        assert.equal(await page.locator("[data-layer]:visible").count(),0);
+        assert.equal(await page.locator("#peek-quote").textContent(),"");
         assert.match(await page.locator("#key-reply").textContent(),/哪一把|Which keys/);
         await act("revoke");
+        assert.equal(await page.locator("[data-source]:visible").count(),0);
+        assert.match(await page.locator("#trail-result").textContent(),/陪伴助手|companion app/);
+        assert.match(await page.locator("#key-reply").textContent(),/哪一把|Which keys/);
+        await act("drop-key");
         assert.equal(await page.locator("[data-source]:visible").count(),1);
+        assert.equal(await page.locator("[data-layer]:visible").count(),1);
+        assert.match(await page.locator("#peek-quote").textContent(),/不续租|renew/);
+        assert.doesNotMatch(await page.locator("#peek").textContent(),/周六|Saturday|闹钟|alarm clock/);
         assert.match(await page.locator("#key-reply").textContent(),/之前打算|wanted/);
         assert.equal(await page.locator("#detail-quote").textContent(),"");
+        await act("collision");
+        assert.match(await page.locator("#key-reply").textContent(),/哪一把|Which keys/);
+        await act("drop-key");
+        assert.equal(await page.locator(".strip").getAttribute("data-mask"),"010");
         await act("reset");
         assert.equal(await page.locator("[data-source]:visible").count(),3);
         assert.deepEqual(network,[]);

@@ -31,7 +31,7 @@ const planned = [
 ];
 // Separately written questions target the expected page within the top three sections.
 const byPage={continuity:"continuity",relationships:"relationship",holdout:"holdout",independent:"independent"};
-const byClues={owners:"owner",field:"field",archives:"archive",quotes:"quote",night:"night",transfer:"transfer",reader:"reader",sources:"source"};
+const byClues={paraphrase:"paraphrase",adoption:"adoption",owners:"owner",field:"field",archives:"archive",quotes:"quote",night:"night",transfer:"transfer",reader:"reader",sources:"source"};
 const selected=Object.keys({...byPage,...byClues}).filter(key=>process.argv.includes("--"+key));
 if(selected.length>1)throw Error("Choose just one probe set");
 const set=selected[0]??"planned";
@@ -51,7 +51,7 @@ const tokens = s => {
   return out;
 };
 const pages=Array.from(get("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1].slice(origin.length));
-let success=0;
+let success=0,available=0;
 for(const zh of [true,false]){
   const corpus=[],items=[];
   for(const url of pages.filter(p=>p.startsWith("zh/")===zh)){
@@ -73,11 +73,13 @@ for(const zh of [true,false]){
     const hit=ranked.slice(0,3).find(eligible);
     if(dense)items.push({question:q,order:ranked.map(r=>r.index),eligible});
     if(hit)success++;
-    console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":"");
+    const present=!!hit||corpus.some(eligible);
+    if(present)available++;
+    console.log(hit?"HIT":"MISS",q,hit?hit.url||"/":present?"outside top three":"no qualifying section");
   }
   if(dense){
     const {compare}=await import("./eval/discovery.mjs");
     console.log(JSON.stringify(await compare({directory,zh,corpus,items})));
   }
 }
-console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set,criterion:sources?"all-clues":independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsInTopThree:success}));
+console.log(JSON.stringify({snapshot:previous?"0.4.0":before?"prior":"current",pages:pages.length,set,criterion:sources?"all-clues":independent?"expected-page":"two-terms",probes:questions.length,matchingSectionsAnywhere:available,matchingSectionsInTopThree:success}));

@@ -1,6 +1,6 @@
 # Can an agent find the right conversation?
 
-The MeetAnew SDK returns evidence. A search hit means that the person can inspect a source. The tests here do not grade generated answers, diagnose people or establish how a real counseling session went. The SDK runs without an encoder. All models used in these diagnostics ran offline on public fixtures. No account, diary or product conversation was used.
+The Timeply SDK returns evidence. A search hit means that the person can inspect a source. The tests here do not grade generated answers, diagnose people or establish how a real counseling session went. The SDK runs without an encoder. All models used in these diagnostics ran offline on public fixtures. No account, diary or product conversation was used.
 
 [Report and data](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#public-sources) · [Raw aggregate counts](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json) · [Scope and deletion probes](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/codex/initial-release/docs/boundaries.md)
 

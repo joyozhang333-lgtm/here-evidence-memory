@@ -1,51 +1,55 @@
-# 知今 MeetAnew — Here Evidence Memory
+# 忆序 Timeply — Here Evidence Memory
 
-> MeetAnew (知今, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
+> Timeply (忆序, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
 ## Guides
 
-- [Long-term memory for AI agents](https://joyozhang333-lgtm.github.io/here-evidence-memory/): MeetAnew is an open-source memory system for AI agents. Retrieve a person’s words after a new login, cite past conversations and follow changes across apps they approve.
-- [How should an agent use what you said months ago?](https://joyozhang333-lgtm.github.io/here-evidence-memory/research/): There’s a distance between “I didn’t want company that day” and “I’m someone who dislikes company.” MeetAnew keeps the quote, date and source together. What’s true today is still yours to say.
+- [Long-term memory for AI agents](https://joyozhang333-lgtm.github.io/here-evidence-memory/): Timeply is an open-source memory system for AI agents. Retrieve a person’s words after a new login, cite past conversations and follow changes across apps they approve.
+- [How should an agent use what you said months ago?](https://joyozhang333-lgtm.github.io/here-evidence-memory/research/): There’s a distance between “I didn’t want company that day” and “I’m someone who dislikes company.” Timeply keeps the quote, date and source together. What’s true today is still yours to say.
 - [How to import an agent’s chat history](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/): Open a chat export ZIP, numbered JSON parts or one JSONL file locally. Select original messages by date or keyword. Migrate an approved account history in batches.
 - [Memory for AI counseling conversations](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/counseling/): An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis.
 - [Memory for AI companions and changing plans](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/companion/): An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step.
 - [Private venting and memory in listening apps](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/listening/): A listening app can retain a communication preference. For a private venting session, skip both retrieval and storage. The story itself can stay out of shared memory.
 - [Personal agent memory across apps and workspaces](https://joyozhang333-lgtm.github.io/here-evidence-memory/use-cases/personal-agent/): A personal agent can share a revised schedule across approved apps. Keep work and personal records in separate spaces, and ask separately before changing a calendar.
-- [Compare agent memory systems](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare MeetAnew, Mem0 and LangGraph on the same user messages at 128 tokens. Explore Zep, Letta, Hindsight and Supermemory for other needs.
-- [How does an agent find one sentence in thousands of turns?](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/): MeetAnew keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent.
+- [Compare agent memory systems](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/): Compare Timeply, Mem0 and LangGraph on the same user messages at 128 tokens. Explore Zep, Letta, Hindsight and Supermemory for other needs.
+- [How does an agent find one sentence in thousands of turns?](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/): Timeply keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent.
 - [Do you need to retrain a model to remember a person?](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/): Usually no. Approved messages can survive a model change. We trained the search step and checked whether it could keep two people’s experiences apart.
 - [Connect another agent over MCP](https://joyozhang333-lgtm.github.io/here-evidence-memory/mcp/): An MCP client can use one read-only tool to look up earlier statements. The host app controls login, consent and writes. Try the fictional book club example locally.
 - [Add memory to your agent](https://joyozhang333-lgtm.github.io/here-evidence-memory/guide/): Save a new home city in a planner and ask a tutor about it. Try a correction, change accounts or revoke access.
 - [Whose story did the assistant remember?](https://joyozhang333-lgtm.github.io/here-evidence-memory/whose-story/): Ask about your transfer and the first result is about your cousin. Replay a search across 5,000 fictional Chinese messages. Check the person, what happened next and what has changed today.
-- [The MeetAnew name and brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/): MeetAnew is an open-source long-term memory system for AI agents. It finds a person’s original words across conversations and shows how their decisions changed. With permission, apps on the same account can share memory.
-- [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): MeetAnew’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.
+- [The Timeply name and brand kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/): Timeply is an open-source long-term memory system for AI agents. It finds a person’s original words across conversations and shows how their decisions changed. With permission, apps on the same account can share memory.
+- [Agent memory benchmarks for recall and revocation](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/): Timeply’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.
 - [One night or every night? Try long-term AI memory](https://joyozhang333-lgtm.github.io/here-evidence-memory/tonight/): Two bedtime reminders. One ambiguous pause. Connect the messages yourself, switch apps and change your mind. Compare direct lookup with search across 5,000 messages.
 
 ## 中文资料
 
-- [给 AI 助手加上长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/): 知今 MeetAnew 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。
-- [AI 记得过去，怎样看待今天的你？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/): “我当时不想见人”和“我是一个不爱见人的人”，差了多远？知今把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。
-- [怎样把旧聊天导入 AI 助手？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/): 知今可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。
+- [给 AI 助手加上长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/): 忆序 Timeply 是开源的 AI Agent 长期记忆系统。导入过去的聊天，让助手找回用户原话和出处，记得后来的变化。支持授权跨应用共享、加密 SQLite 和 token 预算。
+- [AI 记得过去，怎样看待今天的你？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/): “我当时不想见人”和“我是一个不爱见人的人”，差了多远？忆序把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。
+- [怎样把旧聊天导入 AI 助手？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/): 忆序可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。
 - [AI 心理咨询的跨会话记忆与沟通偏好](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/): AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。
 - [AI 陪伴怎样记住一件事的进度](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/companion/): AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。
 - [倾诉产品怎样尊重“只说这一次”](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/listening/): 可以。用户说“先别再讲了”，这一轮就暂停查阅长期记忆，不把旧事发给模型。私密倾诉时，应用应跳过检索和写入，不把具体经历送去共享。
 - [个人 Agent 如何同步日程与隔离工作空间](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/personal-agent/): 个人 Agent 可以用同一账号同步已授权的时间安排。工作与私人资料放进不同空间，修改日历前还要单独确认。
-- [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 知今、Mem0、LangGraph 查同一批用户原话，128 个 token 能带回多少依据？附 Zep、Letta、Hindsight、Supermemory 的选型与资料。
-- [聊了几千轮，助手怎么找回一句话？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/): 知今把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。
+- [Agent 记忆系统对比](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/compare/): 忆序、Mem0、LangGraph 查同一批用户原话，128 个 token 能带回多少依据？附 Zep、Letta、Hindsight、Supermemory 的选型与资料。
+- [聊了几千轮，助手怎么找回一句话？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/how-it-works/): 忆序把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。
 - [记住一个人，需要重新训练模型吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/learning/): 通常不用。原话留在本人授权的数据库里，换个模型也能查。我们试着只训练助手怎么找，看看它何时能分清我和家人的经历。
 - [让其他 Agent 通过 MCP 查询记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/mcp/): 支持 MCP 的客户端可以调用一个只读工具，查询同一个人以前说过的话。应用负责登录、授权和写入。示例只使用虚构的读书会对话。
 - [给你的 Agent 接入长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/guide/): 用两个应用试一遍。先在日程助手里记下住处，再换到学习助手提问。你可以更正地址、切换账号，也可以撤销共享。
-- [AI 记得原话，能分清说的是谁吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/): 问自己的调动结果，第一条却找到了堂姐。重放知今在 5,000 条中文消息中的真实检索顺序，看看如何核对当事人、后续和今天的变化。
-- [知今的名字与品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/): 知今 MeetAnew 是一套开源的 AI 助手长期记忆系统。换个对话，助手也能找回用户当时的原话，看出后来有哪些变化。经本人同意，同一账号下的应用可以共享记忆。
-- [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 在 365 道有标注依据的 LongMemEval-S 英文测试题里，知今本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。
-- [今晚，还要提醒我吗？试试 AI 助手的长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/): 两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用知今，在 5,000 条发言中比较自动检索和本人确认后的回看。
+- [AI 记得原话，能分清说的是谁吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/): 问自己的调动结果，第一条却找到了堂姐。重放忆序在 5,000 条中文消息中的真实检索顺序，看看如何核对当事人、后续和今天的变化。
+- [忆序的名字与品牌素材](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/brand/): 忆序 Timeply 是一套开源的 AI 助手长期记忆系统。换个对话，助手也能找回用户当时的原话，看出后来有哪些变化。经本人同意，同一账号下的应用可以共享记忆。
+- [AI 记忆评测，找回原话与撤销授权](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/benchmarks/): 在 365 道有标注依据的 LongMemEval-S 英文测试题里，忆序本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。
+- [今晚，还要提醒我吗？试试 AI 助手的长期记忆](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/): 两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用忆序，在 5,000 条发言中比较自动检索和本人确认后的回看。
 
 ## Source and limitations
+
+- [What changed in the name?](https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/) Timeply (忆序), formerly MeetAnew (知今). Published downloads retain their original names and checksums.
+- [Turn sharing off or switch accounts](https://joyozhang333-lgtm.github.io/here-evidence-memory/#api) Browser example with synthetic users. Access to approved sources depends on account identity, space and product grants.
+- [Independent three-app integration results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/#deployment) Separate service on synthetic data. Complete and exact sets are reported separately. No independent replication is implied.
 
 - [Code and security boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory)
 - [Installable version 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4)
 - [Alternative SDK download](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/here-evidence-memory-0.6.4.tgz) · [SHA-256 checksums](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/SHA256SUMS.txt)
-- [知今产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
+- [忆序产品与接入手册（中文 PDF）](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/v0.6.4/meetanew-handbook-zh.pdf)
 - [问的是我，怎么找到了姐姐的事？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/learning/#mine) 三组各 5,000 条输入，每次最多八条。混合背景里 72 问找齐前后原话从 35 到 40 次。公开译文的另一次测试中表现下降，保留默认查法。[逐题名次](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/my-story.json)
 - [Whose experience came up?](https://joyozhang333-lgtm.github.io/here-evidence-memory/learning/#mine) A query adjustment gained six pairs and lost one across 72 questions with a mixed background. It lost ground on translated public data. Default search is unchanged. [Method](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/my-story)
 - [跨会话回复实验](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/replies.json)和[接入示例](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/replies)。
@@ -80,7 +84,7 @@
 - [Memory costs, storage, read budgets and 970 replay results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/cost.json)
 - [Import formats, checkpoints and deletion boundaries](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/import.md)
 - [Bounded CPU reranking and unsupported questions, including false rejects](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/verification.json)
-- [Mem0, LangGraph and MeetAnew on matching user messages](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/#same-history) Compare raw-source retrieval, excluding hosted services and full assistant accuracy. Measure the quotes kept under 64, 128 and 256 tokens.
+- [Mem0, LangGraph and Timeply on matching user messages](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/#same-history) Compare raw-source retrieval, excluding hosted services and full assistant accuracy. Measure the quotes kept under 64, 128 and 256 tokens.
 - [Same-input comparison aggregates](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/source-comparison.json)
 - [Public retrieval and SQLite measurements](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/evaluation.json)
 - [Splits, model versions and limitations](https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/longmemeval.md)

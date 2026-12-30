@@ -73,7 +73,7 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     }
   }
   const title=t("今晚，还要提醒我吗？试试 AI 助手的长期记忆","One night or every night? Try long-term AI memory");
-  const desc=t("两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用知今，在 5,000 条发言中比较自动检索和本人确认后的回看。","Two bedtime reminders. One ambiguous pause. Connect the messages yourself, switch apps and change your mind. Compare direct lookup with search across 5,000 messages.");
+  const desc=t("两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用忆序，在 5,000 条发言中比较自动检索和本人确认后的回看。","Two bedtime reminders. One ambiguous pause. Connect the messages yourself, switch apps and change your mind. Compare direct lookup with search across 5,000 messages.");
   const option=(row,step)=>`<button disabled type="button" data-step="${step}" class="night-option">
     <small>${e(trial.mark(row))}</small><span>${e(row.text)}</span>
     <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" aria-hidden="true"><path d="M2 11h17m-7-7 7 7-7 7"/></svg>
@@ -103,7 +103,7 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
       <p>${t("今晚想收到一次提醒，到了明晚就不再提醒。即使一月写过“每天”，明天也不会自动恢复。","After starting night shifts, you might want a reminder tonight and a quiet evening tomorrow. Asking once can’t bring back the old daily reminder.")}</p>
       <h3>${t("换到另一个应用，能读到之前的变化吗？","Can the same person pick this up in another app?")}</h3>
       <p>${t("能。用同一账号登录，日记、陪伴助手和日程助手分别授权。本人确认关联后，日程助手能回看那两句原话。关掉陪伴助手的共享，七月那句就不可见了。","Yes. One verified account connects your journal, AI companion and personal agent. Each app needs permission. After you link the messages, your planner can open both originals. Revoke the companion’s access and July’s message disappears.")}</p>
-      <p class="night-side">${t("本页在浏览器里运行知今，登录和对话是模拟的。实际调用日历还要另行授权。","The SDK runs in your browser. Sign-ins and replies are simulated. Calendar access would need separate approval.")}</p>
+      <p class="night-side">${t("本页在浏览器里运行忆序，登录和对话是模拟的。实际调用日历还要另行授权。","The SDK runs in your browser. Sign-ins and replies are simulated. Calendar access would need separate approval.")}</p>
       ${link(go("guide/#account"),t("接入多个应用，怎样确认同一账号？ →","How to recognize one account across apps →"),"inline")}
     </div>
   </div></section>`;
@@ -124,8 +124,8 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
       ${link(prefix+"downloads/meetanew-5000.html",t("亲自翻这 5,000 条消息，试试另一款模型 E5 →","Try a second model, E5, on these 5,000 messages →"),"inline")}
       <h3 id="cost">${t("本地搜五千条中文记忆，查一次要几毫秒？","How long does local Chinese search take from a cold start?")}</h3>
       <p>${t("在一台 Apple M2 上，已建好索引，从启动程序到第一次查完，用了 217–303 毫秒。预热后，一次检索的中位数为 4.84–4.87 毫秒。用的是中文 BGE 小模型，不含生成回复。","With a saved index of 5,000 messages and a small Chinese BGE model on an Apple M2, a fresh process took 217–303 ms through the first query. Warm searches had a median of 4.84–4.87 ms. Both exclude drafting an answer.")}</p>
-      <h3 id="size">${t("在自己的电脑上跑中文向量检索，模型和历史文件各占多少硬盘空间？","How much disk space for 5,000 Chinese messages?")}</h3>
-      <p>${t("服务端检索时，手机不用另装模型。想在本机跑，先看看电脑上的实测。5,000 条短消息和索引占 2.105–2.114 MB，中文 BGE 模型和分词器另占 24.45 MB。长篇消息和备份另算。手机性能还没测。","The encrypted SQLite database, including sources and the vector index, used 2.105–2.114 MB. The Chinese BGE model and tokenizer need another 24.45 MB. These are short messages. Longer conversations and backups take more space. Server-side search needs no model on the phone. Mobile performance is untested.")}</p>
+      <h3 id="size">${t("在本机跑向量检索，记忆索引和小模型各占多少磁盘空间？","How much disk space for 5,000 Chinese messages?")}</h3>
+      <p>${t("服务端检索时，手机不用另装模型。在本地电脑实测，5,000 条短消息和索引占 2.105–2.114 MB，中文 BGE 模型和分词器另占 24.45 MB。长篇消息和备份另算。手机性能还没测。","The encrypted SQLite database, including sources and the vector index, used 2.105–2.114 MB. The Chinese BGE model and tokenizer need another 24.45 MB. These are short messages. Longer conversations and backups take more space. Server-side search needs no model on the phone. Mobile performance is untested.")}</p>
       <details class="night-method">
         <summary>${t("实测方法、公开数据和没找回的原话","Methods, public tests and misses")}</summary>
         <p>${t("Apple M2，精简 SQLite，本地中文 BGE，2 位向量，三次独立重建。每个问题先比较全部向量，最多打开 12 条原文。","On an Apple M2 with compact SQLite, local Chinese BGE and 2-bit vectors. Three independent builds. Each search compared all vectors and opened up to 12 originals.")}</p>
@@ -155,7 +155,7 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
     <div>
       <h3>${t("上下文只放最新一条记忆，能省多少 token？","How do I keep a chat assistant from quoting half of a change in plans?")}</h3>
       <p>${t("只发后一句，用 39 个 token。助手能读到“最近下夜班太晚，先把这个习惯停一阵”，却不知道你想停掉哪条提醒。加上一月那句“每天睡前提醒我写三件好事”，把两次说法一起送给大模型，合计 62 个。","Require both messages to fit the same memory budget. On a 64-token limit, both Chinese quotes about writing before bed fit in 62 tokens. Sending just the latest costs 39. It mentions a pause but leaves out which habit.")}</p>
-      <p>${t("在页首试着把上限调到 60。读书那组用 59 个，刚好能发。写日记那组放不下，知今就把两句都留下。接入方可要求 AI 把两句一起引用。","Try a 60-token limit above. In English, both messages about reading fit exactly, while the writing example takes 61. Apps can require both quotes to fit and be cited together.")}</p>
+      <p>${t("在页首试着把上限调到 60。读书那组用 59 个，刚好能发。写日记那组放不下，忆序就把两句都留下。接入方可要求 AI 把两句一起引用。","Try a 60-token limit above. In English, both messages about reading fit exactly, while the writing example takes 61. Apps can require both quotes to fit and be cited together.")}</p>
       <table class="night-cost">
         <caption>${t("24 件已确认的事，48 种问法","48 questions about 24 already linked stories")}</caption>
         <thead><tr>${[t("token 上限","Token cap"),t("两句齐全","Both"),t("放不下","Too long"),t("需确认","Unclear")].map(k=>`<th scope="col">${k}</th>`).join("")}</tr></thead>

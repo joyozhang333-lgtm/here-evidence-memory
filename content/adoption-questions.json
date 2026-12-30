@@ -1,0 +1,27 @@
+[
+  ["之前装的是知今，改名以后还用原来的包吗？","忆序|Timeply","知今|MeetAnew","here-evidence-memory"],
+  ["两个软件都绑了同一个手机号，另一个就能看我的倾诉了吗？","同一|验证","允许|同意|授权|决定","账号|手机"],
+  ["我在 AI 还没打完字时取消了分享，它接下来怎么办？","撤销|撤回|关闭","回复|发送|回答|复核","正在|过程中|写|发出|生成|以前|之前|旧结果"],
+  ["曾经说过的一句不想出门，会被咨询机器人当成我一直都这样吗？","咨询|本人|今天","性格|诊断|推断","原话|一句|一次|谈话"],
+  ["我给机器人改过口风，换个设备登录能按新偏好吗？","账号|设备|登录","更新|最新|改口|后来|更正","偏好|称呼|昵称"],
+  ["旧的导出记录分成好几个文件，重复迁移一遍会不会存两份？","导入|迁移","重复|重试|跳过|去重","文件|记录|消息|发言"],
+  ["如果只能给模型看几十个 token，会把被改掉的决定又说出来吗？","token","两句|一起|前后","不足|上限|放不下|预算|不发"],
+  ["五千次发言里，自动找到了多少组前后变化？","5,?000|五千","48","13|39|23","两句|前后|原话"],
+  ["记忆索引在磁盘上有多大，小模型还要单独放吗？","MB","模型","索引|加密","硬盘|磁盘|文件|占|数据库"],
+  ["以前说过的话会拿去更新模型参数吗？","训练|权重|微调","用户|个人|本人","记忆|原话|对话"],
+  ["团队想试一下不用云端大模型就能翻原文的办法。","原话|原文","模型","本机|本地|无需|不调用|不用"],
+  ["和 Mem0 接同一批聊天，谁留给机器人看的重点更多？","Mem0","token","原话|依据|检索","对比|同一|同样|比较|团队|配置"],
+
+  ["I still use MeetAnew. Which package should I install now?","MeetAnew","Timeply","here-evidence-memory"],
+  ["My journal and coach use one login. Does that give the coach automatic access?","account|login","permission|consent|opt in|grant","app|share"],
+  ["If I withdraw consent while a reply is being written, can it be stopped?","revok|withdra","reply|response|replies","before|pending|final|block|in progress"],
+  ["How can my assistant tell that I was describing a relative and not myself?","cousin|relative|someone else|another person","first|wrong|speaker|identity|user"],
+  ["What should my companion do about an old preference when I only meant it for one day?","preference|feeling|today","change|now|only|ask|later","person|app|agent|assistant"],
+  ["Can I bring in last year's archive twice without duplicating a conversation?","import|archive","duplicates?|repeat|second|again|skip","messages?|turns?|rows?"],
+  ["What gets omitted when two linked quotes won't fit the context budget?","tokens?","both|pair|two","held|withhold|withheld|fit|skip|neither"],
+  ["How well does a fresh login retrieve both sides of a correction in a long chat?","5,?000|thousands","both|pair|two","change|correction|original|quote|message"],
+  ["How many megabytes do I need for the local index and the encoder?","MB","model|encoder","index|SQLite"],
+  ["Will changing a saved preference retrain the language model?","weights|fine.tun|train","memory|quote|history|conversation|user"],
+  ["Can an MCP caller turn on memory for another user?","MCP|tool","read.only|cannot|can’t","user|account|identity|grant"],
+  ["Which recall benchmark actually compared the same user messages with Mem0?","Mem0","same|matching|matched","user|messages?|quotes?|history"]
+]

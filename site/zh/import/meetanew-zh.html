@@ -2,25 +2,25 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src 'none'; font-src 'none'; style-src 'sha256-hhX/xQ5ikY1gVgFigumF3pnqbrCbDhemcdVbIVlXBs4='; script-src 'sha256-s+cK0cSlbS/DiADEiJ+Gu5D9ZE4aziQq1oz0wIpfw74='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src 'none'; font-src 'none'; style-src 'sha256-I6/cfhm8DQbqzWKmnf2WKAuiAxycV6jNCcneEg6PjhA='; script-src 'sha256-s+cK0cSlbS/DiADEiJ+Gu5D9ZE4aziQq1oz0wIpfw74='">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>知今 MeetAnew · 本地导入预览</title>
-<style>:root { color-scheme: light dark; --paper:#faf8f5; --ink:#2c2a27; --muted:#6b6560; --accent:#8b7355; --line:#e5dfd6; --wash:#f0ece6; }
+<title>忆序 Timeply · 本地导入预览</title>
+<style>:root { color-scheme: light dark; --paper:#ffffff; --ink:#111215; --muted:#5b606a; --accent:#1659e6; --line:#e1e4e9; --wash:#f6f7f9; }
 @media(prefers-color-scheme:dark) {
-  :root { --paper:#1e1b18; --ink:#e8e2d8; --muted:#b2a79c; --accent:#c4a882; --line:#3a342c; --wash:#252219; }
-  svg { filter:brightness(1.65); }
+  :root { --paper:#101113; --ink:#f6f7f9; --muted:#b1b7c2; --accent:#90b5ff; --line:#33363c; --wash:#191b1f; }
+  svg { filter:invert(1); }
 }
 * { box-sizing:border-box; }
 body { font:15px/1.7 "PingFang SC",system-ui,sans-serif; color:var(--ink); background:var(--paper); margin:0; }
 [hidden] { display:none!important; }
 main { width:min(42rem,92%); margin:auto; padding:32px 0; }
-h1 { font:400 24px/1.4 "Noto Serif SC","Songti SC",Georgia,serif; margin:0 0 12px; display:flex; gap:12px; align-items:center; }
+h1 { font:610 24px/1.4 -apple-system,"PingFang SC","Helvetica Neue",sans-serif; margin:0 0 12px; display:flex; gap:12px; align-items:center; }
 h1 svg { width:28px; height:28px; flex:none; }
 p { margin:0; text-wrap:pretty; }
 button, #file, input { font:inherit; font-size:16px; color:inherit; }
-button,#file,input[type="search"],input[type="date"] { background:transparent; border:1px solid var(--accent); border-radius:4px; padding:8px 15px; min-height:44px; min-width:44px; }
+button,#file,input[type="search"],input[type="date"] { background:transparent; border:1px solid var(--accent); border-radius:10px; padding:8px 15px; min-height:44px; min-width:44px; }
 button,#file,input[type="file"],input[type="checkbox"],#rows label { cursor:pointer; }
 .solid { background:var(--ink); border-color:var(--ink); color:var(--paper); }
 button:hover:not(:disabled),#file:hover { text-decoration:underline; text-underline-offset:4px; }
@@ -106,7 +106,7 @@ header #clear { flex:none; }
 <body>
 <main>
 <header>
-  <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知今 MeetAnew" viewBox="0 0 64 64" fill="#2c2a27"><title>知今 MeetAnew</title><g fill="#8b7355"><path d="M62 32a30 30 0 1 1-30-30v8a22 22 0 1 0 22 22zM48 32a16 16 0 1 1-16-16v8a8 8 0 1 0 8 8Z"/><circle cx="46.5" cy="17.5" r="8.5"/></g></svg>找回以前说过的话</h1>
+  <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeply" viewBox="0 0 64 64" fill="#111215"><title>Timeply</title><g transform="translate(1 0)"><path d="M1 14 16 5Q17.5 4 20 4H60Q62 4 60 6L46 15Q44.5 16 42 16H2Q-1 16 1 14Z"/><path d="M11 22Q11 20 13 20H25Q27 20 27 22V59Q27 61 25 60L13 53Q11 52 11 50Z"/><path d="M31 22Q31 20 33 20H42Q45 20 49 17L51 16V42Q51 44 49 46L33 58Q31 60 31 57Z"/></g></svg>找回以前说过的话</h1>
   <button id="clear" hidden type="button">清空</button>
 </header>
 <div id="startHere">
