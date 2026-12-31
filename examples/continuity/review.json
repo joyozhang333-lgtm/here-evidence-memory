@@ -1,0 +1,123 @@
+{
+  "model": "Qwen/Qwen3-Reranker-0.6B",
+  "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "nodeFixtureDigests": [
+    "44a6e6e847e09430dfeb0733a05bb5083cb96c60c82ff3b30838eede7dbd7d99",
+    "8bde2f5c2689e23654e4ef137e9b3b85e480c4d12d81f457118f700a7858e3f2"
+  ],
+  "libraries": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6"
+  },
+  "groups": {
+    "both": 109,
+    "incomplete": 179,
+    "unsupported": 132
+  },
+  "checks": {
+    "topical": {
+      "passed": {
+        "both": 106,
+        "incomplete": 132,
+        "unsupported": 17
+      },
+      "tokens": 82815
+    },
+    "proof": {
+      "passed": {
+        "both": 104,
+        "incomplete": 127,
+        "unsupported": 12
+      },
+      "tokens": 91075
+    },
+    "pair": {
+      "passed": {
+        "both": 103,
+        "incomplete": 120,
+        "unsupported": 19
+      },
+      "tokens": 98922
+    }
+  },
+  "ordering": {
+    "own": {
+      "growth-repeated": {
+        "withinTwelve": 37,
+        "withinFive": 26,
+        "otherFirst": 5,
+        "medianTokens": 1442.5
+      },
+      "replies-repeated": {
+        "withinTwelve": 28,
+        "withinFive": 28,
+        "otherFirst": 6,
+        "medianTokens": 1483.5
+      },
+      "separate-repeated": {
+        "withinTwelve": 27,
+        "withinFive": 24,
+        "otherFirst": 6,
+        "medianTokens": 1465.0
+      },
+      "additional-repeated": {
+        "withinTwelve": 29,
+        "withinFive": 26,
+        "otherFirst": 2,
+        "medianTokens": 1486.0
+      },
+      "replies-mixed": {
+        "withinTwelve": 25,
+        "withinFive": 25,
+        "otherFirst": 5,
+        "medianTokens": 1587.0
+      },
+      "additional-mixed": {
+        "withinTwelve": 24,
+        "withinFive": 22,
+        "otherFirst": 2,
+        "medianTokens": 1609.5
+      }
+    },
+    "answer": {
+      "growth-repeated": {
+        "withinTwelve": 37,
+        "withinFive": 27,
+        "otherFirst": 5,
+        "medianTokens": 1430.5
+      },
+      "replies-repeated": {
+        "withinTwelve": 28,
+        "withinFive": 28,
+        "otherFirst": 9,
+        "medianTokens": 1471.5
+      },
+      "separate-repeated": {
+        "withinTwelve": 27,
+        "withinFive": 22,
+        "otherFirst": 9,
+        "medianTokens": 1453.0
+      },
+      "additional-repeated": {
+        "withinTwelve": 29,
+        "withinFive": 26,
+        "otherFirst": 2,
+        "medianTokens": 1474.0
+      },
+      "replies-mixed": {
+        "withinTwelve": 25,
+        "withinFive": 25,
+        "otherFirst": 8,
+        "medianTokens": 1575.0
+      },
+      "additional-mixed": {
+        "withinTwelve": 24,
+        "withinFive": 22,
+        "otherFirst": 2,
+        "medianTokens": 1597.5
+      }
+    }
+  }
+}

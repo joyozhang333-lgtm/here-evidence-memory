@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>长期记忆实测，AI 怎么跟上用户的改变？ | 忆序 Timeply</title>
+  <meta name="description" content="用 5,000 条模拟发言回看一年的教练对话。核对旧约定、区分答应和完成、让一条私人留言只在本人打开时出现。含可复现的 TypeScript 示例。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/">
+  <link rel="alternate" hreflang="en" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/">
+  <link rel="alternate" hreflang="x-default" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/">
+  <link rel="sitemap" type="application/xml" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="忆序 Timeply" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="忆序 Timeply">
+  <meta property="og:url" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="长期记忆实测，AI 怎么跟上用户的改变？ | 忆序 Timeply">
+  <meta property="og:description" content="用 5,000 条模拟发言回看一年的教练对话。核对旧约定、区分答应和完成、让一条私人留言只在本人打开时出现。含可复现的 TypeScript 示例。">
+  <meta property="og:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="忆序 Timeply · AI Agent 长期记忆">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="长期记忆实测，AI 怎么跟上用户的改变？ | 忆序 Timeply"><meta name="twitter:description" content="用 5,000 条模拟发言回看一年的教练对话。核对旧约定、区分答应和完成、让一条私人留言只在本人打开时出现。含可复现的 TypeScript 示例。">
+  <meta name="twitter:image" content="https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png">
+  <meta name="twitter:image:alt" content="忆序 Timeply · AI Agent 长期记忆">
+  <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../brand/icon-180.png">
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../timeply.css">
+
+
+
+  <link rel="stylesheet" href="../../turns.css">
+  <link rel="stylesheet" href="../../review.css"><script type="module" src="../../river.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk","name":"Timeply","alternateName":["忆序","Timeply Memory","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/brand/icon-512.png","programmingLanguage":"TypeScript","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE","softwareVersion":"0.6.4","downloadUrl":"https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/download/v0.6.4/here-evidence-memory-0.6.4.tgz","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","runtimePlatform":["Node.js 20+","Web browsers supporting ES2022"]},{"@type":"WebSite","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project","name":"忆序 Timeply","alternateName":["Timeply","忆序","Here Evidence Memory","MeetAnew","知今"],"url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/","inLanguage":["zh-Hans","en"]},{"@type":"WebPage","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#page","name":"长期记忆实测，AI 怎么跟上用户的改变？","description":"用 5,000 条模拟发言回看一年的教练对话。核对旧约定、区分答应和完成、让一条私人留言只在本人打开时出现。含可复现的 TypeScript 示例。","inLanguage":"zh-Hans","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/","image":"https://joyozhang333-lgtm.github.io/here-evidence-memory/social-zh.png","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#project"},"about":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk-0.7.0-rc.4"}},{"@type":"SoftwareSourceCode","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/#sdk-0.7.0-rc.4","name":"Timeply 0.7.0-rc.4","version":"0.7.0-rc.4","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 24","codeRepository":"https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/continuity","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#start","license":"https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#page"},"encoding":{"@type":"MediaObject","contentUrl":"https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.4/timeply-continuity.zip","encodingFormat":"application/zip"}},{"@type":"Dataset","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuity.json#data-zh","name":"忆序中文长期记忆成对检索实验","description":"每组 5,000 条输入。比较六组不带标签的检索，另测已经由本人确认的关联。仅评价原话查找。","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#results","version":"0.7.0-rc.4","inLanguage":"zh-Hans","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#page"},"measurementTechnique":"https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/continuity","creator":{"@type":"Organization","name":"Timeply contributors","url":"https://github.com/joyozhang333-lgtm/here-evidence-memory"},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuity.json"}},{"@type":"Dataset","@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuity-scale.json#data-zh","name":"忆序在已确认主题上复核长记录的用时","description":"三款模拟应用，最多 100,000 条短发言。报告含索引的加密 SQLite 占用、重新打开并查找的时间和重复读取时间。","url":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#scale","version":"0.7.0-rc.4","inLanguage":"zh-Hans","isPartOf":{"@id":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#page"},"measurementTechnique":"https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/continuity","creator":{"@type":"Organization","name":"Timeply contributors","url":"https://github.com/joyozhang333-lgtm/here-evidence-memory"},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/continuity-scale.json"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"忆序 Timeply","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"},{"@type":"ListItem","position":2,"name":"长期记忆实测，AI 怎么跟上用户的改变？","item":"https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/"}]}]}</script>
+  <script type="module" src="../../nav.js"></script>
+  <script type="module" src="../../explore.js"></script>
+
+  <script type="module" src="../../turns.js"></script>
+</head>
+<body id="top" class="inside">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../../zh/"><img src="../../brand/timeply.svg" width="177" height="32" alt="忆序 Timeply"></a>
+<nav class="links" aria-label="主要导航"><a href="../../zh/continuity/" aria-current="page">案例</a><a href="../../zh/how-it-works/">原理</a><a href="../../zh/import/">导入</a><a href="../../zh/compare/">对比</a><a href="../../zh/benchmarks/">评测</a><a href="../../zh/guide/">文档</a></nav>
+<details class="mobile"><summary aria-label="菜单"><i></i></summary><nav class="links" aria-label="主要导航"><a href="../../zh/continuity/" aria-current="page">案例</a><a href="../../zh/how-it-works/">原理</a><a href="../../zh/import/">导入</a><a href="../../zh/compare/">对比</a><a href="../../zh/benchmarks/">评测</a><a href="../../zh/guide/">文档</a></nav></details>
+<div class="external"><a class="lang" lang="en" href="../../continuity/">English</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 21v-4c-3 1-4-1-5-2M15 21v-3.5c0-1-.2-1.6-.7-2 3.5-.4 5.7-1.7 5.7-6 0-1.3-.4-2.3-1.3-3.2.3-1 .3-2.3-.1-3.4-1.3 0-2.8.7-3.8 1.4a11 11 0 0 0-5.6 0C8 3.5 6.7 2.9 5.4 2.9c-.4 1.1-.4 2.4-.1 3.4C4.4 7.2 4 8.2 4 9.5c0 4.3 2.2 5.6 5.7 6-.5.4-.7 1-.7 2"/></svg>
+<span class="github-word">GitHub</span></a></div>
+</div></header>
+<main id="main"><section class="turns wrap" id="year" aria-labelledby="year-title" data-year>
+    <div class="turns-intro">
+      <p>AI 教练 · 第 12 个月</p>
+      <h1 id="year-title">“我又答应了。<span>这一年白练了吗？</span>”</h1>
+      <div>先看她这一年说过的四句话。</div>
+    </div>
+    <nav class="turns-jump" aria-label="本页案例">
+      <a href="#inspect">复核旧约定</a>
+      <a href="#archive">只在本人打开时查阅</a>
+      <a href="#links">找回后半句</a>
+      <a href="#results">查看实测</a>
+    </nav>
+    <div class="turns-map"><div class="turns-wave" aria-hidden="true"><svg viewBox="0 0 1000 80" preserveAspectRatio="none" fill="none" stroke="currentColor">
+    <path d="M0 60.879999999999995 Q60 25.6 125 40 C220 88.6 273 53.68 375 40 C458 -3.1999999999999957 542 99.4 625 40 C740 22 801 -6.800000000000004 875 40 Q943 53.68 1000 15.52" opacity="0.17"/><path d="M0 58.56 Q60 27.2 125 40 C220 83.2 273 52.16 375 40 C458 1.6000000000000014 542 92.8 625 40 C740 24 801 -1.6000000000000014 875 40 Q943 52.16 1000 18.24" opacity="0.17"/><path d="M0 56.239999999999995 Q60 28.799999999999997 125 40 C220 77.80000000000001 273 50.64 375 40 C458 6.399999999999999 542 86.19999999999999 625 40 C740 26 801 3.6000000000000014 875 40 Q943 50.64 1000 20.959999999999997" opacity="0.17"/><path d="M0 53.92 Q60 30.4 125 40 C220 72.4 273 49.120000000000005 375 40 C458 11.200000000000003 542 79.6 625 40 C740 28 801 8.799999999999997 875 40 Q943 49.120000000000005 1000 23.68" opacity="0.17"/><path d="M0 51.6 Q60 32 125 40 C220 67 273 47.6 375 40 C458 16 542 73 625 40 C740 30 801 14 875 40 Q943 47.6 1000 26.4" opacity="0.17"/><path d="M0 49.28 Q60 33.6 125 40 C220 61.6 273 46.08 375 40 C458 20.8 542 66.4 625 40 C740 32 801 19.2 875 40 Q943 46.08 1000 29.119999999999997" opacity="0.17"/><path d="M0 46.96 Q60 35.2 125 40 C220 56.2 273 44.56 375 40 C458 25.6 542 59.8 625 40 C740 34 801 24.4 875 40 Q943 44.56 1000 31.84" opacity="0.17"/><path d="M0 44.64 Q60 36.8 125 40 C220 50.8 273 43.04 375 40 C458 30.4 542 53.2 625 40 C740 36 801 29.6 875 40 Q943 43.04 1000 34.56" opacity="0.17"/><path d="M0 42.32 Q60 38.4 125 40 C220 45.4 273 41.52 375 40 C458 35.2 542 46.6 625 40 C740 38 801 34.8 875 40 Q943 41.52 1000 37.28" opacity="0.17"/><path d="M0 40 Q60 40 125 40 C220 40 273 40 375 40 C458 40 542 40 625 40 C740 40 801 40 875 40 Q943 40 1000 40" opacity="0.8"/><path d="M0 37.68 Q60 41.6 125 40 C220 34.6 273 38.48 375 40 C458 44.8 542 33.4 625 40 C740 42 801 45.2 875 40 Q943 38.48 1000 42.72" opacity="0.17"/><path d="M0 35.36 Q60 43.2 125 40 C220 29.2 273 36.96 375 40 C458 49.6 542 26.8 625 40 C740 44 801 50.4 875 40 Q943 36.96 1000 45.44" opacity="0.17"/><path d="M0 33.04 Q60 44.8 125 40 C220 23.799999999999997 273 35.44 375 40 C458 54.4 542 20.200000000000003 625 40 C740 46 801 55.6 875 40 Q943 35.44 1000 48.16" opacity="0.17"/><path d="M0 30.72 Q60 46.4 125 40 C220 18.4 273 33.92 375 40 C458 59.2 542 13.600000000000001 625 40 C740 48 801 60.8 875 40 Q943 33.92 1000 50.88" opacity="0.17"/><path d="M0 28.4 Q60 48 125 40 C220 13 273 32.4 375 40 C458 64 542 7 625 40 C740 50 801 66 875 40 Q943 32.4 1000 53.6" opacity="0.17"/><path d="M0 26.080000000000002 Q60 49.6 125 40 C220 7.599999999999994 273 30.88 375 40 C458 68.8 542 0.4000000000000057 625 40 C740 52 801 71.2 875 40 Q943 30.88 1000 56.32" opacity="0.17"/><path d="M0 23.76 Q60 51.2 125 40 C220 2.1999999999999957 273 29.36 375 40 C458 73.6 542 -6.199999999999996 625 40 C740 54 801 76.4 875 40 Q943 29.36 1000 59.040000000000006" opacity="0.17"/><path d="M0 21.44 Q60 52.8 125 40 C220 -3.200000000000003 273 27.84 375 40 C458 78.4 542 -12.799999999999997 625 40 C740 56 801 81.6 875 40 Q943 27.84 1000 61.760000000000005" opacity="0.17"/><path d="M0 19.12 Q60 54.4 125 40 C220 -8.600000000000001 273 26.32 375 40 C458 83.19999999999999 542 -19.4 625 40 C740 58 801 86.80000000000001 875 40 Q943 26.32 1000 64.48" opacity="0.17"/>
+    <path d="M0 51.019999999999996 Q60 32.4 125 40 C220 65.65 273 47.22 375 40 C458 17.2 542 71.35 625 40 C740 30.5 801 15.3 875 40 Q943 47.22 1000 27.08" class="rider"/><path d="M0 30.72 Q60 46.4 125 40 C220 18.4 273 33.92 375 40 C458 59.2 542 13.600000000000001 625 40 C740 48 801 60.8 875 40 Q943 33.92 1000 50.88" class="rider slow"/></svg>
+    <i></i><i></i><i></i><i></i></div><ol><li><div class="turns-date"><time datetime="2025-01-04">1 月 4 日</time>
+    <span>日记 · 第 8 轮</span></div>
+    <blockquote>妈问周五能不能替她接弟弟。我<mark>顺口就说了「好」</mark>。挂了电话，才想起那天我有课。</blockquote></li><li><div class="turns-date"><time datetime="2025-01-06">1 月 6 日</time>
+    <span>教练 · 第 5 轮</span></div>
+    <blockquote>下次她再问，我<mark>一定要说一次「不」</mark>。</blockquote></li><li><div class="turns-date"><time datetime="2025-04-17">4 月 17 日</time>
+    <span>教练 · 第 13 轮</span></div>
+    <blockquote>上回我明明想去，也硬说了「不」。下次<mark>先给自己十分钟</mark>，想想我愿不愿意。</blockquote></li><li><div class="turns-date"><time datetime="2025-10-12">10 月 12 日</time>
+    <span>日记 · 第 2 轮</span></div>
+    <blockquote>我先挂了电话，查了课表。那天停课，我也挺想他的。<mark>十分钟后，我回了个「好」</mark>。</blockquote></li></ol></div>
+    <div class="turns-answer">
+    <div class="turns-option">
+      <div class="turns-label">换一句今天的回答</div>
+      <div role="group" aria-label="选择今天的回答">
+      <button data-today="0" type="button" disabled aria-pressed="false">我等了十分钟。<span aria-hidden="true">↗</span></button><button data-today="1" type="button" disabled aria-pressed="false">我这次立刻答应了。<span aria-hidden="true">↗</span></button><button data-today="2" type="button" disabled aria-pressed="false">我不想再计时了。<span aria-hidden="true">↗</span></button></div>
+      <button type="button" class="turns-reset" disabled data-year-reset>重新开始</button>
+    </div>
+    <div class="turns-conversation" aria-live="polite" aria-atomic="true">
+      <div class="turns-extra" hidden><span></span><blockquote></blockquote></div>
+      <div class="turns-byline"><img alt="" src="../../brand/symbol.svg" width="18" height="18"> AI 教练 · 回应示例</div>
+      <p data-year-reply>四月你提到，明明想去，也逼自己说了「不」。今天，从妈妈开口到你说「好」，中间发生了什么？</p>
+      <div class="turns-revise" hidden>
+        <blockquote>以后我们复盘时，先问我「那是你愿意做的吗？」</blockquote>
+        <button type="button" data-year-save>确认这条新约定</button>
+      </div>
+      <p class="turns-fact" data-year-outcome>一月想练习说「不」。四月，目标变成给自己选择的时间。</p>
+    </div>
+  </div>
+    <div class="turns-note"><small>虚构对话。两个主题由用户确认。复盘查了 4 句原话，旧约定另查 1 句。</small><a href="#inspect" class="turns-link">看原理和实测 ↓</a></div>
+    <noscript><p>启用 JavaScript 可更换后续，在本机运行 5,000 条模拟发言。</p></noscript>
+  </section><section id="inspect" class="year-check wrap">
+    <div class="year-summary">
+      <div class="turns-label">拆开这一次复盘</div>
+      <h2>当目标变了，<span>上一次的好问题也会过期。</span></h2>
+      <p>用户确认了两件事，想练习的目标、自己是怎样做决定的。日记和教练分别保留原话。年度回顾应用登录同一账号，获得授权后再来核对。</p>
+    </div>
+    <ol class="year-phases"><li><div>一月</div><h3>年初定下来的问题</h3><blockquote>“这次，你说出那个「不」了吗？”</blockquote><p>用户和教练确认了要练习的目标。应用只保存这次约定所依据的原话编号、日期和来源。</p></li><li><div>四月</div><h3>旧提醒停在发送之前</h3><blockquote>“先给自己十分钟，想想我愿不愿意。”</blockquote><p>应用复核时发现目标换了。读到一条新的原话就能拦下旧提醒，下一次复盘先请本人确认。</p></li><li><div>十月</div><h3>同一个「好」，不同的过程</h3><blockquote>“十分钟后，我回了个「好」。”</blockquote><p>她有时间查课表，也有机会想一想。至于今天的决定是怎么做的，还得听她自己说。</p></li></ol>
+    <div class="year-proof" id="outcome" data-check-step="0">
+      <div><h3>那天，她最后去接弟弟了吗？</h3>
+        <p>十月，她在日记里写下「十分钟后，我回了个『好』」。十一月还有一句「姐姐说，她这周没去接弟弟」。</p>
+        <div class="outcome-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button data-outcome type="button" disabled>核对十月那天</button></div>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <div data-statement class="turns-label">从 5,000 条发言开始</div>
+        <blockquote data-later hidden></blockquote>
+        <p data-inspected hidden></p>
+        <small data-check-info>先查本人确认的结果记录。接下来，你可以看到她后来补充的话，以及一次影响整段回忆的更正。</small></div>
+    </div>
+    <details class="year-code"><summary>查看这次检索怎样工作</summary><div>
+      <p>接人这件事分开核对三种来源。本人答应、本人讲述结果、姐姐的经历分别归入三个主题。本人确认两次补充说的都是十月的接送。应用显示最新说法，旧话仅用于核对更正。</p>
+      <p>这段演示在本机生成 5,000 条虚构发言。时间索引按应用、主题和发言时间定位最新原话。回顾时先查两个主题的近况，只有发生更新的主题才按原来的编号回读旧话。</p>
+      <pre><code>const topics = [&quot;goal&quot;, &quot;choice&quot;]
+const review = chat.compare({
+  topics, from: januaryMark, maxReads: 4
+})
+const history = review.read()
+if (history?.changed) askOwnerToReview(history)</code></pre>
+      <p>应用从后台取回本人确认过的 januaryMark，校验账号、授权版本、登录状态，再读取原话。history 为空时中止。复核只能发现来源变动，具体含义交给本人。</p>
+      <pre><code>const check = chat.guard({
+  topics, from: januaryMark,
+  maxAgeMs: 365 * 86_400_000, maxReads: 2
+})
+if (!check.isCurrent()) discardDraft()</code></pre>
+      <p>应用自行设定复核期限。后台检查只返回状态与读取次数。发送前还要校验用户同意和消息权限。出现插话、改口、退出或撤权，旧结果作废。</p>
+    </div></details>
+    <details class="year-code year-scale" id="scale">
+    <summary>把同一次复盘放进 10 万条发言</summary>
+    <div><p>两个主题，各有一条当初和一条最近的记录。中间继续写入同一批主题。模拟三款应用登录，在本机关闭再重开加密 SQLite。每个规模独立跑了 11 次，每次复盘仍只读 4 句。</p>
+      <table><caption>中文短发言 · 每档取中位数</caption>
+      <thead><tr><th scope="col">条数</th><th scope="col">含索引</th><th scope="col">重开并查阅</th><th scope="col">再次查阅</th></tr></thead>
+      <tbody><tr><th scope="row">1,000</th><td>0.37 MB</td><td>2.814 ms</td><td>1.079 ms</td></tr><tr><th scope="row">5,000</th><td>1.60 MB</td><td>2.939 ms</td><td>1.003 ms</td></tr><tr><th scope="row">20,000</th><td>6.25 MB</td><td>3.866 ms</td><td>1.017 ms</td></tr><tr><th scope="row">100,000</th><td>31.18 MB</td><td>7.666 ms</td><td>1.019 ms</td></tr></tbody></table>
+      <p>Apple M2，Node.js 24。存储含索引。再次查阅取每次重开后 30 次查询的中位数，再在 11 轮间取中位数。未计算联网、生成回答和建索引的时间。</p>
+      <p>每天都在写新记录怎么办？给常用主题开启 <code>liveTopics</code>，新原话和它的时间索引一起保存。两个连接轮流导入 5,000 条记录的模拟中，重登后只读两条就能查到首尾。若某个旧版本漏记了索引，先补查缺口，预算不足就暂停。</p>
+      <p>复核和本人浏览都不调用语言模型。若把示例中的原话、日期和本地编号整理成 JSON，新旧目标两句共 65 个 token，全部四句共 151 个。按 o200k_base 计算，只计记忆部分。</p>
+      <a href="../../benchmarks/continuity-scale.json" class="turns-link">查看 55 次独立运行的记录 ↓</a></div>
+  </details>
+  </section><section class="evening" id="archive" data-archive aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="evening-head"><div class="turns-label">倾诉陪伴 · 一条语音的文字记录</div>
+      <h2 id="archive-title">“替我记着。<br>等我想听了，<br>我自己来找。”</h2>
+      <p>她把爸爸最后一条语音的文字留在日记里，设置为「由我打开」。几个月后，她登录同一账号下的陪伴应用。</p>
+      </div>
+      <div class="evening-box">
+        <div class="evening-today">今天 · 陪伴应用</div>
+        <blockquote>又下雪了。刚才过桥，路很滑。</blockquote>
+        <div class="evening-answer"><small>回应示例</small><p>好在你已经过桥了。现在到家了吗？</p></div>
+        <div class="evening-log" aria-live="polite" aria-atomic="true">
+          <small data-archive-count>自动检索读取了 0 句旧话</small>
+          <blockquote data-archive-text hidden></blockquote>
+          <p data-archive-note>同样提到过桥和路滑，这次对话仍然只用眼前这句话。</p>
+        </div>
+        <div class="evening-actions">
+          <button type="button" disabled data-archive-show>我想读那条留言</button>
+          <button type="button" disabled data-archive-remove>撤回日记授权</button>
+          <button type="button" hidden data-archive-reset>重新体验</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap evening-about">合成示例。开关作用于整个记忆空间，应用将这条留言单独保存。本人查阅的内容只在页面显示。</div>
+  </section><section id="links" class="river year-check wrap" data-river>
+    <div class="year-summary">
+      <div class="turns-label">个人助手 · 重新找到后半句</div>
+      <h2>她退了课。<br>交朋友的事，后来呢？</h2>
+      <p>“我付钱的摄影课后来还上了吗？”</p>
+    </div>
+    <div class="river-demo">
+      <ol><li><div>教练 · 3 月 2 日</div><blockquote>周六的摄影课我先付了钱，想逼自己交朋友。</blockquote></li><li><div>日记 · 3 月 23 日</div><blockquote>退费了。我还是出门拍照，周六在河边认识了一位观鸟的爷爷。</blockquote></li><li><div>日记 · 4 月 6 日</div><blockquote>同事周六上了摄影课，交到两个新朋友。</blockquote></li></ol>
+      <div class="river-answer">
+        <div class="turns-label">本人核对</div>
+        <div aria-live="polite" aria-atomic="true">
+          <p data-photo-state>搜「摄影课」能找到报名和同事的经历。她自己后来怎么样了？</p>
+          <blockquote data-photo-reply hidden></blockquote>
+          <small data-photo-count></small>
+        </div>
+        <button type="button" disabled aria-pressed="false">把前两句关联起来，再查一次</button>
+      </div>
+    </div>
+    <small class="river-caption">虚构示例。点击代表本人确认前两句属于同一件事。三条原话在浏览器中按「摄影课」字面查找，上述次数只计登录后这次查找和回读。</small>
+    <div class="year-data river-score">
+      <div><h3>只确认一次，换个问法也能找回来吗？</h3>
+        <p>另做一组 5,000 条输入的语义检索实验。24 个新故事各问两遍。模拟用户在存入时确认每一对关联，提问时只给自然语言，不提供主题编号。</p>
+        <p>每次先读最多 8 条原文，选出 5 条线索。沿其中最多两个已确认主题回查，总共不超过 12 条。没有再问模型。</p>
+      </div>
+      <figure><figcaption>48 道题，找齐两句的次数</figcaption><div><div>仅看前五条<strong>17 / 48</strong></div><meter min="0" max="48" value="17" aria-label="仅看前五条">17</meter></div><div><div>沿已确认的关联回查<strong>42 / 48</strong></div><meter min="0" max="48" value="42" aria-label="沿已确认的关联回查">42</meter></div><div><div>再加大量其他关联<strong>38 / 48</strong></div><meter min="0" max="48" value="38" aria-label="再加大量其他关联">38</meter></div>
+        <small>混合背景。最后一组将其余记录也按每八条分组，增加干扰。</small></figure>
+    </div>
+    <details class="year-code"><summary>怎样解读 42 / 48</summary>
+      <div><p>42 次找到正确的一对，其中 41 次排第一。这个实验测量已知关联能帮助找回多少原话。建立正确关联的工作已经由模拟用户完成。</p>
+      <p>另一组 24 道问题在记录中没有答案，例如「河边的鸟是哪种候鸟」。其中 10 道仍找到了看似相关的原话。因此结果用于本人查阅。回答鸟的种类需要另外的证据。</p>
+      <a href="../../benchmarks/continuity.json" class="turns-link">下载检索实验数据 ↓</a></div>
+    </details>
+  </section><section id="results" class="year-check wrap">
+    <div class="year-summary">
+      <div class="turns-label">工程实测 · 0.7.0-rc.4</div>
+      <h2>没有标记的旧聊天，<span>能找回前后两句吗？</span></h2>
+      <p>这里拿掉应用给的主题和回复关系，只留下聊天文字。每组输入 5,000 条，24 个故事各问两种说法。每次最多查 12 条原文，前五条里同时出现原话和后续才计一次。</p>
+    </div>
+    <div class="year-data">
+      <div><h3>给少见的那句话留个位置</h3>
+      <p>日常记录很像时，前几条结果可能全是同一件琐事。忆序在压缩索引里先比较候选之间的相似度，适当降低密集重复内容的排序，再打开原文。</p>
+      <p>问本人时，还可以把开头明显在说亲友的候选后移。混合背景的新增故事里，亲友排第一从 3 次降到 0 次，找齐两句仍是 17 次。结果用于核对线索。</p></div>
+      <div><table>
+        <caption>每组 48 问 · 找齐两句的次数</caption>
+        <thead><tr><th scope="col">题组</th><th scope="col">默认</th><th scope="col">两项开启</th><th scope="col">他人排第一</th></tr></thead>
+        <tbody><tr><th scope="row">成长日记<small>重复背景</small></th><td>12</td><td><strong>22</strong></td><td>3 → 2</td></tr><tr><th scope="row">跨对话追问<small>重复背景</small></th><td>12</td><td><strong>19</strong></td><td>8 → 2</td></tr><tr><th scope="row">前后隔开<small>重复背景</small></th><td>10</td><td><strong>14</strong></td><td>6 → 1</td></tr><tr><th scope="row">新增故事<small>重复背景</small></th><td>15</td><td><strong>19</strong></td><td>5 → 1</td></tr><tr><th scope="row">跨对话追问<small>混合背景</small></th><td>18</td><td><strong>18</strong></td><td>9 → 3</td></tr><tr><th scope="row">新增故事<small>混合背景</small></th><td>17</td><td><strong>17</strong></td><td>3 → 0</td></tr></tbody>
+      </table><small>两项均为可选功能。相同故事可在两种背景中出现。内部合成挑战，计数只衡量检索。</small></div>
+    </div>
+    <div class="year-actions">
+      <a href="../../benchmarks/continuity.json" class="turns-link">逐组计数与延迟</a>
+      <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/continuity" class="turns-link">复现实验 ↗</a>
+      <a href="../../zh/research/#continuity" class="turns-link">设计依据</a>
+    </div>
+  </section>
+  <section id="start" class="year-ready"><div class="wrap">
+    <h2>在你的电脑上复现一次。</h2>
+    <p>Node.js 24，预览版 SDK 和虚构数据。可以断网运行。</p>
+    <div class="actions"><a href="../../downloads/preview/0.7.0-rc.4/timeply-continuity.zip" class="button">下载示例 ↓</a>
+    <a href="../../zh/guide/" class="turns-link">接入指南 →</a></div>
+  </div></section></main>
+<footer><div class="wrap"><a class="brand" href="../../zh/"><img src="../../brand/timeply.svg" width="177" height="32" alt="忆序 Timeply"></a><nav class="links" aria-label="更多链接"><a href="../../zh/guide/">接入指南</a><a href="../../zh/mcp/">MCP</a><a href="../../zh/learning/">记忆与训练</a><a href="../../zh/research/">研究</a><a href="../../zh/brand/">品牌素材</a><a href="../../zh/feed.xml">订阅</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/LICENSE">MIT</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4">v0.6.4</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory">GitHub</a></nav></div></footer>
+</body></html>

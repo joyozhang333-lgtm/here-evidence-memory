@@ -40,7 +40,7 @@ function dot(a,b){
 }
 // Decode every vector into a dense, independently addressable row. This is
 // deliberately much slower and larger than the scalar search in the library.
-function full(bytes,bits,query){
+function full(bytes,bits,query,diverse=false){
   const payload=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const n=payload.getFloat64(24,true),penalty=payload.getFloat64(32,true),d=payload.getFloat64(40,true);
   const center=Float64Array.from({length:d},(_,j)=>payload.getFloat32(48+4*j,true));
@@ -51,21 +51,33 @@ function full(bytes,bits,query){
   for(let i=0;i<n;i++){
     const scale=payload.getFloat32(offset+8,true);
     const multiplier=payload.getFloat32(offset+12,true);
+    const rawCodes=new Float64Array(d);
     const r=Float64Array.from(projected,(m,j)=>{
       const raw=payload.getUint8(offset+16+Math.floor(bits*j/8));
       const digit=(raw>>(bits*j%8))&((1<<bits)-1);
-      const delta=(bits===2?2*digit-3:digit-7)*scale;
+      rawCodes[j]=bits===2?2*digit-3:digit-7;
+      const delta=rawCodes[j]*scale;
       return (m+delta)*multiplier;
     });
     assert(Math.abs(dot(r,r)-1)<1e-5);
     for(let j=0;j<d;j++)projected[j]+=(r[j]-projected[j])/(i+1);
     const residual=r.map((x,j)=>x-center[j]);
-    rows.push({i,score:dot(q,residual)-penalty*dot(residual,residual)/2});
+    rows.push({i,rawCodes,norm:scale?Math.sqrt(dot(rawCodes,rawCodes)):0,score:dot(q,residual)-penalty*dot(residual,residual)/2});
     offset+=16+bits*d/8;
   }
   assert.equal(offset,bytes.length);
   assert(projected.every((x,i)=>Math.abs(center[i]-x)<.00001));
-  return rows.sort((a,b)=>b.score-a.score);
+  rows.sort((a,b)=>b.score-a.score||a.i-b.i);
+  if(diverse&&n>=192&&penalty<.60&&dot(center,center)<.99){
+    const pool=rows.slice(0,192);
+    for(const row of pool){
+      const others=pool.filter(x=>x!==row).map(x=>row.norm&&x.norm?dot(row.rawCodes,x.rawCodes)/(row.norm*x.norm):0);
+      const fourth=Math.fround(others.sort((x,y)=>y-x)[3]);
+      row.score-=.32*Math.min(1,(.60-penalty)/.25)*Math.max(0,fourth-.24);
+    }
+    return pool.sort((a,b)=>b.score-a.score||a.i-b.i);
+  }
+  return rows;
 }
 
 for(const d of [384,512])for(const bits of [2,4]){
@@ -277,4 +289,84 @@ test("a partial import cannot be searched, saved or revived after logout",async(
       assert.equal(f.save().state,"stale");
     }
   }
+});
+
+for(const d of [384,512])for(const bits of [2,4]){
+  test("optional diversity matches decoded "+bits+"-bit neighborhood at "+d+" dimensions and preserves the snapshot",async()=>{
+    const {client,bytes}=fake(),n=390;
+    let passages=0,queries=0;
+    const repeated=i=>{
+      const base=vector(i%10,d),noise=vector(i+50,d);
+      return base.map((v,j)=>v+.46*noise[j]);
+    };
+    const config=settings(d,bits,{encode:({kind,texts})=>{
+      if(kind==="query")queries+=texts.length;
+      else passages+=texts.length;
+      return texts.map(s=>kind==="query"?vector(517,d):repeated(Number(s.slice(5))));
+    }});
+    for(let i=0;i<n;i++)client.remember(row(i));
+    const f=client.localFinder(config);
+    const first=await f.prepare({maxReads:n});
+    assert.equal(f.save().state,"ok");
+    const image=bytes().slice();
+    const predicted=on=>full(image,bits,vector(517,d),on).slice(0,12).map(r=>"line "+r.i);
+    const plain=predicted(false),varied=predicted(true);
+    assert.notDeepEqual(varied,plain);
+    const read=async(finder,diversify=true)=>{
+      const result=await finder.find(ask,{maxReads:12,limit:12,diversify});
+      assert.equal(result.readCount,12);
+      assert.equal(result.scored,n);
+      return result.evidence.map(r=>r.text);
+    };
+    assert.deepEqual(await read(f),varied);
+    assert.deepEqual(await read(f,false),plain);
+    assert.equal(f.save().state,"ok");
+    assert.deepEqual(bytes(),image);
+    f.close();
+    const next=client.localFinder(config);
+    const restored=await next.prepare({maxReads:0});
+    assert.equal(restored.restored,n);
+    assert.equal(restored.arrayBytes,first.arrayBytes);
+    assert.deepEqual(await read(next),varied);
+    assert.equal(passages,n);
+    assert.equal(queries,3);
+    next.close();
+  });
+}
+test("few results, disabled density, equal scores and invalid settings",async()=>{
+  for(const n of [4,191,256]){
+    const {client}=fake(),d=384;
+    for(let i=0;i<n;i++)client.remember(row(i));
+    const config=settings(d,2,{encode:({texts})=>texts.map(()=>vector(1,d))});
+    const finder=client.localFinder(config);
+    await finder.prepare({maxReads:n});
+    const askWith=extra=>finder.find(ask,{maxReads:12,...extra});
+    assert.deepEqual((await askWith({})).evidence,(await askWith({diversify:true})).evidence);
+    for(const option of [{diversify:0},{preferSpeaker:"yes"},{diversify:null}]){
+      await assert.rejects(askWith(option),TypeError);
+    }
+    finder.close();
+    const other=client.localFinder({...config,similarity:"cosine",bits:4});
+    await assert.rejects(other.find(ask,{maxReads:1,diversify:true}),/streaming/);
+    other.close();
+  }
+});
+test("optional self-question prior reorders only the selected set, preserving both partitions and byte limits",async()=>{
+  const {client}=fake();
+  const text=["我姐姐拒绝了。","My sister decided to stay.","昨天，我陪姐姐去了医院。","I asked my colleague for help.",
+    "姐姐问我能不能接弟弟。","My brother and I went to the park.","同事觉得这事可以放下了。","I chose to stop."];
+  for(const [i,value] of text.entries())client.remember({...row(i),text:value});
+  const same=()=>Float32Array.of(1,0,0,0,0,0,0,0);
+  const finder=client.localFinder({products:[host.product],encode:({texts})=>texts.map(same),isActive:()=>true,dimensions:8});
+  await finder.prepare({maxReads:8});
+  const search=async(options={})=>(await finder.find(ask,{maxReads:8,limit:7,...options})).evidence.map(r=>r.text);
+  const original=await search();
+  const result=await search({preferSpeaker:true});
+  assert.deepEqual(new Set(result),new Set(original));
+  const other=new Set([text[0],text[1],text[6]]);
+  assert.deepEqual(result,original.filter(s=>!other.has(s)).concat(original.filter(s=>other.has(s))));
+  assert.notDeepEqual(original,result);
+  assert.deepEqual(new Set(await search({maxChars:42})),new Set(await search({maxChars:42,preferSpeaker:true})));
+  assert.deepEqual(original,await search());
+  finder.close();
 });

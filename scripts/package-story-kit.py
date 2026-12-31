@@ -156,25 +156,22 @@ def quickstart(update):
                     raise ValueError("Read budget regression")
     print(sums.rstrip())
 
-def preview():
-    """Publish the exact reviewed rc.3 bytes while the website and docs evolve.
+def third_preview():
+    """Keep the earlier import preview byte-identical."""
+    target = Path("site/downloads/preview/0.7.0-rc.3")
+    package = "here-evidence-memory-0.7.0-rc.3.tgz"
+    kit = (target / "meetanew-import.zip").read_bytes()
+    if sha256(kit).hexdigest() != "5a1aaead27ceed7e08fd83cca59dbb8610532cbfe35d0f32db619907cac9ae09":
+        raise ValueError("The archived rc.3 kit changed")
+    with ZipFile(BytesIO(kit)) as frozen:
+        pinned = frozen.read("meetanew-import/" + package)
+    if sha256(pinned).hexdigest() != "70448e57e4efc85dcacee46df8b253cb7e505bd9a31396db61765f7a3838610f":
+        raise ValueError("The archived rc.3 package changed")
+    downloads(target, package, pinned, kit)
 
-    Check a fresh offline pack against the local tree, then compare every
-    runtime, adapter, type, manifest and license to the pinned download.
-    Source branding may vary only by the exact byte substitutions below.
-    """
-    manifest = json.loads(Path("package.json").read_bytes())
-    version = manifest["version"]
-    if manifest["name"] != "here-evidence-memory" or not version or "/" in version or "\\" in version:
-        raise ValueError("Invalid package identity")
-    package = "here-evidence-memory-" + version + ".tgz"
-    if version != "0.7.0-rc.3":
-        raise ValueError("Pin the previous kit before moving the candidate")
-    target = Path("site/downloads/preview") / version
-    target.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as tmp:
-        check_output(["npm", "pack", "--offline", "--ignore-scripts", "--pack-destination", tmp, "--json"])
-        payload = (Path(tmp) / package).read_bytes()
+
+def check_contents(payload, manifest):
+    """Check *both* the local pack and the reviewed SDK against the source tree."""
     expected = {"package.json"}
     for item in manifest["files"]:
         file = Path(item)
@@ -188,53 +185,62 @@ def preview():
             if not row.isfile() or row.name != "package/" + item or item not in expected:
                 raise ValueError("Unexpected entry in candidate SDK")
             if archive.extractfile(row).read() != Path(item).read_bytes():
-                raise ValueError("Candidate SDK contents changed for " + item)
+                raise ValueError("Candidate file changed: " + item)
             expected.remove(item)
     if expected:
         raise ValueError("Candidate SDK is incomplete")
-    kit = (target / "meetanew-import.zip").read_bytes()
-    if sha256(kit).hexdigest() != "5a1aaead27ceed7e08fd83cca59dbb8610532cbfe35d0f32db619907cac9ae09":
-        raise ValueError("The archived rc.3 kit changed")
+
+
+def continuity_kit(package, payload):
+    inputs = {name: Path(name).read_bytes() for name in (
+        "LICENSE", "examples/continuity/start.mjs", "site/longitudinal.js",
+        "dist/agent.js", "adapters/directory.mjs", "adapters/sqlite.mjs", "docs/continuity.md"
+    )}
+    inputs.update({
+        package: payload,
+        "README.md": Path("examples/continuity/START-HERE.md").read_bytes(),
+        "start.mjs": b'import "./examples/continuity/start.mjs";\n',
+        "package.json": b'{"private":true,"type":"module"}\n',
+    })
+    inputs["SHA256SUMS.txt"] = "".join(
+        sha256(body).hexdigest() + "  " + name + "\n" for name, body in sorted(inputs.items())
+    ).encode()
+    return bundle("timeply-continuity/", inputs)
+
+
+def preview():
+    """Rebuild the example with pinned npm bytes, then run the extracted kit."""
+    manifest = json.loads(Path("package.json").read_bytes())
+    version = manifest["version"]
+    if manifest["name"] != "here-evidence-memory" or version != "0.7.0-rc.4":
+        raise ValueError("Pin this preview before moving to a new version")
+    package = "here-evidence-memory-" + version + ".tgz"
+    target = Path("site/downloads/preview") / version
+    name = "timeply-continuity.zip"
+    with TemporaryDirectory() as tmp:
+        check_output(["npm", "pack", "--offline", "--ignore-scripts", "--pack-destination", tmp, "--json"])
+        check_contents((Path(tmp) / package).read_bytes(), manifest)
+    kit = (target / name).read_bytes()
+    if sha256(kit).hexdigest() != "bc97487b40d50afed249244616aaa5320147397b1add338d404b604a987260b7":
+        raise ValueError("The reviewed continuity example changed")
     with ZipFile(BytesIO(kit)) as frozen:
-        pinned = frozen.read("meetanew-import/" + package)
-        if sha256(pinned).hexdigest() != "70448e57e4efc85dcacee46df8b253cb7e505bd9a31396db61765f7a3838610f":
-            raise ValueError("The archived rc.3 package changed")
-        current = build_import_kit((version, package, pinned))
-        with ZipFile(BytesIO(current)) as local:
-            if local.namelist() != frozen.namelist():
-                raise ValueError("Unexpected change to the import kit layout")
-            for name in local.namelist():
-                if name in ("meetanew-import/README.md", "meetanew-import/meetanew-zh.html",
-                            "meetanew-import/meetanew-en.html"):
-                    continue  # These are the original offline instructions and inspectors.
-                if local.read(name) != frozen.read(name):
-                    raise ValueError("Roll a new preview before changing " + name)
-    documents = {"package/" + name for name in (
-        "README.md", "README.zh-CN.md", "docs/import.md",
-        "docs/longmemeval.md", "docs/source-comparison.md")}
-    with tarfile.open(fileobj=BytesIO(pinned), mode="r:gz") as old, \
-         tarfile.open(fileobj=BytesIO(payload), mode="r:gz") as new:
-        if sorted(old.getnames()) != sorted(new.getnames()):
-            raise ValueError("Unexpected change to the SDK layout")
-        bundles = {"package/dist/" + item for item in (
-            "agent.cjs", "agent.js", "index.js", "index.cjs", "here-evidence-memory.iife.js")}
-        for name in new.getnames():
-            if name in documents:
-                continue
-            expected_body = old.extractfile(name).read()
-            if name in bundles:
-                header = b"/*! MeetAnew (Here Evidence Memory) | MIT License */"
-                if not expected_body.startswith(header):
-                    raise ValueError("Unrecognized rc.3 banner")
-                expected_body = b"/*! Timeply (Here Evidence Memory) | MIT License */" + expected_body[len(header):]
-            if name == "package/package.json":
-                expected_body = expected_body.replace(
-                    '"description": "MeetAnew (知今) gives'.encode(),
-                    '"description": "Timeply (忆序) gives'.encode(), 1
-                ).replace(b'    "meetanew",', b'    "timeply",\n    "meetanew",', 1)
-            if expected_body != new.extractfile(name).read():
-                raise ValueError("Roll a new preview before changing " + name)
-    downloads(target, package, pinned, kit)
+        pinned = frozen.read("timeply-continuity/" + package)
+        check_contents(pinned, manifest)
+        if continuity_kit(package, pinned) != kit:
+            raise ValueError("Rebuild the continuity example from reviewed source")
+        with TemporaryDirectory() as tmp:
+            frozen.extractall(tmp)
+            for options in ([], ["--en"]):
+                data = json.loads(check_output(["node", "start.mjs", "--json", *options],
+                                              cwd=Path(tmp) / "timeply-continuity"))
+                if data["correctedDraftStopped"] is not True:
+                    raise ValueError("Stale draft was not blocked")
+                if (data["records"], data["guardReads"], data["compareReads"], data["linkedReads"],
+                    data["ownerReads"], data["automaticReads"]) != (5000, 1, 4, 3, 1, 0):
+                    raise ValueError("Unexpected read budget")
+    downloads(target, package, pinned, kit, name)
+
+
 
 def previous_preview():
     """Preserve the exact public rc.2 downloads at the original unversioned URLs."""
@@ -249,9 +255,9 @@ def previous_preview():
         raise ValueError("The archived rc.2 package changed")
     downloads(target, package, payload, kit)
 
-def downloads(target, package, payload, kit):
+def downloads(target, package, payload, kit, kit_name="meetanew-import.zip"):
     lines = []
-    for name, body in [(package, payload), ("meetanew-import.zip", kit)]:
+    for name, body in [(package, payload), (kit_name, kit)]:
         line = sha256(body).hexdigest() + "  " + name + "\n"
         file = target / name
         if not file.is_file() or file.read_bytes() != body:
@@ -269,5 +275,6 @@ if __name__ == "__main__":
     migration = out / "meetanew-import.zip"
     publish(migration, out / (migration.name + ".sha256"), build_import_kit(), update)
     previous_preview()
+    third_preview()
     preview()
     quickstart(update)

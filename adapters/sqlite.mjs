@@ -125,7 +125,12 @@ function snapshot(record) {
   return { product: id(product), sessionId: id(sessionId), turnId: id(turnId), at, text, factKey };
 }
 
-export function openSQLiteStore({ filename, key, topicIndex = true, layout, cacheSessionStats = true }) {
+export function openSQLiteStore({ filename, key, topicIndex = true, layout, cacheSessionStats = true, liveTopics = [] }) {
+  if (!Array.isArray(liveTopics) || liveTopics.length > 32 ||
+      Array.from(liveTopics).some(v=>typeof v!=="string"||!v||v.trim()!==v||v.length>256||/[\u0000-\u001f\u007f]/u.test(v)) ||
+      new Set(liveTopics).size!==liveTopics.length || (liveTopics.length && !topicIndex))
+    throw new TypeError("Use up to 32 distinct liveTopics with the topic index");
+  const tracked = new Set(liveTopics);
   if (layout !== undefined && layout !== "compact" && layout !== "classic")
     throw new TypeError("Unknown SQLite memory layout");
   if (!(key instanceof Uint8Array) || key.byteLength !== 32)
@@ -139,9 +144,12 @@ export function openSQLiteStore({ filename, key, topicIndex = true, layout, cach
   let material, compact;
   try {
     db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF; PRAGMA secure_delete=ON;");
-    transact(db, true, () => { ({material, compact} = initialize(db, key, layout)); });
+    transact(db, true, () => {
+      ({material, compact} = initialize(db, key, layout));
+      if(tracked.size&&!compact)throw new TypeError("liveTopics requires the compact SQLite layout");
+    });
     db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
-    return createStore(db, material, topicIndex, compact, cacheSessionStats);
+    return createStore(db, material, topicIndex, compact, cacheSessionStats, tracked);
   } catch (error) {
     material?.fill(0);
     db.close();
@@ -149,7 +157,7 @@ export function openSQLiteStore({ filename, key, topicIndex = true, layout, cach
   }
 }
 
-function createStore(db, material, topicIndex, compact, cacheSessionStats) {
+function createStore(db, material, topicIndex, compact, cacheSessionStats, tracked) {
   const encryptionKey = material.subarray(0, 32);
   const lookupKey = material.subarray(32);
   const digest = (...parts) => createHmac("sha256", lookupKey).update(JSON.stringify(parts)).digest("base64url");
@@ -198,7 +206,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     const [sessionId, turnId, at, text, factKey] = value;
     return {product:name, sessionId, turnId, at, text, ...(factKey === null ? {} : {factKey})};
   }
-  function appendRecord(owner, product, record, matchTime) {
+  function appendRecord(owner, product, record, matchTime, dates) {
     const identity = rowId(owner, product, record);
     const existing = selectOne.get(owner, product, identity);
     if (existing) {
@@ -210,7 +218,8 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     const sealed = pack(owner, product, identity, record);
     if (compact) {
       if (!matchTime) ensureProduct.run(owner, product);
-      insert.run(owner, product, identity, topicId(owner, product, record.factKey), sealed);
+      const result=insert.run(owner, product, identity, topicId(owner, product, record.factKey), sealed);
+      dates?.add(record.factKey,record.at,result.lastInsertRowid);
     } else insert.run(owner, product, identity, sealed);
     return {identity};
   }
@@ -220,7 +229,13 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
   }
   function policy(owner) {
     const row = readPolicy.get(owner);
-    return row ? open(encryptionKey, ["policy", owner], row.sealed) : { revision: 0, products: [] };
+    if(!row)return { revision:0,products:[] };
+    const state=open(encryptionKey,["policy",owner],row.sealed);
+    if(Array.isArray(state.products))return state;
+    // The protected form deliberately isn't iterable. Older adapters cannot
+    // silently reuse its grants or overwrite it with a permissive policy.
+    if(!Array.isArray(state.products?.onRequest))throw new Error("UNSUPPORTED_MEMORY_POLICY");
+    return {...state,products:state.products.onRequest,onRequest:true};
   }
 
   // A disposable, single-scope index of opaque identifiers. It holds no quote bodies,
@@ -411,7 +426,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     });
   }
   const lexical=compact?directory({
-    db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, selectTopic, topicId, cacheSessionStats,
+    db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, selectTopic, topicId, cacheSessionStats, tracked,
     write:(aad,value)=>seal(encryptionKey,aad,value,true),
     read:(aad,bytes)=>open(encryptionKey,aad,bytes)
   }):undefined;
@@ -421,9 +436,12 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
     ...(compact ? {localRows,localSnapshot}:{}),
     listSource,
     ...(topicIndex ? { listTopics } : {listEndpoints:undefined}),
-    policy(scope) {
+    supportsRecallMode:true,
+    policy(scope,reader) {
       checkOpen();
-      return policy(ownerFor(scope));
+      const current=policy(ownerFor(scope));
+      if(current.onRequest&&reader!=="on-request-v1")throw new Error("MEMORY_READER_UPGRADE_REQUIRED");
+      return current;
     },
     supportsReadBudget:true,
     list(scope, products, charge) {
@@ -460,7 +478,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
         return total;
       });
     },
-    importBatch(scope, expected, name, records) {
+    importBatch(scope, expected, name, records, admissionVersion) {
       checkOpen();
       const owner = ownerFor(scope), product = productFor(owner, name);
       const abort = Symbol("cancel history import");
@@ -472,15 +490,17 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
           if (current.revision !== expected || !current.products.includes(name)) throw abort;
           if (compact && records.length) ensureProduct.run(owner, product);
           let inserted = 0, duplicates = 0;
+          const dates=lexical?.updates(owner,product,admissionVersion);
           for (const input of records) {
             const record = snapshot(input);
             if (record.product !== name || (current.erasedThrough !== undefined &&
                 record.at <= current.erasedThrough)) throw abort;
-            const result = appendRecord(owner, product, record, true);
+            const result = appendRecord(owner, product, record, true, dates);
             if (result === "conflict") { failure = "conflict"; throw abort; }
             if (result === "duplicate") duplicates++;
             else inserted++;
           }
+          dates?.flush();
           return Object.freeze({state:"ok", inserted, duplicates});
         });
         if (index?.owner === owner && result.inserted) index = undefined;
@@ -490,7 +510,7 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
         return empty(failure);
       }
     },
-    apply(scope, expected, mutation) {
+    apply(scope, expected, mutation, admissionVersion) {
       checkOpen();
       const owner = ownerFor(scope);
       let appended;
@@ -502,8 +522,10 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
           const record = snapshot(mutation.record);
           if (!current.products.includes(record.product)) return "stale";
           const product = productFor(owner, record.product);
-          const inserted = appendRecord(owner, product, record, false);
+          const dates=lexical?.updates(owner,product,admissionVersion);
+          const inserted = appendRecord(owner, product, record, false, dates);
           if (typeof inserted === "string") return inserted;
+          dates?.flush();
           const identity = inserted.identity;
           appended = { key: record.factKey, product, identity };
           return "ok";
@@ -512,7 +534,11 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
         if (!Number.isSafeInteger(current.revision + 1)) throw new RangeError("SQLite memory revision exhausted");
         const products = new Set(current.products);
         let erasedThrough = current.erasedThrough;
-        if (kind === "link") {
+        let onRequest=current.onRequest;
+        if(kind==="recallMode"){
+          if(mutation.mode!=="on-request"&&mutation.mode!=="automatic")throw new TypeError("Invalid recall mode");
+          onRequest=mutation.mode==="on-request";
+        } else if (kind === "link") {
           const { targets, factKey, count, permitted } = mutation;
           const allowed = new Set(permitted.filter(name => products.has(name)));
           let observed = 0;
@@ -571,8 +597,9 @@ function createStore(db, material, topicIndex, compact, cacheSessionStats) {
             throw new TypeError("Invalid deletion time");
           erasedThrough = Math.max(erasedThrough ?? 0, mutation.at);
         }
+        const names=[...products].sort();
         writePolicy.run(owner, seal(encryptionKey, ["policy", owner], {
-          revision: current.revision + 1, products: [...products].sort(), erasedThrough,
+          revision: current.revision + 1, products:onRequest?{onRequest:names}:names, erasedThrough,
         }));
         return "ok";
       });

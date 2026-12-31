@@ -1,6 +1,6 @@
 {
   "name": "here-evidence-memory",
-  "version": "0.7.0-rc.3",
+  "version": "0.7.0-rc.4",
   "description": "Timeply (忆序) gives AI agents long-term memory across sessions and authorized apps. Trace changes to source quotes, import history and limit context tokens.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -51,6 +51,7 @@
     "docs/compact-zh.md",
     "docs/growth.md",
     "docs/agent.md",
+    "docs/continuity.md",
     "SECURITY.md",
     "README.zh-CN.md",
     "docs/benchmark.md",

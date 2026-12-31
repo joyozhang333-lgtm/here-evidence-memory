@@ -12,7 +12,7 @@ try {
   const packed = JSON.parse(execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], { cwd: root, encoding: "utf8" }))[0];
   assert.deepEqual(packed.files.map(file => file.path).sort(), [
     "LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.cjs", "dist/index.d.ts",
-    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/compact-zh.md", "docs/growth.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
+    "SECURITY.md", "README.zh-CN.md", "docs/agent.md", "docs/continuity.md", "docs/originals.md", "docs/quotes.md", "docs/local-finder.md", "docs/compact-zh.md", "docs/growth.md", "docs/sqlite.md", "docs/import.md", "docs/cost.md", "docs/benchmark.md", "docs/longmemeval.md", "docs/source-comparison.md", "docs/evidence.zh-CN.md",
     "adapters/directory.mjs", "adapters/sqlite.mjs", "adapters/sqlite.d.mts", "dist/agent.cjs", "dist/agent.js",
     "dist/agent.d.ts", "dist/agent.d.cts", "dist/packing.d.ts", "dist/packing.d.cts", "dist/finder.d.ts", "dist/finder.d.cts", "dist/rank.d.ts", "dist/rank.d.cts",
     "dist/retrieval.d.ts", "dist/retrieval.d.cts", "dist/backfill.d.ts", "dist/backfill.d.cts", "dist/trail.d.ts", "dist/trail.d.cts", "dist/screen.d.ts", "dist/screen.d.cts", "dist/packet.d.ts", "dist/packet.d.cts", "dist/history.d.ts", "dist/history.d.cts", "dist/trace.d.ts", "dist/trace.d.cts",
@@ -35,7 +35,7 @@ import { retrieveEvidence, verifyEvidence, formatEvidenceContext, isSourceEligib
 const source = { id: 'synthetic-message', ownerId: 'synthetic-owner', sessionId: 'synthetic-session', role: 'user', text: '今天我想谈工作边界。', observedAt: '2026-01-01T00:00:00.000Z' };
 const options = { ownerId: source.ownerId, query: '工作边界', now: '2026-02-01T00:00:00.000Z' };
 const result = retrieveEvidence([source], options);
-if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.3' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
+if (EVIDENCE_MEMORY_VERSION !== '0.7.0-rc.4' || result.evidence.length !== 1 || !isSourceEligible(source, options) || !verifyEvidence(result.evidence[0], source, options) || !formatEvidenceContext(result).includes(source.id)) throw new Error('Packed ESM consumer failed');
 `;
   execFileSync(process.execPath, ["--input-type=module", "-e", example], { cwd: consumer, stdio: "inherit" });
   const run = `const exercise = ${exercise.toString()}; exercise(HEM);`;
@@ -155,7 +155,7 @@ void [coverage, verified, eligible, context];
   execFileSync(process.execPath, [resolve(root, "node_modules/typescript/lib/tsc.js"), "--noEmit", "--strict", "--module", "NodeNext", "--moduleResolution", "NodeNext", "--target", "ES2022", "consumer.ts"], { cwd: consumer, stdio: "inherit" });
   const typedBody = `
 import {createAgentMemory, createMemoryStore, timeFocus, type TimeFocus, type AgentRecord, type MemoryStore} from 'here-evidence-memory/agent';
-const mem=createAgentMemory({store:createMemoryStore({topicIndex:true})});
+const mem=createAgentMemory({store:createMemoryStore({topicIndex:true,endpointIndex:true})});
 const handle=mem.forProduct({tenantId:"team",userId:"u",product:"test"});
 const local=handle.localFinder({products:["test"],dimensions:4,encode:({texts})=>texts.map(()=>[1,0,0,0]),isActive:()=>true});
 async function checkFinder() {
@@ -172,6 +172,19 @@ async function inspectNext(){
 streaming.close();
 const response: readonly AgentRecord[] = handle.recall("an earlier detail").evidence;
 const live=handle.conversation(()=>true);
+const markers=live.compare({topics:["goal","choice"],maxChars:500,maxReads:2}).read();
+if(markers){
+  const {mark}=markers;
+  const checked=live.guard({topics:["goal","choice"],from:mark,maxAgeMs:86400000,maxReads:2});
+  if(checked.isCurrent())void checked.readCount;
+  const changed=live.compare({topics:["goal","choice"],from:mark,maxReads:4}).read();
+  if(changed)void changed.entries[0]?.previous?.text;
+}
+const reviewLinks=async()=>{
+  const hits=await streaming.find("Where?",{maxReads:8,limit:5,diversify:true,preferSpeaker:true});
+  return live.reconnect(hits,{maxTopics:2,maxReads:12}).read()?.[0]?.latest.text;
+};
+const pause=()=>mem.setRecallMode({tenantId:"team",userId:"u"},"on-request",handle.status().revision);
 const now=live.receive("just listen",{listenOnly:true});
 const turn=live.receive("an earlier detail",{trace:{maxReads:64},packet:{language:"en"}});
 if(turn.isCurrent())void turn.packet?.text;
@@ -240,7 +253,7 @@ void [diagnostic, coverage, precision, verified, eligible, context, claimCorpus,
   writeFileSync(join(consumer,"sqlite.mts"), `
 import {openSQLiteStore} from 'here-evidence-memory/sqlite';
 import {createAgentMemory, type MemoryStore} from 'here-evidence-memory/agent';
-const store:MemoryStore=openSQLiteStore({filename:':memory:',key:new Uint8Array(32)});
+const store:MemoryStore=openSQLiteStore({filename:':memory:',key:new Uint8Array(32),layout:"compact",liveTopics:["choice"]});
 createAgentMemory({store});
 `);
   const tsc = resolve(root, "node_modules/typescript/lib/tsc.js");

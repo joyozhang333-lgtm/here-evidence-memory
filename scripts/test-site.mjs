@@ -1,6 +1,6 @@
 // Serve only static site files, under the actual Pages path, and the just-built ESM module.
 import assert from "node:assert/strict";
-import {verifyDemos} from "./verify-demos.mjs";
+import {checkScenarios,checkYear,verifyDemos} from "./verify-demos.mjs";
 import {verifyLab} from "../examples/search-lab/test-browser.mjs";
 import {offline,tryInspector} from "./verify-inspector.mjs";
 import { createServer } from "node:http";
@@ -13,7 +13,7 @@ const live="https://joyozhang333-lgtm.github.io"+prefix;
 
 const xml=readFileSync("site/sitemap.xml","utf8");
 const pages=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>{assert(url.startsWith(live));return url.slice(live.length)});
-assert.equal(new Set(pages).size,32);
+assert.equal(new Set(pages).size,38);
 const {scenarios}=await import("../site/scenarios.js");
 const mime={".webp":"image/webp",".zip":"application/zip",".txt":"text/plain",".json":"application/json",".js":"text/javascript",".html":"text/html",".css":"text/css",".png":"image/png",".svg":"image/svg+xml",".xml":"application/xml"};
 const server = createServer((req,res)=>{
@@ -47,6 +47,24 @@ try {
     assert(xml.includes("<loc>"+live+pagePath+"</loc>"));
     await page.goto(origin+prefix+pagePath);
     const guide=path==="guide/";
+    if(path==="continuity/")await checkYear(page,{extended:true});
+    if (["use-cases/coaching/","use-cases/growth/"].includes(path)) {
+      const component=page.locator("[data-period]");
+      const lines=component.locator("blockquote");
+      const texts=await lines.allTextContents();
+      const reply=component.locator("[data-response]");
+      const original=await reply.textContent();
+      assert.equal(texts.length,2);
+      assert(texts.every(Boolean));
+      for(const [key,number] of [["first",1],["skip",0],["both",2]]){
+        const action=component.locator('[data-moment="'+key+'"]');
+        await action.click();
+        assert.equal(await action.getAttribute("aria-pressed"),"true");
+        assert.deepEqual((await lines.allTextContents()).filter(Boolean),texts.slice(0,number));
+        assert.equal(await component.locator("blockquote:visible").count(),number);
+        assert.equal((await reply.textContent())===original,number===2);
+      }
+    }
     if (guide || scene) await page.waitForSelector("#scenarios:enabled",{timeout:15000});
     if (guide) {
       const downloads=live+"downloads/v0.6.4/";
@@ -102,6 +120,23 @@ try {
     const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert(JSON.stringify(structured).includes('Here Evidence Memory'));
     assert.equal(structured['@graph'][0].name,'Timeply');
+    if(path==="continuity/"){
+      const graph=structured["@graph"],sample=graph.find(v=>v["@id"]===graph[2].about["@id"]);
+      assert.equal(sample.version,"0.7.0-rc.4");
+      assert.equal(graph[0].softwareVersion,"0.6.4");
+      const data=graph.filter(v=>v["@type"]==="Dataset");
+      assert.equal(data.length,2);
+      for(const asset of [sample.encoding.contentUrl,...data.map(v=>v.distribution.contentUrl)]){
+        assert(asset.startsWith(live));
+        const path=asset.slice(live.length);
+        assert(existsSync("site/"+path));
+        const scope=path.endsWith(".zip")?"#start":path.endsWith("-scale.json")?"#scale":"#results";
+        assert.equal(await page.locator(scope+' a[href$="'+path+'"]').count(),1);
+      }
+      await page.goto(origin+prefix+pagePath+"#scale");
+      await page.waitForFunction(()=>document.getElementById("scale")?.open);
+      await page.locator("#scale summary").click();
+    }
     if(guide){
       const type=name=>structured["@graph"].find(v=>v["@type"]===name);
       const kit=page.locator("#local");
@@ -279,6 +314,13 @@ try {
       assert.equal(await page.locator('.cover a[data-standalone][download][href$="/timeply-'+lang+'.html"]').count(),1);
       await page.locator(".strip img").evaluate(i=>i.decode());
       assert.equal(await page.locator(".strip img").evaluate(i=>i.naturalWidth),2560);
+      await checkScenarios(page);
+      for(const key of ["growth","coaching","listening","counseling"]){
+        await page.evaluate(id=>{location.hash="case-"+id},key);
+        await page.locator("#case-"+key).waitFor({state:"visible"});
+        assert.equal(await page.locator("#stories [aria-pressed=true][data-scene]").getAttribute("data-scene"),key);
+      }
+      await page.evaluate(()=>history.replaceState(null,"",location.pathname));
       const pin=i=>page.locator('[data-layer="'+i+'"]');
       for(const [i,words,source] of [[0,/爸爸走了|After Dad/,/日记|Journal/],[2,/周六|Saturday/,/日记|Journal/],[1,/不续租|renew/,/陪伴助手|Companion/]]){
         await pin(i).click();
@@ -490,7 +532,7 @@ try {
         if(width===320||width===390){
           const dropdown=page.locator(".mast .mobile");
           await dropdown.locator("summary").click();
-          assert.equal(await dropdown.locator("nav a:visible").count(),5);
+          assert.equal(await dropdown.locator("nav a:visible").count(),6);
           await page.keyboard.press("Escape");
           assert.equal(await dropdown.locator("nav a:visible").count(),0);
         }
@@ -506,6 +548,8 @@ try {
           assert.match(await page.locator("#key-reply").textContent(),expected);
           assert.equal(await page.locator("[data-memory][aria-pressed=true]").count(),1);
         }
+        if(!await page.locator(".behind").evaluate(node=>node.open))await page.locator(".behind > summary").click();
+        assert(await page.locator("#path").isVisible());
         for(const [i,pattern] of [[0,/爸爸走了|After Dad/],[1,/不续租|renew/],[2,/周六|Saturday/]]){
           await page.locator('[data-source="'+i+'"]').click({timeout:15000});
           assert(await page.locator("dialog[open]").isVisible());
@@ -591,5 +635,5 @@ try {
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     await page.close();
   }
-  console.log("Verified 32 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
+  console.log("Verified 38 pages, local links and anchors, bilingual metadata, bilingual source trials and interactive examples and widths 320/390/821/1280.");
 } finally {await browser?.close();server.close();}

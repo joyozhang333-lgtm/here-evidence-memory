@@ -12,6 +12,21 @@ const notes=group("quote"),sources=group("source");
 const modal=el("source-detail");
 const store=el("evidence-notes").parentNode;
 const initial=el("trail-result").textContent;
+const detailPanel=document.querySelector(".behind");
+function openTrail(focus){
+  detailPanel.open=true;
+  const path=el("path");
+  if(focus){
+    path.tabIndex=-1;
+    path.focus({preventScroll:true});
+  }
+  path.scrollIntoView({block:"start"});
+}
+function reveal(){
+  if(["#path","#trail-result","#trail-title","#evidence-notes"].includes(location.hash))openTrail(false);
+}
+window.addEventListener("hashchange",reveal);
+for(const jump of document.querySelectorAll('a[href="#path"]'))jump.addEventListener("click",()=>openTrail(true));
 let local=openStory(createAgentMemory,lang);
 let shown=local.read();
 let worker;
@@ -75,7 +90,7 @@ function setReply(mode){
   el("reply-icon").hidden=mode!=="all";
   modes.find(b=>b.dataset.memory==="first").disabled=!shown.rows[0];
   el("inspect-story").textContent=mode==="all"&&shown.mode==="all"
-    ?t("查看 3 句原话 ↓","See the 3 sources ↓"):t("查看检索过程 ↓","See how it works ↓");
+    ?t("核对 3 句原话和出处","Check all three sources"):t("查看检索过程","See how it works");
 }
 for(const item of modes)item.addEventListener("click",()=>setReply(item.dataset.memory));
 function follow(answer){
@@ -254,17 +269,13 @@ el("forget-source").addEventListener("click",()=>{
 for(const button of controls){
   button.addEventListener("click",()=>{
     run(button.dataset.run);
-    if(button.dataset.run==="long"){
-      const dest=el("path");
-      dest.tabIndex=-1;
-      dest.focus({preventScroll:true});
-      dest.scrollIntoView({block:"start"});
-    }
+    if(button.dataset.run==="long")openTrail(true);
     if(button.hidden)controls.find(b=>!b.hidden&&b.dataset.run!=="long")?.focus({preventScroll:true});
   });
 }
 refresh(shown,"reset");
 document.querySelector(".bridge-controls").hidden=false;
+reveal();
 window.addEventListener("pagehide",()=>{stop();clearModal()});
 window.addEventListener("pageshow",e=>{
   if(!e.persisted)return;
@@ -286,12 +297,14 @@ function simulate(button){
     slot.querySelector("span").textContent=statuses[i]?(i===0?t("已分享","Shared"):t("能查到","Found")):
       i===2&&mode==="two"?t("未授权","Off"):i===0?t("已撤回","Revoked"):t("查不到","No match");
   }
+  document.querySelector(".switchboard").dataset.channel=mode;
+  group("wire").forEach((wire,i)=>{wire.dataset.lit=String(statuses[i])});
   const help={
-    two:t("归处和超师已获同意。生生登录了同一个账号，还没获得授权。","GuiChu and ChaoShi have permission. The same account in ShengSheng has not opted in."),
-    all:t("三个应用都获同意，超师和生生能查到归处分享的这一句。","All three have permission. The other two can retrieve this one sentence from GuiChu."),
-    other:t("生生也打开了共享，但登录的是账号 B，查不到账号 A 的记录。","ShengSheng has permission for account B. It cannot read account A’s words."),
-    revoke:t("归处撤回后，另外两款都查不到这句话。","After GuiChu revokes access, both other apps lose this quote.")+
-      (!receiptValid?t(" 超师先前拿到的结果也未通过复核。"," ChaoShi’s earlier result also fails the final check."):"")
+    two:t("同一账号登录，只有教练获得了日记的共享权限。","Only the coach has access to what the journal shared."),
+    all:t("用户也授权了陪伴助手。现在两个助手都能查到这句话。","The user enabled the companion too. Both assistants can now find this quote."),
+    other:t("陪伴助手换到了账号 B，读不到账号 A 的记录。","The companion switched to account B. It cannot read account A’s quote."),
+    revoke:t("日记撤回共享，两个助手都查不到这句话了。","The journal withdrew access. Neither assistant can find the quote.")+
+      (!receiptValid?t("教练先前的结果也未通过发送前复核。"," The coach’s earlier result also fails the final check."):"")
   };
   el("account-help").textContent=help[mode];
 }

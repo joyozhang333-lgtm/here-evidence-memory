@@ -9,7 +9,7 @@ export function handoff(createAgentMemory,lang,mode){
   const {text,query}=preference[lang];
   const memory=createAgentMemory({clock:()=>Date.UTC(2026,9,1)});
   const app=(product,userId="A")=>memory.forProduct({tenantId:"sample",userId,product,space:"personal"});
-  const writer=app("guichu"),reader=app("chaoshi"),last=app("shengsheng",mode==="other"?"B":"A");
+  const writer=app("journal"),reader=app("coach"),last=app("companion",mode==="other"?"B":"A");
   writer.grant();
   reader.grant();
   if(mode!=="two")last.grant();
@@ -19,7 +19,7 @@ export function handoff(createAgentMemory,lang,mode){
   if(mode==="revoke")writer.revoke();
   const statuses=[writer,reader,last].map(product=>{
     const result=product.recall(query);
-    return product.isCurrent(result)&&result.evidence.some(r=>r.product==="guichu"&&r.sessionId==="march"&&r.turnId==="10"&&r.text===text);
+    return product.isCurrent(result)&&result.evidence.some(r=>r.product==="journal"&&r.sessionId==="march"&&r.turnId==="10"&&r.text===text);
   });
   return {statuses,receiptValid:reader.isCurrent(before)};
 }

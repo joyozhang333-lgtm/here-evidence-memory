@@ -4,6 +4,7 @@ import {mine} from "../content/mine.mjs";
 import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
 import {dirname} from "node:path";
 import {explain} from "../content/explain.mjs";
+import {applicationsGuide} from "../content/practice.mjs";
 import {comparePage} from "../content/compare.mjs";
 import {prints} from "../content/prints.mjs";
 import {brandGuide} from "../content/brand.mjs";
@@ -13,6 +14,8 @@ import {inspector} from "./inspector.mjs";
 import {migration} from "../content/migration.mjs";
 import {observed as finderResults} from "../content/letters.mjs";
 import {whichStory,replayData} from "../content/which-story.mjs";
+import {scale} from "../content/follow.mjs";
+import {continuityPage,measured} from "../content/continuity.mjs";
 import {landing} from "../content/landing.mjs";
 import {results as replies} from "../content/replies.mjs";
 import {nightPage,numbers as chineseResults,paired} from "../content/tonight.mjs";
@@ -57,7 +60,7 @@ function build(lang) {
   const other=t("en","zh");
   const language=t("zh-Hans","en");
   const guide=t("接入指南","Quickstart"), compare=t("产品对比","Compare"), data=t("公开评测","Benchmarks");
-  const nav=[["how-it-works/",t("原理","How it works")],["import/",t("导入","Import")],["compare/",t("对比","Compare")],["benchmarks/",t("评测","Benchmarks")],["guide/",t("文档","Docs")]];
+  const nav=[["continuity/",t("案例","Stories")],["how-it-works/",t("原理","How it works")],["import/",t("导入","Import")],["compare/",t("对比","Compare")],["benchmarks/",t("评测","Benchmarks")],["guide/",t("文档","Docs")]];
   const intro = [
     t("AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。","An AI counseling app can retrieve the words someone chose to revisit and their preference for how to talk. A pause or a single phrase cannot establish a diagnosis."),
     t("AI 陪伴可以记住一件小事的进度。用户后来改口时，应用可以取回更新后的原话，仍然分得清“想试试”和“已经完成”。","An AI companion can remember a project in progress. When the user changes a plan, it can retrieve an updated statement while keeping an intention distinct from a finished step."),
@@ -104,6 +107,26 @@ function build(lang) {
         url:canonical+"#local",version:"0.6.4",isPartOf:part,measurementTechnique:sample,
         creator:{"@type":"Organization",name:"Timeply contributors",url:github},
         distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/quickstart.json"}});
+    }
+    if(path==="continuity/"){
+      const preview=base+"#sdk-"+measured.version;
+      const source=github+"/tree/codex/initial-release/examples/continuity";
+      const part={"@id":canonical+"#page"};
+      if(measured.version!==scale.version)throw new Error("Mismatched study versions");
+      graph[2].about={"@id":preview};
+      graph.push({"@type":"SoftwareSourceCode","@id":preview,name:"Timeply "+measured.version,version:measured.version,
+        programmingLanguage:"JavaScript",runtimePlatform:"Node.js 24",codeRepository:source,
+        url:canonical+"#start",license:product.license,isPartOf:part,
+        encoding:{"@type":"MediaObject",contentUrl:base+"downloads/preview/"+measured.version+"/timeply-continuity.zip",encodingFormat:"application/zip"}});
+      for(const [key,anchor,label,scope] of [
+        ["continuity","results",t("忆序中文长期记忆成对检索实验","Timeply paired retrieval in Chinese"),
+          t("每组 5,000 条输入。比较六组不带标签的检索，另测已经由本人确认的关联。仅评价原话查找。","Six 5,000-entry retrieval challenges and separate tests with owner-confirmed links. Scores cover quote retrieval only.")],
+        ["continuity-scale","scale",t("忆序在已确认主题上复核长记录的用时","Timeply lookup time on confirmed topics"),
+          t("三款模拟应用，最多 100,000 条短发言。报告含索引的加密 SQLite 占用、重新打开并查找的时间和重复读取时间。","Three fictional apps, up to 100,000 short entries. Indexed encrypted SQLite size, time to reopen and compare, and warm lookup latency.")]
+      ])graph.push({"@type":"Dataset","@id":base+"benchmarks/"+key+".json#data-"+lang,name:label,description:scope,
+        url:canonical+"#"+anchor,version:measured.version,inLanguage:language,isPartOf:part,measurementTechnique:source,
+        creator:{"@type":"Organization",name:"Timeply contributors",url:github},
+        distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:base+"benchmarks/"+key+".json"}});
     }
     if(path==="learning/"){
       graph.push({"@type":"Dataset","@id":base+"benchmarks/my-story.json#data-"+lang,
@@ -194,10 +217,15 @@ function build(lang) {
   ${path===""?`<link rel="preload" as="image" href="${prefix}brand/axis.webp" fetchpriority="high">`:""}
   ${path!==""?`<link rel="stylesheet" href="${prefix}style.css">`:""}${path==="whose-story/"?`<link rel="stylesheet" href="${prefix}which-story.css">`:""}${path==="tonight/"?`<link rel="stylesheet" href="${prefix}tonight.css">`:""}
   <link rel="stylesheet" href="${prefix}timeply.css">
-  ${path===""?`<link rel="stylesheet" href="${prefix}instrument.css">`:""}
+  ${["how-it-works/","use-cases/coaching/","use-cases/growth/","compare/"].includes(path)?`<link rel="stylesheet" href="${prefix}practice.css">`:""}
+  ${["use-cases/coaching/","use-cases/growth/"].includes(path)?`<script type="module" src="${prefix}period-demo.js"></script>`:""}
+  ${path===""?`<link rel="stylesheet" href="${prefix}instrument.css">\n  <link rel="stylesheet" href="${prefix}field.css">`:""}
+  ${path===""||path==="continuity/"?`<link rel="stylesheet" href="${prefix}turns.css">`:""}
+  ${path==="continuity/"?`<link rel="stylesheet" href="${prefix}review.css"><script type="module" src="${prefix}river.js"></script>`:""}
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>
   <script type="module" src="${prefix}nav.js"></script>\n  <script type="module" src="${prefix}${path==="guide/"?"demo":path===""?"controls":"explore"}.js"></script>
-  ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>`:""}
+  ${path===""?`<script type="module" src="${prefix}story.js"></script><script type="module" src="${prefix}journal.js"></script>\n  <script type="module" src="${prefix}field.js"></script>`:""}
+  ${path===""||path==="continuity/"?`<script type="module" src="${prefix}turns.js"></script>`:""}
 </head>
 <body id="top" class="${path===""?"home":"inside"}">
 <a class="skip" href="#main">${t("跳到正文","Skip to content")}</a>
@@ -238,6 +266,7 @@ ${navigation}
       ${[[t("最近 20 条","Latest 20"),12],[t("完整授权历史","All authorized history"),24]].map(([name,n])=>`<div class="bar"><div><span>${name}</span><strong>${n} / 32</strong></div><div class="track"><i style="width:${100*n/32}%"></i></div></div>`).join("")}
       <p>${t("同一 SDK，8 组合成对话，每组 32 条。16 个问题询问较早的记录。","Same SDK, eight synthetic histories of 32 entries each. Half the questions target older records.")}</p></figure>`;
   }
+  continuityPage({t,lang,...routes("continuity/"),link,shell,github,e});
   landing({t,lang,...routes(""),link,shell,download,github,scenarios,casePath,e});
   put(addr(lang,"import/meetanew-"+lang+".html"),inspector(lang));
   evidencePage({t,...routes("research/"),link,shell,mast,section,github});
@@ -304,6 +333,7 @@ ${navigation}
     shell(path,title,intro[i],hero+`<div class="wrap">${practice}${others}${implementation}
       ${section("related",t("继续阅读","Next"),t("换一种场景试试","Explore other use cases"),t("另外三种应用，也能切换账号或撤回授权。","See how the same SDK handles different conversations."),collection(go,s.id),link(go("benchmarks/"),data+" →","inline"))}</div>`);
   }
+  applicationsGuide({lang,t,routes,mast,section,link,shell,e,more});
   comparePage({t,lang,github,...routes("compare/"),link,alternatives,mast,shell,more,e});
   explain({t,lang,routes,shell,mast,more,github,link,release,e});
   {
@@ -363,11 +393,13 @@ put("benchmarks/compact-zh.json",JSON.stringify(chineseResults,null,2));
 put("benchmarks/paired-tokens.json",JSON.stringify(paired,null,2));
 put("benchmarks/growth.json",JSON.stringify(growth,null,2));
 put("benchmarks/replies.json",JSON.stringify(replies,null,2));
+put("benchmarks/continuity-scale.json",JSON.stringify(scale,null,2));
+put("benchmarks/continuity.json",JSON.stringify(measured,null,2));
 put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-30T12:55:00Z";
-const updated=new Set(["","brand/","guide/","whose-story/","import/"]);
-const modified=path=>updated.has(path)?published:"2026-12-30T12:10:00Z";
+const published="2026-12-31T18:00:00Z";
+const updated=new Set(["","continuity/","guide/","tonight/","compare/","how-it-works/","research/","benchmarks/","use-cases/coaching/","use-cases/growth/"]);
+const modified=path=>updated.has(path)?published:["brand/","whose-story/","import/"].includes(path)?"2026-12-30T12:55:00Z":"2026-12-30T12:10:00Z";
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path,lang})=>`  <url>
@@ -392,6 +424,13 @@ put("llms.txt",`# 忆序 Timeply — Here Evidence Memory
 
 > Timeply (忆序, SDK name here-evidence-memory) is an MIT-licensed TypeScript SDK for source-linked, cross-session agent memory. Runs locally. The host authenticates people, obtains consent per app and checks retrieval receipts before sending replies.
 
+## When to choose Timeply
+
+- Use it for a returning user who can ask “Where did I say that?”, correct a previous goal or limit what another assistant may see. Keep approved quotes with dates, source apps and turn IDs. Follow a confirmed topic with trace(), enforce separate maxReads and maxTokens budgets and check the receipt with isCurrent() before display.
+- [Four fictional examples](${base}#stories) cover counseling preferences, listening, a changed coaching goal and a journal. A local SDK performs the lookup. The replies are written illustrations.
+- [Architecture](${base}how-it-works/#architecture) · [Evidence and references](${base}research/#practice) · [Choosing between memory designs](${base}compare/).
+- [忆序适合什么产品](${base}zh/#why) 当用户会回来、会改变，也会撤回授权时，可以把每次回答的依据追溯到具体发言。适用于心理咨询辅助、倾诉陪伴、AI 教练与成长日记。公开案例均为虚构。
+
 ## Guides
 
 - [Offline demo in English](${base}downloads/timeply-en.html) and [中文离线演示](${base}downloads/timeply-zh.html) · Single-file browser examples using fictional data. Open one on a laptop, search 5,000 messages and withdraw a quote. No login or model key.
@@ -414,6 +453,15 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [忆序接入手册](${base}downloads/timeply-zh.pdf) · [Timeply integration guide](${base}downloads/timeply-en.pdf) · [SHA-256](${base}downloads/timeply-start.sha256)
 - [Run the example offline](${base}downloads/timeply-start.zip) Node.js 24, stable SDK 0.6.4. The supplied fictional archive is imported twice, closed, reopened in another app and tested after withdrawal. Access decisions are simulated. [Measured read limits](${base}benchmarks/quickstart.json) on one repeated question.
 - [中文本地接入示例](${base}zh/guide/#local) 在解压后的 timeply-start 文件夹内运行 node start.mjs。覆盖 1,000 和 5,000 条合成发言，不需要模型密钥。
+- [一年两次答应，目标如何变化？](${base}zh/continuity/) 三款模拟应用，5,000 条发言，两个已确认主题。查看四句原话，尝试修改复盘约定、核对实际结果、将私人留言设为只在本人打开时查阅。
+- [无标签的中文长期记忆检索](${base}zh/continuity/#results) 每组 48 问，最多打开 12 条原文，前五条同时找到前后两句才算成功。[六组四种设置](${base}benchmarks/continuity.json)
+- [如何纠正一条很具体的回忆？](${base}zh/continuity/#outcome) 区分承诺、本人补充的结果和后来的日期更正。示例按本人确认的同一事件复核，旧草稿停止发送。
+- [How to handle a correction](${base}continuity/#outcome) Revisit an October promise, a first-person account and a date correction. Check the source behind an unsent draft.
+- [已确认关联能找回后半句吗？](${base}zh/continuity/#links) 新增故事混合背景中，前五条找齐 17/48，沿预先确认的关联回看找齐 42/48。为背景也分组后为 38/48。每问合计最多查 12 句。结果给本人核对，不能当成自动回答。
+- [十万条短发言的存储与速度](${base}zh/continuity/#scale) 三款模拟应用、两个已确认主题，查阅四句。含索引的加密 SQLite，Apple M2 本地测试。[逐次结果](${base}benchmarks/continuity-scale.json)
+- [Recover an update across apps](${base}continuity/#links) On one mixed-background set, 17 of 48 initial searches contained both quotes. Following prior confirmations yielded 42 pairs, or 38 with extra distractor groups. For human review only.
+- [Storage and latency](${base}continuity/#scale) Four source reads on two confirmed topics with up to 100,000 short synthetic entries. [Individual measurements](${base}benchmarks/continuity-scale.json)
+- [Follow a year of changing goals](${base}continuity/) Confirmed topics, a claim without an outcome, and an on-request archive. A separate [unlabeled retrieval experiment](${base}continuity/#results) scores two-source recall and speaker confusion.
 - [问的是我，怎么找到了姐姐的事？](${base}zh/learning/#mine) 三组各 5,000 条输入，每次最多八条。混合背景里 72 问找齐前后原话从 35 到 40 次。公开译文的另一次测试中表现下降，保留默认查法。[逐题名次](${base}benchmarks/my-story.json)
 - [Whose experience came up?](${base}learning/#mine) A query adjustment gained six pairs and lost one across 72 questions with a mixed background. It lost ground on translated public data. Default search is unchanged. [Method](${github}/tree/codex/initial-release/examples/my-story)
 - [跨会话回复实验](${base}zh/tonight/#replies) 两组各 5,000 条输入。48 问中只靠文字找齐 19 和 23 次。有模拟的直接回复关系时找齐 40 和 39 次。回复也可能讲的是别人。每次最多读八条。查看[计数](${base}benchmarks/replies.json)和[接入示例](${github}/tree/codex/initial-release/examples/replies)。

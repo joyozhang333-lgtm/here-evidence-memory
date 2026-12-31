@@ -49,6 +49,13 @@ export type LocalFindOptions = Readonly<{
   /** Optional second pass. Only the already opened turns contribute BM25
    * and session statistics. No extra source reads or encoder calls. */
   weights?:SearchWeights;
+  /** Reserve some space for less repetitive leads in a streaming index.
+   * No additional encoder calls, snapshot bytes or original reads. */
+  diversify?:boolean;
+  /** For a question about the speaker's own actions. Move probable
+   * third-person reports later in the selected list. This is a heuristic,
+   * not an identity check. Do not use it to authorize a fact. */
+  preferSpeaker?:boolean;
 }>;
 export type FinderCheckpoint = Readonly<{state:"ok"|"stale"|"refine";bytes:number}>;
 export type LocalFinder = Readonly<{
@@ -82,7 +89,7 @@ type Captured = {
   permitted:()=>boolean;
   count:()=>number;
   read:(request:LocalRead,charge:(n:number)=>void)=>LocalRows|undefined;
-  track:(value:Recall,query:string,asOf:number,maxChars:number,count:number,valid:()=>boolean)=>void;
+  track:(value:Recall,query:string,since:number,asOf:number,maxChars:number,count:number,valid:()=>boolean)=>void;
   snapshot?:(request:LocalSnapshot)=>Uint8Array|boolean;
   clock:()=>number;
   blocked:(query:string)=>"private"|"refine"|undefined;
@@ -108,6 +115,15 @@ function budget(max:number){
     },
     get used(){return used;}
   };
+}
+
+// Explicit opt-in, limited to transparent sentence openings. A reference
+// to a relative inside a first-person statement is not a subject change.
+const startsWithOther=/^(?:(?:上次|昨天|上周|今天|现在|后来|之前|那天|这回|其实|不过|最近|但是)[，, ]*)?(?:(?:我的?|我们家|朋友的|她的|他的|一个|隔壁|那位|小|老)?(?:朋友|同事|同学|室友|同桌|老师|同伴|伴侣|家人|对象|老公|老婆|太太|丈夫|妻子|邻居|师兄|师姐|姐姐|哥哥|妹妹|弟弟|[堂表][兄弟姐妹哥]|爸(?:爸)?|妈(?:妈)?|父亲|母亲|爷爷|奶奶|外婆|外公|姑姑|叔叔|舅舅|阿姨|女儿|儿子|侄子|外甥|他|她)(?!们?和我|跟我|陪我|问我|让我|帮我|对我说|[，,])|[^，,。！？ ]{1,5}的(?:哥哥|弟弟|妈妈|爸爸|姐姐|妹妹|女儿|儿子))/u;
+const thirdParty=/^(?:(?:yesterday|last (?:night|week)|today|now|later|actually)[, ]+)?(?:(?:my|our|her|his|their|a|the) (?:friend|colleague|coworker|roommate|classmate|partner|wife|husband|cousin|sister|brother|mum|mom|mother|dad|father|grandma|grandpa|aunt|uncle|nephew|niece|child|daughter|son|neighbou?r)|he|she|they)\b(?! (?:and I|helped me|asked me|told me)\b)/iu;
+function likelyOther(r:AgentRecord){
+  const start=r.text.slice(0,128).normalize("NFKC").trimStart();
+  return startsWithOther.test(start)||thirdParty.test(start);
 }
 
 export function createLocalFinder(host:Captured,options:LocalFinderOptions):LocalFinder {
@@ -249,6 +265,9 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
     const limit=positive(options.limit??5),maxChars=positive(options.maxChars??2400);
     const maxReads=positive(options.maxReads),meter=budget(maxReads);
     const revision=host.revision,depth=options.turnsPerSession;
+    const {diversify=false,preferSpeaker=false}=options;
+    if(typeof diversify!=="boolean"||typeof preferSpeaker!=="boolean")throw new TypeError("Expected boolean retrieval options");
+    if(diversify&&similarity!=="streaming")throw new RangeError("Diversification requires a streaming index");
     if(depth!==undefined&&depth!==1&&depth!==2)throw new RangeError("Expected one or two turns per session");
     const weights=options.weights===undefined?undefined:{...options.weights};
     if(weights)rankSources([],"validate",{weights});
@@ -270,13 +289,13 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
       if(!index.length){
         const result=empty("ok");
         if(!valid())return empty("stale");
-        host.track(result,query,Math.min(asOf,now),maxChars,count,valid);
+        host.track(result,query,since,Math.min(asOf,now),maxChars,count,valid);
         return result;
       }
       const vectors=await run("query",[query],valid);
       if(!vectors)return empty("stale");
       q=vectors[0];
-      const neighbors=index.nearest(q,maxReads);
+      const neighbors=diversify?index.diverse(q,maxReads):index.nearest(q,maxReads);
       const pointers=neighbors.map(x=>x.ref);
       if(!valid())return empty("stale");
       const batch=host.read({pick:pointers},meter.charge);
@@ -305,12 +324,15 @@ export function createLocalFinder(host:Captured,options:LocalFinderOptions):Loca
         chars+=record.text.length;
         evidence.push(Object.freeze({...record}));
       }
+      // Reorder only the chosen set. A false positive should not evict
+      // a source, silently increase prompt size, or hide someone's words.
+      if(preferSpeaker)evidence.sort((a,b)=>Number(likelyOther(a))-Number(likelyOther(b)));
       if(!valid())return empty("stale");
       const result:Recall=Object.freeze({
         state:"ok",revision,evidence:Object.freeze(evidence),scanned:batch.rows.length,readCount:meter.used,
         scored:index.length,omittedForBudget:eligible-evidence.length
       });
-      host.track(result,query,Math.min(asOf,now),maxChars,count,valid);
+      host.track(result,query,since,Math.min(asOf,now),maxChars,count,valid);
       return result;
     }catch(e){
       if(e===over)return empty(active()?"refine":"stale");

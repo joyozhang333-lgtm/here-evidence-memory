@@ -11,4 +11,7 @@ export declare function openSQLiteStore(options: {
   topicIndex?: boolean;
   /** Bounded cache of compact directory metadata, including optional topic date and row pointers. Default true. */
   cacheSessionStats?: boolean;
+  /** Compact layout only. Maintain encrypted date pointers during new writes for
+   * up to 32 host-defined topic keys. Seed existing topics via indexHistory({endpoints:true}). */
+  liveTopics?: readonly string[];
 }): MemoryStore & { readonly layout: "classic" | "compact"; close(): void };
