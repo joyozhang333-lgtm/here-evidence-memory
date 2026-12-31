@@ -70,7 +70,7 @@
        <h3>Can a companion remember a preferred name across devices?</h3><p>With permission, save “Call me Sam” in a persistent store such as encrypted SQLite on the server. Verify the new login and reconnect to the same space. A preference kept only in browser memory will not follow a person to another device.</p>
        <h3>How can a virtual friend stop using an old nickname?</h3>
        <p>If Sam asks to be called Ash, first check who the new name refers to. Use one <code>factKey</code> for their two confirmed choices. Use Ash for greetings. Look up older, still-approved names only if they ask about the change.</p>
-       <h3>What if a project takes several months?</h3><p>Keep a plan to fit the windows separate from the day they were actually fitted. Bring the project up only when it is relevant.</p>
+       <h3>How can an AI companion tell my plans from what I’ve actually done?</h3><p>“I’ll put the windows in on Saturday” records a plan. If that is the last update, a companion can ask how it went. Save congratulations for a message like “I just fitted the last pane.”</p>
        <h3>What if the questions I wanted last month feel like too much today?</h3><p>Honor today’s request. “Okay. I can sit with you for a while.” A past preference can provide context. Wait until the person wants to continue before asking what would help next time.</p>
 
        <p class="outcome">Use <code>history: true</code> if the person asks what they originally planned. It can only surface versions that are still authorized.</p><p class="outcome">Check the login and call <code>isCurrent()</code> before sending a reply. Discard it if consent has changed.</p></div></section>

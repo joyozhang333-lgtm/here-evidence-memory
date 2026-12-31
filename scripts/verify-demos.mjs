@@ -57,6 +57,15 @@ export async function checkReplay(page){
     }
     await story.locator("[data-visit-back]").click();
     assert.equal(await visit.count(),0);
+    const again=view.locator("[data-visit-go]");
+    await again.click();
+    await visit.locator('[data-visit-choice="1"]').click();
+    await as("assistant");
+    assert.equal(await quotes.count(),0);
+    assert.equal(await visit.locator("[data-visit-as=assistant]").evaluate(el=>el===el.ownerDocument.activeElement),true);
+    await page.keyboard.press("Escape");
+    assert.equal(await visit.count(),0);
+    assert.equal(await again.evaluate(el=>el===el.ownerDocument.activeElement),true);
     assert.equal(await reply.getAttribute("data-replay-answer"),"confirmed");
     await story.locator('[data-clue="1"]').click();
     assert.equal(await reply.count(),0);
@@ -64,6 +73,36 @@ export async function checkReplay(page){
     assert.equal(await reply.count(),0);
   }
   await panel.locator('[data-story-button="0"]').click();
+}
+
+export async function checkSchool(page){
+  const box=page.locator("#school-door");
+  const visible=q=>box.locator(q+":visible");
+  assert.equal(await visible("[data-door-open]").count(),2);
+  for(const i of [0,1]){
+    await box.locator('[data-door-clue="'+i+'"]').click();
+    const card=visible("[data-door-open]");
+    assert.equal(await card.count(),1);
+    assert.match(await card.innerText(),i?/2026-03-02/:/2025-09-05/);
+    assert.equal(await visible("blockquote").count(),0);
+    await card.click();
+    assert.equal(await visible("blockquote").count(),2);
+    const before=await box.innerText();
+    assert.match(before,i?/长椅|bench/:/她自己说完|spoke for herself/);
+    assert.doesNotMatch(before,i?/调座位|changing seats/i:/领读|leading the reading/i);
+    await visible("[data-door-action=ask]").click();
+    assert.equal(await visible("blockquote").count(),0);
+    assert.match(await box.innerText(),i?/需要我|need me/i:/原谅|forgiven/i);
+    await visible("[data-door-action=next]").click();
+    assert.equal(await box.getAttribute("data-checked-reads"),"2");
+    assert.match(await visible("blockquote").innerText(),i?/一眼|came out/:/还在生你|still angry/);
+    await visible("[data-door-action=restart]").click();
+    assert.equal(await box.getAttribute("data-checked-reads"),null);
+    assert.equal(await box.innerText(),before);
+    if(i)await page.keyboard.press("Escape");
+    else await visible("[data-door-return]").click();
+    assert.equal(await visible("[data-door-open]").count(),2);
+  }
 }
 
 export async function checkYear(page,{extended=false}={}){
@@ -88,6 +127,7 @@ export async function checkYear(page,{extended=false}={}){
   assert.equal(await item(".turns-extra").isVisible(),false);
   if(!extended)return;
   await checkReplay(page);
+  await checkSchool(page);
   await item("[data-outcome]").click();
   assert.match(await item("[data-inspected]").innerText(),/0 /);
   const proof=item("#outcome");

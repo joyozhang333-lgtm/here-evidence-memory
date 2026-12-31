@@ -11,6 +11,8 @@ Timeply retrieves the original words, dates and sources. Only the person can say
 
 **[“I said yes again. Did I waste a year?”](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/)** In January she wanted to say no. In April she asked for time to choose. By October she said yes again, after checking her calendar. What would a coach ask today?
 
+[**Was that the time I went in with her?**](https://guichu.chat/timeply/continuity/#school-door) · [两次谈话，同一扇门](https://guichu.chat/timeply/zh/continuity/#school-door) · [Run the owner-only search example](examples/saved-search/README.md)
+
 **[0.7.0-rc.4 preview](docs/continuity.md)** · [Offline kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.4/timeply-continuity.zip) · [Reproduce the measurements](examples/continuity/README.md)
 
 - Follow a connection the account holder confirmed earlier. In one synthetic Chinese set, 17/48 searches found both statements in five leads. With confirmed links, 42/48 recovered the pair. Ten of 24 unsupported questions still surfaced candidates. Show candidates for review.

@@ -1,3 +1,4 @@
+import {school} from "./school.mjs";
 import {crosscheck} from "./crosscheck.mjs";
 import {followStory,scaleResult} from "./follow.mjs";
 import {annual,privateStory} from "./longitudinal.mjs";
@@ -7,7 +8,7 @@ export const measured=JSON.parse(readFileSync("examples/continuity/observed.json
 export function continuityPage(options){
   const {lang,shell,t,e,link,github,prefix,go}=options;
   const title=t("长期记忆实测，AI 怎么跟上用户的改变？","Agent memory that follows a change of mind");
-  const description=t("用 5,000 条模拟发言回看一年的教练对话。核对旧约定、区分答应和完成、让一条私人留言只在本人打开时出现。含可复现的 TypeScript 示例。","Explore a year of coaching with 5,000 fictional entries. Follow revised goals, separate plans from outcomes and try a private archive. Run the TypeScript SDK locally.");
+  const description=t("用 5,000 条模拟发言回看一年的教练对话。核对后来更改的目标、分清两次相似的家校谈话，查看私人留言的授权范围。含可复现的 TypeScript 示例。","Explore a year of coaching with 5,000 fictional entries. Follow revised goals, distinguish two visits to school and try a private archive. Run the TypeScript SDK locally.");
   const phases=[
     [t("一月","January"),t("年初定下来的问题","The January check-in"),t("“这次，你说出那个「不」了吗？”","“Did you manage to say no this time?”"),t("用户和教练确认了要练习的目标。应用只保存这次约定所依据的原话编号、日期和来源。","The person and coach agreed on a goal. The app bookmarks the source of that agreement, including its date and original turn.")],
     [t("四月","April"),t("旧提醒停在发送之前","The old prompt stops here"),t("“先给自己十分钟，想想我愿不愿意。”","“I’ll take ten minutes and ask myself what I want.”"),t("应用复核时发现目标换了。读到一条新的原话就能拦下旧提醒，下一次复盘先请本人确认。","The app checks the source and finds a later entry. That first read is enough to stop the stale prompt and ask for a new agreement.")],
@@ -84,5 +85,5 @@ if (!check.isCurrent()) discardDraft()`)}</code></pre>
     <div class="actions">${link(prefix+"downloads/preview/0.7.0-rc.4/timeply-continuity.zip",t("下载示例 ↓","Download example ↓"),"button")}
     ${link(go("guide/"),t("接入指南 →","Quickstart →"),"turns-link")}</div>
   </div></section>`;
-  shell("continuity/",title,description,annual(options,true)+detail+crosscheck(options)+privateStory(options)+followStory(options,measured)+metrics);
+  shell("continuity/",title,description,annual(options,true)+detail+crosscheck(options)+school(options)+privateStory(options)+followStory(options,measured)+metrics);
 }

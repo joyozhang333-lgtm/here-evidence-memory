@@ -23,7 +23,7 @@ function brandGuide({lang,t,shell,go,prefix,scenarios,casePath,link,e}){
     <div><h2>${t("介绍忆序","About Timeply")}</h2>
       <button type="button" hidden data-copy="press-intro">${t("复制介绍","Copy description")}</button></div>
     <div><p id="press-intro">${intro}</p>
-      <p>${t("想在没网的地方给同事演示？提前把网页下载到电脑，用浏览器离线打开 HTML 文件，无需申请模型密钥。从 5,000 条虚构消息中找到原话，撤回一句，再查一次。","Try it on a laptop. Open one HTML file offline in a desktop browser. No model API key needed. Find a source in 5,000 fictional messages, remove it and try again.")}</p>
+      <p>${t("在自己的电脑上就能离线试用，无需申请模型服务的密钥。想在没网的地方给同事演示？提前把网页下载到电脑，用浏览器打开 HTML 文件。从 5,000 条虚构消息里找到原话，撤回一句，再查一次。","Try it on a laptop. Open one HTML file offline in a desktop browser. No model API key needed. Find a source in 5,000 fictional messages, remove it and try again.")}</p>
       <div class="actions">${file(prefix+"downloads/timeply-zh.html",t("中文演示 ↓","Chinese demo ↓"))}${file(prefix+"downloads/timeply-en.html",t("英文演示 ↓","English demo ↓"))}</div>
       <p class="caption">${t("原名知今 MeetAnew。已安装的项目无需换包。新项目也沿用","Formerly MeetAnew. You can keep the same package. For a new project, install")} <code>here-evidence-memory</code>${t("。",".")} ${link(go("guide/"),t("查看接入方式 →","Integration guide →"))}</p>
     </div></section>`;

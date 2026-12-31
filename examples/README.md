@@ -10,6 +10,8 @@ See the [two sides of a personal history search](my-story/README.md). It helped 
 
 [What happens on the next visit?](return-visit/README.md) On Node 24, run `node examples/return-visit/start.mjs`. Keeping a pair for next time requires a separate choice. Try the [three sharing options](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#return-visit), open either original from a second app, and remove the connection while the first viewer is still open.
 
+[Which visit was it?](saved-search/README.md) On Node 24 run `node examples/saved-search/demo.mjs`. Search previously approved pairs with a phrase and choose a date before seeing any text. See [two visits to school](https://guichu.chat/timeply/continuity/#school-door).
+
 ## Connect one account across three products
 
 Run `node examples/accounts/demo.mjs` on Node 24. It uses a temporary encrypted store and **simulated results** from a login service. Three different sign-ins resolve to a single verified internal ID. One private workspace and one work space stay separate. The example checks opt-in after a restart, exclusion of a different user, a new message canceling a pending reply and one app revoking its data. No account is actually linked. See [live corrections](../docs/agent.md#handle-a-correction-while-an-answer-is-being-written).

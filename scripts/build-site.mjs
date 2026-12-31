@@ -311,8 +311,8 @@ ${navigation}
     const respect=[
       [t("咨询中只想让它记住「少问一点」呢？","Can a therapy app retain a preference for fewer follow-up questions?"),
        t("来访者可以单独选中「别一连问好几个问题」。下次复谈，应用取回这句话，整段经历不必进入共享空间。来访者今天如果想谈得更细，就听今天的。","If a client chooses “Please ask one question at a time,” the app can remember that line without sharing the entire session. Listen for a different preference next time.")],
-      [t("如果谈到一件一直没做完的事呢？","What if a project takes several months?"),
-       t("一起回看上次做到了哪一步。上次说打算装上窗户，和后来真的装好了，值得分开记。要是今天想聊别的，就先放下这件事。","Keep a plan to fit the windows separate from the day they were actually fitted. Bring the project up only when it is relevant.")],
+      [t("陪伴 AI 怎么分清我想做的事和已经做完的事？","How can an AI companion tell my plans from what I’ve actually done?"),
+       t("把打算和结果分别留在发生的日期。上次只说了「周末打算装窗户」，下次可以问「窗户后来装得怎么样了？」等你说「今天装好了」，这件事才有了完成的记录。","“I’ll put the windows in on Saturday” records a plan. If that is the last update, a companion can ask how it went. Save congratulations for a message like “I just fitted the last pane.”")],
       [t("连发几条消息，怎样让倾诉机器人别抢话？","How can the app wait through several short messages?"),
        t("只记住用户选的这条习惯，比如「等我说完再回」。下次倾诉时，由聊天应用等到用户点「说完了」再回复。忆序可以找回偏好，什么时候开口要由应用控制。","A person might choose to save “Wait until I say I’m done.” Retrieve this preference next time. The chat app can wait for a Done button before replying. The memory library does not control message timing.")],
       [t("日程助手和学习助手怎样共享新的作息偏好？","Can a personal assistant remember travel preferences without booking a trip?"),
@@ -397,9 +397,16 @@ put("benchmarks/continuity-scale.json",JSON.stringify(scale,null,2));
 put("benchmarks/continuity.json",JSON.stringify(measured,null,2));
 put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-31T18:00:00Z";
+const published="2026-12-31T22:02:00Z";
+const schoolPages=new Set(["","continuity/","learning/","use-cases/companion/"]);
+const visitPages=new Set(["import/","how-it-works/","tonight/"]);
 const updated=new Set(["","continuity/","guide/","tonight/","compare/","how-it-works/","research/","benchmarks/","use-cases/coaching/","use-cases/growth/"]);
-const modified=path=>updated.has(path)?published:["brand/","whose-story/","import/"].includes(path)?"2026-12-30T12:55:00Z":"2026-12-30T12:10:00Z";
+function modified(path,lang){
+  if(schoolPages.has(path)||(lang==="zh"&&(path==="guide/"||path==="brand/")))return published;
+  if(visitPages.has(path))return "2026-12-31T21:24:00Z";
+  if(updated.has(path))return "2026-12-31T18:00:00Z";
+  return ["brand/","whose-story/"].includes(path)?"2026-12-30T12:55:00Z":"2026-12-30T12:10:00Z";
+}
 put("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map(({canonical,path,lang})=>`  <url>
@@ -458,6 +465,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [Two bouquets and two letters](${base}continuity/#crosscheck) Compare a first search against a new detail, including a mistaken one. Replay two fictional Chinese histories. Inspect all five results and leave a connection unconfirmed.
 - [下次登录，谁能一起回看两句原话？](${base}zh/continuity/#return-visit) 本人确认是同一件事后，可以只看这次、只保留给日记，或也允许个人助手回看。切换产品，查看实际读取的原话。解除关联后，原聊天仍保留。虚构账号的本地回放。
 - [One account, a later visit](${base}continuity/#return-visit) Compare a one-time review, a private journal and two approved products. Revoke the link without deleting either original. A recorded test with fictional messages.
+- [我跟女儿走进办公室了吗？](${base}zh/continuity/#school-door) 两次家校谈话，一次伸出手，一次松开手。先选日期和来源，再看妈妈的话。女儿一周后的回答是独立的新记录。
+- [Two visits to school](${base}continuity/#school-door) Try an owner-led review of similar events. The date choices replay searches in 142 fictional pairs. Later updates run in the browser. [Methods and controls](${github}/tree/codex/initial-release/examples/saved-search)
 - [无标签的中文长期记忆检索](${base}zh/continuity/#results) 每组 48 问，最多打开 12 条原文，前五条同时找到前后两句才算成功。[六组四种设置](${base}benchmarks/continuity.json)
 - [如何纠正一条很具体的回忆？](${base}zh/continuity/#outcome) 区分承诺、本人补充的结果和后来的日期更正。示例按本人确认的同一事件复核，旧草稿停止发送。
 - [How to handle a correction](${base}continuity/#outcome) Revisit an October promise, a first-person account and a date correction. Check the source behind an unsent draft.

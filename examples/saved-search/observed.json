@@ -1,0 +1,6600 @@
+{
+  "pairs": 144,
+  "questions": 180,
+  "trialsWithControl": 204,
+  "embeddingRevision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "rerankerRevision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "instruction": "Given a question about past conversations, retrieve original user statements about the person and event in the question, including later changes. Distinguish their own experience from stories about other people.",
+  "libraries": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6"
+  },
+  "files": {
+    "PROTOCOL.md": "26dd664f31fca519e7b23ddb15503740d1309de3da3fa883b272a671c3ac990c",
+    "neighbors.json": "412944a4ab8cd72bb7e16c51b6a9a562fb7579cf8e27bb28d292ee003e3c92a7",
+    "study.py": "1b99e66cdd24924ca8dc9cff1d38c9497cd79042fbdc3691ceff0485463192f7",
+    "encode.py": "8bd2c82a22e39a014dffbfb76d7b57f6cef3a412fe5c7c1691d221271b37f77b",
+    "../continuity/reader.py": "4293ca00590014c78f655f5d6875fc7dc49ad32f8fc0182ee8a6f24cfd7980bc",
+    "../local-search/score.py": "bfae549713630b25acebb73c914fa88c4d640917b76ee2b964dfb8d890551bab",
+    "../which-story/cases.json": "af178bfa4f29f5b3d6f480a4868086310c58960c925da4b551fbab2a80d7796e",
+    "../replies/cases.json": "9ff0e2ed6d9dafa0698c977ecac0af8c5a13dc68c8d418ff26fe5b4118049152",
+    "../next-original/vignettes.json": "64051b4906ad61789658242f32c5198965b7e40ecc0c7d5b976f4701014ab028",
+    "../continuity/stories.json": "92f1f8ed10ae29f9cc39fd7592902206df783683c935154a6d500c638add1b9f",
+    "../personal-search/cases.json": "7128820537ebe219dffb06e871b92ab4fc84a8b08448eb75dfbe974e0180e623"
+  },
+  "cost": {
+    "build": {
+      "items": 144,
+      "tokens": 5563,
+      "seconds": 2.543
+    },
+    "queries": {
+      "items": 180,
+      "tokens": 9710,
+      "seconds": 3.993
+    },
+    "floatBytes": 589824,
+    "packedBytes": 18432,
+    "rerank": {
+      "items": 612,
+      "tokens": 97306,
+      "seconds": 40.242
+    }
+  },
+  "counts": {
+    "previous-direct": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 23,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 4,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 20,
+        "incorrectAlone": 0,
+        "anyIncorrect": 4
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 3,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 21,
+        "incorrectAlone": 0,
+        "anyIncorrect": 3
+      }
+    },
+    "previous-indirect": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 11,
+        "rightOffered": 18,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 16,
+        "rightOffered": 17,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 15,
+        "rightOffered": 17,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 16,
+        "rightOffered": 17,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 20,
+        "empty": 4,
+        "multiple": 5,
+        "rightFirst": 15,
+        "rightOffered": 16,
+        "rightAlone": 11,
+        "incorrectAlone": 4,
+        "anyIncorrect": 9
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 14,
+        "empty": 10,
+        "multiple": 2,
+        "rightFirst": 12,
+        "rightOffered": 12,
+        "rightAlone": 10,
+        "incorrectAlone": 2,
+        "anyIncorrect": 4
+      }
+    },
+    "previous-absent": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 0,
+        "empty": 24,
+        "multiple": 0
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 0,
+        "empty": 24,
+        "multiple": 0
+      }
+    },
+    "previous-different": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 14,
+        "empty": 10,
+        "multiple": 0
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 8,
+        "empty": 16,
+        "multiple": 0
+      }
+    },
+    "neighbors-direct": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 22,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 2,
+        "rivalOffered": 20
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 22,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 1,
+        "rivalOffered": 20
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 22,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 1,
+        "rivalOffered": 20
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 0,
+        "rivalOffered": 20
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 20,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 4,
+        "incorrectAlone": 0,
+        "anyIncorrect": 20,
+        "rivalFirst": 0,
+        "rivalOffered": 18
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 17,
+        "rightFirst": 24,
+        "rightOffered": 24,
+        "rightAlone": 7,
+        "incorrectAlone": 0,
+        "anyIncorrect": 17,
+        "rivalFirst": 0,
+        "rivalOffered": 16
+      }
+    },
+    "neighbors-indirect": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 17,
+        "rightOffered": 19,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 1,
+        "rivalOffered": 14
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 19,
+        "rightOffered": 22,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 1,
+        "rivalOffered": 14
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 18,
+        "rightOffered": 21,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 1,
+        "rivalOffered": 13
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24,
+        "rightFirst": 16,
+        "rightOffered": 21,
+        "rightAlone": 0,
+        "incorrectAlone": 0,
+        "anyIncorrect": 24,
+        "rivalFirst": 3,
+        "rivalOffered": 13
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 17,
+        "empty": 7,
+        "multiple": 4,
+        "rightFirst": 13,
+        "rightOffered": 14,
+        "rightAlone": 10,
+        "incorrectAlone": 3,
+        "anyIncorrect": 7,
+        "rivalFirst": 1,
+        "rivalOffered": 4
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 12,
+        "empty": 12,
+        "multiple": 4,
+        "rightFirst": 11,
+        "rightOffered": 12,
+        "rightAlone": 8,
+        "incorrectAlone": 0,
+        "anyIncorrect": 4,
+        "rivalFirst": 1,
+        "rivalOffered": 4
+      }
+    },
+    "neighbors-missing": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 3,
+        "empty": 21,
+        "multiple": 0
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 0,
+        "empty": 24,
+        "multiple": 0
+      }
+    },
+    "neighbors-absent": {
+      "bge": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "float": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "sign": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "all": {
+        "asked": 24,
+        "offered": 24,
+        "empty": 0,
+        "multiple": 24
+      },
+      "positive": {
+        "asked": 24,
+        "offered": 8,
+        "empty": 16,
+        "multiple": 3
+      },
+      "strict": {
+        "asked": 24,
+        "offered": 7,
+        "empty": 17,
+        "multiple": 2
+      }
+    },
+    "neighbors-ambiguous": {
+      "bge": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 12,
+        "bothAlternatives": 12,
+        "oneSided": 0,
+        "unrelated": 12
+      },
+      "float": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 12,
+        "bothAlternatives": 11,
+        "oneSided": 1,
+        "unrelated": 12
+      },
+      "sign": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 12,
+        "bothAlternatives": 11,
+        "oneSided": 1,
+        "unrelated": 12
+      },
+      "all": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 12,
+        "bothAlternatives": 11,
+        "oneSided": 1,
+        "unrelated": 12
+      },
+      "positive": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 11,
+        "bothAlternatives": 11,
+        "oneSided": 1,
+        "unrelated": 1
+      },
+      "strict": {
+        "asked": 12,
+        "offered": 12,
+        "empty": 0,
+        "multiple": 11,
+        "bothAlternatives": 11,
+        "oneSided": 1,
+        "unrelated": 1
+      }
+    }
+  },
+  "trials": [
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 96,
+      "bge": [
+        96,
+        108,
+        77
+      ],
+      "float": [
+        96,
+        111,
+        114
+      ],
+      "sign": [
+        96,
+        111,
+        114
+      ],
+      "all": [
+        96,
+        114,
+        111
+      ],
+      "positive": [
+        96,
+        114
+      ],
+      "strict": [
+        96
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 96,
+      "bge": [
+        96,
+        114,
+        84
+      ],
+      "float": [
+        96,
+        114,
+        132
+      ],
+      "sign": [
+        96,
+        114,
+        118
+      ],
+      "all": [
+        96,
+        118,
+        114
+      ],
+      "positive": [
+        96
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 96,
+      "bge": [
+        124,
+        125,
+        96
+      ],
+      "float": [
+        114,
+        118,
+        125
+      ],
+      "sign": [
+        118,
+        96,
+        124
+      ],
+      "all": [
+        96,
+        118,
+        124
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 96,
+      "bge": [
+        132,
+        133,
+        39
+      ],
+      "float": [
+        86,
+        133,
+        3
+      ],
+      "sign": [
+        141,
+        137,
+        3
+      ],
+      "all": [
+        137,
+        3,
+        141
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 97,
+      "bge": [
+        97,
+        89,
+        79
+      ],
+      "float": [
+        97,
+        26,
+        86
+      ],
+      "sign": [
+        97,
+        17,
+        133
+      ],
+      "all": [
+        97,
+        17,
+        133
+      ],
+      "positive": [
+        97
+      ],
+      "strict": [
+        97
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 97,
+      "bge": [
+        97,
+        130,
+        80
+      ],
+      "float": [
+        97,
+        50,
+        1
+      ],
+      "sign": [
+        97,
+        50,
+        1
+      ],
+      "all": [
+        97,
+        1,
+        50
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 97,
+      "bge": [
+        97,
+        80,
+        43
+      ],
+      "float": [
+        97,
+        26,
+        80
+      ],
+      "sign": [
+        97,
+        80,
+        58
+      ],
+      "all": [
+        97,
+        80,
+        58
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 97,
+      "bge": [
+        97,
+        50,
+        131
+      ],
+      "float": [
+        97,
+        44,
+        55
+      ],
+      "sign": [
+        97,
+        58,
+        44
+      ],
+      "all": [
+        97,
+        58,
+        44
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 98,
+      "bge": [
+        98,
+        128,
+        116
+      ],
+      "float": [
+        98,
+        116,
+        143
+      ],
+      "sign": [
+        98,
+        107,
+        116
+      ],
+      "all": [
+        98,
+        107,
+        116
+      ],
+      "positive": [
+        98
+      ],
+      "strict": [
+        98
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 98,
+      "bge": [
+        98,
+        127,
+        15
+      ],
+      "float": [
+        98,
+        19,
+        122
+      ],
+      "sign": [
+        98,
+        19,
+        132
+      ],
+      "all": [
+        98,
+        19,
+        132
+      ],
+      "positive": [
+        98
+      ],
+      "strict": [
+        98
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 98,
+      "bge": [
+        98,
+        131,
+        52
+      ],
+      "float": [
+        98,
+        21,
+        88
+      ],
+      "sign": [
+        98,
+        140,
+        127
+      ],
+      "all": [
+        98,
+        127,
+        140
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 98,
+      "bge": [
+        98,
+        99,
+        131
+      ],
+      "float": [
+        98,
+        142,
+        143
+      ],
+      "sign": [
+        142,
+        98,
+        143
+      ],
+      "all": [
+        142,
+        98,
+        143
+      ],
+      "positive": [
+        142
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 99,
+      "bge": [
+        99,
+        23,
+        33
+      ],
+      "float": [
+        99,
+        79,
+        93
+      ],
+      "sign": [
+        99,
+        79,
+        1
+      ],
+      "all": [
+        99,
+        1,
+        79
+      ],
+      "positive": [
+        99
+      ],
+      "strict": [
+        99
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 99,
+      "bge": [
+        105,
+        23,
+        120
+      ],
+      "float": [
+        105,
+        121,
+        120
+      ],
+      "sign": [
+        120,
+        121,
+        105
+      ],
+      "all": [
+        105,
+        120,
+        121
+      ],
+      "positive": [
+        105
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 99,
+      "bge": [
+        91,
+        35,
+        99
+      ],
+      "float": [
+        119,
+        99,
+        7
+      ],
+      "sign": [
+        99,
+        41,
+        17
+      ],
+      "all": [
+        99,
+        41,
+        17
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 99,
+      "bge": [
+        99,
+        50,
+        126
+      ],
+      "float": [
+        23,
+        50,
+        38
+      ],
+      "sign": [
+        50,
+        23,
+        7
+      ],
+      "all": [
+        50,
+        23,
+        7
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 100,
+      "bge": [
+        100,
+        39,
+        128
+      ],
+      "float": [
+        100,
+        101,
+        47
+      ],
+      "sign": [
+        100,
+        24,
+        48
+      ],
+      "all": [
+        100,
+        48,
+        24
+      ],
+      "positive": [
+        100
+      ],
+      "strict": [
+        100
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 100,
+      "bge": [
+        49,
+        100,
+        124
+      ],
+      "float": [
+        100,
+        49,
+        39
+      ],
+      "sign": [
+        100,
+        39,
+        24
+      ],
+      "all": [
+        100,
+        24,
+        39
+      ],
+      "positive": [
+        100
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 100,
+      "bge": [
+        100,
+        47,
+        141
+      ],
+      "float": [
+        100,
+        24,
+        76
+      ],
+      "sign": [
+        100,
+        24,
+        17
+      ],
+      "all": [
+        100,
+        17,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 100,
+      "bge": [
+        100,
+        66,
+        33
+      ],
+      "float": [
+        47,
+        100,
+        48
+      ],
+      "sign": [
+        24,
+        48,
+        100
+      ],
+      "all": [
+        100,
+        24,
+        48
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 101,
+      "bge": [
+        101,
+        39,
+        141
+      ],
+      "float": [
+        101,
+        118,
+        0
+      ],
+      "sign": [
+        101,
+        24,
+        118
+      ],
+      "all": [
+        101,
+        118,
+        24
+      ],
+      "positive": [
+        101
+      ],
+      "strict": [
+        101
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 101,
+      "bge": [
+        100,
+        101,
+        39
+      ],
+      "float": [
+        100,
+        101,
+        124
+      ],
+      "sign": [
+        100,
+        101,
+        24
+      ],
+      "all": [
+        101,
+        100,
+        24
+      ],
+      "positive": [
+        101,
+        100
+      ],
+      "strict": [
+        101,
+        100
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 101,
+      "bge": [
+        101,
+        91,
+        80
+      ],
+      "float": [
+        101,
+        91,
+        15
+      ],
+      "sign": [
+        101,
+        29,
+        91
+      ],
+      "all": [
+        101,
+        91,
+        29
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 101,
+      "bge": [
+        101,
+        91,
+        78
+      ],
+      "float": [
+        47,
+        101,
+        29
+      ],
+      "sign": [
+        47,
+        101,
+        29
+      ],
+      "all": [
+        101,
+        47,
+        29
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 102,
+      "bge": [
+        102,
+        73,
+        93
+      ],
+      "float": [
+        102,
+        93,
+        111
+      ],
+      "sign": [
+        102,
+        93,
+        137
+      ],
+      "all": [
+        102,
+        93,
+        137
+      ],
+      "positive": [
+        102
+      ],
+      "strict": [
+        102
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 102,
+      "bge": [
+        102,
+        49,
+        72
+      ],
+      "float": [
+        102,
+        140,
+        74
+      ],
+      "sign": [
+        102,
+        137,
+        140
+      ],
+      "all": [
+        102,
+        140,
+        137
+      ],
+      "positive": [
+        102
+      ],
+      "strict": [
+        102
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 102,
+      "bge": [
+        23,
+        36,
+        135
+      ],
+      "float": [
+        23,
+        14,
+        74
+      ],
+      "sign": [
+        14,
+        140,
+        17
+      ],
+      "all": [
+        14,
+        140,
+        17
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 102,
+      "bge": [
+        72,
+        102,
+        99
+      ],
+      "float": [
+        102,
+        74,
+        50
+      ],
+      "sign": [
+        102,
+        74,
+        114
+      ],
+      "all": [
+        102,
+        74,
+        114
+      ],
+      "positive": [
+        102
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 103,
+      "bge": [
+        103,
+        47,
+        65
+      ],
+      "float": [
+        103,
+        1,
+        86
+      ],
+      "sign": [
+        103,
+        1,
+        86
+      ],
+      "all": [
+        103,
+        1,
+        86
+      ],
+      "positive": [
+        103
+      ],
+      "strict": [
+        103
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 103,
+      "bge": [
+        1,
+        81,
+        22
+      ],
+      "float": [
+        117,
+        10,
+        1
+      ],
+      "sign": [
+        117,
+        10,
+        1
+      ],
+      "all": [
+        117,
+        10,
+        1
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 103,
+      "bge": [
+        103,
+        65,
+        14
+      ],
+      "float": [
+        103,
+        1,
+        14
+      ],
+      "sign": [
+        103,
+        14,
+        1
+      ],
+      "all": [
+        103,
+        14,
+        1
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 103,
+      "bge": [
+        103,
+        11,
+        139
+      ],
+      "float": [
+        1,
+        11,
+        126
+      ],
+      "sign": [
+        126,
+        1,
+        103
+      ],
+      "all": [
+        103,
+        1,
+        126
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 104,
+      "bge": [
+        104,
+        68,
+        52
+      ],
+      "float": [
+        104,
+        68,
+        31
+      ],
+      "sign": [
+        104,
+        68,
+        31
+      ],
+      "all": [
+        104,
+        31,
+        68
+      ],
+      "positive": [
+        104
+      ],
+      "strict": [
+        104
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 104,
+      "bge": [
+        68,
+        72,
+        104
+      ],
+      "float": [
+        104,
+        68,
+        82
+      ],
+      "sign": [
+        104,
+        68,
+        138
+      ],
+      "all": [
+        104,
+        68,
+        138
+      ],
+      "positive": [
+        104
+      ],
+      "strict": [
+        104
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 104,
+      "bge": [
+        93,
+        98,
+        127
+      ],
+      "float": [
+        97,
+        104,
+        93
+      ],
+      "sign": [
+        97,
+        93,
+        131
+      ],
+      "all": [
+        97,
+        93,
+        131
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 104,
+      "bge": [
+        104,
+        68,
+        40
+      ],
+      "float": [
+        104,
+        68,
+        31
+      ],
+      "sign": [
+        104,
+        68,
+        141
+      ],
+      "all": [
+        104,
+        68,
+        141
+      ],
+      "positive": [
+        104
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 105,
+      "bge": [
+        105,
+        66,
+        87
+      ],
+      "float": [
+        105,
+        60,
+        9
+      ],
+      "sign": [
+        105,
+        60,
+        137
+      ],
+      "all": [
+        105,
+        60,
+        137
+      ],
+      "positive": [
+        105
+      ],
+      "strict": [
+        105
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 105,
+      "bge": [
+        105,
+        60,
+        137
+      ],
+      "float": [
+        105,
+        137,
+        54
+      ],
+      "sign": [
+        54,
+        105,
+        137
+      ],
+      "all": [
+        54,
+        105,
+        137
+      ],
+      "positive": [
+        54,
+        105
+      ],
+      "strict": [
+        54
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 105,
+      "bge": [
+        93,
+        36,
+        99
+      ],
+      "float": [
+        93,
+        36,
+        120
+      ],
+      "sign": [
+        36,
+        120,
+        99
+      ],
+      "all": [
+        120,
+        99,
+        36
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 105,
+      "bge": [
+        105,
+        23,
+        36
+      ],
+      "float": [
+        105,
+        36,
+        121
+      ],
+      "sign": [
+        36,
+        105,
+        121
+      ],
+      "all": [
+        105,
+        36,
+        121
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 106,
+      "bge": [
+        106,
+        84,
+        71
+      ],
+      "float": [
+        106,
+        46,
+        71
+      ],
+      "sign": [
+        106,
+        46,
+        71
+      ],
+      "all": [
+        106,
+        46,
+        71
+      ],
+      "positive": [
+        106
+      ],
+      "strict": [
+        106
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 106,
+      "bge": [
+        106,
+        4,
+        75
+      ],
+      "float": [
+        106,
+        17,
+        86
+      ],
+      "sign": [
+        106,
+        17,
+        86
+      ],
+      "all": [
+        106,
+        86,
+        17
+      ],
+      "positive": [
+        106
+      ],
+      "strict": [
+        106
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 106,
+      "bge": [
+        71,
+        84,
+        20
+      ],
+      "float": [
+        71,
+        46,
+        84
+      ],
+      "sign": [
+        71,
+        46,
+        7
+      ],
+      "all": [
+        71,
+        46,
+        7
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 106,
+      "bge": [
+        106,
+        84,
+        53
+      ],
+      "float": [
+        106,
+        71,
+        46
+      ],
+      "sign": [
+        106,
+        71,
+        46
+      ],
+      "all": [
+        106,
+        71,
+        46
+      ],
+      "positive": [
+        106
+      ],
+      "strict": [
+        106
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 107,
+      "bge": [
+        107,
+        15,
+        99
+      ],
+      "float": [
+        107,
+        30,
+        116
+      ],
+      "sign": [
+        107,
+        30,
+        32
+      ],
+      "all": [
+        107,
+        30,
+        32
+      ],
+      "positive": [
+        107
+      ],
+      "strict": [
+        107
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 107,
+      "bge": [
+        44,
+        74,
+        122
+      ],
+      "float": [
+        90,
+        74,
+        44
+      ],
+      "sign": [
+        72,
+        90,
+        94
+      ],
+      "all": [
+        72,
+        90,
+        94
+      ],
+      "positive": [
+        72
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 107,
+      "bge": [
+        56,
+        68,
+        51
+      ],
+      "float": [
+        141,
+        140,
+        67
+      ],
+      "sign": [
+        141,
+        76,
+        140
+      ],
+      "all": [
+        141,
+        140,
+        76
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 107,
+      "bge": [
+        107,
+        116,
+        34
+      ],
+      "float": [
+        107,
+        70,
+        43
+      ],
+      "sign": [
+        107,
+        73,
+        19
+      ],
+      "all": [
+        107,
+        19,
+        73
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 108,
+      "bge": [
+        108,
+        39,
+        78
+      ],
+      "float": [
+        108,
+        39,
+        140
+      ],
+      "sign": [
+        108,
+        140,
+        141
+      ],
+      "all": [
+        108,
+        141,
+        140
+      ],
+      "positive": [
+        108
+      ],
+      "strict": [
+        108
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 108,
+      "bge": [
+        49,
+        141,
+        108
+      ],
+      "float": [
+        74,
+        39,
+        18
+      ],
+      "sign": [
+        108,
+        18,
+        74
+      ],
+      "all": [
+        108,
+        74,
+        18
+      ],
+      "positive": [
+        108,
+        74
+      ],
+      "strict": [
+        108
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 108,
+      "bge": [
+        10,
+        80,
+        54
+      ],
+      "float": [
+        80,
+        21,
+        29
+      ],
+      "sign": [
+        80,
+        29,
+        21
+      ],
+      "all": [
+        29,
+        80,
+        21
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 108,
+      "bge": [
+        108,
+        39,
+        115
+      ],
+      "float": [
+        108,
+        39,
+        140
+      ],
+      "sign": [
+        108,
+        39,
+        140
+      ],
+      "all": [
+        108,
+        39,
+        140
+      ],
+      "positive": [
+        108
+      ],
+      "strict": [
+        108
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 109,
+      "bge": [
+        109,
+        2,
+        80
+      ],
+      "float": [
+        109,
+        2,
+        48
+      ],
+      "sign": [
+        109,
+        2,
+        48
+      ],
+      "all": [
+        109,
+        2,
+        48
+      ],
+      "positive": [
+        109
+      ],
+      "strict": [
+        109
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 109,
+      "bge": [
+        48,
+        2,
+        109
+      ],
+      "float": [
+        138,
+        100,
+        124
+      ],
+      "sign": [
+        22,
+        138,
+        100
+      ],
+      "all": [
+        100,
+        22,
+        138
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 109,
+      "bge": [
+        109,
+        2,
+        59
+      ],
+      "float": [
+        109,
+        100,
+        94
+      ],
+      "sign": [
+        109,
+        136,
+        2
+      ],
+      "all": [
+        109,
+        136,
+        2
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 109,
+      "bge": [
+        109,
+        2,
+        143
+      ],
+      "float": [
+        109,
+        48,
+        2
+      ],
+      "sign": [
+        109,
+        2,
+        48
+      ],
+      "all": [
+        109,
+        2,
+        48
+      ],
+      "positive": [
+        109
+      ],
+      "strict": [
+        109
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 110,
+      "bge": [
+        110,
+        31,
+        2
+      ],
+      "float": [
+        110,
+        31,
+        92
+      ],
+      "sign": [
+        110,
+        7,
+        92
+      ],
+      "all": [
+        110,
+        92,
+        7
+      ],
+      "positive": [
+        110
+      ],
+      "strict": [
+        110
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 110,
+      "bge": [
+        141,
+        110,
+        140
+      ],
+      "float": [
+        110,
+        140,
+        111
+      ],
+      "sign": [
+        140,
+        63,
+        95
+      ],
+      "all": [
+        140,
+        63,
+        95
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 110,
+      "bge": [
+        67,
+        76,
+        47
+      ],
+      "float": [
+        17,
+        76,
+        14
+      ],
+      "sign": [
+        17,
+        76,
+        14
+      ],
+      "all": [
+        17,
+        76,
+        14
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 110,
+      "bge": [
+        110,
+        31,
+        118
+      ],
+      "float": [
+        110,
+        31,
+        7
+      ],
+      "sign": [
+        110,
+        31,
+        141
+      ],
+      "all": [
+        110,
+        31,
+        141
+      ],
+      "positive": [
+        110
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 111,
+      "bge": [
+        111,
+        105,
+        141
+      ],
+      "float": [
+        111,
+        78,
+        96
+      ],
+      "sign": [
+        111,
+        141,
+        78
+      ],
+      "all": [
+        111,
+        78,
+        141
+      ],
+      "positive": [
+        111
+      ],
+      "strict": [
+        111
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 111,
+      "bge": [
+        0,
+        22,
+        96
+      ],
+      "float": [
+        111,
+        72,
+        0
+      ],
+      "sign": [
+        111,
+        72,
+        0
+      ],
+      "all": [
+        111,
+        72,
+        0
+      ],
+      "positive": [
+        111,
+        72
+      ],
+      "strict": [
+        111,
+        72
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 111,
+      "bge": [
+        101,
+        29,
+        16
+      ],
+      "float": [
+        29,
+        111,
+        17
+      ],
+      "sign": [
+        29,
+        94,
+        17
+      ],
+      "all": [
+        29,
+        94,
+        17
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 111,
+      "bge": [
+        32,
+        111,
+        86
+      ],
+      "float": [
+        32,
+        143,
+        133
+      ],
+      "sign": [
+        32,
+        111,
+        133
+      ],
+      "all": [
+        32,
+        111,
+        133
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 112,
+      "bge": [
+        112,
+        57,
+        78
+      ],
+      "float": [
+        112,
+        3,
+        46
+      ],
+      "sign": [
+        112,
+        68,
+        140
+      ],
+      "all": [
+        112,
+        140,
+        68
+      ],
+      "positive": [
+        112
+      ],
+      "strict": [
+        112
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 112,
+      "bge": [
+        112,
+        78,
+        111
+      ],
+      "float": [
+        112,
+        78,
+        111
+      ],
+      "sign": [
+        112,
+        111,
+        78
+      ],
+      "all": [
+        112,
+        78,
+        111
+      ],
+      "positive": [
+        112,
+        78
+      ],
+      "strict": [
+        112
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 112,
+      "bge": [
+        112,
+        99,
+        57
+      ],
+      "float": [
+        112,
+        50,
+        138
+      ],
+      "sign": [
+        112,
+        138,
+        50
+      ],
+      "all": [
+        112,
+        138,
+        50
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 112,
+      "bge": [
+        112,
+        57,
+        46
+      ],
+      "float": [
+        112,
+        3,
+        46
+      ],
+      "sign": [
+        112,
+        3,
+        140
+      ],
+      "all": [
+        112,
+        140,
+        3
+      ],
+      "positive": [
+        112
+      ],
+      "strict": [
+        112
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 113,
+      "bge": [
+        113,
+        26,
+        58
+      ],
+      "float": [
+        113,
+        26,
+        1
+      ],
+      "sign": [
+        26,
+        113,
+        79
+      ],
+      "all": [
+        113,
+        26,
+        79
+      ],
+      "positive": [
+        113,
+        26
+      ],
+      "strict": [
+        113,
+        26
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 113,
+      "bge": [
+        113,
+        103,
+        38
+      ],
+      "float": [
+        26,
+        1,
+        65
+      ],
+      "sign": [
+        26,
+        1,
+        50
+      ],
+      "all": [
+        50,
+        1,
+        26
+      ],
+      "positive": [
+        50
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 113,
+      "bge": [
+        7,
+        97,
+        67
+      ],
+      "float": [
+        97,
+        50,
+        1
+      ],
+      "sign": [
+        97,
+        50,
+        1
+      ],
+      "all": [
+        97,
+        1,
+        50
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 113,
+      "bge": [
+        26,
+        113,
+        58
+      ],
+      "float": [
+        26,
+        113,
+        1
+      ],
+      "sign": [
+        26,
+        113,
+        58
+      ],
+      "all": [
+        113,
+        58,
+        26
+      ],
+      "positive": [
+        113
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 114,
+      "bge": [
+        114,
+        96,
+        3
+      ],
+      "float": [
+        114,
+        90,
+        120
+      ],
+      "sign": [
+        114,
+        90,
+        120
+      ],
+      "all": [
+        114,
+        120,
+        90
+      ],
+      "positive": [
+        114
+      ],
+      "strict": [
+        114
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 114,
+      "bge": [
+        114,
+        49,
+        111
+      ],
+      "float": [
+        114,
+        62,
+        90
+      ],
+      "sign": [
+        114,
+        90,
+        62
+      ],
+      "all": [
+        114,
+        90,
+        62
+      ],
+      "positive": [
+        114
+      ],
+      "strict": [
+        114
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 114,
+      "bge": [
+        142,
+        94,
+        123
+      ],
+      "float": [
+        114,
+        94,
+        143
+      ],
+      "sign": [
+        114,
+        94,
+        142
+      ],
+      "all": [
+        114,
+        142,
+        94
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 114,
+      "bge": [
+        114,
+        103,
+        21
+      ],
+      "float": [
+        114,
+        143,
+        111
+      ],
+      "sign": [
+        114,
+        132,
+        17
+      ],
+      "all": [
+        114,
+        17,
+        132
+      ],
+      "positive": [
+        114
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 115,
+      "bge": [
+        115,
+        141,
+        18
+      ],
+      "float": [
+        115,
+        141,
+        140
+      ],
+      "sign": [
+        115,
+        140,
+        141
+      ],
+      "all": [
+        115,
+        141,
+        140
+      ],
+      "positive": [
+        115,
+        141,
+        140
+      ],
+      "strict": [
+        115,
+        141
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 115,
+      "bge": [
+        115,
+        16,
+        67
+      ],
+      "float": [
+        115,
+        69,
+        67
+      ],
+      "sign": [
+        115,
+        69,
+        80
+      ],
+      "all": [
+        115,
+        69,
+        80
+      ],
+      "positive": [
+        115
+      ],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 115,
+      "bge": [
+        115,
+        99,
+        20
+      ],
+      "float": [
+        115,
+        69,
+        99
+      ],
+      "sign": [
+        115,
+        69,
+        36
+      ],
+      "all": [
+        115,
+        69,
+        36
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 115,
+      "bge": [
+        115,
+        69,
+        91
+      ],
+      "float": [
+        115,
+        91,
+        140
+      ],
+      "sign": [
+        115,
+        91,
+        69
+      ],
+      "all": [
+        115,
+        69,
+        91
+      ],
+      "positive": [
+        115
+      ],
+      "strict": [
+        115
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 116,
+      "bge": [
+        116,
+        141,
+        0
+      ],
+      "float": [
+        116,
+        122,
+        111
+      ],
+      "sign": [
+        116,
+        122,
+        140
+      ],
+      "all": [
+        116,
+        122,
+        140
+      ],
+      "positive": [
+        116
+      ],
+      "strict": [
+        116
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 116,
+      "bge": [
+        116,
+        1,
+        34
+      ],
+      "float": [
+        116,
+        133,
+        86
+      ],
+      "sign": [
+        116,
+        19,
+        133
+      ],
+      "all": [
+        116,
+        133,
+        19
+      ],
+      "positive": [
+        116
+      ],
+      "strict": [
+        116
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 116,
+      "bge": [
+        127,
+        109,
+        136
+      ],
+      "float": [
+        141,
+        123,
+        122
+      ],
+      "sign": [
+        141,
+        123,
+        122
+      ],
+      "all": [
+        123,
+        141,
+        122
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 116,
+      "bge": [
+        116,
+        0,
+        73
+      ],
+      "float": [
+        116,
+        0,
+        73
+      ],
+      "sign": [
+        116,
+        73,
+        133
+      ],
+      "all": [
+        116,
+        133,
+        73
+      ],
+      "positive": [
+        116
+      ],
+      "strict": [
+        116
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 117,
+      "bge": [
+        117,
+        78,
+        48
+      ],
+      "float": [
+        117,
+        78,
+        18
+      ],
+      "sign": [
+        117,
+        78,
+        18
+      ],
+      "all": [
+        117,
+        78,
+        18
+      ],
+      "positive": [
+        117,
+        78
+      ],
+      "strict": [
+        117,
+        78
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 117,
+      "bge": [
+        48,
+        117,
+        10
+      ],
+      "float": [
+        117,
+        139,
+        138
+      ],
+      "sign": [
+        117,
+        139,
+        138
+      ],
+      "all": [
+        117,
+        139,
+        138
+      ],
+      "positive": [
+        117
+      ],
+      "strict": [
+        117
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 117,
+      "bge": [
+        51,
+        48,
+        109
+      ],
+      "float": [
+        139,
+        51,
+        12
+      ],
+      "sign": [
+        51,
+        12,
+        139
+      ],
+      "all": [
+        51,
+        139,
+        12
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 117,
+      "bge": [
+        78,
+        117,
+        6
+      ],
+      "float": [
+        78,
+        18,
+        117
+      ],
+      "sign": [
+        78,
+        18,
+        117
+      ],
+      "all": [
+        117,
+        78,
+        18
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 118,
+      "bge": [
+        118,
+        96,
+        116
+      ],
+      "float": [
+        118,
+        143,
+        111
+      ],
+      "sign": [
+        118,
+        143,
+        19
+      ],
+      "all": [
+        118,
+        143,
+        19
+      ],
+      "positive": [
+        118
+      ],
+      "strict": [
+        118
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 118,
+      "bge": [
+        3,
+        142,
+        123
+      ],
+      "float": [
+        118,
+        19,
+        111
+      ],
+      "sign": [
+        118,
+        111,
+        32
+      ],
+      "all": [
+        118,
+        111,
+        32
+      ],
+      "positive": [
+        118
+      ],
+      "strict": [
+        118
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 118,
+      "bge": [
+        98,
+        66,
+        35
+      ],
+      "float": [
+        80,
+        118,
+        2
+      ],
+      "sign": [
+        2,
+        80,
+        98
+      ],
+      "all": [
+        80,
+        98,
+        2
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 118,
+      "bge": [
+        118,
+        140,
+        96
+      ],
+      "float": [
+        118,
+        39,
+        101
+      ],
+      "sign": [
+        118,
+        39,
+        140
+      ],
+      "all": [
+        118,
+        39,
+        140
+      ],
+      "positive": [
+        118
+      ],
+      "strict": [
+        118
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "direct",
+      "id": 119,
+      "bge": [
+        119,
+        83,
+        109
+      ],
+      "float": [
+        119,
+        61,
+        24
+      ],
+      "sign": [
+        119,
+        61,
+        24
+      ],
+      "all": [
+        119,
+        61,
+        24
+      ],
+      "positive": [
+        119
+      ],
+      "strict": [
+        119
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "indirect",
+      "id": 119,
+      "bge": [
+        75,
+        11,
+        103
+      ],
+      "float": [
+        24,
+        29,
+        101
+      ],
+      "sign": [
+        24,
+        80,
+        29
+      ],
+      "all": [
+        24,
+        29,
+        80
+      ],
+      "positive": [
+        24
+      ],
+      "strict": [
+        24
+      ]
+    },
+    {
+      "group": "previous",
+      "kind": "absent",
+      "id": 119,
+      "bge": [
+        119,
+        6,
+        137
+      ],
+      "float": [
+        119,
+        100,
+        6
+      ],
+      "sign": [
+        100,
+        119,
+        83
+      ],
+      "all": [
+        119,
+        83,
+        100
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "previous",
+      "kind": "different",
+      "id": 119,
+      "bge": [
+        119,
+        61,
+        108
+      ],
+      "float": [
+        119,
+        61,
+        24
+      ],
+      "sign": [
+        119,
+        61,
+        24
+      ],
+      "all": [
+        119,
+        61,
+        24
+      ],
+      "positive": [
+        119
+      ],
+      "strict": [
+        119
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 120,
+      "bge": [
+        120,
+        23,
+        103
+      ],
+      "float": [
+        120,
+        121,
+        93
+      ],
+      "sign": [
+        120,
+        121,
+        93
+      ],
+      "all": [
+        120,
+        121,
+        93
+      ],
+      "positive": [
+        120,
+        121
+      ],
+      "strict": [
+        120,
+        121
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 120,
+      "bge": [
+        50,
+        96,
+        114
+      ],
+      "float": [
+        50,
+        120,
+        96
+      ],
+      "sign": [
+        17,
+        50,
+        90
+      ],
+      "all": [
+        50,
+        17,
+        90
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 120,
+      "bge": [
+        50,
+        96,
+        114
+      ],
+      "float": [
+        50,
+        96,
+        90
+      ],
+      "sign": [
+        17,
+        50,
+        90
+      ],
+      "all": [
+        50,
+        17,
+        90
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 120,
+      "bge": [
+        62,
+        122,
+        90
+      ],
+      "float": [
+        62,
+        90,
+        95
+      ],
+      "sign": [
+        62,
+        90,
+        95
+      ],
+      "all": [
+        90,
+        62,
+        95
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 121,
+      "bge": [
+        121,
+        78,
+        18
+      ],
+      "float": [
+        121,
+        120,
+        88
+      ],
+      "sign": [
+        121,
+        88,
+        55
+      ],
+      "all": [
+        121,
+        55,
+        88
+      ],
+      "positive": [
+        121
+      ],
+      "strict": [
+        121
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 121,
+      "bge": [
+        121,
+        111,
+        23
+      ],
+      "float": [
+        121,
+        36,
+        120
+      ],
+      "sign": [
+        121,
+        36,
+        17
+      ],
+      "all": [
+        121,
+        17,
+        36
+      ],
+      "positive": [
+        121
+      ],
+      "strict": [
+        121
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 121,
+      "bge": [
+        111,
+        23,
+        38
+      ],
+      "float": [
+        36,
+        99,
+        55
+      ],
+      "sign": [
+        36,
+        17,
+        99
+      ],
+      "all": [
+        99,
+        17,
+        36
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 121,
+      "bge": [
+        120,
+        121,
+        10
+      ],
+      "float": [
+        121,
+        120,
+        36
+      ],
+      "sign": [
+        121,
+        27,
+        120
+      ],
+      "all": [
+        120,
+        27,
+        121
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 120,
+      "bge": [
+        120,
+        121,
+        74
+      ],
+      "float": [
+        120,
+        121,
+        93
+      ],
+      "sign": [
+        120,
+        121,
+        36
+      ],
+      "all": [
+        120,
+        121,
+        36
+      ],
+      "positive": [
+        120,
+        121
+      ],
+      "strict": [
+        120,
+        121
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 122,
+      "bge": [
+        122,
+        123,
+        25
+      ],
+      "float": [
+        122,
+        72,
+        123
+      ],
+      "sign": [
+        122,
+        72,
+        123
+      ],
+      "all": [
+        122,
+        123,
+        72
+      ],
+      "positive": [
+        122,
+        123,
+        72
+      ],
+      "strict": [
+        122,
+        123,
+        72
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 122,
+      "bge": [
+        122,
+        95,
+        87
+      ],
+      "float": [
+        122,
+        95,
+        87
+      ],
+      "sign": [
+        122,
+        95,
+        87
+      ],
+      "all": [
+        122,
+        87,
+        95
+      ],
+      "positive": [
+        122
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 122,
+      "bge": [
+        95,
+        87,
+        56
+      ],
+      "float": [
+        95,
+        87,
+        90
+      ],
+      "sign": [
+        95,
+        87,
+        8
+      ],
+      "all": [
+        87,
+        95,
+        8
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 122,
+      "bge": [
+        122,
+        123,
+        90
+      ],
+      "float": [
+        122,
+        90,
+        114
+      ],
+      "sign": [
+        122,
+        114,
+        72
+      ],
+      "all": [
+        122,
+        114,
+        72
+      ],
+      "positive": [
+        122
+      ],
+      "strict": [
+        122
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 123,
+      "bge": [
+        123,
+        122,
+        25
+      ],
+      "float": [
+        123,
+        122,
+        25
+      ],
+      "sign": [
+        123,
+        141,
+        122
+      ],
+      "all": [
+        123,
+        122,
+        141
+      ],
+      "positive": [
+        123,
+        122
+      ],
+      "strict": [
+        123
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 123,
+      "bge": [
+        74,
+        143,
+        142
+      ],
+      "float": [
+        123,
+        86,
+        74
+      ],
+      "sign": [
+        123,
+        86,
+        32
+      ],
+      "all": [
+        123,
+        32,
+        86
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 123,
+      "bge": [
+        74,
+        143,
+        142
+      ],
+      "float": [
+        86,
+        74,
+        143
+      ],
+      "sign": [
+        86,
+        32,
+        94
+      ],
+      "all": [
+        32,
+        86,
+        94
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 123,
+      "bge": [
+        123,
+        27,
+        142
+      ],
+      "float": [
+        123,
+        143,
+        142
+      ],
+      "sign": [
+        123,
+        142,
+        143
+      ],
+      "all": [
+        123,
+        142,
+        143
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 122,
+      "bge": [
+        123,
+        122,
+        51
+      ],
+      "float": [
+        122,
+        123,
+        95
+      ],
+      "sign": [
+        122,
+        123,
+        95
+      ],
+      "all": [
+        122,
+        123,
+        95
+      ],
+      "positive": [
+        122,
+        123
+      ],
+      "strict": [
+        122,
+        123
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 124,
+      "bge": [
+        124,
+        125,
+        129
+      ],
+      "float": [
+        124,
+        125,
+        101
+      ],
+      "sign": [
+        124,
+        125,
+        129
+      ],
+      "all": [
+        124,
+        125,
+        129
+      ],
+      "positive": [
+        124,
+        125
+      ],
+      "strict": [
+        124,
+        125
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 124,
+      "bge": [
+        124,
+        125,
+        24
+      ],
+      "float": [
+        124,
+        125,
+        5
+      ],
+      "sign": [
+        124,
+        125,
+        5
+      ],
+      "all": [
+        125,
+        5,
+        124
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 124,
+      "bge": [
+        24,
+        80,
+        41
+      ],
+      "float": [
+        5,
+        62,
+        24
+      ],
+      "sign": [
+        5,
+        24,
+        62
+      ],
+      "all": [
+        5,
+        62,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 124,
+      "bge": [
+        124,
+        128,
+        100
+      ],
+      "float": [
+        124,
+        101,
+        73
+      ],
+      "sign": [
+        124,
+        73,
+        129
+      ],
+      "all": [
+        124,
+        73,
+        129
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 125,
+      "bge": [
+        125,
+        5,
+        24
+      ],
+      "float": [
+        125,
+        5,
+        124
+      ],
+      "sign": [
+        125,
+        66,
+        5
+      ],
+      "all": [
+        125,
+        5,
+        66
+      ],
+      "positive": [
+        125,
+        5
+      ],
+      "strict": [
+        125,
+        5
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 125,
+      "bge": [
+        125,
+        100,
+        124
+      ],
+      "float": [
+        125,
+        124,
+        24
+      ],
+      "sign": [
+        125,
+        24,
+        124
+      ],
+      "all": [
+        125,
+        124,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 125,
+      "bge": [
+        100,
+        24,
+        5
+      ],
+      "float": [
+        24,
+        5,
+        101
+      ],
+      "sign": [
+        24,
+        69,
+        5
+      ],
+      "all": [
+        5,
+        69,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 125,
+      "bge": [
+        125,
+        124,
+        118
+      ],
+      "float": [
+        118,
+        125,
+        124
+      ],
+      "sign": [
+        118,
+        125,
+        124
+      ],
+      "all": [
+        125,
+        124,
+        118
+      ],
+      "positive": [
+        125
+      ],
+      "strict": [
+        125
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 124,
+      "bge": [
+        124,
+        125,
+        128
+      ],
+      "float": [
+        124,
+        125,
+        101
+      ],
+      "sign": [
+        124,
+        125,
+        24
+      ],
+      "all": [
+        124,
+        125,
+        24
+      ],
+      "positive": [
+        124,
+        125
+      ],
+      "strict": [
+        124,
+        125
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 126,
+      "bge": [
+        126,
+        77,
+        62
+      ],
+      "float": [
+        126,
+        75,
+        1
+      ],
+      "sign": [
+        126,
+        65,
+        127
+      ],
+      "all": [
+        126,
+        127,
+        65
+      ],
+      "positive": [
+        126
+      ],
+      "strict": [
+        126
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 126,
+      "bge": [
+        72,
+        126,
+        127
+      ],
+      "float": [
+        126,
+        1,
+        55
+      ],
+      "sign": [
+        126,
+        1,
+        55
+      ],
+      "all": [
+        126,
+        1,
+        55
+      ],
+      "positive": [
+        126
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 126,
+      "bge": [
+        72,
+        113,
+        75
+      ],
+      "float": [
+        1,
+        55,
+        50
+      ],
+      "sign": [
+        1,
+        55,
+        90
+      ],
+      "all": [
+        1,
+        90,
+        55
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 126,
+      "bge": [
+        126,
+        65,
+        62
+      ],
+      "float": [
+        50,
+        97,
+        126
+      ],
+      "sign": [
+        50,
+        127,
+        14
+      ],
+      "all": [
+        127,
+        50,
+        14
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 127,
+      "bge": [
+        127,
+        45,
+        126
+      ],
+      "float": [
+        127,
+        126,
+        98
+      ],
+      "sign": [
+        127,
+        126,
+        143
+      ],
+      "all": [
+        127,
+        126,
+        143
+      ],
+      "positive": [
+        127,
+        126
+      ],
+      "strict": [
+        127,
+        126
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 127,
+      "bge": [
+        127,
+        49,
+        126
+      ],
+      "float": [
+        11,
+        126,
+        62
+      ],
+      "sign": [
+        11,
+        117,
+        127
+      ],
+      "all": [
+        127,
+        117,
+        11
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 127,
+      "bge": [
+        49,
+        22,
+        135
+      ],
+      "float": [
+        11,
+        62,
+        88
+      ],
+      "sign": [
+        11,
+        117,
+        141
+      ],
+      "all": [
+        117,
+        11,
+        141
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 127,
+      "bge": [
+        127,
+        126,
+        109
+      ],
+      "float": [
+        127,
+        126,
+        75
+      ],
+      "sign": [
+        127,
+        126,
+        75
+      ],
+      "all": [
+        127,
+        126,
+        75
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 126,
+      "bge": [
+        127,
+        126,
+        40
+      ],
+      "float": [
+        127,
+        126,
+        122
+      ],
+      "sign": [
+        127,
+        126,
+        40
+      ],
+      "all": [
+        127,
+        126,
+        40
+      ],
+      "positive": [
+        127,
+        126
+      ],
+      "strict": [
+        127,
+        126
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 128,
+      "bge": [
+        128,
+        129,
+        98
+      ],
+      "float": [
+        128,
+        129,
+        29
+      ],
+      "sign": [
+        128,
+        129,
+        29
+      ],
+      "all": [
+        128,
+        129,
+        29
+      ],
+      "positive": [
+        128,
+        129
+      ],
+      "strict": [
+        128,
+        129
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 128,
+      "bge": [
+        18,
+        34,
+        45
+      ],
+      "float": [
+        128,
+        124,
+        129
+      ],
+      "sign": [
+        128,
+        129,
+        24
+      ],
+      "all": [
+        129,
+        128,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 128,
+      "bge": [
+        18,
+        34,
+        45
+      ],
+      "float": [
+        124,
+        41,
+        101
+      ],
+      "sign": [
+        24,
+        41,
+        124
+      ],
+      "all": [
+        41,
+        124,
+        24
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 128,
+      "bge": [
+        124,
+        93,
+        112
+      ],
+      "float": [
+        124,
+        125,
+        93
+      ],
+      "sign": [
+        125,
+        93,
+        62
+      ],
+      "all": [
+        125,
+        93,
+        62
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 129,
+      "bge": [
+        129,
+        128,
+        124
+      ],
+      "float": [
+        129,
+        128,
+        101
+      ],
+      "sign": [
+        129,
+        128,
+        101
+      ],
+      "all": [
+        129,
+        128,
+        101
+      ],
+      "positive": [
+        129,
+        128
+      ],
+      "strict": [
+        129,
+        128
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 129,
+      "bge": [
+        139,
+        76,
+        84
+      ],
+      "float": [
+        88,
+        27,
+        129
+      ],
+      "sign": [
+        88,
+        12,
+        27
+      ],
+      "all": [
+        27,
+        88,
+        12
+      ],
+      "positive": [
+        27
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 129,
+      "bge": [
+        139,
+        76,
+        84
+      ],
+      "float": [
+        88,
+        27,
+        117
+      ],
+      "sign": [
+        88,
+        12,
+        27
+      ],
+      "all": [
+        27,
+        88,
+        12
+      ],
+      "positive": [
+        27
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 129,
+      "bge": [
+        129,
+        84,
+        128
+      ],
+      "float": [
+        129,
+        128,
+        101
+      ],
+      "sign": [
+        129,
+        128,
+        101
+      ],
+      "all": [
+        129,
+        128,
+        101
+      ],
+      "positive": [
+        129
+      ],
+      "strict": [
+        129
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 128,
+      "bge": [
+        129,
+        128,
+        41
+      ],
+      "float": [
+        129,
+        128,
+        101
+      ],
+      "sign": [
+        128,
+        129,
+        124
+      ],
+      "all": [
+        128,
+        129,
+        124
+      ],
+      "positive": [
+        128,
+        129
+      ],
+      "strict": [
+        128,
+        129
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 130,
+      "bge": [
+        130,
+        131,
+        127
+      ],
+      "float": [
+        130,
+        131,
+        42
+      ],
+      "sign": [
+        130,
+        131,
+        42
+      ],
+      "all": [
+        130,
+        131,
+        42
+      ],
+      "positive": [
+        130,
+        131
+      ],
+      "strict": [
+        130,
+        131
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 130,
+      "bge": [
+        130,
+        131,
+        73
+      ],
+      "float": [
+        130,
+        50,
+        131
+      ],
+      "sign": [
+        130,
+        50,
+        131
+      ],
+      "all": [
+        130,
+        131,
+        50
+      ],
+      "positive": [
+        130
+      ],
+      "strict": [
+        130
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 130,
+      "bge": [
+        73,
+        93,
+        75
+      ],
+      "float": [
+        50,
+        26,
+        97
+      ],
+      "sign": [
+        50,
+        97,
+        26
+      ],
+      "all": [
+        97,
+        50,
+        26
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 130,
+      "bge": [
+        131,
+        130,
+        38
+      ],
+      "float": [
+        130,
+        131,
+        21
+      ],
+      "sign": [
+        131,
+        130,
+        99
+      ],
+      "all": [
+        131,
+        130,
+        99
+      ],
+      "positive": [
+        131,
+        130
+      ],
+      "strict": [
+        131,
+        130
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 131,
+      "bge": [
+        131,
+        130,
+        42
+      ],
+      "float": [
+        131,
+        130,
+        21
+      ],
+      "sign": [
+        131,
+        130,
+        21
+      ],
+      "all": [
+        131,
+        130,
+        21
+      ],
+      "positive": [
+        131,
+        130
+      ],
+      "strict": [
+        131
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 131,
+      "bge": [
+        130,
+        38,
+        131
+      ],
+      "float": [
+        131,
+        130,
+        38
+      ],
+      "sign": [
+        131,
+        130,
+        42
+      ],
+      "all": [
+        42,
+        131,
+        130
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 131,
+      "bge": [
+        38,
+        42,
+        13
+      ],
+      "float": [
+        38,
+        42,
+        26
+      ],
+      "sign": [
+        42,
+        26,
+        38
+      ],
+      "all": [
+        42,
+        38,
+        26
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 131,
+      "bge": [
+        131,
+        42,
+        21
+      ],
+      "float": [
+        131,
+        42,
+        130
+      ],
+      "sign": [
+        131,
+        42,
+        130
+      ],
+      "all": [
+        131,
+        42,
+        130
+      ],
+      "positive": [
+        131
+      ],
+      "strict": [
+        131
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 130,
+      "bge": [
+        130,
+        131,
+        42
+      ],
+      "float": [
+        130,
+        131,
+        42
+      ],
+      "sign": [
+        130,
+        131,
+        42
+      ],
+      "all": [
+        130,
+        131,
+        42
+      ],
+      "positive": [
+        130,
+        131,
+        42
+      ],
+      "strict": [
+        130,
+        131,
+        42
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 132,
+      "bge": [
+        133,
+        132,
+        116
+      ],
+      "float": [
+        133,
+        132,
+        86
+      ],
+      "sign": [
+        133,
+        132,
+        86
+      ],
+      "all": [
+        132,
+        133,
+        86
+      ],
+      "positive": [
+        132,
+        133
+      ],
+      "strict": [
+        132,
+        133
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 132,
+      "bge": [
+        132,
+        1,
+        112
+      ],
+      "float": [
+        132,
+        133,
+        19
+      ],
+      "sign": [
+        132,
+        133,
+        90
+      ],
+      "all": [
+        132,
+        133,
+        90
+      ],
+      "positive": [
+        132,
+        133
+      ],
+      "strict": [
+        132,
+        133
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 132,
+      "bge": [
+        1,
+        112,
+        65
+      ],
+      "float": [
+        19,
+        112,
+        90
+      ],
+      "sign": [
+        90,
+        19,
+        112
+      ],
+      "all": [
+        112,
+        19,
+        90
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 132,
+      "bge": [
+        123,
+        133,
+        122
+      ],
+      "float": [
+        133,
+        132,
+        122
+      ],
+      "sign": [
+        133,
+        132,
+        86
+      ],
+      "all": [
+        132,
+        133,
+        86
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 133,
+      "bge": [
+        133,
+        132,
+        108
+      ],
+      "float": [
+        133,
+        132,
+        3
+      ],
+      "sign": [
+        133,
+        132,
+        3
+      ],
+      "all": [
+        133,
+        132,
+        3
+      ],
+      "positive": [
+        133,
+        132
+      ],
+      "strict": [
+        133,
+        132
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 133,
+      "bge": [
+        133,
+        132,
+        116
+      ],
+      "float": [
+        133,
+        132,
+        3
+      ],
+      "sign": [
+        133,
+        132,
+        86
+      ],
+      "all": [
+        133,
+        132,
+        86
+      ],
+      "positive": [
+        133
+      ],
+      "strict": [
+        133
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 133,
+      "bge": [
+        116,
+        111,
+        21
+      ],
+      "float": [
+        3,
+        96,
+        86
+      ],
+      "sign": [
+        86,
+        3,
+        96
+      ],
+      "all": [
+        86,
+        3,
+        96
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 133,
+      "bge": [
+        133,
+        73,
+        112
+      ],
+      "float": [
+        133,
+        132,
+        13
+      ],
+      "sign": [
+        132,
+        133,
+        139
+      ],
+      "all": [
+        133,
+        132,
+        139
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 132,
+      "bge": [
+        133,
+        132,
+        86
+      ],
+      "float": [
+        133,
+        132,
+        86
+      ],
+      "sign": [
+        133,
+        132,
+        86
+      ],
+      "all": [
+        133,
+        132,
+        86
+      ],
+      "positive": [
+        133,
+        132
+      ],
+      "strict": [
+        133,
+        132
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 134,
+      "bge": [
+        134,
+        135,
+        103
+      ],
+      "float": [
+        134,
+        135,
+        13
+      ],
+      "sign": [
+        134,
+        135,
+        62
+      ],
+      "all": [
+        134,
+        135,
+        62
+      ],
+      "positive": [
+        134,
+        135
+      ],
+      "strict": [
+        134,
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 134,
+      "bge": [
+        134,
+        135,
+        81
+      ],
+      "float": [
+        135,
+        134,
+        1
+      ],
+      "sign": [
+        134,
+        135,
+        143
+      ],
+      "all": [
+        134,
+        135,
+        143
+      ],
+      "positive": [
+        134
+      ],
+      "strict": [
+        134
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 134,
+      "bge": [
+        81,
+        34,
+        103
+      ],
+      "float": [
+        1,
+        62,
+        55
+      ],
+      "sign": [
+        143,
+        1,
+        55
+      ],
+      "all": [
+        1,
+        143,
+        55
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 134,
+      "bge": [
+        135,
+        134,
+        13
+      ],
+      "float": [
+        135,
+        134,
+        13
+      ],
+      "sign": [
+        134,
+        135,
+        14
+      ],
+      "all": [
+        134,
+        135,
+        14
+      ],
+      "positive": [
+        134,
+        135
+      ],
+      "strict": [
+        134,
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 135,
+      "bge": [
+        135,
+        134,
+        0
+      ],
+      "float": [
+        135,
+        126,
+        141
+      ],
+      "sign": [
+        135,
+        141,
+        134
+      ],
+      "all": [
+        135,
+        134,
+        141
+      ],
+      "positive": [
+        135
+      ],
+      "strict": [
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 135,
+      "bge": [
+        135,
+        127,
+        85
+      ],
+      "float": [
+        135,
+        67,
+        76
+      ],
+      "sign": [
+        135,
+        67,
+        76
+      ],
+      "all": [
+        135,
+        76,
+        67
+      ],
+      "positive": [
+        135
+      ],
+      "strict": [
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 135,
+      "bge": [
+        127,
+        85,
+        76
+      ],
+      "float": [
+        67,
+        76,
+        55
+      ],
+      "sign": [
+        67,
+        76,
+        127
+      ],
+      "all": [
+        127,
+        76,
+        67
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 135,
+      "bge": [
+        135,
+        134,
+        19
+      ],
+      "float": [
+        143,
+        135,
+        142
+      ],
+      "sign": [
+        135,
+        143,
+        142
+      ],
+      "all": [
+        135,
+        143,
+        142
+      ],
+      "positive": [
+        135
+      ],
+      "strict": [
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 134,
+      "bge": [
+        134,
+        135,
+        81
+      ],
+      "float": [
+        134,
+        135,
+        13
+      ],
+      "sign": [
+        134,
+        135,
+        67
+      ],
+      "all": [
+        134,
+        135,
+        67
+      ],
+      "positive": [
+        134,
+        135
+      ],
+      "strict": [
+        134,
+        135
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 136,
+      "bge": [
+        136,
+        137,
+        13
+      ],
+      "float": [
+        136,
+        137,
+        13
+      ],
+      "sign": [
+        136,
+        137,
+        100
+      ],
+      "all": [
+        136,
+        137,
+        100
+      ],
+      "positive": [
+        136,
+        137
+      ],
+      "strict": [
+        136,
+        137
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 136,
+      "bge": [
+        136,
+        102,
+        126
+      ],
+      "float": [
+        136,
+        50,
+        100
+      ],
+      "sign": [
+        136,
+        100,
+        50
+      ],
+      "all": [
+        136,
+        100,
+        50
+      ],
+      "positive": [
+        136
+      ],
+      "strict": [
+        136
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 136,
+      "bge": [
+        102,
+        126,
+        60
+      ],
+      "float": [
+        50,
+        100,
+        1
+      ],
+      "sign": [
+        100,
+        50,
+        1
+      ],
+      "all": [
+        1,
+        100,
+        50
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 136,
+      "bge": [
+        136,
+        137,
+        24
+      ],
+      "float": [
+        136,
+        100,
+        24
+      ],
+      "sign": [
+        136,
+        100,
+        24
+      ],
+      "all": [
+        136,
+        24,
+        100
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 137,
+      "bge": [
+        137,
+        136,
+        102
+      ],
+      "float": [
+        137,
+        136,
+        54
+      ],
+      "sign": [
+        137,
+        136,
+        54
+      ],
+      "all": [
+        137,
+        136,
+        54
+      ],
+      "positive": [
+        137,
+        136
+      ],
+      "strict": [
+        137,
+        136
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 137,
+      "bge": [
+        137,
+        136,
+        105
+      ],
+      "float": [
+        137,
+        105,
+        54
+      ],
+      "sign": [
+        137,
+        54,
+        136
+      ],
+      "all": [
+        54,
+        137,
+        136
+      ],
+      "positive": [
+        54
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 137,
+      "bge": [
+        105,
+        60,
+        34
+      ],
+      "float": [
+        105,
+        54,
+        102
+      ],
+      "sign": [
+        54,
+        105,
+        102
+      ],
+      "all": [
+        54,
+        102,
+        105
+      ],
+      "positive": [
+        54
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 137,
+      "bge": [
+        137,
+        66,
+        54
+      ],
+      "float": [
+        137,
+        54,
+        104
+      ],
+      "sign": [
+        54,
+        137,
+        136
+      ],
+      "all": [
+        137,
+        54,
+        136
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 136,
+      "bge": [
+        137,
+        136,
+        13
+      ],
+      "float": [
+        137,
+        136,
+        13
+      ],
+      "sign": [
+        137,
+        136,
+        54
+      ],
+      "all": [
+        137,
+        136,
+        54
+      ],
+      "positive": [
+        137,
+        136
+      ],
+      "strict": [
+        137,
+        136
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 138,
+      "bge": [
+        138,
+        139,
+        37
+      ],
+      "float": [
+        138,
+        139,
+        37
+      ],
+      "sign": [
+        138,
+        139,
+        37
+      ],
+      "all": [
+        138,
+        139,
+        37
+      ],
+      "positive": [
+        138,
+        139
+      ],
+      "strict": [
+        138,
+        139
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 138,
+      "bge": [
+        138,
+        139,
+        22
+      ],
+      "float": [
+        138,
+        139,
+        37
+      ],
+      "sign": [
+        138,
+        139,
+        37
+      ],
+      "all": [
+        139,
+        138,
+        37
+      ],
+      "positive": [
+        139,
+        138
+      ],
+      "strict": [
+        139,
+        138
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 138,
+      "bge": [
+        22,
+        50,
+        84
+      ],
+      "float": [
+        37,
+        68,
+        76
+      ],
+      "sign": [
+        37,
+        68,
+        76
+      ],
+      "all": [
+        37,
+        76,
+        68
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 138,
+      "bge": [
+        80,
+        127,
+        97
+      ],
+      "float": [
+        62,
+        97,
+        7
+      ],
+      "sign": [
+        97,
+        62,
+        7
+      ],
+      "all": [
+        7,
+        97,
+        62
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 139,
+      "bge": [
+        139,
+        138,
+        48
+      ],
+      "float": [
+        139,
+        138,
+        76
+      ],
+      "sign": [
+        139,
+        138,
+        76
+      ],
+      "all": [
+        139,
+        138,
+        76
+      ],
+      "positive": [
+        139,
+        138
+      ],
+      "strict": [
+        139,
+        138
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 139,
+      "bge": [
+        139,
+        138,
+        37
+      ],
+      "float": [
+        139,
+        138,
+        37
+      ],
+      "sign": [
+        139,
+        138,
+        37
+      ],
+      "all": [
+        139,
+        138,
+        37
+      ],
+      "positive": [
+        139,
+        138
+      ],
+      "strict": [
+        139,
+        138
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 139,
+      "bge": [
+        37,
+        63,
+        110
+      ],
+      "float": [
+        37,
+        76,
+        55
+      ],
+      "sign": [
+        37,
+        76,
+        82
+      ],
+      "all": [
+        37,
+        82,
+        76
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 139,
+      "bge": [
+        139,
+        82,
+        37
+      ],
+      "float": [
+        37,
+        76,
+        138
+      ],
+      "sign": [
+        37,
+        138,
+        76
+      ],
+      "all": [
+        37,
+        138,
+        76
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 138,
+      "bge": [
+        139,
+        138,
+        82
+      ],
+      "float": [
+        138,
+        139,
+        37
+      ],
+      "sign": [
+        138,
+        139,
+        37
+      ],
+      "all": [
+        139,
+        138,
+        37
+      ],
+      "positive": [
+        139,
+        138
+      ],
+      "strict": [
+        139,
+        138
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 140,
+      "bge": [
+        140,
+        141,
+        124
+      ],
+      "float": [
+        140,
+        124,
+        125
+      ],
+      "sign": [
+        140,
+        125,
+        124
+      ],
+      "all": [
+        140,
+        125,
+        124
+      ],
+      "positive": [
+        140,
+        125
+      ],
+      "strict": [
+        140
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 140,
+      "bge": [
+        140,
+        141,
+        39
+      ],
+      "float": [
+        140,
+        141,
+        111
+      ],
+      "sign": [
+        140,
+        141,
+        111
+      ],
+      "all": [
+        140,
+        141,
+        111
+      ],
+      "positive": [
+        140,
+        141
+      ],
+      "strict": [
+        140,
+        141
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 140,
+      "bge": [
+        39,
+        103,
+        80
+      ],
+      "float": [
+        111,
+        74,
+        39
+      ],
+      "sign": [
+        111,
+        74,
+        39
+      ],
+      "all": [
+        111,
+        74,
+        39
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 140,
+      "bge": [
+        140,
+        141,
+        0
+      ],
+      "float": [
+        0,
+        49,
+        17
+      ],
+      "sign": [
+        49,
+        0,
+        73
+      ],
+      "all": [
+        0,
+        73,
+        49
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 141,
+      "bge": [
+        141,
+        115,
+        140
+      ],
+      "float": [
+        141,
+        140,
+        18
+      ],
+      "sign": [
+        141,
+        140,
+        18
+      ],
+      "all": [
+        141,
+        140,
+        18
+      ],
+      "positive": [
+        141,
+        140
+      ],
+      "strict": [
+        141,
+        140
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 141,
+      "bge": [
+        141,
+        140,
+        75
+      ],
+      "float": [
+        141,
+        140,
+        111
+      ],
+      "sign": [
+        140,
+        141,
+        111
+      ],
+      "all": [
+        141,
+        140,
+        111
+      ],
+      "positive": [
+        141
+      ],
+      "strict": [
+        141
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 141,
+      "bge": [
+        75,
+        115,
+        80
+      ],
+      "float": [
+        111,
+        18,
+        112
+      ],
+      "sign": [
+        111,
+        18,
+        17
+      ],
+      "all": [
+        111,
+        17,
+        18
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 141,
+      "bge": [
+        34,
+        135,
+        95
+      ],
+      "float": [
+        111,
+        17,
+        95
+      ],
+      "sign": [
+        111,
+        17,
+        141
+      ],
+      "all": [
+        111,
+        141,
+        17
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 140,
+      "bge": [
+        141,
+        140,
+        100
+      ],
+      "float": [
+        17,
+        140,
+        124
+      ],
+      "sign": [
+        17,
+        140,
+        124
+      ],
+      "all": [
+        140,
+        17,
+        124
+      ],
+      "positive": [
+        140
+      ],
+      "strict": [
+        140
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 142,
+      "bge": [
+        142,
+        143,
+        107
+      ],
+      "float": [
+        142,
+        143,
+        55
+      ],
+      "sign": [
+        142,
+        143,
+        55
+      ],
+      "all": [
+        142,
+        143,
+        55
+      ],
+      "positive": [
+        142,
+        143,
+        55
+      ],
+      "strict": [
+        142,
+        143
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 142,
+      "bge": [
+        103,
+        17,
+        120
+      ],
+      "float": [
+        17,
+        86,
+        97
+      ],
+      "sign": [
+        17,
+        86,
+        103
+      ],
+      "all": [
+        103,
+        86,
+        17
+      ],
+      "positive": [
+        103
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 142,
+      "bge": [
+        103,
+        17,
+        120
+      ],
+      "float": [
+        17,
+        86,
+        97
+      ],
+      "sign": [
+        17,
+        86,
+        103
+      ],
+      "all": [
+        103,
+        86,
+        17
+      ],
+      "positive": [
+        103
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 142,
+      "bge": [
+        118,
+        143,
+        45
+      ],
+      "float": [
+        143,
+        142,
+        19
+      ],
+      "sign": [
+        143,
+        142,
+        19
+      ],
+      "all": [
+        142,
+        143,
+        19
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "direct",
+      "id": 143,
+      "bge": [
+        142,
+        143,
+        58
+      ],
+      "float": [
+        19,
+        143,
+        41
+      ],
+      "sign": [
+        19,
+        143,
+        98
+      ],
+      "all": [
+        143,
+        98,
+        19
+      ],
+      "positive": [
+        143
+      ],
+      "strict": [
+        143
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "indirect",
+      "id": 143,
+      "bge": [
+        143,
+        142,
+        135
+      ],
+      "float": [
+        143,
+        19,
+        133
+      ],
+      "sign": [
+        19,
+        143,
+        132
+      ],
+      "all": [
+        143,
+        19,
+        132
+      ],
+      "positive": [
+        143
+      ],
+      "strict": [
+        143
+      ]
+    },
+    {
+      "group": "neighbors",
+      "kind": "missing",
+      "id": 143,
+      "bge": [
+        135,
+        74,
+        32
+      ],
+      "float": [
+        19,
+        133,
+        132
+      ],
+      "sign": [
+        19,
+        132,
+        86
+      ],
+      "all": [
+        19,
+        132,
+        86
+      ],
+      "positive": [],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "absent",
+      "id": 143,
+      "bge": [
+        142,
+        143,
+        55
+      ],
+      "float": [
+        12,
+        142,
+        143
+      ],
+      "sign": [
+        12,
+        142,
+        143
+      ],
+      "all": [
+        143,
+        12,
+        142
+      ],
+      "positive": [
+        143,
+        12
+      ],
+      "strict": []
+    },
+    {
+      "group": "neighbors",
+      "kind": "ambiguous",
+      "id": 142,
+      "bge": [
+        142,
+        143,
+        19
+      ],
+      "float": [
+        143,
+        142,
+        12
+      ],
+      "sign": [
+        143,
+        142,
+        32
+      ],
+      "all": [
+        143,
+        142,
+        32
+      ],
+      "positive": [
+        143,
+        142
+      ],
+      "strict": [
+        143,
+        142
+      ]
+    }
+  ]
+}
