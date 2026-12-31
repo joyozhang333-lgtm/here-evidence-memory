@@ -6,6 +6,8 @@ Try `node examples/citations/adjacent.mjs` (Node 22.13+). It imports 5,000 ficti
 
 See the [two sides of a personal history search](my-story/README.md). It helped on one background and lost useful sources on other questions. This research example is separate from default retrieval.
 
+[Can the same person remember two different occasions?](personal-search/README.md) Revisit a question with one optional detail. Keep the original leads visible, compare the dated quotes and let the person decline a connection. Includes the two [interactive stories](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#crosscheck) and a reproducible Chinese study.
+
 ## Connect one account across three products
 
 Run `node examples/accounts/demo.mjs` on Node 24. It uses a temporary encrypted store and **simulated results** from a login service. Three different sign-ins resolve to a single verified internal ID. One private workspace and one work space stay separate. The example checks opt-in after a restart, exclusion of a different user, a new message canceling a pending reply and one app revoking its data. No account is actually linked. See [live corrections](../docs/agent.md#handle-a-correction-while-an-answer-is-being-written).

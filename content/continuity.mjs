@@ -1,3 +1,4 @@
+import {crosscheck} from "./crosscheck.mjs";
 import {followStory,scaleResult} from "./follow.mjs";
 import {annual,privateStory} from "./longitudinal.mjs";
 import {readFileSync} from "node:fs";
@@ -83,5 +84,5 @@ if (!check.isCurrent()) discardDraft()`)}</code></pre>
     <div class="actions">${link(prefix+"downloads/preview/0.7.0-rc.4/timeply-continuity.zip",t("下载示例 ↓","Download example ↓"),"button")}
     ${link(go("guide/"),t("接入指南 →","Quickstart →"),"turns-link")}</div>
   </div></section>`;
-  shell("continuity/",title,description,annual(options,true)+detail+privateStory(options)+followStory(options,measured)+metrics);
+  shell("continuity/",title,description,annual(options,true)+detail+crosscheck(options)+privateStory(options)+followStory(options,measured)+metrics);
 }

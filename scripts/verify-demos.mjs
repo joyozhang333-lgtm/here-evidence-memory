@@ -4,6 +4,41 @@ import {resolve} from "node:path";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 
+export async function checkReplay(page){
+  const panel=page.locator("[data-replay]");
+  for(const i of [0,1]){
+    const tab=panel.locator('[data-story-button="'+i+'"]');
+    await tab.click();
+    assert.equal(await tab.getAttribute("aria-pressed"),"true");
+    const story=panel.locator("[data-replay-story]:visible");
+    assert.equal(await story.getAttribute("data-replay-story"),String(i));
+    const view=story.locator("[data-replay-view]:visible");
+    assert.equal(await view.getAttribute("data-replay-view"),"1");
+    assert.match(await view.locator(".proof-quote:last-child").innerText(),i?/去年|Last year/i:/纪念日|anniversary/i);
+    await view.locator("summary").click();
+    assert.equal(await view.locator("ol li:visible").count(),5);
+    await view.locator("summary").click();
+    await story.locator('[data-clue="0"]').click();
+    assert.equal(await view.locator("blockquote").count(),1);
+    await view.locator("[data-next-clue]").click();
+    assert.equal(await view.getAttribute("data-replay-view"),"2");
+    assert.match(await view.locator(".proof-quote:last-child").innerText(),i?/抽屉|drawer/i:/办公室|office/i);
+    const reply=view.locator("[data-replay-answer]:visible");
+    for(const decision of ["unknown","confirmed"]){
+      await view.locator('[data-verdict="'+decision+'"]').click();
+      assert.equal(await reply.getAttribute("data-replay-answer"),decision);
+      await view.locator("[data-verdict=undo]").click();
+      assert.equal(await reply.count(),0);
+    }
+    await view.locator("[data-verdict=confirmed]").click();
+    await story.locator('[data-clue="1"]').click();
+    assert.equal(await reply.count(),0);
+    await story.locator('[data-clue="2"]').click();
+    assert.equal(await reply.count(),0);
+  }
+  await panel.locator('[data-story-button="0"]').click();
+}
+
 export async function checkYear(page,{extended=false}={}){
   const item=q=>page.locator(q);
   const reply=item("[data-year-reply]"),outcome=item("[data-year-outcome]");
@@ -25,6 +60,7 @@ export async function checkYear(page,{extended=false}={}){
   assert.equal(await outcome.textContent(),original);
   assert.equal(await item(".turns-extra").isVisible(),false);
   if(!extended)return;
+  await checkReplay(page);
   await item("[data-outcome]").click();
   assert.match(await item("[data-inspected]").innerText(),/0 /);
   const proof=item("#outcome");

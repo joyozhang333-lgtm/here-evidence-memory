@@ -42,6 +42,7 @@ export function annual({lang,t,e,link,go,prefix},full=false){
   const note=t("虚构对话。两个主题由用户确认。复盘查了 4 句原话，旧约定另查 1 句。","Fictional conversation with two confirmed topics. The review reads four quotes. Checking the old goal takes one separate read.");
   const footer=full?link("#inspect",t("看原理和实测 ↓","See how it works ↓"),"turns-link"):`<div class="turns-more">
     ${link(go("continuity/")+"#inspect",t("复核旧提醒","Review a reminder"),"turns-link")}
+    ${link(go("continuity/")+"#crosscheck",t("两束白桔梗","Two bouquets"),"turns-link")}
     ${link(go("continuity/")+"#archive",t("父亲的留言","Dad’s last message"),"turns-link")}
     ${link(go("continuity/")+"#links",t("退掉的摄影课 →","The canceled class →"),"turns-link")}
   </div>`;
@@ -55,6 +56,7 @@ export function annual({lang,t,e,link,go,prefix},full=false){
     </div>
     ${full?`<nav class="turns-jump" aria-label="${t("本页案例","Examples")}">
       ${link("#inspect",t("复核旧约定","Review a goal"))}
+      ${link("#crosscheck",t("两束花与两封信","Flowers and letters"))}
       ${link("#archive",t("只在本人打开时查阅","Open on request"))}
       ${link("#links",t("找回后半句","Find an update"))}
       ${link("#results",t("查看实测","Results"))}
