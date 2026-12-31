@@ -1,5 +1,7 @@
 # Agent memory API
 
+[0.7.0-rc.4 preview · revisiting an agreement](continuity.md) covers `conversation.compare`, `guard`, `reconnect` and a space-wide on-request setting. Keep these owner actions outside model tools. Stable 0.6.4 does not export them.
+
 An explicit view of a verified topic can use [`conversation.originals`](originals.md) to display complete dated messages to their owner. Use a separate trace to inspect intervening changes.
 
 Use the same trusted service to resolve identities for all participating apps. Only the host can authenticate the user and decide which tenant, product and space may take part. Use opaque stable identifiers. A space is a sharing group. Put personal and work records in different spaces.

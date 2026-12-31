@@ -7,7 +7,7 @@ import {extname,resolve} from "node:path";
 import {build} from "esbuild";
 
 const host="https://joyozhang333-lgtm.github.io/here-evidence-memory/";
-const entries=["nav","controls","story","journal"];
+const entries=["nav","controls","story","journal","field","turns"];
 const web=file=>readFileSync("site/"+file,"utf8");
 const mime={".svg":"image/svg+xml",".webp":"image/webp"};
 
@@ -17,10 +17,13 @@ function inline(file){
   return "data:"+mime[extname(name)]+";base64,"+readFileSync("site/"+name).toString("base64");
 }
 
-async function bundle(modules,worker){
+async function bundle(modules){
   const result=await build({
     stdin:{
-      contents:modules.map(name=>'import "./'+name+'.js";').join("\n"),
+      // A single bundle keeps just one copy of the engine in the download.
+      // esbuild wraps each required module in a lazy initializer.
+      contents:'if(typeof document==="undefined"){require("./story-worker.js")}else{'+
+        modules.map(name=>'require("./'+name+'.js");').join("\n")+'}',
       resolveDir:resolve("site"),sourcefile:"demo-entry.js"
     },
     // The SDK's sideEffects allowlist does not cover browser entrypoints.
@@ -29,11 +32,15 @@ async function bundle(modules,worker){
     plugins:[{name:"standalone",setup(b){
       b.onResolve({filter:/^\.\/agent\.js$/},()=>({path:resolve("dist/agent.js")}));
       b.onLoad({filter:/[\\/]create-worker\.js$/},()=>{
-        assert(worker?.includes("onmessage"));
-        // One URL per document. The browser releases it when the document unloads.
+        // Script text is authenticated by the fixed digest in the CSP.
+        // The worker starts from that same script, without network requests.
         return {contents:`
-          const url=URL.createObjectURL(new Blob([${JSON.stringify(worker)}],{type:"text/javascript"}));
-          export function createSearchWorker(){return new Worker(url)}
+          const script=document.currentScript.textContent;
+          let url;
+          export function createSearchWorker(){
+            url??=URL.createObjectURL(new Blob([script],{type:"text/javascript"}));
+            return new Worker(url)
+          }
         `};
       });
     }}]
@@ -44,14 +51,14 @@ async function bundle(modules,worker){
 }
 
 export async function buildDemos(put){
-  const worker=await bundle(["story-worker"]);
-  const js=await bundle(entries,worker);
+  const js=await bundle(entries);
+  assert(js.includes("onmessage"));
   // Use the existing image for the selected records instead of embedding it twice.
-  const start='document.documentElement.style.setProperty("--offline-axis","url("+document.querySelector(".strip img").src+")");\n';
+  const start='if(typeof document!=="undefined")document.documentElement.style.setProperty("--offline-axis","url("+document.querySelector(".strip img").src+")");\n';
   const body=start+js.replace(/<\/script/giu,"<\\/script").replaceAll("\r\n","\n");
   const digest=createHash("sha256").update(body).digest("base64");
   const policy="default-src 'none'; script-src 'sha256-"+digest+"'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
-  const styles=web("timeply.css")+"\n"+web("instrument.css").replaceAll("url(brand/axis.webp)","var(--offline-axis)");
+  const styles=web("timeply.css")+"\n"+web("instrument.css").replaceAll("url(brand/axis.webp)","var(--offline-axis)")+"\n"+web("field.css")+"\n"+web("turns.css");
   const license=readFileSync("LICENSE","utf8");
   for(const lang of ["zh","en"]){
     const zh=lang==="zh",url=host+(zh?"zh/":"");
@@ -89,7 +96,7 @@ ${styles}
     assert(!page.includes("<script type=")&&!page.includes("data-standalone"));
     assert(!/<(?:script|img|source)\b[^>]*\bsrc="(?!data:)/iu.test(page));
     assert(!page.includes("url(brand/"));
-    assert(Buffer.byteLength(page)<750000);
+    assert(Buffer.byteLength(page)<750000, "Check size: "+Buffer.byteLength(page));
     put("downloads/timeply-"+lang+".html",page);
   }
 }

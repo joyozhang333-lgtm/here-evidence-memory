@@ -57,10 +57,11 @@ export function workbench({lang,t,go,prefix,link,e}){
   const bridge=`<section class="bridge" id="sources">
     <div class="wrap">
       <div class="story-head">
-        <p class="caption">${t("今天，用户发来一句话","A message arrives today")}</p>
+        <p class="caption">${t("助手如何接上过去，又尊重今天？","What changes when the assistant remembers?")}</p>
         <h2>“${e(copy.user)}”</h2>
       </div>
-      <article class="bench" aria-label="${t("对比三种回复","Compare three replies")}">
+      <div class="exchange">
+        <article class="bench" aria-label="${t("对比三种回复","Compare three replies")}">
         <div class="answer-modes" role="group" aria-label="${t("记忆范围","Available history")}">
           ${modes.map(([id,label])=>`<button type="button" data-memory="${id}" aria-pressed="${id==="all"}" disabled>${label}</button>`).join("")}
         </div>
@@ -68,15 +69,24 @@ export function workbench({lang,t,go,prefix,link,e}){
           <img src="${prefix}brand/symbol.svg" width="24" height="24" alt="" id="reply-icon">
           <p id="key-reply">${e(found.reply)}</p>
         </div>
-        <div class="bench-links">
-          <a href="#path" id="inspect-story">${t("查看 3 句原话 ↓","See the 3 sources ↓")}</a>
-          <small>${t("虚构故事 · 回复为示例","Fictional story · Sample replies")}</small>
-        </div>
-      </article>
+        <small>${t("切换记忆范围，比较三种回复。虚构故事，回复为示例。","Change the available history to compare three sample replies to this fictional message.")}</small>
+        </article>
+    <div class="replies" id="today">
+      <p>${t("今天的感受，让用户自己说。","Give the person the next word.")}</p>
+      <div class="now-options" role="group" aria-label="${t("今天的回答","Your answer today")}">
+        ${copy.follow.map(([line],i)=>`<button type="button" data-now="${i}" aria-pressed="${!i}" disabled>${line}</button>`).join("")}
+      </div>
+      <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="${prefix}brand/symbol.svg"><p id="today-reply">${copy.follow[0][1]}</p></div>
+      <p id="today-effect" hidden aria-live="polite"></p>
+      <small>${t("选择「今天不想聊爸爸」，助手会暂停记忆。","Choose “I’d rather not talk about Dad today” to pause memory.")}</small>
+    </div>
+      </div>
+      <details class="behind">
+        <summary><span id="inspect-story">${t("核对 3 句原话和出处","Check all three sources")}</span></summary>
       <div class="inspector" id="path">
         <div class="bridge-intro">
-          <h2 id="trail-title">${t("只说了钥匙，<br>怎么想起了闹钟？","How did a key lead<br>to an alarm clock?")}</h2>
-          <p id="trail-explain">${t("先找到六月提过「钥匙」的原话。同一句里还有「修表铺」和「工作台」。沿着这两个词，一头找到二月的旧店，一头找到十月修好的闹钟。","“Keys” finds the June message. Two phrases in that one line lead back to February’s repair shop and ahead to October’s workbench.")}</p>
+          <h2 id="trail-title">${t("只提到钥匙，<br>怎么想起了闹钟？","How did a key lead<br>to an alarm clock?")}</h2>
+          <p id="trail-explain">${t("六月那句「钥匙」是线索。沿同一句里的「修表铺」找到二月的旧店，沿「工作台」找到十月修好的闹钟。","“Keys” finds the June message. Two phrases in that one line lead back to February’s repair shop and ahead to October’s workbench.")}</p>
           <div class="bridge-controls" role="group" aria-label="${t("改变检索条件","Try a different history")}" hidden>
             <button type="button" data-run="collision">${t("再加一把钥匙","Add another key")}</button>
             <button type="button" data-run="drop-key" hidden>${t("移除第二把钥匙","Remove second key")}</button>
@@ -91,6 +101,7 @@ export function workbench({lang,t,go,prefix,link,e}){
           <small>${t("浏览器运行开源 SDK。三句话没有预先标注话题。","Your browser runs the open-source SDK. No topic tags were added.")}</small>
         </div>
       </div>
+      </details>
     </div>
     <dialog id="source-detail" aria-labelledby="detail-heading">
       <div><h2 id="detail-heading">${t("那天说过的话","In their own words")}</h2>
@@ -99,21 +110,5 @@ export function workbench({lang,t,go,prefix,link,e}){
       <button type="button" id="forget-source">${t("撤回这句，重新查找","Remove this quote and search again")}</button>
     </dialog>
   </section>`;
-  const today=`<section class="today wrap" id="today">
-    <div>
-      <h2>${t("记得那时候。<br>也听听今天。","Remember then.<br>Listen now.")}</h2>
-      <p>${t("十个月前，你说店开着就像爸爸还在。今天交出钥匙，是难过，还是松了一口气？旧话能解释这家店为什么重要。今天的感受，要听你自己说。","In February, the shop kept your dad close. Today, handing back the keys might bring grief or relief. The history tells us why the shop mattered. Only you can say what it means now.")}</p>
-      ${link(go('research/'),t("人会怎么变？看研究依据 →","Why leave room for change? →"),"inline")}
-    </div>
-    <div class="replies">
-      <p>${t("试着换一句今天的回答","Choose what you’d say today")}</p>
-      <div class="now-options" role="group" aria-label="${t("今天的回答","Your answer today")}">
-        ${copy.follow.map(([line],i)=>`<button type="button" data-now="${i}" aria-pressed="${!i}" disabled>${line}</button>`).join("")}
-      </div>
-      <div class="key-reply" aria-live="polite"><img alt="" width="23" height="23" src="${prefix}brand/symbol.svg"><p id="today-reply">${copy.follow[0][1]}</p></div>
-      <p id="today-effect" hidden aria-live="polite"></p>
-      <small>${t("选择「今天不想聊爸爸」，这次回话就跳过记忆检索。查阅次数由本机实测，回复为示例。","Choose “I’d rather not talk about Dad today” to skip retrieval for this reply. Reads are measured locally. Replies are examples.")}</small>
-    </div>
-  </section>`;
-  return {hero,bridge,today};
+  return {hero,bridge};
 }

@@ -9,6 +9,14 @@
 
 忆序帮助手找回这三句原话，核对时间和出处。至于交钥匙那一刻是难过，还是松了一口气，由本人今天自己说。这是一个虚构的例子。
 
+**[她又答应了。这一年白练了吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/)** 一月想学会拒绝，四月想给自己留十分钟。十月，同样回答“好”，她先挂断电话、看完课表，再给妈妈回话。如果今天连等十分钟都成了考试，教练该怎么问？
+
+**[0.7.0-rc.4 预览](docs/continuity.md)** · [下载离线示例](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.4/timeply-continuity.zip) · [逐组评测](examples/continuity/README.md)
+
+- 本人确认过两段话的关系，换个问法也能从一句追到另一句。一个中文模拟题组中，前五条同时找到两句为 17/48，沿已确认关联回查为 42/48。无答案的 24 问中有 10 问仍出现候选，需由本人核对。
+- 检查旧计划依赖的原话。草稿待发时出现新消息、授权收回或目标更新，交付前的复核可以让应用停下。
+- 把一段私人往事放进单独的空间。选择「由我打开」后，日常对话不再自动查这段历史，本人仍可明确点开。
+
 [下载中文离线演示](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-zh.html) · 用电脑浏览器打开保存的 HTML 文件。试查 5,000 条虚构消息，撤回十月那句，再看助手还能说什么。无需注册或模型密钥。
 
 [我答应主持年会。那天晚上，我上台了吗？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/) 试试只勾前三句，搜“年会”。关键的一句并没有这个词。展开前后文，再决定哪些话要一起带走。[下载 0.7.0-rc.3，查看逐条写入 5,000 次的实测](docs/growth.md)

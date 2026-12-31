@@ -99,8 +99,8 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
   const explanation=`<section class="night-plain"><div class="wrap night-section">
     <h2>${t("只提醒今晚。<br>明天呢？","One night only.<br>What about tomorrow?")}</h2>
     <div>
-      <p>${t("上夜班之前，你给自己安排了两个习惯。后来想停一个。你在日记里选中“写三件好事”，这句原话就能和七月的“先停一阵”连起来。记不清的话，两条就分开放。","Before the night shifts you had two bedtime habits. If you choose the journal entry about writing, the app can link it to July’s pause. If you’re unsure, the two stay separate.")}</p>
-      <p>${t("今晚想收到一次提醒，到了明晚就不再提醒。即使一月写过“每天”，明天也不会自动恢复。","After starting night shifts, you might want a reminder tonight and a quiet evening tomorrow. Asking once can’t bring back the old daily reminder.")}</p>
+      <p>${t("你在一月的日记里写了「我想让你每天睡前提醒我写三件好事。」七月向陪伴助手倾诉时说「最近下夜班太晚，先把这个习惯停一阵。」两款应用分别获得授权后，由你选出这两句、确认说的是同一件事。想不起指的是写日记还是读书，就先不关联。","In January you wanted to write down three good things every night. In July you told a companion to put “that habit” on hold. With both apps authorized, you can link those two messages. If it might have been about reading, leave them separate.")}</p>
+      <p>${t("你只要今晚提醒一次。明晚再次登录，今晚的例外已经到期。一月定下的「每天提醒」仍然暂停，恢复要等你重新确认。","If you ask for just one reminder tonight, that exception expires. Sign in tomorrow and the daily reminder is still paused until you choose to restart it.")}</p>
       <h3>${t("换到另一个应用，能读到之前的变化吗？","Can the same person pick this up in another app?")}</h3>
       <p>${t("能。用同一账号登录，日记、陪伴助手和日程助手分别授权。本人确认关联后，日程助手能回看那两句原话。关掉陪伴助手的共享，七月那句就不可见了。","Yes. One verified account connects your journal, AI companion and personal agent. Each app needs permission. After you link the messages, your planner can open both originals. Revoke the companion’s access and July’s message disappears.")}</p>
       <p class="night-side">${t("本页在浏览器里运行忆序，登录和对话是模拟的。实际调用日历还要另行授权。","The SDK runs in your browser. Sign-ins and replies are simulated. Calendar access would need separate approval.")}</p>

@@ -1,10 +1,12 @@
 # 换种说法，找回原话 · Local finder
 
+[0.7.0-rc.4 · 找回确认过的后续 / Linked sources and diversity](continuity.md)
+
 [0.7.0-rc.3 · 逐条写入、找回下一句 / Incremental writes and the next quote](growth.md)
 
 [两封信的实测](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/whose-story/#letters) · [Source](https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/compact-search) · [Results](https://joyozhang333-lgtm.github.io/here-evidence-memory/benchmarks/finder.json) · [English](#integration)
 
-**0.7.0-rc.3，供本地试用。** [稳定版 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4) 保留原搜索方式。新接口也要由接入方单独开启。它可以少读很多原文，也会漏掉真正的出处。请先在合成或已获准的评估资料上验证。
+**0.7.0-rc.4，供本地试用。** [稳定版 0.6.4](https://github.com/joyozhang333-lgtm/here-evidence-memory/releases/tag/v0.6.4) 保留原搜索方式。新接口也要由接入方单独开启。它可以少读很多原文，也会漏掉真正的出处。请先在合成或已获准的评估资料上验证。
 
 “车站见面之前，我写给他的那一封怎么处理了？”三段虚构的记录里，一段提到计划给弟弟写信，另一段说弟弟把信交到了我手里。要回答问题，得找到中间这句。
 

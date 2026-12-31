@@ -61,6 +61,26 @@ function fit(vs:Float32Array[],width:number,mode:Similarity) {
   return {center,penalty:.7-.5*fraction};
 }
 
+// The table contains only coordinate products of quantizer levels. No
+// history, source identifiers or question-dependent data. Built on demand.
+const dotsByBits=new Map<2|4,Int8Array>();
+function byteDots(bits:2|4){
+  let table=dotsByBits.get(bits);
+  if(table)return table;
+  table=new Int8Array(65536);
+  for(let a=0;a<256;a++)for(let b=0;b<256;b++){
+    let dot=0;
+    const mask=(1<<bits)-1;
+    for(let shift=0;shift<8;shift+=bits){
+      const x=(a>>shift)&mask,y=(b>>shift)&mask;
+      // Four-bit codes are 0..14. 15 is reserved and rejected on restore.
+      dot+=bits===2?(2*x-3)*(2*y-3):(x-7)*(y-7);
+    }
+    table[(a<<8)|b]=dot;
+  }
+  dotsByBits.set(bits,table);
+  return table;
+}
 const chunkSize=64;
 function block(step:number) {
   const codes=new Uint8Array(chunkSize*step);
@@ -276,6 +296,68 @@ export class PackedPassages {
     }
     this.length=n;
     return {total,last,latest};
+  }
+  /** Optional candidate diversification for repetitive streaming histories.
+   * Score a bounded neighborhood of compact residuals only. The fourth
+   * neighbor leaves room for a small cluster (e.g. plan + two revisions).
+   * A distinct passage is a retrieval lead, never proof of a connection.
+   * Do not change existing snapshots, access originals or re-encode.
+   */
+  diverse(q:Float32Array,k:number) {
+    const pool=192;
+    if(this.mode!=="streaming")throw new RangeError("Diversification requires a streaming index");
+    const strength=Math.min(1,Math.max(0,(.60-(this.model?.penalty??1))/.25));
+    if(!strength||this.length<pool||k>=pool)return this.nearest(q,k);
+    // Unit vectors have mean squared deviation 1 - ||mean||². On an
+    // almost constant collection the residual directions are mostly
+    // quantization noise. Leave the original tie-breaking order alone.
+    let normSquared=0;
+    for(const x of this.model!.center)normSquared+=x*x;
+    if(normSquared>=.99)return this.nearest(q,k);
+    const leads=this.nearest(q,pool);
+    // Pointers are strictly increasing. Resolve only our candidate offsets.
+    const nearest=new Float32Array(pool*4),step=this.step;
+    const codes=new Uint8Array(pool*step),scales=new Float64Array(pool);
+    const dots=byteDots(this.bits);
+    const offer=(i:number,value:number)=>{
+      const a=i*4;
+      if(value<=nearest[a])return;
+      let at=a;
+      while(at<a+3&&value>nearest[at+1]){nearest[at]=nearest[at+1];at++;}
+      nearest[at]=value;
+    };
+    try{
+      for(let i=0;i<leads.length;i++){
+        const ptr=leads[i].ref;
+        let lo=0,hi=this.length-1;
+        while(lo<hi){
+          const mid=Math.floor((lo+hi)/2);
+          if(this.blocks[Math.floor(mid/chunkSize)].refs[mid%chunkSize]<ptr)lo=mid+1;
+          else hi=mid;
+        }
+        if(this.blocks[Math.floor(lo/chunkSize)].refs[lo%chunkSize]!==ptr)throw new Error("INVALID_LOCAL_INDEX");
+        const block=this.blocks[Math.floor(lo/chunkSize)],slot=lo%chunkSize;
+        const offset=i*step;
+        codes.set(block.codes.subarray(slot*step,(slot+1)*step),offset);
+        // Normalization cancels the per-record gain. Count a zero residual
+        // as orthogonal and never divide by zero.
+        let norm=0;
+        for(let n=offset;n<offset+step;n++)norm+=dots[codes[n]*257];
+        const scale=block.gains[slot]>0&&norm>0?1/Math.sqrt(norm):0;
+        scales[i]=scale;
+        for(let j=0;j<i;j++){
+          const start=j*step;
+          let sum=0;
+          for(let n=0;n<step;n++)sum+=dots[(codes[offset+n]<<8)|codes[start+n]];
+          const dot=sum*scale*scales[j];
+          offer(i,dot);offer(j,dot);
+        }
+      }
+      for(let i=0;i<leads.length;i++)leads[i].score-=.32*strength*Math.max(0,nearest[4*i]-.24);
+      return leads.sort((a,b)=>b.score-a.score||a.ref-b.ref).slice(0,k);
+    }finally{
+      codes.fill(0);scales.fill(0);nearest.fill(0);
+    }
   }
   /** Top k by dot(q - center, residual) - penalty * squaredLength/2.
    * With penalty 1 this is cosine up to quantization and a query constant.

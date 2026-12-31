@@ -4,6 +4,109 @@ import {resolve} from "node:path";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 
+export async function checkYear(page,{extended=false}={}){
+  const item=q=>page.locator(q);
+  const reply=item("[data-year-reply]"),outcome=item("[data-year-outcome]");
+  const initial=await reply.textContent(),original=await outcome.textContent();
+  const seen=new Set([initial]);
+  for(const k of [0,1,2]){
+    const button=item('[data-today="'+k+'"]');
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"),"true");
+    assert.equal(await item("[data-year-save]").isVisible(),k===2);
+    seen.add(await reply.textContent());
+  }
+  await item("[data-year-save]").click();
+  seen.add(await reply.textContent());
+  assert.equal(seen.size,5);
+  assert.match(await outcome.textContent(),/1 .*3 /);
+  await item("[data-year-reset]").click();
+  assert.equal(await reply.textContent(),initial);
+  assert.equal(await outcome.textContent(),original);
+  assert.equal(await item(".turns-extra").isVisible(),false);
+  if(!extended)return;
+  await item("[data-outcome]").click();
+  assert.match(await item("[data-inspected]").innerText(),/0 /);
+  const proof=item("#outcome");
+  await item("[data-outcome]").click();
+  assert.match(await item("[data-later]").textContent(),/糖|sweet/);
+  assert.match(await item("[data-inspected]").textContent(),/待发|draft/);
+  await item("[data-outcome]").click();
+  assert.match(await item("[data-later]").textContent(),/九月|September/);
+  assert.match(await item("[data-inspected]").textContent(),/拦下|stopped/);
+  assert.match(await item("[data-check-info]").textContent(),/ 1 .* 2 /);
+  assert(!(await proof.innerText()).includes("什么滋味"));
+  assert(!(await proof.innerText()).includes("How did it feel to get it"));
+  await item("[data-outcome]").click();
+  assert.equal(await item("[data-later]").textContent(),"");
+  assert.equal(await proof.getAttribute("data-check-step"),"0");
+  const count=item("[data-archive-count]"),note=item("[data-archive-text]");
+  assert.match(await count.textContent(),/ 0 /);
+  await item("[data-archive-show]").click();
+  const quote=await note.textContent();
+  assert(quote.length>5);
+  assert.match(await count.textContent(),/ 1 /);
+  await item("[data-archive-remove]").click();
+  assert.match(await count.textContent(),/ 0 /);
+  assert.equal(await note.textContent(),"");
+  assert(!(await item("[data-archive]").innerText()).includes(quote));
+  await item("[data-archive-reset]").click();
+  assert(await item("[data-archive-show]").isVisible());
+  const toggle=item("[data-river] button"),result=item("[data-photo-reply]");
+  const first=await item("[data-photo-state]").innerText();
+  assert.equal(await result.isVisible(),false);
+  await toggle.click();
+  assert(await result.isVisible());
+  assert((await result.textContent()).length>5);
+  assert.notEqual(await item("[data-photo-state]").innerText(),first);
+  await toggle.click();
+  assert.equal(await result.isVisible(),false);
+  assert.equal(await result.textContent(),"");
+  assert.equal(await item("[data-photo-state]").innerText(),first);
+  const notes=item("details.year-code");
+  assert(await notes.count()>=3);
+  for(const block of await notes.all()){
+    const summary=block.locator("summary").first();
+    const start=await block.evaluate(el=>el.open);
+    await summary.click();
+    assert.equal(await block.evaluate(el=>el.open),!start);
+    await summary.click();
+  }
+}
+
+export async function checkScenarios(page){
+  await checkYear(page);
+  const scenes=["counseling","listening","coaching","growth"];
+  for(const key of scenes){
+    const tab=page.locator('[data-scene="'+key+'"]');
+    const pane=page.locator("#case-"+key);
+    await tab.click();
+    assert.equal(await tab.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("[data-pane]:visible").count(),1);
+    const original=await pane.locator("li blockquote").allTextContents();
+    const reply=pane.locator(".sample-reply");
+    const firstReply=await reply.textContent();
+    const remove=pane.locator("[data-withdraw]");
+    assert.equal(original.length,2);
+    await remove.click();
+    assert.equal(await remove.getAttribute("aria-pressed"),"true");
+    assert.equal(await pane.locator("li blockquote").first().textContent(),original[0]);
+    assert(!(await pane.innerText()).includes(original[1]));
+    assert.notEqual(await reply.textContent(),firstReply);
+    assert.match(await pane.locator(".reason").textContent(),/失效|expired/);
+    await remove.click();
+    assert.deepEqual(await pane.locator("li blockquote").allTextContents(),original);
+    assert.equal(await reply.textContent(),firstReply);
+  }
+  await page.locator("[data-scene]").first().click();
+  for(const key of [1,2,3,0]){
+    await page.locator("[data-next-stage]").click();
+    assert.equal(await page.locator('.stage-tabs [aria-pressed=true]').getAttribute('data-stage'),String(key));
+    assert.equal(await page.locator(".stage-text>div:visible").getAttribute("id"),"step-"+key);
+    assert.equal(await page.locator("[data-field-count]").textContent(),await page.locator("#step-"+key).getAttribute("data-count"));
+  }
+}
+
 export async function verifyDemos(browser){
   for(const lang of ["zh","en"]){
     const path=resolve("site/downloads/timeply-"+lang+".html");
@@ -28,6 +131,7 @@ export async function verifyDemos(browser){
       };
       assert(await page.evaluate(()=>[...document.images].every(i=>i.complete&&i.naturalWidth)));
       assert(await page.evaluate(()=>[...document.links].every(a=>a.href.startsWith("https://")||a.hash)));
+      await checkScenarios(page);
       await act('[data-run="long"]');
       assert.match(await one("#trail-result").innerText(),/5,000.*3 句|3 of the 3.*5,000/u);
       await one('[data-source="2"]').click();

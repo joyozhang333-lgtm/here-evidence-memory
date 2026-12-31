@@ -7,11 +7,11 @@ import {diagnostics} from "./diagnostics.mjs";
 export { renderBenchmarks };
 function renderBenchmarks({results,lang,t,section,share,chart,shell,more,mast,go,github,link}){
   const title=t("AI 记忆评测，找回原话与撤销授权","Agent memory benchmarks for recall and revocation");
-  const desc=t("在 365 道有标注依据的 LongMemEval-S 英文测试题里，忆序本地检索有 317 题在前五条找全了相关会话。下面列出没找到的情况，以及加密 SQLite 存到十万轮后的实测耗时。","Timeply’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. See missed sources, optional ranking models and SQLite timings through 100,000 turns.");
+  const desc=t("在 365 道有标注依据的 LongMemEval-S 英文测试题里，忆序本地检索有 317 题在前五条找全了相关会话。可切换 token 预算查看关键原话命中数，也可以查看加密 SQLite 在十万轮下的检索耗时。","Timeply’s local search found all supporting sessions in the first five results for 317 of 365 supported English LongMemEval-S questions. Change the quote budget, compare retrieval methods or inspect SQLite latency up to 100,000 turns.");
   const {last20:a,full:b}=results;
   if([a.first,a.top3,b.first,b.top3,b.older,b.recent,b.forbiddenChecks,b.forbiddenFailures.length,b.corrected,b.isolated,b.blockedInFlight,b.priorVisibleWithoutKey].join()!=="12,12,23,24,12,12,56,0,8,8,8,8") throw Error("Review benchmark changes before updating public figures.");
   const docs=github+"/blob/codex/initial-release/";
-  const header=mast(t("实测 · SDK v0.5.0 – v0.6.4","Lab notes · SDK v0.5.0 – v0.6.4"),t("找回了哪句话，又漏了哪一句？","Which words did the agent miss?"),desc,
+  const header=mast(t("实测 · SDK v0.5.0 – v0.6.4","Lab notes · SDK v0.5.0 – v0.6.4"),t("几千轮之后，能找回多少原话？","How much can an agent find after thousands of turns?"),desc,
     `<div class="actions">${link("#quote-budget",t("试试 256 个 token","Try 256 tokens"),"button")}${link(go("whose-story/"),t("认错了谁？","Whose story?"))}${link("#originals",t("不花 token 看原话","View originals without a model"))}${link("#clues",t("记得几个词就够？","How many clues?"))}${link("#answer-check",t("答对了吗？","Did it answer correctly?"))}${link("#paraphrase",t("重放一次漏检","Replay a miss"))}${link("#public-sources","LongMemEval")}${link("#cost",t("十万条的时间、空间与 token","Cost at 100k turns"))}${share()}</div>`);
   const current=budgetChapter({lang,t,section,github,link})+cluesChapter({lang,t,go,section,link,github})+decisionChapter({lang,t,section,github,link})+originalsChapter({lang,t,section,github,link})+costChapter({lang,t,section,github,link});
   const test=section("test",t("01　对照实验","01　Controlled test"),t("我们改变了可查的记录范围","Only the search window changed"),
@@ -65,7 +65,7 @@ REPEATS=7 node scripts/benchmark-timeline.mjs --extended</code></pre></div>
     <div class="sources">${link(docs+"docs/longmemeval.md",t("公开数据复测说明","Public data protocol"))}${link((lang==="zh"?"../../":"../")+"benchmarks/results.json",t("逐题结果 JSON","Results JSON"))}${link(docs+"scripts/benchmark-boundaries.mjs",t("全部题目与实现","Fixture and code"))}${link(docs+"docs/boundaries.md",t("方法说明","Method") )}</div>`);
   const field=section("deployment",t("独立联测 · 应用服务","Separate app-service test"),
     t("找齐了，也可能多带了一句。","Complete can still mean noisy."),
-    t("归处、超师、生生的共享记忆服务另有检索实现。这里用开发样例验证服务，不能当成开源 SDK 的得分或真实用户效果。","GuiChu, ChaoShi and ShengSheng share a separately implemented retrieval service. These development cases describe that service only. They do not measure the open SDK or live user outcomes."),
+    t("另一套跨应用服务使用独立的检索实现。以下为开发样例，结果与开源 SDK 分开统计。","A separate three-app service uses an independent retrieval implementation. These development cases describe that service only. They do not measure the open SDK or live user outcomes."),
     `<h3>${t("5,000 条记录里的 24 个故事","24 stories in 5,000 messages")}</h3>
       <p>${t("把指定原话放在前 1,000 条，继续写到 5,000 条再问。上版有 18 题找齐指定句子，这版有 24 题。只有 15 题恰好只带回指定原话，另外 9 题也带回了其他内容。","We planted the requested quotes in the first 1,000 messages and asked after 5,000. The previous service found all the required quotes on 18 questions. The new one found all 24 sets, with exactly the desired quotes on 15 and extra material on 9.")}</p>
       <h3>${t("换个说法再问","How a change in wording affects recall")}</h3>

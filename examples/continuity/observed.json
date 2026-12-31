@@ -1,0 +1,911 @@
+{
+  "version": "0.7.0-rc.4",
+  "node": "v24.15.0",
+  "encoder": "bge-small-zh-v1.5/75c43b0/onnx_q8/trunc256/cls/plain/v1",
+  "files": {
+    "PROTOCOL.md": "62874f997e3c8a1fdee3fc8be52902b5afb554f6583c2666fe32c8ac14662285",
+    "stories.json": "92f1f8ed10ae29f9cc39fd7592902206df783683c935154a6d500c638add1b9f",
+    "replay.mjs": "60d9a549d9dd3e8eec3570c5bcf887c7b75bc516816217b600ac640c8e2ef0c2",
+    "linked.mjs": "381d2f477ad0c2b64bc6a064b9e57b91278c3680e69f3bfc75cea9e400a6e32c",
+    "../../src/agent.ts": "64746ff2b4d5a098758d219a7bd4002908944fe72ffdb0feaa322c6880fb8dd7",
+    "../../src/finder.ts": "80868f7f1c88737ab62a8f754824686af2a42b0c0fe3e98bfe7ed7df0ca274ec",
+    "../../src/packing.ts": "b93d3e2f62c01dbe8eeff599d38b27253ab65cee92eddee0007a042a8786b201"
+  },
+  "cachedQuery": true,
+  "results": [
+    {
+      "description": "growth",
+      "background": "repeated",
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 12,
+        "cue": 3,
+        "paraphrase": 9,
+        "bothWordings": 1,
+        "any": 46,
+        "other": 34,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 12,
+        "unanswerableWithLeads": 12,
+        "rankingDigest": "ebc7f7f68b9c80363149443790203df465b751c5660266b206963355c05443a4",
+        "blocked": [],
+        "p50Ms": 2.537,
+        "p95Ms": 2.729,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 22,
+        "cue": 8,
+        "paraphrase": 14,
+        "bothWordings": 4,
+        "any": 48,
+        "other": 36,
+        "otherFirst": 8,
+        "gained": 13,
+        "lost": 3,
+        "unanswerable": 12,
+        "unanswerableWithLeads": 12,
+        "rankingDigest": "b9c669ee149e9e672fc222ed332627f7a0e46ce964fc0d1c508ca5167c3b7312",
+        "blocked": [],
+        "p50Ms": 6.114,
+        "p95Ms": 6.47,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 12,
+        "cue": 3,
+        "paraphrase": 9,
+        "bothWordings": 1,
+        "any": 46,
+        "other": 34,
+        "otherFirst": 1,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 12,
+        "unanswerableWithLeads": 12,
+        "rankingDigest": "ab825357125892089d475721fdd1fa1ef5c7e2b37167235215ac765005cb0db1",
+        "blocked": [],
+        "p50Ms": 2.535,
+        "p95Ms": 2.74,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 22,
+        "cue": 8,
+        "paraphrase": 14,
+        "bothWordings": 4,
+        "any": 48,
+        "other": 36,
+        "otherFirst": 2,
+        "gained": 13,
+        "lost": 3,
+        "unanswerable": 12,
+        "unanswerableWithLeads": 12,
+        "rankingDigest": "4fa87557dbc44ac843477e31fcfa3e72ad673b4455bc5fc55f6e2a859701d4fc",
+        "blocked": [],
+        "p50Ms": 6.103,
+        "p95Ms": 6.293,
+        "maxReads": 12
+      }
+    },
+    {
+      "description": "replies",
+      "background": "repeated",
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 12,
+        "cue": 9,
+        "paraphrase": 3,
+        "bothWordings": 0,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 8,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "5ed13a7bb12b79068a6b60e6962e5e8b61c8fc71f429f7cffe7c95d27802b55c",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.535,
+        "p95Ms": 2.679,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 19,
+        "cue": 12,
+        "paraphrase": 7,
+        "bothWordings": 5,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 8,
+        "gained": 7,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "faffee9404cc43c42d9006667dd1c175ea1aa6fca39b56f694599b78551aa89e",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.105,
+        "p95Ms": 6.331,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 12,
+        "cue": 9,
+        "paraphrase": 3,
+        "bothWordings": 0,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "8654c32a30ef89b6b0ac7c5dd9720738684b437629b2bbf5aa38c8f2f0f53f23",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.551,
+        "p95Ms": 2.714,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 19,
+        "cue": 12,
+        "paraphrase": 7,
+        "bothWordings": 5,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 2,
+        "gained": 7,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "57d895c68db93bf02723491f0169c7bc10a6fcb18f906f1495f4bebd33e1c050",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.099,
+        "p95Ms": 6.465,
+        "maxReads": 12
+      }
+    },
+    {
+      "description": "separate",
+      "background": "repeated",
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 10,
+        "cue": 7,
+        "paraphrase": 3,
+        "bothWordings": 1,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 6,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "5c9807884c420b1bc8a8eb70b8d202681e23c4eafeee03068562ebd25430d97c",
+        "blocked": [
+          {
+            "index": 33,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.528,
+        "p95Ms": 2.647,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 14,
+        "cue": 10,
+        "paraphrase": 4,
+        "bothWordings": 2,
+        "any": 47,
+        "other": 35,
+        "otherFirst": 3,
+        "gained": 5,
+        "lost": 1,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "2f5f177ebd4dc91cda1763dde2dfe5332c1c6c3f542b8060701c456daf4ddc59",
+        "blocked": [
+          {
+            "index": 33,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.111,
+        "p95Ms": 6.538,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 10,
+        "cue": 7,
+        "paraphrase": 3,
+        "bothWordings": 1,
+        "any": 44,
+        "other": 35,
+        "otherFirst": 2,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "18326de1eebbd565591bfb34a914181a8ceb2e9779577835d2fc15756476340c",
+        "blocked": [
+          {
+            "index": 33,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.528,
+        "p95Ms": 2.652,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 14,
+        "cue": 10,
+        "paraphrase": 4,
+        "bothWordings": 2,
+        "any": 47,
+        "other": 35,
+        "otherFirst": 1,
+        "gained": 5,
+        "lost": 1,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "a9f3b154d5dc5b27aab920614f95962e9ee0b49fae9f55a94cb2521e215a06c0",
+        "blocked": [
+          {
+            "index": 33,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.09,
+        "p95Ms": 6.312,
+        "maxReads": 12
+      }
+    },
+    {
+      "description": "additional",
+      "background": "repeated",
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 15,
+        "cue": 8,
+        "paraphrase": 7,
+        "bothWordings": 4,
+        "any": 43,
+        "other": 30,
+        "otherFirst": 5,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "8e5e08067458c53bd4915684859a86e3b2fd6157c56781ecdd4219ed009ff9f2",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.543,
+        "p95Ms": 2.711,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 19,
+        "cue": 11,
+        "paraphrase": 8,
+        "bothWordings": 6,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 5,
+        "gained": 4,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "e92a5a9af5d7c0b601390cbd68735d9b67da6f3d78d9b0f6ffe6a6d961932f70",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.106,
+        "p95Ms": 6.625,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 15,
+        "cue": 8,
+        "paraphrase": 7,
+        "bothWordings": 4,
+        "any": 43,
+        "other": 30,
+        "otherFirst": 1,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "86d920631b0c2b198c75e200ac4483591ec9e874f079e39fff35f2985c68e086",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.535,
+        "p95Ms": 2.725,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 19,
+        "cue": 11,
+        "paraphrase": 8,
+        "bothWordings": 6,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 1,
+        "gained": 4,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "8a90bd56b0f08eb172f4a34f1bcf9222c6f9884774b631adfb441fb43fdb1927",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 6.121,
+        "p95Ms": 6.529,
+        "maxReads": 12
+      }
+    },
+    {
+      "description": "replies",
+      "background": "mixed",
+      "offset": 31415,
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 18,
+        "cue": 13,
+        "paraphrase": 5,
+        "bothWordings": 3,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 9,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "5f15ae86fe837134e55c7868cc95f13b9bbbd6895153bc65eeb6cfd4c7f38cc6",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.711,
+        "p95Ms": 2.997,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 18,
+        "cue": 13,
+        "paraphrase": 5,
+        "bothWordings": 3,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 9,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "5f15ae86fe837134e55c7868cc95f13b9bbbd6895153bc65eeb6cfd4c7f38cc6",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.686,
+        "p95Ms": 3.098,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 18,
+        "cue": 13,
+        "paraphrase": 5,
+        "bothWordings": 3,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "119548c333be1bccc0285a82b57a1121c7f0644e830b8c9e2c7cc74f3f27a0d0",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.686,
+        "p95Ms": 3.242,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 18,
+        "cue": 13,
+        "paraphrase": 5,
+        "bothWordings": 3,
+        "any": 42,
+        "other": 31,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "rankingDigest": "119548c333be1bccc0285a82b57a1121c7f0644e830b8c9e2c7cc74f3f27a0d0",
+        "blocked": [
+          {
+            "index": 1,
+            "state": "refine"
+          },
+          {
+            "index": 43,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.691,
+        "p95Ms": 3.18,
+        "maxReads": 12
+      }
+    },
+    {
+      "description": "additional",
+      "background": "mixed",
+      "offset": 48000,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "stories": 24,
+      "arrays": 730112,
+      "base": {
+        "complete": 17,
+        "cue": 10,
+        "paraphrase": 7,
+        "bothWordings": 3,
+        "any": 43,
+        "other": 32,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "ed5ded8602fb4361c68f05a4ed2f6da8d88af4d81376abcec7eb75344090c693",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.529,
+        "p95Ms": 2.874,
+        "maxReads": 12
+      },
+      "diverse": {
+        "complete": 17,
+        "cue": 10,
+        "paraphrase": 7,
+        "bothWordings": 3,
+        "any": 43,
+        "other": 32,
+        "otherFirst": 3,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "ed5ded8602fb4361c68f05a4ed2f6da8d88af4d81376abcec7eb75344090c693",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.535,
+        "p95Ms": 2.657,
+        "maxReads": 12
+      },
+      "speaker": {
+        "complete": 17,
+        "cue": 10,
+        "paraphrase": 7,
+        "bothWordings": 3,
+        "any": 43,
+        "other": 32,
+        "otherFirst": 0,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "3eb76a25c9c3d42578fc853219bf5b9991f314c0146bfc3aba06c4403f6de34f",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.545,
+        "p95Ms": 2.668,
+        "maxReads": 12
+      },
+      "combined": {
+        "complete": 17,
+        "cue": 10,
+        "paraphrase": 7,
+        "bothWordings": 3,
+        "any": 43,
+        "other": 32,
+        "otherFirst": 0,
+        "gained": 0,
+        "lost": 0,
+        "unanswerable": 24,
+        "unanswerableWithLeads": 24,
+        "otherQuestionsTopFive": 24,
+        "rankingDigest": "3eb76a25c9c3d42578fc853219bf5b9991f314c0146bfc3aba06c4403f6de34f",
+        "blocked": [
+          {
+            "index": 31,
+            "state": "refine"
+          }
+        ],
+        "p50Ms": 2.535,
+        "p95Ms": 2.706,
+        "maxReads": 12
+      }
+    }
+  ],
+  "assisted": [
+    {
+      "description": "growth",
+      "background": "repeated",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 22,
+      "either": 48,
+      "first": 43,
+      "any": 47,
+      "anyOther": 46,
+      "unrelated": 1,
+      "paraphrase": 23,
+      "noAnswer": 12,
+      "unsupportedWithCandidates": 12,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.161,
+      "p95Ms": 6.624,
+      "rankingDigest": "bb0e0e85974d923ef0c8d9f932e1a4d750766f3775896b7952a39a832a550392"
+    },
+    {
+      "description": "growth",
+      "background": "repeated",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 22,
+      "either": 48,
+      "first": 40,
+      "any": 47,
+      "anyOther": 48,
+      "unrelated": 1,
+      "paraphrase": 23,
+      "noAnswer": 12,
+      "unsupportedWithCandidates": 12,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.14,
+      "p95Ms": 6.396,
+      "rankingDigest": "558b7c45003f3181edae4102b46b4c7251b93ed72ea5f834a5bde4baeeda75f7"
+    },
+    {
+      "description": "replies",
+      "background": "repeated",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "seeds": 19,
+      "either": 44,
+      "first": 40,
+      "any": 40,
+      "anyOther": 11,
+      "unrelated": 2,
+      "paraphrase": 18,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 19,
+      "readMedian": 10,
+      "readMax": 12,
+      "p50Ms": 6.143,
+      "p95Ms": 6.477,
+      "rankingDigest": "ba2aef16acb9874689bedfa01ebf377ddc1d8be679a65027a610a85367702c34"
+    },
+    {
+      "description": "replies",
+      "background": "repeated",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "seeds": 19,
+      "either": 44,
+      "first": 31,
+      "any": 36,
+      "anyOther": 46,
+      "unrelated": 10,
+      "paraphrase": 15,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 24,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.118,
+      "p95Ms": 6.316,
+      "rankingDigest": "af7dbc85e4aa3b42dd2ecdd6963ea0e95004edd303122171f655bd635e8f9793"
+    },
+    {
+      "description": "separate",
+      "background": "repeated",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 14,
+      "either": 47,
+      "first": 42,
+      "any": 46,
+      "anyOther": 26,
+      "unrelated": 1,
+      "paraphrase": 22,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 20,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.147,
+      "p95Ms": 6.484,
+      "rankingDigest": "6dd3d6810c05bff346fd472f9c6ac403550799a53f474d288d593177a7802c8e"
+    },
+    {
+      "description": "separate",
+      "background": "repeated",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 14,
+      "either": 47,
+      "first": 32,
+      "any": 42,
+      "anyOther": 47,
+      "unrelated": 5,
+      "paraphrase": 19,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 24,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.14,
+      "p95Ms": 6.711,
+      "rankingDigest": "681df003687de23914eed9440afbc4c9d96724cc52360b8145a6b60df58f3a08"
+    },
+    {
+      "description": "additional",
+      "background": "repeated",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 19,
+      "either": 42,
+      "first": 38,
+      "any": 41,
+      "anyOther": 26,
+      "unrelated": 5,
+      "paraphrase": 17,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 18,
+      "readMedian": 10,
+      "readMax": 12,
+      "p50Ms": 6.127,
+      "p95Ms": 6.376,
+      "rankingDigest": "b67a6b161cb6791cc014a6025aa81bf0d8daad5fc573dd6993e75361c732afea"
+    },
+    {
+      "description": "additional",
+      "background": "repeated",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 19,
+      "either": 42,
+      "first": 35,
+      "any": 37,
+      "anyOther": 47,
+      "unrelated": 10,
+      "paraphrase": 14,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 24,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 6.141,
+      "p95Ms": 7.079,
+      "rankingDigest": "5078de4f317c02b5d988ad17ea7bf080f797d04720a722b067cd3b06eebcc624"
+    },
+    {
+      "description": "replies",
+      "background": "mixed",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "seeds": 18,
+      "either": 42,
+      "first": 38,
+      "any": 39,
+      "anyOther": 14,
+      "unrelated": 2,
+      "paraphrase": 17,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 11,
+      "readMedian": 10,
+      "readMax": 12,
+      "p50Ms": 2.568,
+      "p95Ms": 2.727,
+      "rankingDigest": "fcff86cb4765291a629c680385b07be91b709abf0c2b3ad6204cf6981689e7d3"
+    },
+    {
+      "description": "replies",
+      "background": "mixed",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 4998,
+      "pairQuestions": 48,
+      "seeds": 18,
+      "either": 42,
+      "first": 31,
+      "any": 36,
+      "anyOther": 46,
+      "unrelated": 10,
+      "paraphrase": 15,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 24,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 2.574,
+      "p95Ms": 2.747,
+      "rankingDigest": "4376c58055a7246bf0df3ae134b03c3fc36bf58b7dd3a4d7d7b2b8a366c3b3c1"
+    },
+    {
+      "description": "additional",
+      "background": "mixed",
+      "dense": false,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 17,
+      "either": 43,
+      "first": 41,
+      "any": 42,
+      "anyOther": 16,
+      "unrelated": 2,
+      "paraphrase": 18,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 10,
+      "readMedian": 10,
+      "readMax": 12,
+      "p50Ms": 2.548,
+      "p95Ms": 2.661,
+      "rankingDigest": "bcdd8b70cc5773d6622a764e47919fedca586c9ac2670311fcd0c259f4ed870c"
+    },
+    {
+      "description": "additional",
+      "background": "mixed",
+      "dense": true,
+      "provided": 5000,
+      "admitted": 5000,
+      "pairQuestions": 48,
+      "seeds": 17,
+      "either": 43,
+      "first": 35,
+      "any": 38,
+      "anyOther": 47,
+      "unrelated": 9,
+      "paraphrase": 15,
+      "noAnswer": 24,
+      "unsupportedWithCandidates": 24,
+      "readMedian": 12,
+      "readMax": 12,
+      "p50Ms": 2.584,
+      "p95Ms": 2.778,
+      "rankingDigest": "ba89818461a21948178a34d3ac1a0bb59debc42a98790cf0e834c5c21a1e618a"
+    }
+  ]
+}

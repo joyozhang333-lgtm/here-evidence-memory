@@ -1,0 +1,583 @@
+{
+  "version": "0.7.0-rc.4",
+  "node": "v24.15.0",
+  "sqlite": "3.51.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M2",
+  "trials": 11,
+  "files": {
+    "start.mjs": "cae521605adf0aeca99771675755e78dba2f1dcc4950eb7d8dba7e3999700a4f",
+    "measure.mjs": "896a8aad4a09fb962dd9a8349939f4ea1436bb1737c181a202598503e8cb77bd",
+    "../../site/longitudinal.js": "d0782a6e9fa063fd36050d50e4ac967e8030d50d8d39be6c0936867c77ad8f4d",
+    "../../src/agent.ts": "64746ff2b4d5a098758d219a7bd4002908944fe72ffdb0feaa322c6880fb8dd7",
+    "../../adapters/sqlite.mjs": "c2ba34fb8ac154dc021af32c08e5ada4ca22d2317de9b5fdcf21d00d0ba31b70",
+    "../../adapters/directory.mjs": "962342df3ba75fd998eda7b0aa2b67a2c11cf1ca6b81008894e22bcbb53f0110"
+  },
+  "tokens": {
+    "version": "0.12.0",
+    "name": "o200k_base",
+    "counts": {
+      "zh": {
+        "goalPair": 65,
+        "allFour": 151
+      },
+      "en": {
+        "goalPair": 62,
+        "allFour": 135
+      }
+    }
+  },
+  "rows": [
+    {
+      "lang": "zh",
+      "records": 1000,
+      "observations": [
+        {
+          "sqliteBytes": 372736,
+          "ingestWithReplayMs": 43.452,
+          "indexAndCloseMs": 30.675,
+          "reopenAndCompareMs": 3.262,
+          "warmMedianMs": 1.1
+        },
+        {
+          "sqliteBytes": 368640,
+          "ingestWithReplayMs": 43.1,
+          "indexAndCloseMs": 30.125,
+          "reopenAndCompareMs": 2.777,
+          "warmMedianMs": 1.051
+        },
+        {
+          "sqliteBytes": 368640,
+          "ingestWithReplayMs": 43.336,
+          "indexAndCloseMs": 30.049,
+          "reopenAndCompareMs": 2.857,
+          "warmMedianMs": 1.094
+        },
+        {
+          "sqliteBytes": 364544,
+          "ingestWithReplayMs": 43.574,
+          "indexAndCloseMs": 30.122,
+          "reopenAndCompareMs": 2.807,
+          "warmMedianMs": 1.078
+        },
+        {
+          "sqliteBytes": 368640,
+          "ingestWithReplayMs": 42.709,
+          "indexAndCloseMs": 29.274,
+          "reopenAndCompareMs": 2.831,
+          "warmMedianMs": 1.079
+        },
+        {
+          "sqliteBytes": 368640,
+          "ingestWithReplayMs": 43.178,
+          "indexAndCloseMs": 29.155,
+          "reopenAndCompareMs": 2.907,
+          "warmMedianMs": 1.069
+        },
+        {
+          "sqliteBytes": 364544,
+          "ingestWithReplayMs": 45.304,
+          "indexAndCloseMs": 30.331,
+          "reopenAndCompareMs": 2.814,
+          "warmMedianMs": 1.093
+        },
+        {
+          "sqliteBytes": 364544,
+          "ingestWithReplayMs": 42.9,
+          "indexAndCloseMs": 29.546,
+          "reopenAndCompareMs": 2.808,
+          "warmMedianMs": 1.082
+        },
+        {
+          "sqliteBytes": 364544,
+          "ingestWithReplayMs": 43.711,
+          "indexAndCloseMs": 29.131,
+          "reopenAndCompareMs": 2.594,
+          "warmMedianMs": 1.102
+        },
+        {
+          "sqliteBytes": 372736,
+          "ingestWithReplayMs": 43.074,
+          "indexAndCloseMs": 29.446,
+          "reopenAndCompareMs": 2.809,
+          "warmMedianMs": 1.067
+        },
+        {
+          "sqliteBytes": 372736,
+          "ingestWithReplayMs": 42.962,
+          "indexAndCloseMs": 30.055,
+          "reopenAndCompareMs": 2.86,
+          "warmMedianMs": 1.071
+        }
+      ],
+      "contract": {
+        "lang": "zh",
+        "records": 1000,
+        "imported": 996,
+        "repeatInserted": 0,
+        "apps": 3,
+        "topics": 2,
+        "warmRuns": 30,
+        "compareReads": 4,
+        "linkedReads": 3,
+        "guardReads": 1,
+        "oldPromptStopped": true,
+        "unknownOutcome": "empty",
+        "correctedDraftStopped": true,
+        "otherAccountBlocked": true,
+        "logoutAndReopen": true,
+        "automaticReads": 0,
+        "ownerReads": 1,
+        "revokedViewBlocked": true
+      },
+      "medians": {
+        "sqliteBytes": 368640,
+        "ingestWithReplayMs": 43.178,
+        "indexAndCloseMs": 30.049,
+        "reopenAndCompareMs": 2.814,
+        "warmMedianMs": 1.079
+      }
+    },
+    {
+      "lang": "zh",
+      "records": 5000,
+      "observations": [
+        {
+          "sqliteBytes": 1609728,
+          "ingestWithReplayMs": 178.271,
+          "indexAndCloseMs": 103.422,
+          "reopenAndCompareMs": 3.152,
+          "warmMedianMs": 1.019
+        },
+        {
+          "sqliteBytes": 1613824,
+          "ingestWithReplayMs": 177.67,
+          "indexAndCloseMs": 106.106,
+          "reopenAndCompareMs": 2.939,
+          "warmMedianMs": 1.003
+        },
+        {
+          "sqliteBytes": 1609728,
+          "ingestWithReplayMs": 176.991,
+          "indexAndCloseMs": 102.925,
+          "reopenAndCompareMs": 2.877,
+          "warmMedianMs": 1.018
+        },
+        {
+          "sqliteBytes": 1601536,
+          "ingestWithReplayMs": 178.887,
+          "indexAndCloseMs": 102.634,
+          "reopenAndCompareMs": 3.089,
+          "warmMedianMs": 1.028
+        },
+        {
+          "sqliteBytes": 1601536,
+          "ingestWithReplayMs": 174.347,
+          "indexAndCloseMs": 105.059,
+          "reopenAndCompareMs": 2.911,
+          "warmMedianMs": 1
+        },
+        {
+          "sqliteBytes": 1597440,
+          "ingestWithReplayMs": 174.881,
+          "indexAndCloseMs": 102.519,
+          "reopenAndCompareMs": 3.154,
+          "warmMedianMs": 1.006
+        },
+        {
+          "sqliteBytes": 1597440,
+          "ingestWithReplayMs": 177.234,
+          "indexAndCloseMs": 102.109,
+          "reopenAndCompareMs": 2.925,
+          "warmMedianMs": 1.002
+        },
+        {
+          "sqliteBytes": 1605632,
+          "ingestWithReplayMs": 174.365,
+          "indexAndCloseMs": 102.385,
+          "reopenAndCompareMs": 2.919,
+          "warmMedianMs": 1.022
+        },
+        {
+          "sqliteBytes": 1609728,
+          "ingestWithReplayMs": 174.492,
+          "indexAndCloseMs": 104.234,
+          "reopenAndCompareMs": 3.557,
+          "warmMedianMs": 0.993
+        },
+        {
+          "sqliteBytes": 1593344,
+          "ingestWithReplayMs": 176.968,
+          "indexAndCloseMs": 102.753,
+          "reopenAndCompareMs": 2.945,
+          "warmMedianMs": 0.979
+        },
+        {
+          "sqliteBytes": 1597440,
+          "ingestWithReplayMs": 176.555,
+          "indexAndCloseMs": 102.543,
+          "reopenAndCompareMs": 2.853,
+          "warmMedianMs": 0.99
+        }
+      ],
+      "contract": {
+        "lang": "zh",
+        "records": 5000,
+        "imported": 4996,
+        "repeatInserted": 0,
+        "apps": 3,
+        "topics": 2,
+        "warmRuns": 30,
+        "compareReads": 4,
+        "linkedReads": 3,
+        "guardReads": 1,
+        "oldPromptStopped": true,
+        "unknownOutcome": "empty",
+        "correctedDraftStopped": true,
+        "otherAccountBlocked": true,
+        "logoutAndReopen": true,
+        "automaticReads": 0,
+        "ownerReads": 1,
+        "revokedViewBlocked": true
+      },
+      "medians": {
+        "sqliteBytes": 1601536,
+        "ingestWithReplayMs": 176.968,
+        "indexAndCloseMs": 102.753,
+        "reopenAndCompareMs": 2.939,
+        "warmMedianMs": 1.003
+      }
+    },
+    {
+      "lang": "zh",
+      "records": 20000,
+      "observations": [
+        {
+          "sqliteBytes": 6270976,
+          "ingestWithReplayMs": 656.997,
+          "indexAndCloseMs": 354.865,
+          "reopenAndCompareMs": 3.866,
+          "warmMedianMs": 1.046
+        },
+        {
+          "sqliteBytes": 6246400,
+          "ingestWithReplayMs": 674.968,
+          "indexAndCloseMs": 360.697,
+          "reopenAndCompareMs": 6.317,
+          "warmMedianMs": 1.001
+        },
+        {
+          "sqliteBytes": 6234112,
+          "ingestWithReplayMs": 651.906,
+          "indexAndCloseMs": 354.191,
+          "reopenAndCompareMs": 3.763,
+          "warmMedianMs": 1.018
+        },
+        {
+          "sqliteBytes": 6246400,
+          "ingestWithReplayMs": 644.546,
+          "indexAndCloseMs": 358.173,
+          "reopenAndCompareMs": 3.959,
+          "warmMedianMs": 1.049
+        },
+        {
+          "sqliteBytes": 6254592,
+          "ingestWithReplayMs": 648.456,
+          "indexAndCloseMs": 355.942,
+          "reopenAndCompareMs": 3.757,
+          "warmMedianMs": 1.015
+        },
+        {
+          "sqliteBytes": 6266880,
+          "ingestWithReplayMs": 646.53,
+          "indexAndCloseMs": 353.225,
+          "reopenAndCompareMs": 3.772,
+          "warmMedianMs": 0.997
+        },
+        {
+          "sqliteBytes": 6238208,
+          "ingestWithReplayMs": 646.286,
+          "indexAndCloseMs": 353.998,
+          "reopenAndCompareMs": 3.892,
+          "warmMedianMs": 1.017
+        },
+        {
+          "sqliteBytes": 6242304,
+          "ingestWithReplayMs": 647.046,
+          "indexAndCloseMs": 352.365,
+          "reopenAndCompareMs": 3.739,
+          "warmMedianMs": 1.024
+        },
+        {
+          "sqliteBytes": 6242304,
+          "ingestWithReplayMs": 647.539,
+          "indexAndCloseMs": 354.32,
+          "reopenAndCompareMs": 3.899,
+          "warmMedianMs": 1.069
+        },
+        {
+          "sqliteBytes": 6254592,
+          "ingestWithReplayMs": 649.088,
+          "indexAndCloseMs": 357.401,
+          "reopenAndCompareMs": 3.983,
+          "warmMedianMs": 0.997
+        },
+        {
+          "sqliteBytes": 6246400,
+          "ingestWithReplayMs": 640.174,
+          "indexAndCloseMs": 350.647,
+          "reopenAndCompareMs": 3.754,
+          "warmMedianMs": 0.979
+        }
+      ],
+      "contract": {
+        "lang": "zh",
+        "records": 20000,
+        "imported": 19996,
+        "repeatInserted": 0,
+        "apps": 3,
+        "topics": 2,
+        "warmRuns": 30,
+        "compareReads": 4,
+        "linkedReads": 3,
+        "guardReads": 1,
+        "oldPromptStopped": true,
+        "unknownOutcome": "empty",
+        "correctedDraftStopped": true,
+        "otherAccountBlocked": true,
+        "logoutAndReopen": true,
+        "automaticReads": 0,
+        "ownerReads": 1,
+        "revokedViewBlocked": true
+      },
+      "medians": {
+        "sqliteBytes": 6246400,
+        "ingestWithReplayMs": 647.539,
+        "indexAndCloseMs": 354.32,
+        "reopenAndCompareMs": 3.866,
+        "warmMedianMs": 1.017
+      }
+    },
+    {
+      "lang": "zh",
+      "records": 100000,
+      "observations": [
+        {
+          "sqliteBytes": 31240192,
+          "ingestWithReplayMs": 4516.722,
+          "indexAndCloseMs": 1803.672,
+          "reopenAndCompareMs": 7.715,
+          "warmMedianMs": 1.051
+        },
+        {
+          "sqliteBytes": 31166464,
+          "ingestWithReplayMs": 4223.604,
+          "indexAndCloseMs": 1634.268,
+          "reopenAndCompareMs": 7.368,
+          "warmMedianMs": 1.023
+        },
+        {
+          "sqliteBytes": 31178752,
+          "ingestWithReplayMs": 3926.22,
+          "indexAndCloseMs": 1633.703,
+          "reopenAndCompareMs": 7.524,
+          "warmMedianMs": 1
+        },
+        {
+          "sqliteBytes": 31174656,
+          "ingestWithReplayMs": 4019.95,
+          "indexAndCloseMs": 1625.302,
+          "reopenAndCompareMs": 8.124,
+          "warmMedianMs": 1.072
+        },
+        {
+          "sqliteBytes": 31191040,
+          "ingestWithReplayMs": 3919.489,
+          "indexAndCloseMs": 1624.068,
+          "reopenAndCompareMs": 7.666,
+          "warmMedianMs": 1.023
+        },
+        {
+          "sqliteBytes": 31178752,
+          "ingestWithReplayMs": 3902.214,
+          "indexAndCloseMs": 1660.925,
+          "reopenAndCompareMs": 8.92,
+          "warmMedianMs": 1.019
+        },
+        {
+          "sqliteBytes": 31170560,
+          "ingestWithReplayMs": 3911.619,
+          "indexAndCloseMs": 1876.468,
+          "reopenAndCompareMs": 8.049,
+          "warmMedianMs": 1.013
+        },
+        {
+          "sqliteBytes": 31195136,
+          "ingestWithReplayMs": 4005.411,
+          "indexAndCloseMs": 1638.666,
+          "reopenAndCompareMs": 7.542,
+          "warmMedianMs": 1.019
+        },
+        {
+          "sqliteBytes": 31219712,
+          "ingestWithReplayMs": 4005.852,
+          "indexAndCloseMs": 1678.797,
+          "reopenAndCompareMs": 7.318,
+          "warmMedianMs": 1.008
+        },
+        {
+          "sqliteBytes": 31154176,
+          "ingestWithReplayMs": 4012.692,
+          "indexAndCloseMs": 1642.654,
+          "reopenAndCompareMs": 7.78,
+          "warmMedianMs": 1.03
+        },
+        {
+          "sqliteBytes": 31182848,
+          "ingestWithReplayMs": 3951.39,
+          "indexAndCloseMs": 1635.555,
+          "reopenAndCompareMs": 7.332,
+          "warmMedianMs": 1.014
+        }
+      ],
+      "contract": {
+        "lang": "zh",
+        "records": 100000,
+        "imported": 99996,
+        "repeatInserted": 0,
+        "apps": 3,
+        "topics": 2,
+        "warmRuns": 30,
+        "compareReads": 4,
+        "linkedReads": 3,
+        "guardReads": 1,
+        "oldPromptStopped": true,
+        "unknownOutcome": "empty",
+        "correctedDraftStopped": true,
+        "otherAccountBlocked": true,
+        "logoutAndReopen": true,
+        "automaticReads": 0,
+        "ownerReads": 1,
+        "revokedViewBlocked": true
+      },
+      "medians": {
+        "sqliteBytes": 31178752,
+        "ingestWithReplayMs": 4005.411,
+        "indexAndCloseMs": 1638.666,
+        "reopenAndCompareMs": 7.666,
+        "warmMedianMs": 1.019
+      }
+    },
+    {
+      "lang": "en",
+      "records": 5000,
+      "observations": [
+        {
+          "sqliteBytes": 1589248,
+          "ingestWithReplayMs": 197.606,
+          "indexAndCloseMs": 102.115,
+          "reopenAndCompareMs": 3.06,
+          "warmMedianMs": 0.994
+        },
+        {
+          "sqliteBytes": 1585152,
+          "ingestWithReplayMs": 187.779,
+          "indexAndCloseMs": 102.119,
+          "reopenAndCompareMs": 3.142,
+          "warmMedianMs": 0.998
+        },
+        {
+          "sqliteBytes": 1589248,
+          "ingestWithReplayMs": 190.492,
+          "indexAndCloseMs": 102.03,
+          "reopenAndCompareMs": 3.198,
+          "warmMedianMs": 1.016
+        },
+        {
+          "sqliteBytes": 1593344,
+          "ingestWithReplayMs": 190.885,
+          "indexAndCloseMs": 103.171,
+          "reopenAndCompareMs": 3.306,
+          "warmMedianMs": 1.015
+        },
+        {
+          "sqliteBytes": 1597440,
+          "ingestWithReplayMs": 195.244,
+          "indexAndCloseMs": 104.392,
+          "reopenAndCompareMs": 3.097,
+          "warmMedianMs": 1
+        },
+        {
+          "sqliteBytes": 1585152,
+          "ingestWithReplayMs": 189.315,
+          "indexAndCloseMs": 103.073,
+          "reopenAndCompareMs": 2.86,
+          "warmMedianMs": 1.001
+        },
+        {
+          "sqliteBytes": 1585152,
+          "ingestWithReplayMs": 186.641,
+          "indexAndCloseMs": 102.267,
+          "reopenAndCompareMs": 3.045,
+          "warmMedianMs": 1.001
+        },
+        {
+          "sqliteBytes": 1585152,
+          "ingestWithReplayMs": 187.653,
+          "indexAndCloseMs": 103.135,
+          "reopenAndCompareMs": 2.937,
+          "warmMedianMs": 1.002
+        },
+        {
+          "sqliteBytes": 1589248,
+          "ingestWithReplayMs": 187.687,
+          "indexAndCloseMs": 103.224,
+          "reopenAndCompareMs": 3.2,
+          "warmMedianMs": 0.993
+        },
+        {
+          "sqliteBytes": 1585152,
+          "ingestWithReplayMs": 187.927,
+          "indexAndCloseMs": 102.16,
+          "reopenAndCompareMs": 3.173,
+          "warmMedianMs": 0.987
+        },
+        {
+          "sqliteBytes": 1589248,
+          "ingestWithReplayMs": 189.672,
+          "indexAndCloseMs": 104.796,
+          "reopenAndCompareMs": 3.14,
+          "warmMedianMs": 1.06
+        }
+      ],
+      "contract": {
+        "lang": "en",
+        "records": 5000,
+        "imported": 4996,
+        "repeatInserted": 0,
+        "apps": 3,
+        "topics": 2,
+        "warmRuns": 30,
+        "compareReads": 4,
+        "linkedReads": 3,
+        "guardReads": 1,
+        "oldPromptStopped": true,
+        "unknownOutcome": "empty",
+        "correctedDraftStopped": true,
+        "otherAccountBlocked": true,
+        "logoutAndReopen": true,
+        "automaticReads": 0,
+        "ownerReads": 1,
+        "revokedViewBlocked": true
+      },
+      "medians": {
+        "sqliteBytes": 1589248,
+        "ingestWithReplayMs": 189.315,
+        "indexAndCloseMs": 103.073,
+        "reopenAndCompareMs": 3.14,
+        "warmMedianMs": 1.001
+      }
+    }
+  ]
+}

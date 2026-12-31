@@ -16,6 +16,27 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
   const {go}=routes("how-it-works/");
   page("how-it-works/",t("工作原理","How it works"),t("聊了几千轮，助手怎么找回一句话？","How does an agent find one sentence in thousands of turns?"),
     t("忆序把获准保留的原话存在应用自己的数据库里。每次对话，只挑出与眼前问题有关的几句，连同出处交给助手。","Timeply keeps approved statements in your application’s store. For each conversation, it selects relevant words and their sources for the agent."),[
+      ["architecture",t("技术架构","Architecture"),t("一次检索，四个决定","Four decisions behind a lookup"),
+        `<div class="pipeline" aria-label="${t("从写入到显示","From storage to display")}">
+           ${[
+             ["01","remember()",t("原话入库","Store")],
+             ["02","trail() / trace()",t("寻找前后文","Retrieve")],
+             ["03","packet()",t("限制输入","Budget")],
+             ["04","isCurrent()",t("发送前复核","Recheck")]
+           ].map(([n,id,name])=>`<div><small>${n}</small><b>${name}</b><code>${id}</code></div>`).join("")}
+         </div>`+
+        para(t("这套 TypeScript SDK 把用户授权、原文检索和模型生成分开。应用持有账号与存储，选择向模型开放哪些原话。相同的记忆可以配合不同模型使用。","The TypeScript SDK separates consent and retrieval from generation. The host owns authentication and storage. It chooses which sources, if any, go to a model and can change models without rebuilding a profile."))+
+        `<ol class="method-notes">${[
+          [t("先确定能查哪一段历史","Scope the history before retrieval"),
+            t("由服务端核验 tenantId、userId、space 和 product。只写入本人授权的发言，保留时间、会话与轮次。可选的 SQLite 适配器用 AES-256-GCM 加密记录和授权策略，应用负责保管密钥。","Bind tenantId, userId, space and product on the server. Save approved words with time, session and turn. The optional SQLite adapter encrypts records and policies with AES-256-GCM. The application manages the key."),"docs/sqlite.md"],
+          [t("新话题按词查，已确认的事按时间查","Find a new lead or follow a confirmed topic"),
+            t("检索会结合消息和会话两层的 BM25 分数。trail() 从命中的原话提取短语，再查另一端的记录。如果应用已确认两段话讲的是同一件事，trace() 可以沿 factKey 按日期取回前后版本。","Rank candidate messages with BM25 at both message and session level. trail() follows phrases in the first match. When the host has confirmed that two statements belong together, trace() follows that factKey over time."),"src/retrieval.ts"],
+          [t("读取预算和模型输入分开算","Measure source reads and prompt tokens separately"),
+            t("maxReads 控制读取原文的次数。packet() 组合选中的引文、日期和引用编号。传入模型对应的分词器后，用 maxTokens 限制这部分输入。用户自己查原话时，可以完全跳过模型调用。","maxReads limits reads of original messages. packet() assembles quotes, dates and references. Pass the model’s tokenizer to apply maxTokens to that payload. An owner opening a quote does not need to call a model."),"src/packet.ts"],
+          [t("回答发出去之前，再检查一次","Validate before delivery"),
+            t("应用在生成后复查当前登录，并用 isCurrent() 核对原始读取结果。用户已撤回或更新时，丢弃未发送的草稿，按新权限重新查。要避免流式回复先发出旧内容，先缓冲，再复核。","After generation the app checks the current login and calls isCurrent() with the original receipt. Discard unsent drafts when access or evidence changed. Buffer an answer until validation to avoid streaming stale material."),"docs/agent.md"]
+        ].map(([h,p,ref])=>`<li><h3>${h}</h3><p>${p}</p>${link(src+ref,t("查看实现 ↗","Implementation ↗"),"inline")}</li>`).join("")}</ol>
+         <div class="sources">${link(go("#method"),t("查看 5,000 条检索演示 →","See the 5,000-message visualization →"))}${link(go("guide/#local"),t("运行示例 →","Run the example →"))}</div>`],
       ["purpose",t("为什么需要","Why"),t("把所有聊天都交给模型，会怎样？","Why not send the entire conversation?"),
         para(t("三月说“不讲了”，九月说“决定去讲”。只看三月，会误以为她一直不想讲。只看九月，又不知道她当初为什么犹豫。把半年聊天全发过去，里面还夹着许多和读书会无关的事。","In March she declined. In September she decided to speak. March alone misses the decision. September alone misses her hesitation. Six months of chat also contains personal details unrelated to the talk."),
           t("应用可以只保留她同意留下的几句。问到读书会时，把这几句按时间排好。决定去讲和已经讲完，仍然是两件事。","Keep the entries she chose. Bring them back in time order when the book club comes up. Deciding to give a talk still leaves its outcome open."))+link(go("#timeline"),t("回到读书会的三次谈话 →","See the three conversations →"),"inline")],

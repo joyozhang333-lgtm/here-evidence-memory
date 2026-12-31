@@ -36,7 +36,7 @@ test("a named story is bounded independently of unrelated messages, yet all appe
 // Compare a normal scan to the optional keyed path after every mutation.
 // Products deliberately reuse source IDs. Topic names contain separators.
 test("the in-memory directory and counts match a full scan across mixed writes, imports, edits and removals",()=>{
-  const s=createMemoryStore({topicIndex:true});
+  const s=createMemoryStore({topicIndex:true,endpointIndex:true});
   const accounts=["a","b"],products=["a:b","a","b"],topics=["c","b:c","x","__proto__"];
   let seed=32170,step=0;
   const pick=list=>list[((seed=Math.imul(1664525,seed)+1013904223>>>0)>>>7)%list.length];
@@ -54,6 +54,17 @@ test("the in-memory directory and counts match a full scan across mixed writes, 
       const ordered=rows=>rows.slice().sort((a,b)=>identity(a).localeCompare(identity(b)));
       assert.deepEqual(ordered(keyed.records),ordered(all.filter(r=>names.includes(r.factKey))));
       assert(keyed.records.every(row=>active.includes(row.product)));
+      const topic=names[0],now=step%3===1?Math.floor(step/2):step;
+      const copy=all.filter(r=>r.factKey===topic&&r.at<=now);
+      const min=Math.min(...copy.map(r=>r.at)),max=Math.max(...copy.map(r=>r.at));
+      for(const which of ["latest","both","first"]){
+        let reads=0;
+        const selected=s.listEndpoints(owner,allowed,topic,which,now,0,k=>{reads+=k;});
+        const expected=copy.filter(r=>(which!=="latest"&&r.at===min)||(which!=="first"&&r.at===max));
+        assert.equal(selected.count,all.length);
+        assert.equal(reads,expected.length);
+        assert.deepEqual(ordered(selected.records),ordered(expected));
+      }
     }
   };
   const edit=(who,m)=>s.apply(who,s.policy(who).revision,m);
@@ -90,4 +101,44 @@ test("the in-memory directory and counts match a full scan across mixed writes, 
     check(who);
   }
   accounts.forEach(check);
+});
+
+
+test("a date pointer can jump across 5,000 updates to one topic, including late writes and ties",()=>{
+  assert.throws(()=>createMemoryStore({endpointIndex:"yes"}),/Invalid/);
+  const store=createMemoryStore({endpointIndex:true});
+  assert.equal(store.listTopics,undefined);
+  let clock=8000;
+  const who={tenantId:"test",userId:"archivist"};
+  const memory=createAgentMemory({store,clock:()=>clock});
+  const [journal,coach]=["journal","coach"].map(product=>memory.forProduct({...who,product}));
+  journal.grant();coach.grant();
+  const put=(app,at,key="t"+at)=>assert.equal(app.remember({sessionId:"s",turnId:key,at,factKey:"practice",text:"Report "+at}),"ok");
+  const chat=coach.conversation(()=>true);
+  const ask=(opts={})=>chat.originals("practice",{maxReads:2,...opts});
+  put(journal,1);
+  const from=chat.compare({topics:["practice"]}).read().mark;
+  for(let i=2;i<=5000;i++)put(i%2?journal:coach,i);
+  const check=chat.compare({topics:["practice"],from,maxReads:2});
+  assert.equal(check.readCount,2);
+  assert.equal(check.read().entries[0].previous.at,1);
+  assert.equal(check.read().entries[0].latest.at,5000);
+  let view=ask();
+  assert.deepEqual(view.read().map(r=>r.at),[1,5000]);
+  put(coach,357,"late");
+  assert.equal(view.read(),null);
+  clock=367;
+  assert.equal(ask({which:"latest",maxReads:1}).read()[0].at,367);
+  clock=8000;
+  put(journal,5000,"tied");
+  assert.equal(ask().action,"refine");
+  assert.equal(ask({maxReads:3}).action,"clarify");
+  journal.forget("s","tied");
+  assert.equal(ask({which:"latest",maxReads:1}).read()[0].at,5000);
+  coach.revoke();
+  assert.equal(ask().action,"unavailable");
+  coach.grant();
+  assert.deepEqual(ask().read().map(r=>r.at),[1,4999]);
+  memory.forgetTopic(who,"practice");
+  assert.equal(ask().action,"empty");
 });

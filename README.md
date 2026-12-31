@@ -9,6 +9,14 @@
 
 Timeply retrieves the original words, dates and sources. Only the person can say whether handing over those keys felt like loss, relief or both. Try this fictional story across two approved sources and a third assistant.
 
+**[“I said yes again. Did I waste a year?”](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/)** In January she wanted to say no. In April she asked for time to choose. By October she said yes again, after checking her calendar. What would a coach ask today?
+
+**[0.7.0-rc.4 preview](docs/continuity.md)** · [Offline kit](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/preview/0.7.0-rc.4/timeply-continuity.zip) · [Reproduce the measurements](examples/continuity/README.md)
+
+- Follow a connection the account holder confirmed earlier. In one synthetic Chinese set, 17/48 searches found both statements in five leads. With confirmed links, 42/48 recovered the pair. Ten of 24 unsupported questions still surfaced candidates. Show candidates for review.
+- Check the sources behind an earlier plan before sending a draft. A changed source, new message or revoked grant can stop the check.
+- Give a private archive its own space. With on-request recall, everyday messages leave it closed. The user can still open the original.
+
 [Try the demo offline](https://joyozhang333-lgtm.github.io/here-evidence-memory/downloads/timeply-en.html) · Save the single HTML file and open it in a desktop browser. Search 5,000 fictional messages, withdraw the October quote, then check what the agent can still say. No registration or model key.
 
 [I agreed to host the party. Did I get on stage?](https://joyozhang333-lgtm.github.io/here-evidence-memory/import/) Pick the first three lines. Search for “party”. Open the other selection in the same chat to see what the search missed. [Download 0.7.0-rc.3 and replay 5,000 incremental writes](docs/growth.md)

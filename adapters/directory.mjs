@@ -232,7 +232,7 @@ function disjointWidth(codes,slots,base){
   return base;
 }
 
-export function directory({db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats}) {
+export function directory({db, checkOpen, transact, policy, ownerFor, productFor, rowId, unpack, digest, write, read, selectTopic, topicId, cacheSessionStats, tracked=new Set()}) {
   const group=db.prepare("SELECT num, n FROM hem_products WHERE owner=? AND product=?");
   const tail=db.prepare("SELECT rid, identity, sealed FROM hem_records WHERE p=? AND rid>? ORDER BY rid");
   const topicTail=db.prepare("SELECT rid,identity,sealed FROM hem_records WHERE p=? AND topic=? AND rid>? ORDER BY rid");
@@ -241,6 +241,55 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
   const slice=db.prepare("SELECT sealed FROM hem_lexical WHERE p=? AND slot=?");
   const save=db.prepare("INSERT INTO hem_lexical VALUES (?, ?, ?)");
   const remove=db.prepare("DELETE FROM hem_lexical WHERE p=?");
+  // Reserved outside lexical buckets (>=0), metadata (-1), and all possible
+  // adjacency segments (-2 down to -1-ceil(MAX_SAFE_INTEGER/512)). Existing
+  // deletion, edit, revoke and dropIndex paths invalidate the same table.
+  const liveSlot=-(2**48);
+  const gap=tracked.size&&db.prepare("SELECT rid FROM hem_records WHERE p=? AND topic=? AND rid>? AND rid<? LIMIT 1");
+  const replaceLive=tracked.size&&db.prepare("INSERT OR REPLACE INTO hem_lexical VALUES (?,?,?)");
+  const binding=(owner,product)=>["dates-v1",owner,product];
+  function loadDates(owner,product,num,version){
+    const bytes=slice.get(num,liveSlot);
+    if(!bytes)return new Map();
+    const data=read(binding(owner,product),bytes.sealed);
+    return data.version===version?new Map(data.entries):new Map();
+  }
+  function sealDates(owner,product,version,dates){
+    return write(binding(owner,product),{version,entries:[...dates]});
+  }
+  // Called inside the same write transaction as the rows. Read and seal at
+  // most one small header per batch. A client without tracking can add rows.
+  // Never advance over one of those rows without checking its timestamp.
+  function updates(owner,product,version){
+    if(!tracked.size||!Number.isSafeInteger(version)||version<1)return;
+    let num,dates,dirty=false;
+    const covered=new Map();
+    return {
+      add(key,at,rid){
+        if(!tracked.has(key))return;
+        if(!dates){
+          num=group.get(owner,product).num;
+          dates=loadDates(owner,product,num,version);
+        }
+        const token=topicId(owner,product,key),label=token.toString("base64url");
+        if(!covered.has(label)){
+          const last=dates.get(label)?.through??0;
+          covered.set(label,last<rid&&!gap.get(num,token,last,rid));
+        }
+        if(!covered.get(label))return;
+        rememberEnds(dates,label,at,rid);
+        dates.get(label).through=rid;
+        dirty=true;
+      },
+      flush(){
+        if(!dirty)return;
+        // Configuration may change across processes. Only discard metadata,
+        // never a record. Evicted topics keep using bounded original reads.
+        while(dates.size>32)dates.delete(dates.keys().next().value);
+        replaceLive.run(num,liveSlot,sealDates(owner,product,version,dates));
+      }
+    };
+  }
   const sessionKey=(name,id)=>JSON.stringify([name,id]);
   // One authorized view per connection, bounded even for a very large store.
   // This cache holds authenticated directory metadata (session lengths,
@@ -342,6 +391,19 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         }
         if(entries.length)info.ends=entries;
       }
+      let live;
+      if(topics&&tracked.size){
+        const dates=new Map();
+        for(const key of tracked){
+          const e=topics.get(key);
+          if(e)dates.set(topicId(owner,product,key).toString("base64url"),{...e,through:last});
+        }
+        if(dates.size){
+          live=sealDates(owner,product,version,dates);
+          budget-=live.length;
+          if(budget<=0)return 0;
+        }
+      }
       const following=threads&&followingSegments(threads,info,aad,write,budget);
       if(threads&&!following)return 0;
       if(following){budget=following.budget;info.stride=following.stride;}
@@ -349,6 +411,7 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         clearStats();
         remove.run(num);
         save.run(num,-1,header);
+        if(live)save.run(num,liveSlot,live);
         if(following)for(const {slot,bytes} of following.chunks)save.run(num,slot,bytes);
       };
       if(includeAll){
@@ -508,13 +571,18 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         const {num,n}=data;
         count+=n;
         const key=topicId(owner,product,topic);
-        const encrypted=slice.get(num,-1);
+        const label=key.toString("base64url");
+        const dates=tracked.has(topic)&&loadDates(owner,product,num,version).get(label);
+        const current=dates&&dates.last<=now&&dates.n<=n;
+        // A direct date lookup need not open a large lexical header.
+        const encrypted=!current&&slice.get(num,-1);
         const meta=encrypted&&sessionStats(owner,approved.revision,allowed,product,encrypted.sealed,
           ["search",owner,product]);
         // If the clock moved back, the latest indexed row can be in the future.
         // A normal bounded scan of this one topic can still find the correct row.
-        const ends=meta&&meta.version===version&&meta.latest<=now&&meta.n<=n&&
-          meta.ends?.get(key.toString("base64url"));
+        const ends=current?[dates.first,dates.lo,dates.loTie,dates.last,dates.hi,dates.hiTie]:
+          meta&&meta.version===version&&meta.latest<=now&&meta.n<=n&&meta.ends?.get(label);
+        const through=current?dates.through:ends?meta.last:0;
         const take=(hit,expected)=>{
           if(!hit)throw new Error("Missing original source");
           const row=unpack(owner,product,hit.identity,hit.sealed,name);
@@ -523,14 +591,14 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
         };
         if(ends){
           if(ends.length!==6||ends.some(v=>!Number.isSafeInteger(v)||v<0)||
-              !ends[1]||!ends[4]||ends[0]>ends[3]||ends[3]>meta.latest||
-              [1,2,4,5].some(i=>ends[i]>meta.last))throw new Error("Invalid endpoint record");
+              !ends[1]||!ends[4]||ends[0]>ends[3]||ends[3]>now||!Number.isSafeInteger(through)||
+              [1,2,4,5].some(i=>ends[i]>through))throw new Error("Invalid endpoint record");
           if(which!=="latest")consider(early,ends[0],ends[1],ends[2],take,num,true);
           if(which!=="first")consider(late,ends[3],ends[4],ends[5],take,num,false);
         }
         // Include every newly added turn on this topic. It could be a late
         // import with an earlier event time, or tie a previously unique endpoint.
-        for(const hit of topicTail.iterate(num,key,ends?meta.last:0)){
+        for(const hit of topicTail.iterate(num,key,through)){
           charge(1);take(hit);
         }
       }
@@ -681,5 +749,5 @@ export function directory({db, checkOpen, transact, policy, ownerFor, productFor
       return {records,count,corpus:{documents:count-excluded,lengths,total,sessionCount}};
     });
   }
-  return {clearStats,operations:{indexProduct,dropIndex,listMatches,listContaining,listFollowing,listEndpoints}};
+  return {clearStats,updates,operations:{indexProduct,dropIndex,listMatches,listContaining,listFollowing,listEndpoints}};
 }
