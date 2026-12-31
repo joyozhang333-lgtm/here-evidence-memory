@@ -10,7 +10,7 @@ See the [two sides of a personal history search](my-story/README.md). It helped 
 
 [What happens on the next visit?](return-visit/README.md) On Node 24, run `node examples/return-visit/start.mjs`. Keeping a pair for next time requires a separate choice. Try the [three sharing options](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#return-visit), open either original from a second app, and remove the connection while the first viewer is still open.
 
-[Which visit was it?](saved-search/README.md) On Node 24 run `node examples/saved-search/demo.mjs`. Search previously approved pairs with a phrase and choose a date before seeing any text. See [two visits to school](https://guichu.chat/timeply/continuity/#school-door).
+[Which visit was it?](saved-search/README.md) On Node 24 run `node examples/saved-search/demo.mjs`. Search previously approved pairs with a phrase and choose a date before seeing any text. See [two visits to school](https://guichu.chat/timeply/continuity/#school-door) · [同一扇门，两次等待](https://guichu.chat/timeply/zh/continuity/#school-door).
 
 ## Connect one account across three products
 
