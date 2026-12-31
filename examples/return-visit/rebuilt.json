@@ -1,0 +1,502 @@
+{
+  "sdk": "0.7.0-rc.4",
+  "node": "v24.15.0",
+  "encoder": "bge-small-zh-v1.5/75c43b0/onnx_q8/trunc256/cls/plain/v1",
+  "files": {
+    "PROTOCOL.md": "2abe781612a00dc00b3edb07c5d403c690fd6ca8a328cc9bd0680df23b204d85",
+    "replay.mjs": "85dcf0fa8361466d6adf60f7e131a9dfae24b55efab3b056be78d715c0a2b5dc",
+    "rebuild.mjs": "005f9cbaf4e600d0622fa7ab5c035b9713118b1966a6a1af1b59a35c80e158ac",
+    "baselines.mjs": "9f90cfe05a4e1fbbbefe614e15c6570a215d459e5da60ebf1e69dac27b21e26e",
+    "shelf.mjs": "5f87150b5d892bfecf4a09e8872a96c0bf33ef79779f9f2f6166a9022638397f",
+    "../personal-search/observed.json": "6b391b7a8effc61f98617b087e6efb120f266e49863990d69edd5bbe04afbcbf"
+  },
+  "results": [
+    {
+      "background": "repeated",
+      "initial": "1619d68f8f220efa7cf1c60626998cf2ae611f27070eec752c9b3cd522a44dba",
+      "firstVisit": "fcac3524ce0ccb0082313a13380857984c4c3e5a7bf8526a42b35fb7a7a00020",
+      "results": [
+        {
+          "order": "cue-first",
+          "saved": 21,
+          "five": {
+            "asked": 24,
+            "complete": 4,
+            "clean": 2,
+            "competing": 3,
+            "additionalCompetitor": 0,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 0,
+            "maxOriginalReads": 5,
+            "totalReads": 120,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 3
+            },
+            "digest": "00adfa75d0680068913c8fc9703f96928552ae45d1ba4edd9651ebc7ef6714e2"
+          },
+          "seven": {
+            "asked": 24,
+            "complete": 6,
+            "clean": 4,
+            "competing": 4,
+            "additionalCompetitor": 1,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 2,
+            "maxOriginalReads": 7,
+            "totalReads": 168,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 6
+            },
+            "digest": "9a9f7c4c66cccf10679636ede345e465bcb86c0037b72329c2106852427c492a"
+          },
+          "confirmed": {
+            "asked": 24,
+            "complete": 14,
+            "clean": 11,
+            "competing": 3,
+            "additionalCompetitor": 0,
+            "opened": 21,
+            "fromDifferentStory": 8,
+            "gained": 10,
+            "maxOriginalReads": 7,
+            "totalReads": 162,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 20,
+              "differentStory": 8,
+              "bothPresent": 12
+            },
+            "digest": "da986a55f6d5d5a8dd43f759b341c2e0fa01ddcd17654b78c63c030ddf995a56"
+          },
+          "mistake": {
+            "asked": 24,
+            "complete": 4,
+            "clean": 0,
+            "competing": 13,
+            "additionalCompetitor": 10,
+            "opened": 16,
+            "fromDifferentStory": 4,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 152,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 13,
+              "differentStory": 5,
+              "bothPresent": 4
+            },
+            "digest": "5f20540ef0a4273e5366fc771d544712eacf099a4efb6a44a783403515d00e2b"
+          },
+          "topConfirmed": {
+            "asked": 24,
+            "complete": 8,
+            "clean": 6,
+            "competing": 3,
+            "additionalCompetitor": 0,
+            "opened": 10,
+            "fromDifferentStory": 3,
+            "gained": 4,
+            "maxOriginalReads": 7,
+            "totalReads": 140,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 8,
+              "differentStory": 2,
+              "bothPresent": 7
+            },
+            "digest": "04444fe730a79e63e8c67e197de5c3e575869253bed23147747cb2a8805cae70"
+          },
+          "topMistake": {
+            "asked": 24,
+            "complete": 4,
+            "clean": 0,
+            "competing": 8,
+            "additionalCompetitor": 5,
+            "opened": 8,
+            "fromDifferentStory": 2,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 136,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 4,
+              "differentStory": 1,
+              "bothPresent": 3
+            },
+            "digest": "e629ff3fc022a576eb711d0a782261f48e853c66655354d5b2f4797988df03f9"
+          }
+        },
+        {
+          "order": "paraphrase-first",
+          "saved": 9,
+          "five": {
+            "asked": 24,
+            "complete": 11,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 0,
+            "maxOriginalReads": 5,
+            "totalReads": 120,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 3
+            },
+            "digest": "59355e45806b0b314c2e8b9e86736b06c701f1027b1d328776906a109b7ce170"
+          },
+          "seven": {
+            "asked": 24,
+            "complete": 13,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 2,
+            "maxOriginalReads": 7,
+            "totalReads": 168,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 6
+            },
+            "digest": "7a852d5ee74732c0b91939013f7bdd0b7e39a69e6f94bbfd7d9d165b8316bd00"
+          },
+          "confirmed": {
+            "asked": 24,
+            "complete": 15,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 12,
+            "fromDifferentStory": 3,
+            "gained": 4,
+            "maxOriginalReads": 7,
+            "totalReads": 144,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 10,
+              "differentStory": 5,
+              "bothPresent": 7
+            },
+            "digest": "dd2e66d9b18e2d95c9e745d8b6b101f3b79ec343d4aa30540d82edf00c563b71"
+          },
+          "mistake": {
+            "asked": 24,
+            "complete": 11,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 11,
+            "fromDifferentStory": 2,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 142,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 6,
+              "differentStory": 2,
+              "bothPresent": 4
+            },
+            "digest": "a0f25c042e3f67e791e51478d73b817a7f6f3c64e41ef73f2146e8dc460ee7b9"
+          },
+          "topConfirmed": {
+            "asked": 24,
+            "complete": 14,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 9,
+            "fromDifferentStory": 1,
+            "gained": 3,
+            "maxOriginalReads": 7,
+            "totalReads": 138,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 4,
+              "differentStory": 2,
+              "bothPresent": 4
+            },
+            "digest": "b31478002ec87c61c951b07fac662d0ab07cc7c9dd7937866aae9917ce290f32"
+          },
+          "topMistake": {
+            "asked": 24,
+            "complete": 11,
+            "clean": 0,
+            "competing": 24,
+            "additionalCompetitor": 0,
+            "opened": 10,
+            "fromDifferentStory": 1,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 140,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 2,
+              "differentStory": 1,
+              "bothPresent": 3
+            },
+            "digest": "2136af19052b7cbc652a29eb656853538c979012dce067d651a86864cc58c221"
+          }
+        }
+      ]
+    },
+    {
+      "background": "mixed",
+      "vectorDigest": "f73688656bcd4fbe1d721fa0a551afcf35295ae123d79ef9e073548b049ef2c6",
+      "initial": "9e92390ef35a44ebb8d3f2d57c5390aa2b7df49d3c67f6e1d647161b1eb5b91b",
+      "firstVisit": "2abd048d9c965345f3a3e966ca395b56ee0d1d57daa47b644d93a8950a05c6df",
+      "results": [
+        {
+          "order": "cue-first",
+          "saved": 22,
+          "five": {
+            "asked": 24,
+            "complete": 7,
+            "clean": 4,
+            "competing": 9,
+            "additionalCompetitor": 0,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 0,
+            "maxOriginalReads": 5,
+            "totalReads": 120,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "1cb63c974f2d790e9bacb29632ca01761f5eb1ac570eb2ebd4c580b7d6d54dd9"
+          },
+          "seven": {
+            "asked": 24,
+            "complete": 9,
+            "clean": 4,
+            "competing": 10,
+            "additionalCompetitor": 1,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 2,
+            "maxOriginalReads": 7,
+            "totalReads": 168,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "4655a9806efc31991d249ceeb188704f1b3e8e27fc357b0ae8065df117151205"
+          },
+          "confirmed": {
+            "asked": 24,
+            "complete": 16,
+            "clean": 9,
+            "competing": 9,
+            "additionalCompetitor": 0,
+            "opened": 24,
+            "fromDifferentStory": 8,
+            "gained": 9,
+            "maxOriginalReads": 7,
+            "totalReads": 168,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 16,
+              "differentStory": 8,
+              "bothPresent": 8
+            },
+            "digest": "467560955f770bfe6762df35c1b68ee86919136ef206356da30dc05071542275"
+          },
+          "mistake": {
+            "asked": 24,
+            "complete": 10,
+            "clean": 0,
+            "competing": 18,
+            "additionalCompetitor": 9,
+            "opened": 22,
+            "fromDifferentStory": 5,
+            "gained": 3,
+            "maxOriginalReads": 7,
+            "totalReads": 164,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 8,
+              "differentStory": 2,
+              "bothPresent": 2
+            },
+            "digest": "f59b8f19ac83d783237e36b8fab181dd1c6cdf58ceb94195969c7a057d0f7774"
+          },
+          "topConfirmed": {
+            "asked": 24,
+            "complete": 15,
+            "clean": 8,
+            "competing": 9,
+            "additionalCompetitor": 0,
+            "opened": 17,
+            "fromDifferentStory": 4,
+            "gained": 8,
+            "maxOriginalReads": 7,
+            "totalReads": 154,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 7,
+              "differentStory": 1,
+              "bothPresent": 6
+            },
+            "digest": "27ded8157e92280f6327e22055110d0292ff0fdbaf73d26cadc96ef87503c7c5"
+          },
+          "topMistake": {
+            "asked": 24,
+            "complete": 7,
+            "clean": 1,
+            "competing": 16,
+            "additionalCompetitor": 7,
+            "opened": 12,
+            "fromDifferentStory": 3,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 144,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 3,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "398ec6d1860e99b69923f63175dacc89a2a45cd8c31fdec04f074fa64c509adc"
+          }
+        },
+        {
+          "order": "paraphrase-first",
+          "saved": 12,
+          "five": {
+            "asked": 24,
+            "complete": 12,
+            "clean": 1,
+            "competing": 22,
+            "additionalCompetitor": 0,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 0,
+            "maxOriginalReads": 5,
+            "totalReads": 120,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "ac5fb7a41ef3aa2788205553c23a7b3aa0b5b2836a63caacc243b6f2699b8bb3"
+          },
+          "seven": {
+            "asked": 24,
+            "complete": 14,
+            "clean": 0,
+            "competing": 23,
+            "additionalCompetitor": 1,
+            "opened": 0,
+            "fromDifferentStory": 0,
+            "gained": 2,
+            "maxOriginalReads": 7,
+            "totalReads": 168,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 0,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "8f7b7320fb6210a539aa6c70018bee86832a0eaad0a52cbeece04eba16d8dd40"
+          },
+          "confirmed": {
+            "asked": 24,
+            "complete": 16,
+            "clean": 1,
+            "competing": 22,
+            "additionalCompetitor": 0,
+            "opened": 16,
+            "fromDifferentStory": 5,
+            "gained": 4,
+            "maxOriginalReads": 7,
+            "totalReads": 152,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 13,
+              "differentStory": 9,
+              "bothPresent": 5
+            },
+            "digest": "84bcf283b94cefe6edd1bee0dfe1d327196a76fb8fb7f920c7984a82171eee3e"
+          },
+          "mistake": {
+            "asked": 24,
+            "complete": 12,
+            "clean": 1,
+            "competing": 22,
+            "additionalCompetitor": 0,
+            "opened": 15,
+            "fromDifferentStory": 4,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 150,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 5,
+              "differentStory": 1,
+              "bothPresent": 2
+            },
+            "digest": "13f6780dabb39c0059dae512eb988b5b684e06c32a0b68d241a9b4030c4ccbef"
+          },
+          "topConfirmed": {
+            "asked": 24,
+            "complete": 16,
+            "clean": 1,
+            "competing": 22,
+            "additionalCompetitor": 0,
+            "opened": 13,
+            "fromDifferentStory": 2,
+            "gained": 4,
+            "maxOriginalReads": 7,
+            "totalReads": 146,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 2,
+              "differentStory": 0,
+              "bothPresent": 3
+            },
+            "digest": "51b5931cb3a52520ae7daf6a85defe19ab32d82eed81bca122fa71d3e54fee3d"
+          },
+          "topMistake": {
+            "asked": 24,
+            "complete": 12,
+            "clean": 1,
+            "competing": 22,
+            "additionalCompetitor": 0,
+            "opened": 13,
+            "fromDifferentStory": 2,
+            "gained": 0,
+            "maxOriginalReads": 7,
+            "totalReads": 146,
+            "unsupported": {
+              "asked": 24,
+              "pairOpened": 2,
+              "differentStory": 0,
+              "bothPresent": 1
+            },
+            "digest": "c26503922b30cc1297105578e822a13f01cb0cd8dbb37cb57b94c28a7f3e29e4"
+          }
+        }
+      ]
+    }
+  ]
+}

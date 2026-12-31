@@ -31,6 +31,33 @@ export async function checkReplay(page){
       assert.equal(await reply.count(),0);
     }
     await view.locator("[data-verdict=confirmed]").click();
+    await view.locator("[data-visit-go]").click();
+    const visit=story.locator("[data-visit-sheet]:visible");
+    const quotes=visit.locator("blockquote:visible");
+    const as=app=>visit.locator("[data-visit-as="+app+"]").click();
+    for(const [pick,journal,assistant] of [[0,0,0],[1,2,0],[2,2,2]]){
+      await visit.locator('[data-visit-choice="'+pick+'"]').click();
+      await as("journal");
+      assert.equal(await quotes.count(),journal);
+      if(journal){
+        assert.match(await quotes.last().innerText(),i?/抽屉|drawer/i:/办公室|office/i);
+        assert.match(await visit.locator(".proof-quote small").last().innerText(),/20\d\d-\d\d-\d\d/);
+      }
+      await as("assistant");
+      assert.equal(await quotes.count(),assistant);
+      assert.equal(await visit.locator("[data-visit-alone]").isVisible(),!assistant);
+      if(pick){
+        await visit.locator("[data-visit-remove]").click();
+        assert.equal(await quotes.count(),0);
+        await as("journal");
+        assert.equal(await quotes.count(),0);
+        assert.equal(await visit.locator("[data-visit-remove]").isVisible(),false);
+      }
+      await visit.locator("[data-visit-reset]").click();
+    }
+    await story.locator("[data-visit-back]").click();
+    assert.equal(await visit.count(),0);
+    assert.equal(await reply.getAttribute("data-replay-answer"),"confirmed");
     await story.locator('[data-clue="1"]').click();
     assert.equal(await reply.count(),0);
     await story.locator('[data-clue="2"]').click();

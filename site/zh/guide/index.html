@@ -173,7 +173,7 @@ planner.remember({
         <details><summary>笔记应用开的共享，新接入的助手也能看到吗？</summary><p>同一个账号还不够。默认设置下，后来加入同一租户和空间的应用经本人开启共享，就能查到仍获授权的早期摘录。只想让某些应用看见，请分开存放到不同空间，或在服务端逐条限制访问。</p></details>
         <details><summary>另一款应用里的回复，打开两句原话要花多少 token？</summary><p>本人在另一款应用点过“回复”，服务端能核验同一账号、双方授权和原消息编号，就能打开前后两条。这个查看过程给聊天模型的输入为 0 个 token。让模型读完再回答要另计。<a href="../tonight/#replies">看跨应用回复示例</a>。</p></details>
         <details><summary>旧聊天导入一半，服务停了，重试会重复吗？</summary><p>接入 <code>importPages</code> 后，在服务端保存每个已完成批次的游标。重启时核对来源、账号和原授权，再从游标继续。相同来源编号可以重复提交。授权变了就停止旧任务。<a href="../import/">先试一份导出文件</a>。</p></details>
-        <details><summary>检索服务重启后，需要重读和编码每句历史吗？</summary><p>使用 0.7.0-rc.3 的可选索引，保存加密检查点。资料未变且恢复成功，就不用重新读取原文。再有新增，只处理新内容。撤回、配置变化或检查点失效时，先重验权限，有需要再重建。<a href="../import/#growth">看 22 次重开的记录</a>。</p></details>
+        <details><summary>检索服务重新启动，还要把每句话都读出来、再编码一次吗？</summary><p>使用 0.7.0-rc.3 的可选索引，保存加密检查点。资料未变且恢复成功，就不用重新读取原文。再有新增，只处理新内容。撤回、配置变化或检查点失效时，先重验权限，有需要再重建。<a href="../import/#growth">看 22 次重开的记录</a>。</p></details>
         <details><summary>用户改了主意，怎么停下旧提醒？</summary><p>预览版 0.7.0-rc.4 可用 <code>compare()</code> 核对新旧原话，把本人确认的来源标记保存在服务端。在发出提醒前做 <code>guard()</code> 复核，再校验当前登录和发送权限。来源变了、无法查验或过期，都先暂停。<a href="../continuity/#inspect">查看案例</a> · <a href="../continuity/#scale">十万条检索实测</a> · <a href="../continuity/#start">下载示例</a>。</p></details>
         <details><summary>本地查找的模型和历史记录，一共要多大空间？</summary><p>一组 5,000 条中文短消息的试验里，加密 SQLite 数据库含索引约 1.98 MB。本地中文编码模型和分词文件约 24.45 MB，可供多个账号共用。安装环境、备份和日志另算。<a href="../import/#growth">看测量条件</a>。</p></details>
         <details><summary>大段原文交给推理模型，能硬性限制输入吗？</summary><p>可以单独限制记忆这部分。用目标模型的分词器，把引用、日期与提示一起计入 token 预算。经本人确认相关的两句放不下，就别只交最初那句。当前对话、工具和回答还需在宿主侧另计。<a href="../tonight/">试试调低预算</a>。</p></details>

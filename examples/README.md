@@ -8,6 +8,8 @@ See the [two sides of a personal history search](my-story/README.md). It helped 
 
 [Can the same person remember two different occasions?](personal-search/README.md) Revisit a question with one optional detail. Keep the original leads visible, compare the dated quotes and let the person decline a connection. Includes the two [interactive stories](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#crosscheck) and a reproducible Chinese study.
 
+[What happens on the next visit?](return-visit/README.md) On Node 24, run `node examples/return-visit/start.mjs`. Keeping a pair for next time requires a separate choice. Try the [three sharing options](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#return-visit), open either original from a second app, and remove the connection while the first viewer is still open.
+
 ## Connect one account across three products
 
 Run `node examples/accounts/demo.mjs` on Node 24. It uses a temporary encrypted store and **simulated results** from a login service. Three different sign-ins resolve to a single verified internal ID. One private workspace and one work space stay separate. The example checks opt-in after a restart, exclusion of a different user, a new message canceling a pending reply and one app revoking its data. No account is actually linked. See [live corrections](../docs/agent.md#handle-a-correction-while-an-answer-is-being-written).

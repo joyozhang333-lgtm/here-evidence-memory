@@ -37,7 +37,18 @@ function setupReplay(root){
       box.hidden=box.dataset.replayAnswer!==decision;
     find(panel,"[data-verdict=undo]").hidden=!decision;
   }
+  const nextMode=story=>!find(story,"[data-visit-sheet]").hidden;
+  const visits=new Map();
+  function resetMode(story){
+    for(const node of many(story,"[data-first-intro],[data-first-sheet]"))node.hidden=false;
+    for(const node of many(story,"[data-visit-intro],[data-visit-sheet]"))node.hidden=true;
+    story.removeAttribute("data-connection");
+    find(root,"[data-first-note]").hidden=false;
+    find(root,".turns-label").textContent=originalTitle;
+  }
+  const originalTitle=find(root,".turns-label").textContent;
   function choose(story,n){
+    resetMode(story);
     const options=many(story,"[data-clue]");
     for(const btn of options)btn.setAttribute("aria-pressed",String(Number(btn.dataset.clue)===n));
     const views=many(story,"[data-replay-view]");
@@ -50,16 +61,22 @@ function setupReplay(root){
     announce(find(story,"h2").textContent+" "+focus.textContent);
     return views[n];
   }
-  tabs.forEach((tab,i)=>{
-    tab.addEventListener("click",()=>{
-      tabs.forEach((btn,j)=>{
-        btn.setAttribute("aria-pressed",String(i===j));
-        stories[j].hidden=j!==i;
-      });
-      choose(stories[i],1);
+  function selectStory(i,later){
+    tabs.forEach((btn,j)=>{
+      btn.setAttribute("aria-pressed",String(i===j));
+      stories[j].hidden=j!==i;
     });
-  });
+    const panel=choose(stories[i],later?2:1);
+    if(later){
+      responses(panel,"confirmed");
+      visits.get(stories[i])();
+    }
+  }
+  tabs.forEach((tab,i)=>tab.addEventListener("click",()=>{
+    selectStory(i,stories.some(s=>!s.hidden&&nextMode(s)));
+  }));
   stories.forEach(story=>{
+    visits.set(story,setupVisit(story));
     for(const btn of many(story,"[data-clue]"))
       btn.addEventListener("click",()=>choose(story,Number(btn.dataset.clue)));
     for(const next of many(story,"[data-next-clue]")){
@@ -75,9 +92,93 @@ function setupReplay(root){
         responses(panel,decision);
         const reply=find(panel,decision?"[data-replay-answer]:not([hidden]) p":"[data-replay-decision] p");
         announce(reply.textContent);
-        find(panel,decision?"[data-verdict=undo]":"[data-verdict=confirmed]").focus({preventScroll:true});
+        find(panel,decision==="confirmed"?"[data-visit-go]":decision?"[data-verdict=undo]":"[data-verdict=confirmed]").focus({preventScroll:true});
       });
     }
   });
+  function setupVisit(story){
+    const get=q=>find(story,q);
+    const options=get("[data-visit-options]"),login=get("[data-visit-login]");
+    const intro=get("[data-visit-intro]"),sheet=get("[data-visit-sheet]");
+    const heading=get("[data-visit-count]"),go=get("[data-visit-go]");
+    const products=many(story,"[data-visit-as]");
+    let choice,removed,app;
+    function focus(node,area=sheet){
+      node.focus({preventScroll:true});
+      const rect=area.getBoundingClientRect();
+      if(rect.top<64||rect.top>innerHeight*.64||rect.bottom<64)
+        area.scrollIntoView({block:"start"});
+    }
+    function ask(){
+      choice=null;
+      removed=false;
+      options.hidden=false;
+      login.hidden=true;
+      story.dataset.connection="waiting";
+      focus(find(options,"h3"),intro.getBoundingClientRect().width>0&&innerWidth<880?intro:sheet);
+    }
+    function enter(){
+      for(const node of many(story,"[data-first-intro],[data-first-sheet]"))node.hidden=true;
+      find(root,"[data-first-note]").hidden=true;
+      find(root,".turns-label").textContent=t("下一次登录 · 同一账号","Next sign-in · Same account");
+      intro.hidden=false;
+      sheet.hidden=false;
+      ask();
+    }
+    function back(){
+      resetMode(story);
+      focus(go,get("[data-first-sheet]"));
+    }
+    function paint(product,keepFocus=false){
+      if(!choice)return;
+      app=product;
+      const n=removed?0:Number(choice.dataset[app]);
+      const has=n===2;
+      story.dataset.connection=has?"linked":"apart";
+      for(const b of products)b.setAttribute("aria-pressed",String(b.dataset.visitAs===app));
+      const label=get("[data-visit-label]");
+      label.textContent=removed?t("已解除关联","Link removed"):
+        t("上次选择 · ","Saved choice · ")+choice.firstChild.textContent;
+      heading.textContent=t(has?"找回当时的两句原话":"这次没有调取原话",has?"Two originals reopened":"No originals opened");
+      get("[data-visit-quotes]").hidden=!has;
+      get("[data-visit-alone]").hidden=has;
+      get("[data-visit-reason]").textContent=removed?
+        t("日记和个人助手都已断开这条关联。两句原话仍在各自的对话里。","The link is gone in both apps. Each message remains in its original conversation."):
+        choice.dataset.visitChoice==="0"?
+        t("上次只一起看过。再登录时，没有保存的关联。","The quotes were viewed together once. No link was saved."):
+        t("只授权了日记。个人助手不能通过这条关联读取旧对话。","Only Journal was selected. Assistant can’t use this link to reopen the quotes.");
+      get("[data-visit-remove]").hidden=removed||choice.dataset.visitChoice==="0";
+      announce(label.textContent+" "+products.find(b=>b.dataset.visitAs===app).textContent+" "+heading.textContent);
+      if(!keepFocus)focus(heading);
+    }
+    go.addEventListener("click",enter);
+    get("[data-visit-back]").addEventListener("click",back);
+    get("[data-visit-reset]").addEventListener("click",ask);
+    for(const button of many(story,"[data-visit-choice]")){
+      button.addEventListener("click",()=>{
+        choice=button;
+        options.hidden=true;login.hidden=false;
+        paint(button.dataset.visitChoice==="1"?"journal":"assistant");
+      });
+    }
+    for(const button of products)button.addEventListener("click",()=>paint(button.dataset.visitAs,true));
+    get("[data-visit-remove]").addEventListener("click",()=>{removed=true;paint(app)});
+    story.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&nextMode(story)){event.preventDefault();back()}
+    });
+    return enter;
+  }
+  // A shared link opens the fictional choice screen. No choice is made.
+  function openExample(){
+    if(location.hash==="#crosscheck"){
+      selectStory(0,false);
+      return;
+    }
+    if(!["#return-visit","#return-letter"].includes(location.hash))return;
+    selectStory(location.hash==="#return-letter"?1:0,true);
+    root.scrollIntoView({block:"start"});
+  }
+  openExample();
+  window.addEventListener("hashchange",openExample);
 }
 document.querySelectorAll("[data-replay]").forEach(setupReplay);

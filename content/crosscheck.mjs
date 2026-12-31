@@ -1,6 +1,7 @@
 // Rebuild the two selected fictional timelines from the pinned replay.
 // No translated public background rows are ever included in these examples.
 import {readFileSync} from "node:fs";
+import {returnVisit} from "./return-visit.mjs";
 import {fixture,digest} from "../examples/replies/fixture.mjs";
 const data=name=>readFileSync(new URL("../examples/personal-search/"+name,import.meta.url));
 const run=JSON.parse(data("observed.json"));
@@ -82,7 +83,8 @@ export function crosscheck({t,e,github}){
           <p>${asked}</p><button type="button" data-verdict="confirmed">${t("是同一次","Same occasion")}</button>
           <button type="button" data-verdict="unknown">${t("还记不清","I’m unsure")}</button></div>
           <div data-replay-answer="confirmed" hidden><small>${t("本人确认后 · 回应示例","After confirmation · Example reply")}</small><p>${reply}</p>
-            <small class="proof-cost">${t("这两句带日期的原话共 "+size.selected+" 个 token。五句全用需 "+size.displayed+" 个。","The two dated Chinese quotes use "+size.selected+" tokens. All five use "+size.displayed+".")}</small></div>
+            <small class="proof-cost">${t("这两句带日期的原话共 "+size.selected+" 个 token。五句全用需 "+size.displayed+" 个。","The two dated Chinese quotes use "+size.selected+" tokens. All five use "+size.displayed+".")}</small>
+            <button type="button" data-visit-go>${t("看下一次登录","See the next visit")} →</button></div>
           <div data-replay-answer="unknown" hidden><small>${t("暂不关联","Kept separate")}</small><p>${t("先不把这两句连起来。","Let’s keep the two quotes separate. ")}${letter?t("今年那封信读了没有，先留空。","It’s still unclear whether this year’s letter was read."):hold}</p></div>
           <button hidden type="button" data-verdict="undo">${t("重新核对","Check again")} ↺</button>`:
           `<div class="proof-outcome"><h3>${j?result:t("只看原问题","From the question alone")}</h3><p>${j?reason:questionOnly}</p>
@@ -96,14 +98,15 @@ export function crosscheck({t,e,github}){
       </div>`;
     }
     return `<div class="proof-story" data-replay-story="${i}"${i?" hidden":""}>
-      <div class="proof-start">
+      <div class="proof-start" data-first-intro>
         ${sculpture(letter)}
         <h2>${title}</h2><p>“${letter?query:t("分开后他第一次过生日，我还像以前那样给他送花了吗？",query)}”</p>
         <div class="proof-choices" role="group" aria-label="${t("换一条线索","Choose a detail")}">
           ${labels.map((s,n)=>`<button type="button" aria-pressed="${n===1}" data-clue="${n}">${e(s)}</button>`).join("")}
         </div>
       </div>
-      <div class="proof-sheet">${["original","mistaken","detail"].map(panel).join("")}</div>
+      <div class="proof-sheet" data-first-sheet>${["original","mistaken","detail"].map(panel).join("")}</div>
+      ${returnVisit({t,e,github,trace,letter,a,b,text,origin:id=>product[x[id].product]+" · "+new Date(x[id].at).toISOString().slice(0,10)})}
     </div>`;
   }
   return `<section class="proof-stage" id="crosscheck" data-replay aria-label="${t("换线索，查原话","Review similar memories")}"><div class="wrap">
@@ -112,7 +115,7 @@ export function crosscheck({t,e,github}){
       ${controls.map((title,i)=>`<button type="button" data-story-button="${i}" aria-pressed="${i===0}">${title}</button>`).join("")}
     </div></div>
     ${chosen.map(one).join("")}
-    <div class="proof-note">${t("虚构对话的实测回放。先查 5 条，可保留前两条再换线索核对，合计至多读 12 次。选项只在本页生效，回应由作者编写。","Replay of a real search on fictional Chinese conversations, translated here. Start with five reads. Keep two leads and add a clue for up to twelve reads total. Selections stay on this page. Replies are scripted.")}
+    <div class="proof-note" data-first-note>${t("虚构对话的实测回放。先查 5 条，可保留前两条再换线索核对，合计至多读 12 次。选项只在本页生效，回应由作者编写。","Replay of a real search on fictional Chinese conversations, translated here. Start with five reads. Keep two leads and add a clue for up to twelve reads total. Selections stay on this page. Replies are scripted.")}
       <a href="${github}/tree/codex/initial-release/examples/personal-search">${t("复现实验","Reproduce")} ↗</a></div>
     <div class="proof-sr" aria-live="polite"></div>
   </div></section>`;

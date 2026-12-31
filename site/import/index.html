@@ -114,8 +114,8 @@
     checkpoint: next =&gt; jobs.save(job.id, next)
   }
 )</code></pre></div>
-      <h3>Will restarting a paginated backfill duplicate my chat history?</h3>
-      <p>Importing a chat archive twice stores one copy of each message if the source IDs are stable. To restart an interrupted database import, keep the original conversation and message IDs. In a 5,000-message test we simulated a disconnect and replayed 250 records. The final count was still 5,000.</p>
+      <h3>What happens if I import a chat archive twice?</h3>
+      <p>You can restart a database import without creating duplicate messages. Keep the original conversation and message IDs, even on a second pass. In a 5,000-message test we simulated a disconnect and replayed 250 records. The final count was still 5,000.</p>
       <p class="outcome">A page commits as a unit. If the same ID has different content, the whole page stops for review. Revocation invalidates the old job. <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/import/backfill.mjs" class="inline">Replay the interruption ↗</a></p>
       <p class="caution">The archive, grants and jobs services belong to the host. Start from an approved, stable snapshot. Use the same source IDs for live writes and migration.</p>
       <h3>Can an old backup undo a deletion?</h3>

@@ -117,8 +117,8 @@ export function nightPage({lang,t,shell,prefix,go,link,e,github,base}){
         ${[[47,t("前五条里，至少找到前后两句中的一句","At least one of the two in the first five")],
             [13,t("前五条里，两句都找到","Both messages in the first five")]].map(([n,copy])=>`<div><span>${copy}</span><strong>${n} / 48</strong><meter min="0" max="48" value="${n}" aria-label="${copy}">${n} / 48</meter></div>`).join("")}
       </div>
-      <h3>${t("从来没说过，也能搜到相似的记忆吗？","Can search suggest a memory for something I never said?")}</h3>
-      <p>${t("会。另有 12 个问题，在记录里都没有答案，系统却每次都给出了相似的句子。比如搜到一句关于买票的对话，不代表你说过花了多少积分。","Yes. On 12 questions with no answer in the history, search still made suggestions every time. Finding a message about a ticket doesn’t tell you how many points it cost.")}</p>
+      <h3>${t("没有答案的问题，测试也算进去了吗？","Do the benchmarks include questions the agent can’t answer?")}</h3>
+      <p>${t("会。另有 12 个问题，在记录里都没有答案，系统却每次都给出了相似的句子。比如搜到一句关于买票的对话，不代表你说过花了多少积分。","Yes. We count these questions separately. The answer was missing in all 12 cases, but search still returned a suggestion each time. A message about booking a ticket doesn’t say how many points it cost. The agent should leave the cost unknown.")}</p>
       <h3>${t("如果已经知道是哪件事呢？","Can I see what I said without sending my conversation to an LLM?")}</h3>
       <p>${t("模拟本人把 24 对原话全部关联正确，换个应用登录后，点开每件事都找齐了。每次只读两条原话，不用把记忆交给模型。可要是让系统从 12 个无答案的问题倒推是哪件事，有 8 次会搜到别的故事。","Yes. Search locally without paying for a chat API. Opening the originals sends zero tokens to the chat model. With the correct links in place, opening each story in another app returned both original messages in all 24 cases. Two source reads per story, no model call. Even with these links, search suggested unrelated stories on 8 of the 12 unanswered questions.")}</p>
       ${link(prefix+"downloads/meetanew-5000.html",t("亲自翻这 5,000 条消息，试试另一款模型 E5 →","Try a second model, E5, on these 5,000 messages →"),"inline")}

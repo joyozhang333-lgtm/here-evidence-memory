@@ -178,7 +178,7 @@
 .proof-sheet .proof-cost{margin:10px 0 0;font-size:13px;line-height:1.6}
 .proof-sheet button{color:var(--accent-text);padding:9px 0;font-size:15px}
 .proof-sheet .proof-decision button{margin:7px 10px 8px 0}
-.proof-sheet button[data-verdict=confirmed]{background:var(--accent);color:white;padding-inline:20px;border-radius:80px;margin-right:20px}
+.proof-sheet button[data-verdict=confirmed]{background:var(--accent);color:var(--paper);padding-inline:20px;border-radius:80px;margin-right:20px}
 .proof-sheet button:not([data-verdict=confirmed]):hover{text-decoration:underline;text-underline-offset:4px}
 .proof-list{margin:8px 0 -11px;border-top:1px solid var(--line)}
 .proof-list summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;list-style:none;line-height:1.5;font-size:14px;font-weight:500}
@@ -233,4 +233,58 @@
 @media(prefers-reduced-motion:reduce){
   .proof-shape,.proof-panel{animation:none}
   .proof-stage button{transition:none}
+}
+
+/* The same person, a later visit. Only the chosen product can complete the line. */
+.proof-stage,.proof-sheet,.visit-intro{scroll-margin-top:74px}
+.proof-sheet [data-visit-go]{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--paper);margin:18px 0 0;padding-inline:19px;border-radius:50px}
+.proof-sheet [data-replay-answer=confirmed]:not([hidden])~[data-verdict=undo]{color:var(--muted);font-size:14px}
+.visit-intro,.visit-sheet{animation:proof-arrive .34s ease-out}
+.visit-bridge{width:min(330px,95%);display:block;height:auto;margin:10px auto 28px;overflow:visible;color:var(--accent-text)}
+.visit-strands{transform-origin:center;animation:visit-breathe 8s ease-in-out infinite;opacity:.55;transition:opacity .34s}
+.visit-halo{stroke-dasharray:2 4;animation:visit-orbit 23s linear infinite}
+[data-connection=apart] .visit-strands{opacity:.065}
+[data-connection=apart] .visit-bridge{color:var(--muted)}
+[data-connection=linked] .visit-strands{opacity:1}
+[data-connection=linked] .visit-halo{stroke-dasharray:7 3}
+@keyframes visit-breathe{0%,100%{transform:scaleY(.83)}50%{transform:scaleY(1.07)}}
+@keyframes visit-orbit{to{stroke-dashoffset:-264}}
+.proof-stage [data-visit-back]{margin-top:18px;color:var(--accent-text);font-size:15px;padding:8px 12px}
+.inside .visit-sheet h3{color:var(--ink);font-size:clamp(21px,1.95vw,27px);font-weight:610;letter-spacing:-.034em;line-height:1.36;margin:10px 0 15px;text-wrap:balance}
+.inside .visit-sheet h3:focus{outline:none}
+.inside .visit-sheet p{font-size:17px;line-height:1.65;letter-spacing:-.01em;color:var(--ink);margin:5px 0 12px}
+.inside .visit-permission p,.inside .visit-sheet [data-visit-reason]{font-size:16px;color:var(--muted);margin-bottom:22px}
+.visit-buttons{display:grid;gap:8px}
+.proof-sheet .visit-buttons button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:14px 16px;line-height:1.5;color:var(--ink);background:var(--wash);border-radius:14px;font-size:16px}
+.visit-buttons button span{color:var(--accent-text);font-size:18px;line-height:1;transition:transform .2s}
+.proof-sheet .visit-buttons button:hover{background:var(--tint);text-decoration:none}
+.visit-buttons button:hover span{transform:translate(2px,-2px)}
+.visit-foot{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6}
+.visit-foot a{white-space:nowrap;color:var(--accent-text)}
+.visit-products{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:var(--wash);border-radius:42px;margin:15px 0 23px}
+.proof-sheet .visit-products button{color:var(--muted);border-radius:32px;font-size:15px}
+.proof-sheet .visit-products button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 5px #0002;color:var(--ink)}
+.visit-actions{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap}
+.proof-sheet .visit-actions button{font-size:14px}
+.visit-actions [data-visit-remove]{color:var(--muted)}
+.inside .visit-sheet blockquote{font-size:16px}
+.visit-sheet .proof-quote+.proof-quote{margin-top:14px}
+.visit-login>div:not([hidden]):not(.visit-products){animation:proof-arrive .25s ease-out}
+@media(max-width:880px){
+  .visit-bridge{width:210px;margin:5px auto 10px}
+  .proof-stage [data-visit-back]{margin:4px 0 -6px;font-size:14px}
+}
+@media(max-width:480px){
+  .visit-bridge{width:165px;margin:0 auto 12px}
+  .visit-intro.proof-start{margin-bottom:13px}
+  .inside .visit-intro h2{font-size:24px}
+  .inside .visit-permission p,.inside .visit-sheet [data-visit-reason],.inside .visit-sheet blockquote{font-size:15px}
+  .visit-actions{gap:0 10px}
+  .visit-products{margin:12px 0 16px}
+  .visit-foot{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .visit-intro,.visit-sheet,.visit-halo,.visit-strands,.visit-login>div:not([hidden]):not(.visit-products){animation:none}
+  .visit-strands,.visit-buttons button span{transition:none}
+  .visit-buttons button:hover span{transform:none}
 }

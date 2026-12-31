@@ -1,0 +1,117 @@
+{
+  "messages": 5000,
+  "stories": [
+    {
+      "question": 5,
+      "sources": [
+        1219,
+        3866
+      ],
+      "choices": [
+        {
+          "audience": [],
+          "reads": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        },
+        {
+          "audience": [
+            "notebook"
+          ],
+          "reads": {
+            "notebook": 2,
+            "companion": 0,
+            "planner": 0
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        },
+        {
+          "audience": [
+            "notebook",
+            "planner"
+          ],
+          "reads": {
+            "notebook": 2,
+            "companion": 0,
+            "planner": 2
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        }
+      ]
+    },
+    {
+      "question": 22,
+      "sources": [
+        1355,
+        3448
+      ],
+      "choices": [
+        {
+          "audience": [],
+          "reads": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        },
+        {
+          "audience": [
+            "notebook"
+          ],
+          "reads": {
+            "notebook": 2,
+            "companion": 0,
+            "planner": 0
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        },
+        {
+          "audience": [
+            "notebook",
+            "planner"
+          ],
+          "reads": {
+            "notebook": 2,
+            "companion": 0,
+            "planner": 2
+          },
+          "after": {
+            "notebook": 0,
+            "companion": 0,
+            "planner": 0
+          },
+          "originalsRetained": true
+        }
+      ]
+    }
+  ]
+}
