@@ -1,0 +1,50 @@
+{
+  "literal": {
+    "cpu": "Apple M2",
+    "node": "v24.15.0",
+    "localEncoder": false,
+    "prepareMs": 87.83,
+    "exact": {
+      "toDates": {
+        "n": 21,
+        "medianMs": 24.809,
+        "p95Ms": 25.261
+      },
+      "clickToOriginals": {
+        "n": 21,
+        "medianMs": 36.942,
+        "p95Ms": 37.749
+      }
+    }
+  },
+  "local": {
+    "cpu": "Apple M2",
+    "node": "v24.15.0",
+    "localEncoder": true,
+    "prepareMs": 1547.132,
+    "exact": {
+      "toDates": {
+        "n": 21,
+        "medianMs": 24.488,
+        "p95Ms": 25.834
+      },
+      "clickToOriginals": {
+        "n": 21,
+        "medianMs": 36.414,
+        "p95Ms": 37.998
+      }
+    },
+    "semantic": {
+      "toDates": {
+        "n": 21,
+        "medianMs": 40.803,
+        "p95Ms": 42
+      },
+      "clickToOriginals": {
+        "n": 21,
+        "medianMs": 36.572,
+        "p95Ms": 37.609
+      }
+    }
+  }
+}

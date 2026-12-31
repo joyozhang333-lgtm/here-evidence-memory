@@ -161,7 +161,12 @@ function setupReplay(root){
         paint(button.dataset.visitChoice==="1"?"journal":"assistant");
       });
     }
-    for(const button of products)button.addEventListener("click",()=>paint(button.dataset.visitAs,true));
+    for(const button of products)button.addEventListener("click",()=>{
+      // WebKit can move focus to the page after a pointer click. Keep Escape
+      // and the following Tab inside the active story without moving the page.
+      button.focus({preventScroll:true});
+      paint(button.dataset.visitAs,true);
+    });
     get("[data-visit-remove]").addEventListener("click",()=>{removed=true;paint(app)});
     story.addEventListener("keydown",event=>{
       if(event.key==="Escape"&&nextMode(story)){event.preventDefault();back()}
@@ -182,3 +187,112 @@ function setupReplay(root){
   window.addEventListener("hashchange",openExample);
 }
 document.querySelectorAll("[data-replay]").forEach(setupReplay);
+
+// The date choices replay private search on fictional pairs. Only the
+// selected episode is opened in this transient, browser-local SDK example.
+function schoolReview(scene){
+  const key="school-"+scene.dataset.doorEpisode;
+  const owner={tenantId:"fictional",userId:"mother",space:"visits"};
+  const store=createMemoryStore({topicIndex:true,endpointIndex:true});
+  const start=()=>createAgentMemory({store,clock:()=>Date.UTC(2026,3,1)});
+  const open=(memory,product)=>memory.forProduct({...owner,product});
+  const memory=start();
+  const apps=[open(memory,"journal"),open(memory,"coach")];
+  for(const app of apps)app.grant();
+  function save(quote,i){
+    const status=apps[i%2].remember({sessionId:key+"-"+i,turnId:"turn",
+      at:Date.parse(quote.dataset.at),text:quote.textContent,factKey:key});
+    if(status!=="ok")throw Error("Recheck fictional school visit");
+  }
+  const quotes=Array.from(scene.querySelectorAll(".proof-quote blockquote"));
+  quotes.forEach(save);
+  const chat=open(start(),"coach").conversation(()=>true);
+  const view=chat.originals(key,{which:"all",maxReads:2});
+  const rows=view.read();
+  if(rows?.length!==2||rows.some((r,i)=>r.text!==quotes[i].textContent||r.at!==Date.parse(quotes[i].dataset.at)))
+    throw Error("Expected two dated sources");
+  const topics=[key];
+  const prior=chat.compare({topics,maxReads:1}).read();
+  if(prior?.entries[0].latest.text!==rows[1].text)throw Error("Unexpected latest message");
+  const from=prior.mark;
+  const pending=chat.guard({topics,from,maxReads:1,maxAgeMs:366*86400000});
+  if(!pending.isCurrent())throw Error("Expected a live reference");
+  return {
+    close:chat.close,
+    advance(){
+      const next=scene.querySelector("[data-door-new]");
+      save(next,2);
+      if(pending.isCurrent())throw Error("The previous view must expire");
+      const review=chat.compare({topics,from,maxReads:2});
+      const data=review.read();
+      if(!data?.changed||data.entries[0].previous.text!==rows[1].text||
+         data.entries[0].latest.text!==next.textContent||review.readCount!==2)
+        throw Error("Review the update with its original context");
+      return review.readCount;
+    }
+  };
+}
+
+function setupSchool(root){
+  const one=(el,q)=>el.querySelector(q);
+  const many=q=>Array.from(root.querySelectorAll(q));
+  const list=one(root,"[data-door-list]"),scenes=many("[data-door-episode]");
+  const options=many("[data-door-open]"),chips=many("[data-door-clue]");
+  const announce=one(root,"[data-door-announce]");
+  const info=one(root,"[data-door-match]");
+  let review;
+  function focus(node){
+    node.focus({preventScroll:true});
+    const area=one(root,".door-view").getBoundingClientRect();
+    if(area.top<62||area.top>innerHeight*.53)one(root,".door-view").scrollIntoView({block:"start"});
+  }
+  one(root,".door-view").hidden=false;
+  function filter(n){
+    root.dataset.doorFocus=n;
+    for(const chip of chips)chip.setAttribute("aria-pressed",String(chip.dataset.doorClue===n));
+    for(const card of options)card.hidden=n!=="-1"&&n!==card.dataset.doorOpen;
+    info.textContent=n==="-1"?t("匹配 2 段","2 matches"):t("匹配 1 段","1 match");
+    announce.textContent=info.textContent;
+  }
+  function back(restoreFocus=true){
+    review?.close();review=undefined;
+    for(const scene of scenes)scene.hidden=true;
+    list.hidden=false;
+    delete root.dataset.checkedReads;
+    filter("-1");
+    if(restoreFocus)focus(one(list,"h3"));
+  }
+  function display(i,step){
+    const scene=scenes[i];
+    if(step===0){
+      review?.close();
+      review=schoolReview(scene);
+      delete root.dataset.checkedReads;
+    }
+    if(step===2)root.dataset.checkedReads=String(review.advance());
+    list.hidden=true;
+    root.dataset.doorFocus=i;
+    for(const s of scenes)s.hidden=s!==scene;
+    for(const el of scene.querySelectorAll("[data-door-state]"))
+      el.hidden=Number(el.dataset.doorState)!==step;
+    focus(one(scene,"[data-door-state]:not([hidden]) h3"));
+  }
+  for(const chip of chips)chip.addEventListener("click",()=>{
+    chip.focus({preventScroll:true});
+    filter(chip.dataset.doorClue);
+  });
+  for(const item of options)item.addEventListener("click",()=>display(Number(item.dataset.doorOpen),0));
+  for(const b of many("[data-door-return]"))b.addEventListener("click",()=>back());
+  for(const b of many("[data-door-action]"))b.addEventListener("click",()=>{
+    const i=Number(b.closest("[data-door-episode]").dataset.doorEpisode);
+    display(i,{ask:1,next:2,restart:0}[b.dataset.doorAction]);
+  });
+  root.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&list.hidden){event.preventDefault();back()}
+  });
+  window.addEventListener("pagehide",()=>review?.close());
+  window.addEventListener("pageshow",event=>{
+    if(event.persisted&&list.hidden)back(false);
+  });
+}
+document.querySelectorAll("[data-school]").forEach(setupSchool);

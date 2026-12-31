@@ -81,8 +81,8 @@ function explain({t,lang,routes,shell,mast,more,github,link,release,e}){
     ]);
   page("learning/",t("记忆与训练","Learning"),t("记住一个人，需要重新训练模型吗？","Do you need to retrain a model to remember a person?"),
     t("不用。原话放在本人授权的数据库里，模型换了也能查。我们另外训练了检索程序，测试它能不能分清我和家人的经历。","Timeply keeps long-term memory in an authorized store without changing the language model’s weights. We trained a separate search step to help distinguish the speaker’s experience from a relative’s."),[
-      ["continuity",t("延续","Continuity"),t("模型换了，记忆还在吗？","What survives a model change?"),
-        para(t("助手今天用一个模型，下个月换另一个。只要应用还能核验同一账号，连接同一个空间和数据库，并有权解密和读取，助手就能查到仍获授权的原话。","The host keeps the account mapping, space, access policy, database and keys. If they remain available, the next model can use the same authorized records."),
+      ["continuity",t("延续","Continuity"),t("更换模型服务商，以前的原话还在吗？","Will I lose my history if I switch model providers?"),
+        para(t("换掉聊天模型，以前留下的那段话仍在应用自己的数据库里。应用核验同一账号、同一空间和当前授权后，用原来的密钥就能读到它。更换检索用的向量模型时，通常要重建索引。","Changing the chat model leaves your history in the app’s own database. The app verifies your account, space and current permissions, then uses its key to reopen the original words. Switching embedding models usually requires rebuilding the search index."),
           t("如果只存了“她喜欢独处”这一句总结，换个模型也看不到细节。保存“这周想自己待一会儿”的原话和日期，下一次就知道这句话说的是哪一周。","A summary such as “she likes solitude” loses the timing. The dated words “I’d like some time alone this week” keep that context intact."))],
       ["update",t("更新","Updates"),t("过去的理解，怎么帮助今天的谈话？","How can the past help without defining the present?"),
         para(t("“上学时，我在班里很内向。”旧会谈里这句话有时间、有场合。如果把它存成性格标签，今天他主动报名主持年会时，助手可能还在劝他别勉强自己。更值得问的是，“这次你为什么想上台？”","“I was shy in school.” That quote belongs to a time and a place. Turn it into a personality label and an assistant might try to talk the person out of hosting a meeting today. A better question is “What made you want to host this time?”"),

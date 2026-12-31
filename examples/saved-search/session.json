@@ -1,0 +1,917 @@
+{
+  "provided": 144,
+  "skipped": [
+    40,
+    42
+  ],
+  "build": {
+    "state": "ready",
+    "pairs": 142,
+    "originalReads": 284,
+    "packedVectorBytes": 72704
+  },
+  "literal": [
+    {
+      "fragment": "班主任",
+      "state": "options",
+      "ids": [
+        120,
+        121
+      ]
+    },
+    {
+      "fragment": "调座位",
+      "state": "options",
+      "ids": [
+        120
+      ]
+    },
+    {
+      "fragment": "领读",
+      "state": "options",
+      "ids": [
+        121
+      ]
+    },
+    {
+      "fragment": "已经原谅了",
+      "state": "none",
+      "ids": []
+    },
+    {
+      "fragment": "伸出一只手",
+      "state": "options",
+      "ids": [
+        120
+      ]
+    },
+    {
+      "fragment": "我答应替她说",
+      "state": "none",
+      "ids": []
+    }
+  ],
+  "trials": [
+    {
+      "kind": "direct",
+      "id": 120,
+      "state": "options",
+      "ids": [
+        120,
+        23,
+        103
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 120,
+      "state": "options",
+      "ids": [
+        50,
+        96,
+        114
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 120,
+      "state": "options",
+      "ids": [
+        62,
+        122,
+        90
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 121,
+      "state": "options",
+      "ids": [
+        121,
+        78,
+        18
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 121,
+      "state": "options",
+      "ids": [
+        121,
+        111,
+        23
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 121,
+      "state": "options",
+      "ids": [
+        120,
+        121,
+        10
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 120,
+      "state": "options",
+      "ids": [
+        120,
+        121,
+        74
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 122,
+      "state": "options",
+      "ids": [
+        122,
+        123,
+        25
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 122,
+      "state": "options",
+      "ids": [
+        122,
+        95,
+        87
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 122,
+      "state": "options",
+      "ids": [
+        122,
+        123,
+        90
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 123,
+      "state": "options",
+      "ids": [
+        123,
+        122,
+        25
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 123,
+      "state": "options",
+      "ids": [
+        74,
+        143,
+        142
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 123,
+      "state": "options",
+      "ids": [
+        123,
+        27,
+        142
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 122,
+      "state": "options",
+      "ids": [
+        123,
+        122,
+        51
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 124,
+      "state": "options",
+      "ids": [
+        124,
+        125,
+        129
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 124,
+      "state": "options",
+      "ids": [
+        124,
+        125,
+        24
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 124,
+      "state": "options",
+      "ids": [
+        124,
+        128,
+        100
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 125,
+      "state": "options",
+      "ids": [
+        125,
+        5,
+        24
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 125,
+      "state": "options",
+      "ids": [
+        125,
+        100,
+        124
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 125,
+      "state": "options",
+      "ids": [
+        125,
+        124,
+        118
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 124,
+      "state": "options",
+      "ids": [
+        124,
+        125,
+        128
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 126,
+      "state": "options",
+      "ids": [
+        126,
+        77,
+        62
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 126,
+      "state": "options",
+      "ids": [
+        72,
+        126,
+        127
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 126,
+      "state": "options",
+      "ids": [
+        126,
+        65,
+        62
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 127,
+      "state": "options",
+      "ids": [
+        127,
+        45,
+        126
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 127,
+      "state": "options",
+      "ids": [
+        127,
+        49,
+        126
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 127,
+      "state": "options",
+      "ids": [
+        127,
+        126,
+        109
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 126,
+      "state": "options",
+      "ids": [
+        127,
+        126,
+        117
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 128,
+      "state": "options",
+      "ids": [
+        128,
+        129,
+        98
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 128,
+      "state": "options",
+      "ids": [
+        18,
+        34,
+        45
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 128,
+      "state": "options",
+      "ids": [
+        124,
+        93,
+        112
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 129,
+      "state": "options",
+      "ids": [
+        129,
+        128,
+        124
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 129,
+      "state": "options",
+      "ids": [
+        139,
+        76,
+        84
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 129,
+      "state": "options",
+      "ids": [
+        129,
+        84,
+        128
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 128,
+      "state": "options",
+      "ids": [
+        129,
+        128,
+        41
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 130,
+      "state": "options",
+      "ids": [
+        130,
+        131,
+        127
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 130,
+      "state": "options",
+      "ids": [
+        130,
+        131,
+        73
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 130,
+      "state": "options",
+      "ids": [
+        131,
+        130,
+        38
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 131,
+      "state": "options",
+      "ids": [
+        131,
+        130,
+        21
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 131,
+      "state": "options",
+      "ids": [
+        130,
+        38,
+        131
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 131,
+      "state": "options",
+      "ids": [
+        131,
+        21,
+        130
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 130,
+      "state": "options",
+      "ids": [
+        130,
+        131,
+        38
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 132,
+      "state": "options",
+      "ids": [
+        133,
+        132,
+        116
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 132,
+      "state": "options",
+      "ids": [
+        132,
+        1,
+        112
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 132,
+      "state": "options",
+      "ids": [
+        123,
+        133,
+        122
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 133,
+      "state": "options",
+      "ids": [
+        133,
+        132,
+        108
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 133,
+      "state": "options",
+      "ids": [
+        133,
+        132,
+        116
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 133,
+      "state": "options",
+      "ids": [
+        133,
+        43,
+        73
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 132,
+      "state": "options",
+      "ids": [
+        133,
+        132,
+        86
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 134,
+      "state": "options",
+      "ids": [
+        134,
+        135,
+        103
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 134,
+      "state": "options",
+      "ids": [
+        134,
+        135,
+        81
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 134,
+      "state": "options",
+      "ids": [
+        135,
+        134,
+        13
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 135,
+      "state": "options",
+      "ids": [
+        135,
+        134,
+        0
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 135,
+      "state": "options",
+      "ids": [
+        135,
+        127,
+        85
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 135,
+      "state": "options",
+      "ids": [
+        135,
+        134,
+        19
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 134,
+      "state": "options",
+      "ids": [
+        134,
+        135,
+        81
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 136,
+      "state": "options",
+      "ids": [
+        136,
+        137,
+        13
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 136,
+      "state": "options",
+      "ids": [
+        136,
+        102,
+        126
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 136,
+      "state": "options",
+      "ids": [
+        136,
+        137,
+        24
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 137,
+      "state": "options",
+      "ids": [
+        137,
+        136,
+        102
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 137,
+      "state": "options",
+      "ids": [
+        137,
+        136,
+        105
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 137,
+      "state": "options",
+      "ids": [
+        137,
+        66,
+        54
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 136,
+      "state": "options",
+      "ids": [
+        137,
+        136,
+        13
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 138,
+      "state": "options",
+      "ids": [
+        138,
+        139,
+        37
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 138,
+      "state": "options",
+      "ids": [
+        138,
+        139,
+        22
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 138,
+      "state": "options",
+      "ids": [
+        127,
+        80,
+        97
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 139,
+      "state": "options",
+      "ids": [
+        139,
+        138,
+        48
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 139,
+      "state": "options",
+      "ids": [
+        139,
+        138,
+        37
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 139,
+      "state": "options",
+      "ids": [
+        139,
+        82,
+        37
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 138,
+      "state": "options",
+      "ids": [
+        139,
+        138,
+        82
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 140,
+      "state": "options",
+      "ids": [
+        140,
+        141,
+        124
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 140,
+      "state": "options",
+      "ids": [
+        140,
+        141,
+        39
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 140,
+      "state": "options",
+      "ids": [
+        140,
+        141,
+        0
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 141,
+      "state": "options",
+      "ids": [
+        141,
+        115,
+        18
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 141,
+      "state": "options",
+      "ids": [
+        141,
+        140,
+        75
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 141,
+      "state": "options",
+      "ids": [
+        34,
+        135,
+        95
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 140,
+      "state": "options",
+      "ids": [
+        141,
+        140,
+        100
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 142,
+      "state": "options",
+      "ids": [
+        142,
+        143,
+        107
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 142,
+      "state": "options",
+      "ids": [
+        103,
+        17,
+        120
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 142,
+      "state": "options",
+      "ids": [
+        118,
+        143,
+        45
+      ]
+    },
+    {
+      "kind": "direct",
+      "id": 143,
+      "state": "options",
+      "ids": [
+        142,
+        143,
+        58
+      ]
+    },
+    {
+      "kind": "indirect",
+      "id": 143,
+      "state": "options",
+      "ids": [
+        143,
+        142,
+        135
+      ]
+    },
+    {
+      "kind": "absent",
+      "id": 143,
+      "state": "options",
+      "ids": [
+        142,
+        143,
+        55
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "id": 142,
+      "state": "options",
+      "ids": [
+        142,
+        143,
+        19
+      ]
+    }
+  ],
+  "cost": {
+    "questions": 84,
+    "passages": 284
+  },
+  "selected": [
+    {
+      "id": 120,
+      "dates": [
+        "2025-09-05",
+        "2025-09-19"
+      ]
+    },
+    {
+      "id": 121,
+      "dates": [
+        "2026-03-02",
+        "2026-03-04"
+      ]
+    }
+  ],
+  "invalidated": true
+}

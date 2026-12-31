@@ -117,6 +117,9 @@ export function crosscheck({t,e,github}){
     ${chosen.map(one).join("")}
     <div class="proof-note" data-first-note>${t("虚构对话的实测回放。先查 5 条，可保留前两条再换线索核对，合计至多读 12 次。选项只在本页生效，回应由作者编写。","Replay of a real search on fictional Chinese conversations, translated here. Start with five reads. Keep two leads and add a clue for up to twelve reads total. Selections stay on this page. Replies are scripted.")}
       <a href="${github}/tree/codex/initial-release/examples/personal-search">${t("复现实验","Reproduce")} ↗</a></div>
+    <details class="year-code school-how"><summary>${t("只同意日记把两句话放在一起，换成个人助手还能看吗？","I saved the pair in my journal. Can my assistant see it?")}</summary><div>
+      <p>${t("选择「只留给日记」后，个人助手无法通过这条关联打开原话。即使两款产品登录同一账号，也要由本人另选共享范围。原聊天有单独的访问权限，解除关联不会删除它。","With Journal only, your assistant cannot reopen these messages through the link. Sharing a login does not extend your choice to other apps. Original conversations have their own access settings and remain after unlinking.")} <a href="#return-visit">${t("换个应用试试","Try switching apps")} →</a></p>
+    </div></details>
     <div class="proof-sr" aria-live="polite"></div>
   </div></section>`;
 }

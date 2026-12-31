@@ -199,7 +199,7 @@ planner.remember({
     <h3>换设备登录，机器人还认得我改过的偏好吗？</h3>
     <p>可以。服务端将加密 SQLite 数据库和密钥分开保管，同一项偏好按最新确认的版本读取。在另一台电脑登录后，服务端重新核验账号，连接同一个数据库和空间。浏览器内存只适合试用，退出后不能靠它恢复对话。</p>
     <h3 id="listen">助手总提起以前说过的事，能只聊今天吗？</h3>
-    <p>可以。用户说「今天不想再提这件事」，应用就能在回话时用 <code>listenOnly: true</code> 跳过历史检索。还要把相关内容从正在生成的草稿、摘要和其他上下文里移开。私密对话同时跳过保存。暂停一次不会删除旧记录。</p>
+    <p>可以。用户说「改天再聊，今天不想再提这件事」，应用就能在回话时用 <code>listenOnly: true</code> 跳过历史检索。还要把相关内容从正在生成的草稿、摘要和其他上下文里移开。私密对话同时跳过保存。暂停一次不会删除旧记录。</p>
     <h3>助手还在打字时用户改口，怎样拦下旧回复？</h3>
     <p>给每段对话创建一个 <code>conversation</code>。每条新消息都交给 <code>receive()</code>，包括「今天先不聊」。发送前再查 <code>turn.isCurrent()</code>，这样即使用户这句话没入库，也能停下还没发出的旧回复。多台服务器要共同维护会话版本。</p>
     <div class="actions"><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/examples/accounts/demo.mjs">运行三产品示例 ↗</a><a href="../../zh/import/">迁移已有聊天</a><a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/blob/v0.6.4/docs/agent.md">身份与授权文档 ↗</a></div></div></section><section class="chapter" id="trace"><div class="intro"><div class="kicker">看变化</div><h2>在一个应用里更正了住址，另一个应用能看到吗？</h2><p>日程助手先记下杭州，后来用户说搬到了成都。两款应用经授权共享同一项记录，给两次发言标上相同的 <code>factKey</code>，学习助手就能查到更新后的城市。</p></div><div><div class="terminal sample"><div class="block-title">TypeScript<button class="copy" data-copy="trace-example" hidden><span>复制</span></button></div><pre><code id="trace-example">planner.remember({
