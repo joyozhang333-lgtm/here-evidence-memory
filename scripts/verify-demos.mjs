@@ -103,6 +103,25 @@ export async function checkSchool(page){
     else await visible("[data-door-return]").click();
     assert.equal(await visible("[data-door-open]").count(),2);
   }
+  const speaker=box.locator("#who-said");
+  await speaker.locator("summary").click();
+  const roles=["guess","other","reported","withdrawn"];
+  const days=["19","20","26","27"];
+  for(const i of [0,1,2,3,1,3]){
+    const select=speaker.locator('[data-voice-step="'+i+'"]');
+    await select.click();
+    await page.waitForFunction(role=>document.getElementById("who-said").dataset.verified===role,roles[i]);
+    assert.equal(await select.getAttribute("aria-pressed"),"true");
+    assert.equal(await speaker.locator("[data-voice-source]:visible").count(),1);
+    assert.equal(await speaker.locator("[data-voice-source]:visible").getAttribute("data-at"),"2025-09-"+days[i]);
+    assert.equal(await speaker.getAttribute("data-private-update"),i===3?"true":null);
+    assert.equal(await speaker.getAttribute("data-retired"),i===3?"true":null);
+    assert.equal(await speaker.locator("[data-voice-stop]").isVisible(),false);
+  }
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(()=>!document.getElementById("who-said").open&&
+    !document.getElementById("who-said").dataset.verified);
+  assert.equal(await visible("blockquote").count(),0);
 }
 
 export async function checkYear(page,{extended=false}={}){

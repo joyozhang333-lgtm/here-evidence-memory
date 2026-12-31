@@ -12,6 +12,8 @@ See the [two sides of a personal history search](my-story/README.md). It helped 
 
 [Which visit was it?](saved-search/README.md) On Node 24 run `node examples/saved-search/demo.mjs`. Search previously approved pairs with a phrase and choose a date before seeing any text. See [two visits to school](https://guichu.chat/timeply/continuity/#school-door) · [同一扇门，两次等待](https://guichu.chat/timeply/zh/continuity/#school-door).
 
+[Who said it?](attribution/README.md) A mother’s guess, a father’s view, a direct reply and a private correction. Try [the four dates](https://guichu.chat/timeply/continuity/#who-said) · [这句话是谁说的？](https://guichu.chat/timeply/zh/continuity/#who-said) Run `node examples/attribution/demo.mjs` to stop a pending reply without storing the private follow-up.
+
 ## Connect one account across three products
 
 Run `node examples/accounts/demo.mjs` on Node 24. It uses a temporary encrypted store and **simulated results** from a login service. Three different sign-ins resolve to a single verified internal ID. One private workspace and one work space stay separate. The example checks opt-in after a restart, exclusion of a different user, a new message canceling a pending reply and one app revoking its data. No account is actually linked. See [live corrections](../docs/agent.md#handle-a-correction-while-an-answer-is-being-written).

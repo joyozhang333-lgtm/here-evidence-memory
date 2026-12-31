@@ -8,6 +8,8 @@
 
 只问「女儿找班主任那次，我跟进去了吗」，两段真实感很强的回忆能给出相反的答案。还要再分清一个问题。牵手这个动作，能不能证明女儿当时已经原谅了妈妈？这两段话里没有答案。
 
+[下一步，辨认是谁说的](../attribution/README.md) · [Try a different ending](https://guichu.chat/timeply/continuity/#who-said)
+
 ## 先在自己的电脑上试
 
 下列操作只用虚构数据。Node 24，从仓库根目录运行。前两步安装依赖并构建。后两步无需联网、模型或 API 密钥。
