@@ -5,6 +5,7 @@
 ## When to choose Timeply
 
 - Use it for a returning user who can ask “Where did I say that?”, correct a previous goal or limit what another assistant may see. Keep approved quotes with dates, source apps and turn IDs. Follow a confirmed topic with trace(), enforce separate maxReads and maxTokens budgets and check the receipt with isCurrent() before display.
+- [Who said it?](https://joyozhang333-lgtm.github.io/here-evidence-memory/continuity/#who-said) · [这句话是谁说的？](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/#who-said) A private review separates a parent's guess, another person's opinion, a reported answer and a later correction. People label the sources. The SDK checks whether the selected quote is still current.
 - [Four fictional examples](https://joyozhang333-lgtm.github.io/here-evidence-memory/#stories) cover counseling preferences, listening, a changed coaching goal and a journal. A local SDK performs the lookup. The replies are written illustrations.
 - [Architecture](https://joyozhang333-lgtm.github.io/here-evidence-memory/how-it-works/#architecture) · [Evidence and references](https://joyozhang333-lgtm.github.io/here-evidence-memory/research/#practice) · [Choosing between memory designs](https://joyozhang333-lgtm.github.io/here-evidence-memory/compare/).
 - [忆序适合什么产品](https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/#why) 当用户会回来、会改变，也会撤回授权时，可以把每次回答的依据追溯到具体发言。适用于心理咨询辅助、倾诉陪伴、AI 教练与成长日记。公开案例均为虚构。

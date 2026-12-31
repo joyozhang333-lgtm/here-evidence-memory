@@ -38,8 +38,8 @@ export function continuityPage(options){
         <p data-inspected hidden></p>
         <small data-check-info>${t("先查本人确认的结果记录。接下来，你可以看到她后来补充的话，以及一次影响整段回忆的更正。","Start with owner-confirmed records of the outcome. Then see what happens when she adds a detail and later corrects it.")}</small></div>
     </div>
-    <details class="year-code"><summary>${t("查看这次检索怎样工作","How the lookup works")}</summary><div>
-      <p>${t("接人这件事分开核对三种来源。本人答应、本人讲述结果、姐姐的经历分别归入三个主题。本人确认两次补充说的都是十月的接送。应用显示最新说法，旧话仅用于核对更正。","The host separates the promise, the speaker’s report of the outcome and the sister’s story. The owner confirms that both updates refer to the October pickup. The app shows the latest account and keeps the earlier one for comparison.")}</p>
+    <details class="year-code"><summary>${t("怎么区分当时的打算和后来的结果？","How do you tell a plan from an outcome?")}</summary><div>
+      <p>${t("如果旧话里只有一句「好」，助手就只能确认她答应了。要知道她后来真的去接了没有，得再找她讲结果的那句原话。忆序把她的打算、实际结果和姐姐的经历分开。她确认两次补充都指十月那天后，助手才按更正后的说法回答。旧话仍可核对。","Her “yes” tells us she agreed. To learn whether she went, look for what she said afterwards. The app tracks her plan, her account of what happened and her sister’s experience separately. The speaker confirms both updates concern October before the newer account can correct the earlier one.")}</p>
       <p>${t("这段演示在本机生成 5,000 条虚构发言。时间索引按应用、主题和发言时间定位最新原话。回顾时先查两个主题的近况，只有发生更新的主题才按原来的编号回读旧话。","The demo creates 5,000 synthetic entries locally. A date index locates the latest turn for each app and topic. The review checks both topics and reopens an earlier source by ID only when a source has changed.")}</p>
       <pre><code>${e(`const topics = ["goal", "choice"]
 const review = chat.compare({

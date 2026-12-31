@@ -362,3 +362,64 @@
   .door-view :is(small,.door-foot,.door-top){font-size:13px}
   .inside [data-door-state]>:is(p,blockquote){font-size:16px}
 }
+
+/* The four dates belong to one fictional journal. */
+.door-follow{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:28px}
+.inside .door-follow a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:540;text-decoration:none;color:var(--accent-text)}
+.inside .door-follow a:hover{text-decoration:underline;text-underline-offset:4px}
+.speaker{scroll-margin-top:76px;padding-top:6px}
+.inside .speaker summary{font-size:16px;font-weight:520;line-height:1.55;min-height:58px}
+.inside .speaker .voice-panel{max-width:none;margin:0 auto 20px;padding:clamp(24px,4.5vw,68px) clamp(18px,4vw,58px) 26px;border-radius:28px;background:var(--wash)}
+.voice-heading{text-align:center;margin:auto;max-width:830px}
+.voice-heading .turns-label,.voice-impact small,.voice-why a{color:var(--accent-text)}
+.inside .voice-heading h3{font-size:clamp(26px,3vw,42px);line-height:1.25;letter-spacing:-.035em;margin:14px auto 16px;font-weight:610;text-wrap:balance}
+.inside .voice-heading h3 span{display:inline-block}
+.inside .voice-heading p{font-size:17px;line-height:1.6;text-wrap:pretty;color:var(--muted)}
+.voice-rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(25px,4vw,54px) auto 30px;max-width:880px;isolation:isolate}
+.voice-line{position:absolute;top:37px;left:12.5%;right:12.5%;height:2px;background:var(--edge);z-index:-1}
+.voice-line i{display:block;background:var(--accent-text);width:var(--progress,0);height:2px}
+.school .voice-rail button{display:grid;justify-items:center;grid-template-rows:24px 10px auto;gap:9px;color:var(--muted);padding:0 2px;font:inherit;line-height:1.35;text-align:center}
+.voice-rail time{font-size:14px;font-variant-numeric:tabular-nums}
+.voice-rail button i{display:block;background:var(--paper);border:2px solid var(--muted);border-radius:50%;height:10px;width:10px;box-sizing:border-box}
+.voice-rail button span{font-size:16px;font-weight:550}
+.voice-rail button[aria-pressed=true]{color:var(--accent-text)}
+.voice-rail button[aria-pressed=true] i{background:currentColor;border-color:currentColor;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 13%,transparent)}
+@media(hover:hover){.voice-rail button:hover{color:var(--accent-text)}}
+.voice-stage{min-width:0;border-radius:20px;background:var(--paper)}
+.voice-frame{display:grid;grid-template-columns:1fr 1fr;min-height:230px;align-items:center;gap:clamp(22px,4vw,64px);padding:clamp(26px,3.5vw,54px)}
+.voice-frame small,.voice-impact p span{font-size:14px;line-height:1.55;font-weight:500}
+.voice-original small,.voice-impact p span{color:var(--muted)}
+.inside .voice-original blockquote{font-family:var(--type);font-size:clamp(19px,1.8vw,24px);font-weight:470;font-style:normal;line-height:1.6;border:none;margin:12px 0 0;letter-spacing:-.022em;color:var(--ink);padding:0}
+.inside .voice-impact h4{font-size:clamp(19px,1.8vw,24px);font-weight:580;line-height:1.5;letter-spacing:-.026em;margin:12px 0 18px}
+.inside .voice-impact p{font-size:16px;color:var(--ink);line-height:1.7}
+.voice-why{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:20px}
+.inside .voice-why p,.inside .voice-why a{font-size:14px;line-height:1.6}
+.inside .voice-why p{color:var(--muted);max-width:48em;text-wrap:pretty}
+.inside .voice-why a{flex-shrink:0;max-width:36%;display:flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:540}
+@media(prefers-reduced-motion:no-preference){
+ .voice-line i{transition:width .36s ease}
+ .voice-frame{animation:voice-appear .3s ease both}
+ @keyframes voice-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:760px){
+ .inside .speaker .voice-panel{padding:27px 16px 12px;border-radius:20px}
+ .inside .voice-heading h3{font-size:23px;line-height:1.33;margin:12px auto}
+ .inside .voice-heading p{font-size:15px}
+ .voice-rail{margin:24px -8px 20px}
+ .voice-rail time,.voice-frame small,.voice-impact p span{font-size:13px}
+ .voice-rail button span{font-size:14px}
+ .voice-frame{grid-template-columns:1fr;gap:18px;padding:22px 18px;min-height:0;align-items:start}
+ .inside .voice-original blockquote,.inside .voice-impact h4{font-size:18px;margin:6px 0 0}
+ .inside .voice-impact{border-top:1px solid var(--line);padding-top:18px}
+ .inside .voice-impact p{margin-top:10px}
+ .voice-why{display:block;margin-top:14px;padding-inline:4px}
+ .inside .voice-why a{max-width:none}
+}
+@media(max-width:370px){
+ .voice-rail time{font-size:12px;white-space:nowrap;letter-spacing:-.03em}
+ .voice-rail button span{font-size:13px}
+ .inside .speaker .voice-panel{padding-inline:12px}
+ .inside .voice-heading p{font-size:14px}
+ .inside .voice-original blockquote,.inside .voice-impact h4{font-size:17px}
+ .door-follow{column-gap:16px}
+}

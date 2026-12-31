@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
-<title>忆序 Timeply</title><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml</id><updated>2026-12-31T22:02:00Z</updated>
+<title>忆序 Timeply</title><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml</id><updated>2026-12-31T22:32:00Z</updated>
 <author><name>忆序 Timeply contributors</name></author>
 <link rel="self" href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/feed.xml"/><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/"/>
 <entry><title>今晚，还要提醒我吗？试试 AI 助手的长期记忆</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/tonight/</id><updated>2026-12-31T21:24:00Z</updated><summary>两条睡前提醒，一句“先停一阵”。本人指出说的是哪一件，换个应用也能看见前后原话。亲自试用忆序，在 5,000 条发言中比较自动检索和本人确认后的回看。</summary></entry>
@@ -20,5 +20,5 @@
 <entry><title>AI 心理咨询的跨会话记忆与沟通偏好</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/use-cases/counseling/</id><updated>2026-12-30T12:10:00Z</updated><summary>AI 心理咨询可以记住来访者选定的谈话起点和沟通偏好。应用可以引用那句话，但不应从一次表达推断人格或诊断。</summary></entry>
 <entry><title>怎样把旧聊天导入 AI 助手？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/import/</id><updated>2026-12-31T21:24:00Z</updated><summary>忆序可以在本机打开聊天导出 ZIP 或多份编号文件，找回用户原话。按日期和关键词挑选，也能从已有数据库按授权自动迁移。</summary></entry>
 <entry><title>AI 记得过去，怎样看待今天的你？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/research/</id><updated>2026-12-31T18:00:00Z</updated><summary>“我当时不想见人”和“我是一个不爱见人的人”，差了多远？忆序把原话、时间和出处一起保存。关于现在的判断，要听你今天怎么说。</summary></entry>
-<entry><title>长期记忆实测，AI 怎么跟上用户的改变？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/</id><updated>2026-12-31T22:02:00Z</updated><summary>用 5,000 条模拟发言回看一年的教练对话。核对后来更改的目标、分清两次相似的家校谈话，查看私人留言的授权范围。含可复现的 TypeScript 示例。</summary></entry>
+<entry><title>长期记忆实测，AI 怎么跟上用户的改变？</title><link href="https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/"/><id>https://joyozhang333-lgtm.github.io/here-evidence-memory/zh/continuity/</id><updated>2026-12-31T22:32:00Z</updated><summary>用 5,000 条模拟发言回看一年的教练对话。核对后来更改的目标、分清两次相似的家校谈话，查看私人留言的授权范围。含可复现的 TypeScript 示例。</summary></entry>
 </feed>

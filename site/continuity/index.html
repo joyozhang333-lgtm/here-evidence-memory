@@ -114,8 +114,8 @@
         <p data-inspected hidden></p>
         <small data-check-info>Start with owner-confirmed records of the outcome. Then see what happens when she adds a detail and later corrects it.</small></div>
     </div>
-    <details class="year-code"><summary>How the lookup works</summary><div>
-      <p>The host separates the promise, the speaker’s report of the outcome and the sister’s story. The owner confirms that both updates refer to the October pickup. The app shows the latest account and keeps the earlier one for comparison.</p>
+    <details class="year-code"><summary>How do you tell a plan from an outcome?</summary><div>
+      <p>Her “yes” tells us she agreed. To learn whether she went, look for what she said afterwards. The app tracks her plan, her account of what happened and her sister’s experience separately. The speaker confirms both updates concern October before the newer account can correct the earlier one.</p>
       <p>The demo creates 5,000 synthetic entries locally. A date index locates the latest turn for each app and topic. The review checks both topics and reopens an earlier source by ID only when a source has changed.</p>
       <pre><code>const topics = [&quot;goal&quot;, &quot;choice&quot;]
 const review = chat.compare({
@@ -406,7 +406,10 @@ if (!check.isCurrent()) discardDraft()</code></pre>
         <small>Journal · 2025-09-26</small>
         <blockquote data-door-new data-at="2025-09-26">I asked her last night. “Mum, I was still angry. I just didn’t want to go in alone.”</blockquote>
         <small>Example reply</small><p>She was still angry, and she wanted you beside her. What’s it like to remember that hand now?</p>
-        <button type="button" data-door-action="restart">Read it again<span aria-hidden="true">→</span></button>
+        <div class="door-follow">
+          <button type="button" data-door-action="restart">Read it again<span aria-hidden="true">→</span></button>
+          <a href="#who-said" data-to-speaker>Try another ending <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div><div data-door-episode="1" hidden>
       <div class="door-top"><button type="button" data-door-return>← Both visits</button><span>Leading the reading</span></div>
@@ -425,7 +428,10 @@ if (!check.isCurrent()) discardDraft()</code></pre>
         <small>Journal · 2026-03-11</small>
         <blockquote data-door-new data-at="2026-03-11">She told me today, “I saw you the moment I came out. Mum, I wanted you right there.”</blockquote>
         <small>Example reply</small><p>She wanted to see you as soon as she came out. What was it like to sit on that bench and wait?</p>
-        <button type="button" data-door-action="restart">Read it again<span aria-hidden="true">→</span></button>
+        <div class="door-follow">
+          <button type="button" data-door-action="restart">Read it again<span aria-hidden="true">→</span></button>
+
+        </div>
       </div>
     </div><div class="proof-sr" aria-live="polite" data-door-announce></div></div>
     </div>
@@ -434,6 +440,65 @@ if (!check.isCurrent()) discardDraft()</code></pre>
       <p>We tested a local search example on 142 fictional pairs approved for review. For 12 ambiguous questions, both possible events appeared in the first two suggestions. Each choice shows dates and sources before it reveals any quotes.</p>
       <p>The three filters replay measured phrase matches on the Chinese texts. After your choice the SDK checks the selected quotes in your browser and compares them with the later update. The follow-up is fictional. <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/saved-search">Methods and code ↗</a></p>
     </div></details>
+    <details class="year-code speaker" id="who-said" data-speaker>
+    <summary>“She forgave me.” Who said so?</summary>
+    <div class="voice-panel">
+      <div class="voice-heading">
+        <div class="turns-label">Another possible ending · Fictional journal</div>
+        <h3 data-voice-question>What did she say about taking my hand?</h3>
+        <p>Go back to the day they spoke about her seat. Imagine her mother wrote these four entries.</p>
+      </div>
+      <div class="voice-rail" role="group" aria-label="Choose an entry" hidden>
+        <div class="voice-line" aria-hidden="true"><i></i></div>
+        <button type="button" data-voice-step="0" aria-pressed="true"><time datetime="2025-09-19">Sep 19</time><i aria-hidden="true"></i><span>Mum guessed</span></button><button type="button" data-voice-step="1" aria-pressed="false"><time datetime="2025-09-20">Sep 20</time><i aria-hidden="true"></i><span>Dad said</span></button><button type="button" data-voice-step="2" aria-pressed="false"><time datetime="2025-09-26">Sep 26</time><i aria-hidden="true"></i><span>She told me</span></button><button type="button" data-voice-step="3" aria-pressed="false"><time datetime="2025-09-27">Sep 27</time><i aria-hidden="true"></i><span>She took it back</span></button>
+      </div>
+      <div class="voice-stage" aria-live="polite" aria-atomic="true">
+        <div class="voice-frame" data-basis="guess" hidden>
+          <div class="voice-original"><small>Mum’s journal · 2025-09-19</small>
+            <blockquote data-voice-source data-at="2025-09-19">I thought, if she let me hold her hand, she must have forgiven me by then.</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>Her mother is trying to understand a gesture.</h4>
+            <p><span>Example reply</span> “What did you hope it meant when she reached out?”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="other" hidden>
+          <div class="voice-original"><small>Mum’s journal · 2025-09-20</small>
+            <blockquote data-voice-source data-at="2025-09-20">Her father said, “She let you take her hand. Of course she’d forgiven you.”</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>Her father sounds certain. We haven’t heard from her yet.</h4>
+            <p><span>Example reply</span> “What was it like to hear him say that?”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="reported" hidden>
+          <div class="voice-original"><small>Mum’s journal · 2025-09-26</small>
+            <blockquote data-voice-source data-at="2025-09-26">Last night she told me, “Mum, when I reached out that day to talk about my seat, I’d already forgiven you.”</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>Mum has recorded her daughter’s answer in her journal.</h4>
+            <p><span>Example reply</span> “When she told you herself, what did you want to say to her?”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="withdrawn" hidden>
+          <div class="voice-original"><small>Mum’s journal · 2025-09-27</small>
+            <blockquote data-voice-source data-at="2025-09-27">She first said she had forgiven me by then. Today she asked me to set that aside. She couldn’t really remember.</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>Her earlier answer can no longer speak for her.</h4>
+            <p><span>Example reply</span> “She says she can’t quite remember. What was it like to hear that?”</p>
+          </div>
+        </div>
+      </div>
+      <p class="voice-unavailable" data-voice-stop hidden>The record changed. Reopen it to review the source.</p>
+      <div class="voice-why">
+        <p>A person identified the speakers. The last entry stops the pending reply in this conversation without saving the correction to long-term memory.</p>
+        <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/attribution">See 96 variations on 12 stories ↗</a>
+      </div>
+      <noscript>Mum’s guess, Dad’s view and the daughter’s reply have different sources. When she withdraws her answer the earlier one is set aside.</noscript>
+    </div>
+  </details>
     <p class="door-disclosure">Fictional story · Recorded search results · Handwritten replies</p>
     <noscript><p>In September they walked in together. In March her daughter asked her to wait in the hall.</p></noscript>
   </section><section class="evening" id="archive" data-archive aria-labelledby="archive-title">

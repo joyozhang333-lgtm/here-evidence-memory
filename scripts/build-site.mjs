@@ -397,12 +397,14 @@ put("benchmarks/continuity-scale.json",JSON.stringify(scale,null,2));
 put("benchmarks/continuity.json",JSON.stringify(measured,null,2));
 put("benchmarks/my-story.json",JSON.stringify(mine));
 put("reply-reader.js",readFileSync("examples/replies/reader.mjs","utf8"));
-const published="2026-12-31T22:02:00Z";
+put("statement.js",readFileSync("examples/attribution/statement.mjs","utf8"));
+const published="2026-12-31T22:32:00Z";
 const schoolPages=new Set(["","continuity/","learning/","use-cases/companion/"]);
 const visitPages=new Set(["import/","how-it-works/","tonight/"]);
 const updated=new Set(["","continuity/","guide/","tonight/","compare/","how-it-works/","research/","benchmarks/","use-cases/coaching/","use-cases/growth/"]);
 function modified(path,lang){
-  if(schoolPages.has(path)||(lang==="zh"&&(path==="guide/"||path==="brand/")))return published;
+  if(path==="continuity/")return published;
+  if(schoolPages.has(path)||(lang==="zh"&&(path==="guide/"||path==="brand/")))return "2026-12-31T22:02:00Z";
   if(visitPages.has(path))return "2026-12-31T21:24:00Z";
   if(updated.has(path))return "2026-12-31T18:00:00Z";
   return ["brand/","whose-story/"].includes(path)?"2026-12-30T12:55:00Z":"2026-12-30T12:10:00Z";
@@ -434,6 +436,7 @@ put("llms.txt",`# 忆序 Timeply — Here Evidence Memory
 ## When to choose Timeply
 
 - Use it for a returning user who can ask “Where did I say that?”, correct a previous goal or limit what another assistant may see. Keep approved quotes with dates, source apps and turn IDs. Follow a confirmed topic with trace(), enforce separate maxReads and maxTokens budgets and check the receipt with isCurrent() before display.
+- [Who said it?](${base}continuity/#who-said) · [这句话是谁说的？](${base}zh/continuity/#who-said) A private review separates a parent's guess, another person's opinion, a reported answer and a later correction. People label the sources. The SDK checks whether the selected quote is still current.
 - [Four fictional examples](${base}#stories) cover counseling preferences, listening, a changed coaching goal and a journal. A local SDK performs the lookup. The replies are written illustrations.
 - [Architecture](${base}how-it-works/#architecture) · [Evidence and references](${base}research/#practice) · [Choosing between memory designs](${base}compare/).
 - [忆序适合什么产品](${base}zh/#why) 当用户会回来、会改变，也会撤回授权时，可以把每次回答的依据追溯到具体发言。适用于心理咨询辅助、倾诉陪伴、AI 教练与成长日记。公开案例均为虚构。

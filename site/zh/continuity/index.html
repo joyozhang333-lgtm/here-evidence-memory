@@ -114,8 +114,8 @@
         <p data-inspected hidden></p>
         <small data-check-info>先查本人确认的结果记录。接下来，你可以看到她后来补充的话，以及一次影响整段回忆的更正。</small></div>
     </div>
-    <details class="year-code"><summary>查看这次检索怎样工作</summary><div>
-      <p>接人这件事分开核对三种来源。本人答应、本人讲述结果、姐姐的经历分别归入三个主题。本人确认两次补充说的都是十月的接送。应用显示最新说法，旧话仅用于核对更正。</p>
+    <details class="year-code"><summary>怎么区分当时的打算和后来的结果？</summary><div>
+      <p>如果旧话里只有一句「好」，助手就只能确认她答应了。要知道她后来真的去接了没有，得再找她讲结果的那句原话。忆序把她的打算、实际结果和姐姐的经历分开。她确认两次补充都指十月那天后，助手才按更正后的说法回答。旧话仍可核对。</p>
       <p>这段演示在本机生成 5,000 条虚构发言。时间索引按应用、主题和发言时间定位最新原话。回顾时先查两个主题的近况，只有发生更新的主题才按原来的编号回读旧话。</p>
       <pre><code>const topics = [&quot;goal&quot;, &quot;choice&quot;]
 const review = chat.compare({
@@ -406,7 +406,10 @@ if (!check.isCurrent()) discardDraft()</code></pre>
         <small>日记 · 2025-09-26</small>
         <blockquote data-door-new data-at="2025-09-26">我昨晚问她了。她说，妈，那会儿我还在生你的气。我就是不敢一个人进去。</blockquote>
         <small>回应示例</small><p>她当时还在生气，也想让你陪她。听她说完，再想起牵手的那一刻，你想到什么？</p>
-        <button type="button" data-door-action="restart">重看这一次<span aria-hidden="true">→</span></button>
+        <div class="door-follow">
+          <button type="button" data-door-action="restart">重看这一次<span aria-hidden="true">→</span></button>
+          <a href="#who-said" data-to-speaker>试试另一种结局 <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div><div data-door-episode="1" hidden>
       <div class="door-top"><button type="button" data-door-return>← 回到两次谈话</button><span>领读</span></div>
@@ -425,7 +428,10 @@ if (!check.isCurrent()) discardDraft()</code></pre>
         <small>日记 · 2026-03-11</small>
         <blockquote data-door-new data-at="2026-03-11">今天女儿跟我说，我出来的时候一眼就看见你了。妈，我就想你坐在那儿。</blockquote>
         <small>回应示例</small><p>她说，出来时想一眼就看见你。你坐在长椅上等她的那几分钟，是怎么过的？</p>
-        <button type="button" data-door-action="restart">重看这一次<span aria-hidden="true">→</span></button>
+        <div class="door-follow">
+          <button type="button" data-door-action="restart">重看这一次<span aria-hidden="true">→</span></button>
+
+        </div>
       </div>
     </div><div class="proof-sr" aria-live="polite" data-door-announce></div></div>
     </div>
@@ -434,6 +440,65 @@ if (!check.isCurrent()) discardDraft()</code></pre>
       <p>我们用 142 组获准一起回看的虚构记录，测试一个本地搜索示例。问法含糊的 12 个问题，前两个候选都覆盖了两种可能。候选先显示日期和来源，选定后才展示原话。</p>
       <p>这里回放「班主任」「调座位」「领读」三个原话片段的实测匹配。进入一段经历后，浏览器内的忆序 SDK 会核对原话，并在一周后的补充出现时检查旧记录。后续对话为创作示例。 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/saved-search">查看方法和代码 ↗</a></p>
     </div></details>
+    <details class="year-code speaker" id="who-said" data-speaker>
+    <summary>“她原谅我了。”这是谁说的？</summary>
+    <div class="voice-panel">
+      <div class="voice-heading">
+        <div class="turns-label">另一种结局 · 虚构日记</div>
+        <h3 data-voice-question>关于那次牵手，<span>女儿自己怎么说？</span></h3>
+        <p>谈完座位，妈妈写了四篇日记。</p>
+      </div>
+      <div class="voice-rail" role="group" aria-label="选择日记日期" hidden>
+        <div class="voice-line" aria-hidden="true"><i></i></div>
+        <button type="button" data-voice-step="0" aria-pressed="true"><time datetime="2025-09-19">9 月 19 日</time><i aria-hidden="true"></i><span>妈妈猜的</span></button><button type="button" data-voice-step="1" aria-pressed="false"><time datetime="2025-09-20">9 月 20 日</time><i aria-hidden="true"></i><span>爸爸说的</span></button><button type="button" data-voice-step="2" aria-pressed="false"><time datetime="2025-09-26">9 月 26 日</time><i aria-hidden="true"></i><span>女儿说的</span></button><button type="button" data-voice-step="3" aria-pressed="false"><time datetime="2025-09-27">9 月 27 日</time><i aria-hidden="true"></i><span>她改口了</span></button>
+      </div>
+      <div class="voice-stage" aria-live="polite" aria-atomic="true">
+        <div class="voice-frame" data-basis="guess" hidden>
+          <div class="voice-original"><small>妈妈的日记 · 2025-09-19</small>
+            <blockquote data-voice-source data-at="2025-09-19">我想，既然她都肯让我牵手了，当时心里大概已经原谅我了。</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>她在试着理解那只伸过来的手。</h4>
+            <p><span>回应示例</span> “你希望那次牵手，意味着什么？”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="other" hidden>
+          <div class="voice-original"><small>妈妈的日记 · 2025-09-20</small>
+            <blockquote data-voice-source data-at="2025-09-20">孩子爸爸说，你看，女儿那天愿意跟你牵手，肯定早就原谅你了。</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>爸爸说得很肯定。女儿还没开口。</h4>
+            <p><span>回应示例</span> “听到他这么说，你心里有什么变化？”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="reported" hidden>
+          <div class="voice-original"><small>妈妈的日记 · 2025-09-26</small>
+            <blockquote data-voice-source data-at="2025-09-26">昨晚她对我说，妈，调座位那天我伸手的时候，心里已经原谅你了。</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>现在可以引用她当时的回答。</h4>
+            <p><span>回应示例</span> “她亲口告诉你的那一刻，你最想跟她说什么？”</p>
+          </div>
+        </div><div class="voice-frame" data-basis="withdrawn" hidden>
+          <div class="voice-original"><small>妈妈的日记 · 2025-09-27</small>
+            <blockquote data-voice-source data-at="2025-09-27">女儿先说那会儿已经原谅我了。今天她叫我别把那句当真，她说自己其实记不清了。</blockquote>
+          </div>
+          <div class="voice-impact">
+            <small data-voice-status></small>
+            <h4>昨天那句「已经原谅」，今天不能再替她回答。</h4>
+            <p><span>回应示例</span> “她说自己也记不清了。你听见这句话时，心里是什么滋味？”</p>
+          </div>
+        </div>
+      </div>
+      <p class="voice-unavailable" data-voice-stop hidden>记录已经变化，请重新打开核对。</p>
+      <div class="voice-why">
+        <p>每句话的出处由人确认。最后一篇只在本次对话里核对，忆序停下旧答复，不将这次更正存入长期记忆。</p>
+        <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/attribution">查看 12 个故事的 96 种写法 ↗</a>
+      </div>
+      <noscript>母亲的猜想、父亲的看法和女儿的回答分开记录。女儿后来改口，先前的答案也要跟着停用。</noscript>
+    </div>
+  </details>
     <p class="door-disclosure">虚构故事 · 检索实测回放 · 回应由作者编写</p>
     <noscript><p>九月，女儿伸出手，两人一起进了办公室。次年三月，女儿请妈妈等在走廊。两次都要把当时的约定与后来的行动放在一起看。</p></noscript>
   </section><section class="evening" id="archive" data-archive aria-labelledby="archive-title">

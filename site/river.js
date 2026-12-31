@@ -1,3 +1,4 @@
+import {checkStatement} from "./statement.js";
 import {createMemoryStore,createAgentMemory} from "./agent.js";
 import {photoReview,photos} from "./linked-story.js";
 const lang=document.documentElement.lang==="zh-Hans"?"zh":"en";
@@ -288,7 +289,7 @@ function setupSchool(root){
     display(i,{ask:1,next:2,restart:0}[b.dataset.doorAction]);
   });
   root.addEventListener("keydown",event=>{
-    if(event.key==="Escape"&&list.hidden){event.preventDefault();back()}
+    if(event.key==="Escape"&&list.hidden&&!event.target.closest("[data-speaker]")){event.preventDefault();back()}
   });
   window.addEventListener("pagehide",()=>review?.close());
   window.addEventListener("pageshow",event=>{
@@ -296,3 +297,111 @@ function setupSchool(root){
   });
 }
 document.querySelectorAll("[data-school]").forEach(setupSchool);
+
+// Replay four fictional dates. No real login or history. Every role below
+// was supplied by the story's author, never inferred by the ranking model.
+function setupSpeaker(panel){
+  const buttons=[...panel.querySelectorAll("[data-voice-step]")];
+  const frames=[...panel.querySelectorAll("[data-basis]")];
+  const sources=frames.map(frame=>frame.querySelector("[data-voice-source]"));
+  const strip=panel.querySelector(".voice-rail");
+  const question=panel.querySelector("[data-voice-question]").textContent;
+  const warning=panel.querySelector("[data-voice-stop]");
+  let selected=0,active;
+  function retire(){
+    active?.close();active=undefined;
+    for(const frame of frames)frame.hidden=true;
+    delete panel.dataset.verified;
+    delete panel.dataset.retired;
+    delete panel.dataset.privateUpdate;
+  }
+  async function show(n){
+    retire();
+    warning.hidden=true;
+    selected=n;
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
+    strip.style.setProperty("--progress",(n/3)*100+"%");
+    const topic="seat-conversation";
+    const store=createMemoryStore({topicIndex:true,endpointIndex:true});
+    const memory=createAgentMemory({store,clock:()=>Date.UTC(2025,9,1)});
+    const app=memory.forProduct({userId:"fictional",tenantId:"story",space:"one",product:"journal"});
+    app.grant();
+    const chat=app.conversation(()=>active===chat);
+    active=chat;
+    let previous;
+    try{
+      // Rebuild through the requested day only. Moving back never
+      // deletes an update or rewrites history in a real account.
+      for(let i=0;i<=n;i++){
+        const source=sources[i];
+        // The final follow-up stays in its source journal. Handle it as
+        // private input on this connection, without importing or retrying it.
+        if(i===3){
+          if(!previous?.read()?.report)throw Error("Expected the earlier report");
+          const prior=app.status().revision;
+          const stop=chat.receive(source.textContent,{private:true});
+          if(stop.action!=="pause"||stop.packet||!stop.isCurrent()||
+             previous.read()!==null||app.status().revision!==prior)
+            throw Error("A private correction must retire the earlier view without a write");
+          panel.dataset.verified="withdrawn";
+          panel.dataset.retired="true";
+          panel.dataset.privateUpdate="true";
+          frames[i].querySelector("[data-voice-status]").textContent=
+            t("本次更正 · 旧答复已停用","Correction · Earlier reply set aside");
+          frames[i].hidden=false;
+          break;
+        }
+        const result=app.remember({sessionId:"day-"+i,turnId:"entry",factKey:topic,
+          text:source.textContent,at:Date.parse(source.dataset.at)});
+        if(result!=="ok")throw Error("Could not check the example");
+        if(i!==n&&!(n===3&&i===2))continue;
+        const view=checkStatement({conversation:chat,topic,question});
+        if(view.inspect()?.source.text!==source.textContent)throw Error("Check the fictional source");
+        const checked=await view.classify(({choices})=>choices[frames[i].dataset.basis]);
+        if(active!==chat)return;
+        const value=checked.read();
+        if(!value||value.basis!==frames[i].dataset.basis||
+           (i===2?value.report?.text!==source.textContent:value.report!==null))
+          throw Error("Check the source role");
+        if(i!==n){previous=checked;continue}
+        panel.dataset.verified=value.basis;
+        const status=value.report?t("妈妈转述了女儿的回答","As reported by her mother"):
+          t("还没有女儿的回答","No answer from her yet");
+        frames[i].querySelector("[data-voice-status]").textContent=status;
+        frames[i].hidden=false;
+      }
+    }catch{
+      if(active!==chat)return;
+      retire();warning.hidden=false;
+    }
+  }
+  function reveal(){
+    panel.open=true;
+    panel.scrollIntoView({block:"start"});
+  }
+  strip.hidden=false;
+  for(const [i,b] of buttons.entries())b.addEventListener("click",()=>{
+    b.focus({preventScroll:true});
+    void show(i);
+  });
+  panel.addEventListener("toggle",()=>{
+    if(panel.open)void show(selected);
+    else {retire();selected=0}
+  });
+  panel.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&panel.open){
+      event.preventDefault();panel.open=false;
+      panel.querySelector("summary").focus({preventScroll:true});
+    }
+  });
+  panel.closest("[data-school]").querySelector("[data-to-speaker]").addEventListener("click",()=>{
+    reveal();panel.querySelector("summary").focus({preventScroll:true});
+  });
+  const deepLink=()=>{if(location.hash==="#"+panel.id)reveal()};
+  window.addEventListener("hashchange",deepLink);
+  window.addEventListener("pagehide",retire);
+  window.addEventListener("pageshow",event=>{if(event.persisted&&panel.open)void show(selected)});
+  if(panel.open)void show(0);
+  deepLink();
+}
+document.querySelectorAll("[data-speaker]").forEach(setupSpeaker);

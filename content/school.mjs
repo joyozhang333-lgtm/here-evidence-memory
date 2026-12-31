@@ -1,3 +1,4 @@
+import {whoSaid} from "./attribution.mjs";
 import {readFileSync} from "node:fs";
 
 const load=file=>JSON.parse(readFileSync(new URL("../examples/saved-search/"+file+".json",import.meta.url)));
@@ -96,7 +97,10 @@ export function school({t,e,github}){
         <small>${source[0]} · ${date}</small>
         <blockquote data-door-new data-at="${date}">${e(later)}</blockquote>
         <small>${t("回应示例","Example reply")}</small><p>${reply}</p>
-        ${button("restart",t("重看这一次","Read it again"))}
+        <div class="door-follow">
+          ${button("restart",t("重看这一次","Read it again"))}
+          ${i===0?`<a href="#who-said" data-to-speaker>${t("试试另一种结局","Try another ending")} <span aria-hidden="true">↓</span></a>`:""}
+        </div>
       </div>
     </div>`;
   }).join("");
@@ -117,6 +121,7 @@ export function school({t,e,github}){
       <p>${t("我们用 142 组获准一起回看的虚构记录，测试一个本地搜索示例。问法含糊的 12 个问题，前两个候选都覆盖了两种可能。候选先显示日期和来源，选定后才展示原话。","We tested a local search example on 142 fictional pairs approved for review. For 12 ambiguous questions, both possible events appeared in the first two suggestions. Each choice shows dates and sources before it reveals any quotes.")}</p>
       <p>${t("这里回放「班主任」「调座位」「领读」三个原话片段的实测匹配。进入一段经历后，浏览器内的忆序 SDK 会核对原话，并在一周后的补充出现时检查旧记录。后续对话为创作示例。","The three filters replay measured phrase matches on the Chinese texts. After your choice the SDK checks the selected quotes in your browser and compares them with the later update. The follow-up is fictional.")} <a href="${github}/tree/codex/initial-release/examples/saved-search">${t("查看方法和代码","Methods and code")} ↗</a></p>
     </div></details>
+    ${whoSaid({t,e,github})}
     <p class="door-disclosure">${t("虚构故事 · 检索实测回放 · 回应由作者编写","Fictional story · Recorded search results · Handwritten replies")}</p>
     <noscript><p>${t("九月，女儿伸出手，两人一起进了办公室。次年三月，女儿请妈妈等在走廊。两次都要把当时的约定与后来的行动放在一起看。","In September they walked in together. In March her daughter asked her to wait in the hall.")}</p></noscript>
   </section>`;
