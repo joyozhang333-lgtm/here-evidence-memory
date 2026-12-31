@@ -18,6 +18,8 @@
 
 这份示例使用预览版 SDK 的公开接口。限定在用户主动查阅自己过往经历的场景。只读，不自动回答。它不改变默认排序，不训练个人画像，也不会持久记录这次选择。普通聊天、他人经历和跨产品权限需要分别处理。
 
+[下一次登录](../return-visit/README.md) 的独立示例增加了第二次选择。经本人明确许可，才保留这两条来源的关联。只准日记回看时，个人助手不能通过它调取原话。
+
 ## Results on previously unlinked messages
 
 An explicit review of one's own history. Each group contains 24 fictional situations, two questions per situation and 5,000 messages. Each lookup returns at most five leads, one per product session. A hit means **both** the earlier and later statement appeared. A clean hit also excludes the competing episode from all five results. The same stories appear twice with different backgrounds. Never add these samples together as independent observations.
@@ -107,6 +109,8 @@ Building the local index took 19.38 seconds in this run. Index arrays used 730,1
 For the two selected Chinese stories, numbered and dated JSON for two chosen quotes measured 70 and 88 tokens using `o200k_base`. The five visible quotes measured 174 and 204. These are payload estimates excluding prompt, tool overhead and output. The owner view performs local search without sending a prompt.
 
 ## Reproduce
+
+**Public vector builds.** For the current public text export, follow the [slice rebuild and matched controls](../return-visit/README.md#reproduction-with-a-local-encoder). The mixed-background ranking hashes below require the archived vector build. Rebuilding the vectors can change individual ranks and stop the historical cross-check. The linked instructions rerun both comparisons using one fresh set of vectors in scratch space. The repeated-background replay is unchanged.
 
 Use the pinned [BGE model setup](../../docs/compact-zh.md#reproduce), [public-data preparation](../../docs/local-finder.md) and environment variables in [the study guide](../continuity/README.md). Run from the repository checkout on Node 24. Set `BGE` to the local model directory and `PYTHON` to the isolated Python executable. For the optional token measurement set `TOKEN_PYTHON` to a local Python with tiktoken 0.12.0 and the o200k_base vocabulary cached.
 

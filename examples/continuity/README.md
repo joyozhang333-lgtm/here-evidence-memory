@@ -49,6 +49,8 @@ node examples/continuity/measure.mjs "$RUN/scale.json"
 
 ## Reproducing the search comparisons
 
+The mixed-background results here used an earlier public vector build. See the [matched replay](../return-visit/README.md#reproduction-with-a-local-encoder) to rebuild only the required public batches and reproduce the later comparisons on that same cache. Counts may change even when the selected public text is identical. The independent timing and known-topic examples need no public vectors.
+
 Use the pinned BGE conversion and Python dependencies in [the setup guide](../../docs/compact-zh.md#reproduce). Set `BGE` to the verified local model directory. Set `PYTHON` to the isolated Python executable. Run from the repository root. Output paths must be new.
 
 ```sh

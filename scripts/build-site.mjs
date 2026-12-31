@@ -456,6 +456,8 @@ ${all.filter(x=>x.lang==="zh").map(x=>`- [${x.title}](${x.canonical}): ${x.descr
 - [一年两次答应，目标如何变化？](${base}zh/continuity/) 三款模拟应用，5,000 条发言，两个已确认主题。查看四句原话，尝试修改复盘约定、核对实际结果、将私人留言设为只在本人打开时查阅。
 - [同一个人说过的两件事，怎么分清？](${base}zh/continuity/#crosscheck) 生日的花和纪念日的花，去年与今年的两封信。在 5,000 条虚构发言里保留原问题的前两条线索，再核对新片段。合计最多读取 12 次，未确认时保持分开。
 - [Two bouquets and two letters](${base}continuity/#crosscheck) Compare a first search against a new detail, including a mistaken one. Replay two fictional Chinese histories. Inspect all five results and leave a connection unconfirmed.
+- [下次登录，谁能一起回看两句原话？](${base}zh/continuity/#return-visit) 本人确认是同一件事后，可以只看这次、只保留给日记，或也允许个人助手回看。切换产品，查看实际读取的原话。解除关联后，原聊天仍保留。虚构账号的本地回放。
+- [One account, a later visit](${base}continuity/#return-visit) Compare a one-time review, a private journal and two approved products. Revoke the link without deleting either original. A recorded test with fictional messages.
 - [无标签的中文长期记忆检索](${base}zh/continuity/#results) 每组 48 问，最多打开 12 条原文，前五条同时找到前后两句才算成功。[六组四种设置](${base}benchmarks/continuity.json)
 - [如何纠正一条很具体的回忆？](${base}zh/continuity/#outcome) 区分承诺、本人补充的结果和后来的日期更正。示例按本人确认的同一事件复核，旧草稿停止发送。
 - [How to handle a correction](${base}continuity/#outcome) Revisit an October promise, a first-person account and a date correction. Check the source behind an unsent draft.

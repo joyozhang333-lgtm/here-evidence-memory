@@ -147,7 +147,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
       <button type="button" data-story-button="0" aria-pressed="true">白桔梗</button><button type="button" data-story-button="1" aria-pressed="false">两封信</button>
     </div></div>
     <div class="proof-story" data-replay-story="0">
-      <div class="proof-start">
+      <div class="proof-start" data-first-intro>
         <svg class="proof-mark" aria-hidden="true" width="292" height="186" viewBox="-144 -96 288 192" fill="none" stroke="currentColor" stroke-width=".69">
     <path d="M-144 0H144M0-96V96" opacity=".34" stroke-dasharray="2 4"/>
     <path d="M-125-70h12m-6-6v12M113 70h12m-6-6v12M-125 70h12m-6-6v12M113-70h12m-6-6v12" opacity=".62"/>
@@ -159,7 +159,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <button type="button" aria-pressed="false" data-clue="0">只看原问题</button><button type="button" aria-pressed="true" data-clue="1">空白卡片</button><button type="button" aria-pressed="false" data-clue="2">客户问起花</button>
         </div>
       </div>
-      <div class="proof-sheet"><div class="proof-panel" data-replay-view="0" hidden>
+      <div class="proof-sheet" data-first-sheet><div class="proof-panel" data-replay-view="0" hidden>
         <div class="proof-heading"><span>原问题</span><span>读 5 次</span></div>
         <div class="proof-rail"><div class="proof-quote"><small>倾诉 · 候选 1</small><blockquote>“离婚后第一次过生日，我想照旧给他订一束白桔梗。”</blockquote></div></div>
         <div class="proof-outcome"><h3>只看原问题</h3><p>原话停在「想」。花有没有送出去，还少一句。</p>
@@ -188,7 +188,8 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>改地址那次，是他生日吗？</p><button type="button" data-verdict="confirmed">是同一次</button>
           <button type="button" data-verdict="unknown">还记不清</button></div>
           <div data-replay-answer="confirmed" hidden><small>本人确认后 · 回应示例</small><p>那天，你把花寄给了自己。现在想起那天下午，你最先想到的是什么？</p>
-            <small class="proof-cost">这两句带日期的原话共 70 个 token。五句全用需 174 个。</small></div>
+            <small class="proof-cost">这两句带日期的原话共 70 个 token。五句全用需 174 个。</small>
+            <button type="button" data-visit-go>看下一次登录 →</button></div>
           <div data-replay-answer="unknown" hidden><small>暂不关联</small><p>先不把这两句连起来。生日那束花寄去了哪里，先留空。</p></div>
           <button hidden type="button" data-verdict="undo">重新核对 ↺</button>
         <details class="proof-list"><summary>查看全部 5 条候选原话</summary>
@@ -198,8 +199,47 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>日期为发言日。排序显示查找顺序，无法证明两句话属于同一件事。</p>
         </details>
       </div></div>
+      <div class="proof-start visit-intro" id="return-visit" data-visit-intro hidden>
+    <svg class="visit-bridge" aria-hidden="true" viewBox="-156 -87 312 174" width="312" height="174" fill="none" stroke="currentColor">
+    <path opacity=".33" stroke-dasharray="2 4" d="M-156 0H156M-132 -75V75M132 -75V75M0 -80V80"/>
+    <path opacity=".62" d="M-138 -66h12m-6 -6v12M126 66h12m-6 -6v12"/>
+    <g class="visit-strands" stroke-width=".69"><path d="M-132 0 C-97 95.98 -73 -1.48 0 15 S97 -95.98 132 0"/><path d="M-132 0 C-97 95.52 -73 -7.11 0 14.23076923076923 S97 -95.52 132 0"/><path d="M-132 0 C-97 94.45 -73 -12.7 0 13.461538461538462 S97 -94.45 132 0"/><path d="M-132 0 C-97 92.79 -73 -18.2 0 12.692307692307692 S97 -92.79 132 0"/><path d="M-132 0 C-97 90.54 -73 -23.59 0 11.923076923076922 S97 -90.54 132 0"/><path d="M-132 0 C-97 87.73 -73 -28.84 0 11.153846153846153 S97 -87.73 132 0"/><path d="M-132 0 C-97 84.35 -73 -33.9 0 10.384615384615385 S97 -84.35 132 0"/><path d="M-132 0 C-97 80.45 -73 -38.74 0 9.615384615384617 S97 -80.45 132 0"/><path d="M-132 0 C-97 76.03 -73 -43.35 0 8.846153846153847 S97 -76.03 132 0"/><path d="M-132 0 C-97 71.14 -73 -47.67 0 8.076923076923077 S97 -71.14 132 0"/><path d="M-132 0 C-97 65.8 -73 -51.7 0 7.3076923076923075 S97 -65.80 132 0"/><path d="M-132 0 C-97 60.04 -73 -55.4 0 6.538461538461538 S97 -60.04 132 0"/><path d="M-132 0 C-97 53.9 -73 -58.75 0 5.769230769230769 S97 -53.90 132 0"/><path d="M-132 0 C-97 47.42 -73 -61.73 0 5 S97 -47.42 132 0"/><path d="M-132 0 C-97 40.65 -73 -64.32 0 4.230769230769231 S97 -40.65 132 0"/><path d="M-132 0 C-97 33.61 -73 -66.51 0 3.4615384615384617 S97 -33.61 132 0"/><path d="M-132 0 C-97 26.36 -73 -68.27 0 2.6923076923076925 S97 -26.36 132 0"/><path d="M-132 0 C-97 18.95 -73 -69.6 0 1.923076923076923 S97 -18.95 132 0"/><path d="M-132 0 C-97 11.42 -73 -70.5 0 1.153846153846154 S97 -11.42 132 0"/><path d="M-132 0 C-97 3.81 -73 -70.94 0 0.3846153846153846 S97 -3.81 132 0"/><path d="M-132 0 C-97 -3.81 -73 -70.94 0 -0.3846153846153846 S97 3.81 132 0"/><path d="M-132 0 C-97 -11.42 -73 -70.5 0 -1.153846153846154 S97 11.42 132 0"/><path d="M-132 0 C-97 -18.95 -73 -69.6 0 -1.923076923076923 S97 18.95 132 0"/><path d="M-132 0 C-97 -26.36 -73 -68.27 0 -2.6923076923076925 S97 26.36 132 0"/><path d="M-132 0 C-97 -33.61 -73 -66.51 0 -3.4615384615384617 S97 33.61 132 0"/><path d="M-132 0 C-97 -40.65 -73 -64.32 0 -4.230769230769231 S97 40.65 132 0"/><path d="M-132 0 C-97 -47.42 -73 -61.73 0 -5 S97 47.42 132 0"/><path d="M-132 0 C-97 -53.9 -73 -58.75 0 -5.769230769230769 S97 53.90 132 0"/><path d="M-132 0 C-97 -60.04 -73 -55.4 0 -6.538461538461538 S97 60.04 132 0"/><path d="M-132 0 C-97 -65.8 -73 -51.7 0 -7.3076923076923075 S97 65.80 132 0"/><path d="M-132 0 C-97 -71.14 -73 -47.67 0 -8.076923076923077 S97 71.14 132 0"/><path d="M-132 0 C-97 -76.03 -73 -43.35 0 -8.846153846153847 S97 76.03 132 0"/><path d="M-132 0 C-97 -80.45 -73 -38.74 0 -9.615384615384617 S97 80.45 132 0"/><path d="M-132 0 C-97 -84.35 -73 -33.9 0 -10.384615384615385 S97 84.35 132 0"/><path d="M-132 0 C-97 -87.73 -73 -28.84 0 -11.153846153846153 S97 87.73 132 0"/><path d="M-132 0 C-97 -90.54 -73 -23.59 0 -11.923076923076922 S97 90.54 132 0"/><path d="M-132 0 C-97 -92.79 -73 -18.2 0 -12.692307692307692 S97 92.79 132 0"/><path d="M-132 0 C-97 -94.45 -73 -12.7 0 -13.461538461538462 S97 94.45 132 0"/><path d="M-132 0 C-97 -95.52 -73 -7.11 0 -14.23076923076923 S97 95.52 132 0"/><path d="M-132 0 C-97 -95.98 -73 -1.48 0 -15 S97 95.98 132 0"/></g>
+    <g transform="translate(-132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g><g transform="translate(132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g>
+  </svg>
+    <h2>今年，她又想送花了。</h2><p>“今年我想把花送给他。你会觉得我又退回去了吗？”</p>
+    <button type="button" data-visit-back>← 回看两束花</button>
+  </div>
+  <div class="proof-sheet visit-sheet" data-visit-sheet hidden>
+    <div class="visit-permission" data-visit-options>
+      <small>先选回看范围 · 模拟操作</small>
+      <h3 tabindex="-1">下次，在哪里回看这两句？</h3>
+      <p>她想给前夫订生日花，最后把花寄给了自己。</p>
+      <div class="visit-buttons" role="group" aria-label="模拟选择回看范围">
+      <button type="button" data-visit-choice="0" data-journal="0" data-assistant="0">只看这一次<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="1" data-journal="2" data-assistant="0">只留给日记<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="2" data-journal="2" data-assistant="2">日记和个人助手都可以<span aria-hidden="true">↗</span></button></div>
+    </div>
+    <div class="visit-login" data-visit-login hidden>
+      <small data-visit-label></small>
+      <div class="visit-products" role="group" aria-label="模拟再次登录">
+        <button type="button" data-visit-as="journal" aria-pressed="false">日记</button><button type="button" data-visit-as="assistant" aria-pressed="false">个人助手</button>
+      </div>
+      <h3 tabindex="-1" data-visit-count></h3>
+      <div data-visit-quotes hidden>
+        <div class="proof-rail"><div class="proof-quote"><small>倾诉 · 2025-05-02</small><blockquote>“离婚后第一次过生日，我想照旧给他订一束白桔梗。”</blockquote></div><div class="proof-quote"><small>个人助手 · 2026-01-22</small><blockquote>“送达地址填到一半，我换成自己的办公室。那天下午客户问花是谁送的，我说我自己。”</blockquote></div></div>
+        <small>今天的回应示例</small><p>我不会凭花寄给谁来判断。上次你把地址改成自己的办公室时，最在意的是什么？今年呢？</p>
+      </div>
+      <div data-visit-alone hidden>
+        <p data-visit-reason></p>
+        <small>只听今天这句话 · 回应示例</small><p>光凭你想送花，我不会这么判断。你说的「退回去」，是回到怎样的日子？</p>
+      </div>
+      <div class="visit-actions">
+        <button type="button" data-visit-reset>重新选择</button>
+        <button type="button" data-visit-remove>从日记解除关联</button>
+      </div>
+    </div>
+    <div class="visit-foot">虚构账号实测回放。日期为发言日，选择只在本页生效。 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/return-visit">查看代码 ↗</a></div>
+  </div>
     </div><div class="proof-story" data-replay-story="1" hidden>
-      <div class="proof-start">
+      <div class="proof-start" data-first-intro>
         <svg class="proof-mark" aria-hidden="true" width="292" height="186" viewBox="-144 -96 288 192" fill="none" stroke="currentColor" stroke-width=".69">
     <path d="M-144 0H144M0-96V96" opacity=".34" stroke-dasharray="2 4"/>
     <path d="M-125-70h12m-6-6v12M113 70h12m-6-6v12M-125 70h12m-6-6v12M113-70h12m-6-6v12" opacity=".62"/>
@@ -210,7 +250,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <button type="button" aria-pressed="false" data-clue="0">只看原问题</button><button type="button" aria-pressed="true" data-clue="1">女儿哭了</button><button type="button" aria-pressed="false" data-clue="2">书桌抽屉</button>
         </div>
       </div>
-      <div class="proof-sheet"><div class="proof-panel" data-replay-view="0" hidden>
+      <div class="proof-sheet" data-first-sheet><div class="proof-panel" data-replay-view="0" hidden>
         <div class="proof-heading"><span>原问题</span><span>读 5 次</span></div>
         <div class="proof-rail"><div class="proof-quote"><small>日记 · 候选 1</small><blockquote>“今年给爱人扫墓，我跟女儿约好，到了就把那封没寄出的信读给她听。”</blockquote></div></div>
         <div class="proof-outcome"><h3>只看原问题</h3><p>今年的约定、去年的结果和一句关于信封的话都找到了。哪两句说的是同一封？</p>
@@ -239,7 +279,8 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>放进抽屉的，是今年那封吗？</p><button type="button" data-verdict="confirmed">是同一次</button>
           <button type="button" data-verdict="unknown">还记不清</button></div>
           <div data-replay-answer="confirmed" hidden><small>本人确认后 · 回应示例</small><p>你们后来约好，谁都不问什么时候拆。今天想聊这封信，还是你们一起走的那段路？</p>
-            <small class="proof-cost">这两句带日期的原话共 88 个 token。五句全用需 204 个。</small></div>
+            <small class="proof-cost">这两句带日期的原话共 88 个 token。五句全用需 204 个。</small>
+            <button type="button" data-visit-go>看下一次登录 →</button></div>
           <div data-replay-answer="unknown" hidden><small>暂不关联</small><p>先不把这两句连起来。今年那封信读了没有，先留空。</p></div>
           <button hidden type="button" data-verdict="undo">重新核对 ↺</button>
         <details class="proof-list"><summary>查看全部 5 条候选原话</summary>
@@ -249,8 +290,47 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>日期为发言日。排序显示查找顺序，无法证明两句话属于同一件事。</p>
         </details>
       </div></div>
+      <div class="proof-start visit-intro" id="return-letter" data-visit-intro hidden>
+    <svg class="visit-bridge" aria-hidden="true" viewBox="-156 -87 312 174" width="312" height="174" fill="none" stroke="currentColor">
+    <path opacity=".33" stroke-dasharray="2 4" d="M-156 0H156M-132 -75V75M132 -75V75M0 -80V80"/>
+    <path opacity=".62" d="M-138 -66h12m-6 -6v12M126 66h12m-6 -6v12"/>
+    <g class="visit-strands" stroke-width=".69"><path d="M-132 0 C-97 95.98 -73 -1.48 0 15 S97 -95.98 132 0"/><path d="M-132 0 C-97 95.52 -73 -7.11 0 14.23076923076923 S97 -95.52 132 0"/><path d="M-132 0 C-97 94.45 -73 -12.7 0 13.461538461538462 S97 -94.45 132 0"/><path d="M-132 0 C-97 92.79 -73 -18.2 0 12.692307692307692 S97 -92.79 132 0"/><path d="M-132 0 C-97 90.54 -73 -23.59 0 11.923076923076922 S97 -90.54 132 0"/><path d="M-132 0 C-97 87.73 -73 -28.84 0 11.153846153846153 S97 -87.73 132 0"/><path d="M-132 0 C-97 84.35 -73 -33.9 0 10.384615384615385 S97 -84.35 132 0"/><path d="M-132 0 C-97 80.45 -73 -38.74 0 9.615384615384617 S97 -80.45 132 0"/><path d="M-132 0 C-97 76.03 -73 -43.35 0 8.846153846153847 S97 -76.03 132 0"/><path d="M-132 0 C-97 71.14 -73 -47.67 0 8.076923076923077 S97 -71.14 132 0"/><path d="M-132 0 C-97 65.8 -73 -51.7 0 7.3076923076923075 S97 -65.80 132 0"/><path d="M-132 0 C-97 60.04 -73 -55.4 0 6.538461538461538 S97 -60.04 132 0"/><path d="M-132 0 C-97 53.9 -73 -58.75 0 5.769230769230769 S97 -53.90 132 0"/><path d="M-132 0 C-97 47.42 -73 -61.73 0 5 S97 -47.42 132 0"/><path d="M-132 0 C-97 40.65 -73 -64.32 0 4.230769230769231 S97 -40.65 132 0"/><path d="M-132 0 C-97 33.61 -73 -66.51 0 3.4615384615384617 S97 -33.61 132 0"/><path d="M-132 0 C-97 26.36 -73 -68.27 0 2.6923076923076925 S97 -26.36 132 0"/><path d="M-132 0 C-97 18.95 -73 -69.6 0 1.923076923076923 S97 -18.95 132 0"/><path d="M-132 0 C-97 11.42 -73 -70.5 0 1.153846153846154 S97 -11.42 132 0"/><path d="M-132 0 C-97 3.81 -73 -70.94 0 0.3846153846153846 S97 -3.81 132 0"/><path d="M-132 0 C-97 -3.81 -73 -70.94 0 -0.3846153846153846 S97 3.81 132 0"/><path d="M-132 0 C-97 -11.42 -73 -70.5 0 -1.153846153846154 S97 11.42 132 0"/><path d="M-132 0 C-97 -18.95 -73 -69.6 0 -1.923076923076923 S97 18.95 132 0"/><path d="M-132 0 C-97 -26.36 -73 -68.27 0 -2.6923076923076925 S97 26.36 132 0"/><path d="M-132 0 C-97 -33.61 -73 -66.51 0 -3.4615384615384617 S97 33.61 132 0"/><path d="M-132 0 C-97 -40.65 -73 -64.32 0 -4.230769230769231 S97 40.65 132 0"/><path d="M-132 0 C-97 -47.42 -73 -61.73 0 -5 S97 47.42 132 0"/><path d="M-132 0 C-97 -53.9 -73 -58.75 0 -5.769230769230769 S97 53.90 132 0"/><path d="M-132 0 C-97 -60.04 -73 -55.4 0 -6.538461538461538 S97 60.04 132 0"/><path d="M-132 0 C-97 -65.8 -73 -51.7 0 -7.3076923076923075 S97 65.80 132 0"/><path d="M-132 0 C-97 -71.14 -73 -47.67 0 -8.076923076923077 S97 71.14 132 0"/><path d="M-132 0 C-97 -76.03 -73 -43.35 0 -8.846153846153847 S97 76.03 132 0"/><path d="M-132 0 C-97 -80.45 -73 -38.74 0 -9.615384615384617 S97 80.45 132 0"/><path d="M-132 0 C-97 -84.35 -73 -33.9 0 -10.384615384615385 S97 84.35 132 0"/><path d="M-132 0 C-97 -87.73 -73 -28.84 0 -11.153846153846153 S97 87.73 132 0"/><path d="M-132 0 C-97 -90.54 -73 -23.59 0 -11.923076923076922 S97 90.54 132 0"/><path d="M-132 0 C-97 -92.79 -73 -18.2 0 -12.692307692307692 S97 92.79 132 0"/><path d="M-132 0 C-97 -94.45 -73 -12.7 0 -13.461538461538462 S97 94.45 132 0"/><path d="M-132 0 C-97 -95.52 -73 -7.11 0 -14.23076923076923 S97 95.52 132 0"/><path d="M-132 0 C-97 -95.98 -73 -1.48 0 -15 S97 95.98 132 0"/></g>
+    <g transform="translate(-132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g><g transform="translate(132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g>
+  </svg>
+    <h2>女儿把信还给了我。</h2><p>“她把信放在我手上，没说话。我也没问她读了没有。”</p>
+    <button type="button" data-visit-back>← 回看两封信</button>
+  </div>
+  <div class="proof-sheet visit-sheet" data-visit-sheet hidden>
+    <div class="visit-permission" data-visit-options>
+      <small>先选回看范围 · 模拟操作</small>
+      <h3 tabindex="-1">下次，在哪里回看这两句？</h3>
+      <p>原本约好念给女儿听的信，后来进了她的抽屉。两个人约好，都不问什么时候拆。</p>
+      <div class="visit-buttons" role="group" aria-label="模拟选择回看范围">
+      <button type="button" data-visit-choice="0" data-journal="0" data-assistant="0">只看这一次<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="1" data-journal="2" data-assistant="0">只留给日记<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="2" data-journal="2" data-assistant="2">日记和个人助手都可以<span aria-hidden="true">↗</span></button></div>
     </div>
-    <div class="proof-note">虚构对话的实测回放。先查 5 条，可保留前两条再换线索核对，合计至多读 12 次。选项只在本页生效，回应由作者编写。
+    <div class="visit-login" data-visit-login hidden>
+      <small data-visit-label></small>
+      <div class="visit-products" role="group" aria-label="模拟再次登录">
+        <button type="button" data-visit-as="journal" aria-pressed="false">日记</button><button type="button" data-visit-as="assistant" aria-pressed="false">个人助手</button>
+      </div>
+      <h3 tabindex="-1" data-visit-count></h3>
+      <div data-visit-quotes hidden>
+        <div class="proof-rail"><div class="proof-quote"><small>日记 · 2025-05-16</small><blockquote>“今年给爱人扫墓，我跟女儿约好，到了就把那封没寄出的信读给她听。”</blockquote></div><div class="proof-quote"><small>个人助手 · 2025-12-11</small><blockquote>“去的路上她说有点怕。我把信封给了她，回家以后她放进书桌抽屉。我们约好谁都不问什么时候拆。”</blockquote></div></div>
+        <small>今天的回应示例</small><p>你们当时约好，谁都不追问。她把信放在你手上时，你心里有什么话？</p>
+      </div>
+      <div data-visit-alone hidden>
+        <p data-visit-reason></p>
+        <small>只听今天这句话 · 回应示例</small><p>她把信放在你手上，那一刻你有什么感受？</p>
+      </div>
+      <div class="visit-actions">
+        <button type="button" data-visit-reset>重新选择</button>
+        <button type="button" data-visit-remove>从日记解除关联</button>
+      </div>
+    </div>
+    <div class="visit-foot">虚构账号实测回放。日期为发言日，选择只在本页生效。 <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/return-visit">查看代码 ↗</a></div>
+  </div>
+    </div>
+    <div class="proof-note" data-first-note>虚构对话的实测回放。先查 5 条，可保留前两条再换线索核对，合计至多读 12 次。选项只在本页生效，回应由作者编写。
       <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/personal-search">复现实验 ↗</a></div>
     <div class="proof-sr" aria-live="polite"></div>
   </div></section><section class="evening" id="archive" data-archive aria-labelledby="archive-title">

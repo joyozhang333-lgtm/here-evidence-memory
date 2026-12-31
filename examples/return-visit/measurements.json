@@ -1,0 +1,243 @@
+{
+  "sdk": "0.7.0-rc.4",
+  "node": "v24.15.0",
+  "platform": "darwin",
+  "cpu": "Apple M2",
+  "files": {
+    "shelf.mjs": "5f87150b5d892bfecf4a09e8872a96c0bf33ef79779f9f2f6166a9022638397f",
+    "start.mjs": "6c7ae735116d4e3308fdb9783acafdb032b773adddbe4078de2efbc180856f5c",
+    "story.mjs": "397c567b6bd3e9418cca9d8fce392fe921cb103164867d4bd8f2589dfc149352",
+    "story.json": "178bbe1842d94a8e9327592687bdb3acbd423ce8d131bd136eea60471bf4f010",
+    "history.mjs": "61fe056b36eafb9083354cfbbdf79e0345f2ec40374b18b6807b9c4358a29ac1",
+    "footprint.mjs": "a3e0fda8138a433144c313487b904b07d0d3119bc84df05e361d460c0efce0fa",
+    "../personal-search/cases.json": "7128820537ebe219dffb06e871b92ab4fc84a8b08448eb75dfbe974e0180e623",
+    "../personal-search/observed.json": "6b391b7a8effc61f98617b087e6efb120f266e49863990d69edd5bbe04afbcbf"
+  },
+  "timings": [
+    {
+      "messages": 5000,
+      "first": "local-encoder",
+      "firstArchive": 5000,
+      "firstIndex": 5000,
+      "firstLookupReads": 11,
+      "recordBytes": 179,
+      "sourceTagBytes": 64,
+      "settingsFileBytes": 28672,
+      "historyFileBytes": 1253376,
+      "returnOriginalReads": 2,
+      "reopenBothAndDisplay": {
+        "n": 21,
+        "medianMs": 1.633,
+        "p95Ms": 2.038
+      },
+      "repeatDisplay": {
+        "n": 630,
+        "medianMs": 0.559,
+        "p95Ms": 0.625
+      },
+      "removedAcrossProducts": true,
+      "originalsRetained": true
+    },
+    {
+      "messages": 100000,
+      "first": "local-encoder",
+      "firstArchive": 5000,
+      "firstIndex": 5000,
+      "firstLookupReads": 11,
+      "recordBytes": 179,
+      "sourceTagBytes": 64,
+      "settingsFileBytes": 28672,
+      "historyFileBytes": 24313856,
+      "returnOriginalReads": 2,
+      "reopenBothAndDisplay": {
+        "n": 21,
+        "medianMs": 1.696,
+        "p95Ms": 1.955
+      },
+      "repeatDisplay": {
+        "n": 630,
+        "medianMs": 0.568,
+        "p95Ms": 0.627
+      },
+      "removedAcrossProducts": true,
+      "originalsRetained": true
+    }
+  ],
+  "settings": [
+    {
+      "rows": [
+        {
+          "pairs": 0,
+          "envelopes": 0,
+          "fileBytes": 28672,
+          "bytesPerPair": null
+        },
+        {
+          "pairs": 1,
+          "envelopes": 215,
+          "fileBytes": 28672,
+          "bytesPerPair": 28672
+        },
+        {
+          "pairs": 100,
+          "envelopes": 21680,
+          "fileBytes": 86016,
+          "bytesPerPair": 860.16
+        },
+        {
+          "pairs": 1000,
+          "envelopes": 218780,
+          "fileBytes": 614400,
+          "bytesPerPair": 614.4
+        },
+        {
+          "pairs": 5000,
+          "envelopes": 1102780,
+          "fileBytes": 2936832,
+          "bytesPerPair": 587.37
+        }
+      ],
+      "fileBytesAfterPurge": 28672
+    },
+    {
+      "rows": [
+        {
+          "pairs": 0,
+          "envelopes": 0,
+          "fileBytes": 28672,
+          "bytesPerPair": null
+        },
+        {
+          "pairs": 1,
+          "envelopes": 215,
+          "fileBytes": 28672,
+          "bytesPerPair": 28672
+        },
+        {
+          "pairs": 100,
+          "envelopes": 21680,
+          "fileBytes": 86016,
+          "bytesPerPair": 860.16
+        },
+        {
+          "pairs": 1000,
+          "envelopes": 218780,
+          "fileBytes": 610304,
+          "bytesPerPair": 610.3
+        },
+        {
+          "pairs": 5000,
+          "envelopes": 1102780,
+          "fileBytes": 2961408,
+          "bytesPerPair": 592.28
+        }
+      ],
+      "fileBytesAfterPurge": 28672
+    },
+    {
+      "rows": [
+        {
+          "pairs": 0,
+          "envelopes": 0,
+          "fileBytes": 28672,
+          "bytesPerPair": null
+        },
+        {
+          "pairs": 1,
+          "envelopes": 215,
+          "fileBytes": 28672,
+          "bytesPerPair": 28672
+        },
+        {
+          "pairs": 100,
+          "envelopes": 21680,
+          "fileBytes": 86016,
+          "bytesPerPair": 860.16
+        },
+        {
+          "pairs": 1000,
+          "envelopes": 218780,
+          "fileBytes": 610304,
+          "bytesPerPair": 610.3
+        },
+        {
+          "pairs": 5000,
+          "envelopes": 1102780,
+          "fileBytes": 2961408,
+          "bytesPerPair": 592.28
+        }
+      ],
+      "fileBytesAfterPurge": 28672
+    },
+    {
+      "rows": [
+        {
+          "pairs": 0,
+          "envelopes": 0,
+          "fileBytes": 28672,
+          "bytesPerPair": null
+        },
+        {
+          "pairs": 1,
+          "envelopes": 215,
+          "fileBytes": 28672,
+          "bytesPerPair": 28672
+        },
+        {
+          "pairs": 100,
+          "envelopes": 21680,
+          "fileBytes": 86016,
+          "bytesPerPair": 860.16
+        },
+        {
+          "pairs": 1000,
+          "envelopes": 218780,
+          "fileBytes": 610304,
+          "bytesPerPair": 610.3
+        },
+        {
+          "pairs": 5000,
+          "envelopes": 1102780,
+          "fileBytes": 2961408,
+          "bytesPerPair": 592.28
+        }
+      ],
+      "fileBytesAfterPurge": 28672
+    },
+    {
+      "rows": [
+        {
+          "pairs": 0,
+          "envelopes": 0,
+          "fileBytes": 28672,
+          "bytesPerPair": null
+        },
+        {
+          "pairs": 1,
+          "envelopes": 215,
+          "fileBytes": 28672,
+          "bytesPerPair": 28672
+        },
+        {
+          "pairs": 100,
+          "envelopes": 21680,
+          "fileBytes": 86016,
+          "bytesPerPair": 860.16
+        },
+        {
+          "pairs": 1000,
+          "envelopes": 218780,
+          "fileBytes": 610304,
+          "bytesPerPair": 610.3
+        },
+        {
+          "pairs": 5000,
+          "envelopes": 1102780,
+          "fileBytes": 2969600,
+          "bytesPerPair": 593.92
+        }
+      ],
+      "fileBytesAfterPurge": 28672
+    }
+  ]
+}

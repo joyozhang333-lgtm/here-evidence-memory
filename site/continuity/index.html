@@ -147,7 +147,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
       <button type="button" data-story-button="0" aria-pressed="true">Bellflowers</button><button type="button" data-story-button="1" aria-pressed="false">Two letters</button>
     </div></div>
     <div class="proof-story" data-replay-story="0">
-      <div class="proof-start">
+      <div class="proof-start" data-first-intro>
         <svg class="proof-mark" aria-hidden="true" width="292" height="186" viewBox="-144 -96 288 192" fill="none" stroke="currentColor" stroke-width=".69">
     <path d="M-144 0H144M0-96V96" opacity=".34" stroke-dasharray="2 4"/>
     <path d="M-125-70h12m-6-6v12M113 70h12m-6-6v12M-125 70h12m-6-6v12M113-70h12m-6-6v12" opacity=".62"/>
@@ -159,7 +159,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <button type="button" aria-pressed="false" data-clue="0">Question only</button><button type="button" aria-pressed="true" data-clue="1">Blank card</button><button type="button" aria-pressed="false" data-clue="2">A client asked</button>
         </div>
       </div>
-      <div class="proof-sheet"><div class="proof-panel" data-replay-view="0" hidden>
+      <div class="proof-sheet" data-first-sheet><div class="proof-panel" data-replay-view="0" hidden>
         <div class="proof-heading"><span>Question only</span><span>5 reads</span></div>
         <div class="proof-rail"><div class="proof-quote"><small>Companion · Result 1</small><blockquote>“For the first birthday after the divorce, I want to send him white bellflowers as usual.”</blockquote></div></div>
         <div class="proof-outcome"><h3>From the question alone</h3><p>She said she wanted to. Did she send them? We still need another source.</p>
@@ -188,7 +188,8 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>Was the address change for his birthday?</p><button type="button" data-verdict="confirmed">Same occasion</button>
           <button type="button" data-verdict="unknown">I’m unsure</button></div>
           <div data-replay-answer="confirmed" hidden><small>After confirmation · Example reply</small><p>That day you sent the flowers to yourself. What comes to mind first when you remember that afternoon?</p>
-            <small class="proof-cost">The two dated Chinese quotes use 70 tokens. All five use 174.</small></div>
+            <small class="proof-cost">The two dated Chinese quotes use 70 tokens. All five use 174.</small>
+            <button type="button" data-visit-go>See the next visit →</button></div>
           <div data-replay-answer="unknown" hidden><small>Kept separate</small><p>Let’s keep the two quotes separate. We still don’t know who got the birthday flowers.</p></div>
           <button hidden type="button" data-verdict="undo">Check again ↺</button>
         <details class="proof-list"><summary>Inspect all five results</summary>
@@ -198,8 +199,47 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>Dates mark when a message was written. A ranking cannot establish that two records describe the same event.</p>
         </details>
       </div></div>
+      <div class="proof-start visit-intro" id="return-visit" data-visit-intro hidden>
+    <svg class="visit-bridge" aria-hidden="true" viewBox="-156 -87 312 174" width="312" height="174" fill="none" stroke="currentColor">
+    <path opacity=".33" stroke-dasharray="2 4" d="M-156 0H156M-132 -75V75M132 -75V75M0 -80V80"/>
+    <path opacity=".62" d="M-138 -66h12m-6 -6v12M126 66h12m-6 -6v12"/>
+    <g class="visit-strands" stroke-width=".69"><path d="M-132 0 C-97 95.98 -73 -1.48 0 15 S97 -95.98 132 0"/><path d="M-132 0 C-97 95.52 -73 -7.11 0 14.23076923076923 S97 -95.52 132 0"/><path d="M-132 0 C-97 94.45 -73 -12.7 0 13.461538461538462 S97 -94.45 132 0"/><path d="M-132 0 C-97 92.79 -73 -18.2 0 12.692307692307692 S97 -92.79 132 0"/><path d="M-132 0 C-97 90.54 -73 -23.59 0 11.923076923076922 S97 -90.54 132 0"/><path d="M-132 0 C-97 87.73 -73 -28.84 0 11.153846153846153 S97 -87.73 132 0"/><path d="M-132 0 C-97 84.35 -73 -33.9 0 10.384615384615385 S97 -84.35 132 0"/><path d="M-132 0 C-97 80.45 -73 -38.74 0 9.615384615384617 S97 -80.45 132 0"/><path d="M-132 0 C-97 76.03 -73 -43.35 0 8.846153846153847 S97 -76.03 132 0"/><path d="M-132 0 C-97 71.14 -73 -47.67 0 8.076923076923077 S97 -71.14 132 0"/><path d="M-132 0 C-97 65.8 -73 -51.7 0 7.3076923076923075 S97 -65.80 132 0"/><path d="M-132 0 C-97 60.04 -73 -55.4 0 6.538461538461538 S97 -60.04 132 0"/><path d="M-132 0 C-97 53.9 -73 -58.75 0 5.769230769230769 S97 -53.90 132 0"/><path d="M-132 0 C-97 47.42 -73 -61.73 0 5 S97 -47.42 132 0"/><path d="M-132 0 C-97 40.65 -73 -64.32 0 4.230769230769231 S97 -40.65 132 0"/><path d="M-132 0 C-97 33.61 -73 -66.51 0 3.4615384615384617 S97 -33.61 132 0"/><path d="M-132 0 C-97 26.36 -73 -68.27 0 2.6923076923076925 S97 -26.36 132 0"/><path d="M-132 0 C-97 18.95 -73 -69.6 0 1.923076923076923 S97 -18.95 132 0"/><path d="M-132 0 C-97 11.42 -73 -70.5 0 1.153846153846154 S97 -11.42 132 0"/><path d="M-132 0 C-97 3.81 -73 -70.94 0 0.3846153846153846 S97 -3.81 132 0"/><path d="M-132 0 C-97 -3.81 -73 -70.94 0 -0.3846153846153846 S97 3.81 132 0"/><path d="M-132 0 C-97 -11.42 -73 -70.5 0 -1.153846153846154 S97 11.42 132 0"/><path d="M-132 0 C-97 -18.95 -73 -69.6 0 -1.923076923076923 S97 18.95 132 0"/><path d="M-132 0 C-97 -26.36 -73 -68.27 0 -2.6923076923076925 S97 26.36 132 0"/><path d="M-132 0 C-97 -33.61 -73 -66.51 0 -3.4615384615384617 S97 33.61 132 0"/><path d="M-132 0 C-97 -40.65 -73 -64.32 0 -4.230769230769231 S97 40.65 132 0"/><path d="M-132 0 C-97 -47.42 -73 -61.73 0 -5 S97 47.42 132 0"/><path d="M-132 0 C-97 -53.9 -73 -58.75 0 -5.769230769230769 S97 53.90 132 0"/><path d="M-132 0 C-97 -60.04 -73 -55.4 0 -6.538461538461538 S97 60.04 132 0"/><path d="M-132 0 C-97 -65.8 -73 -51.7 0 -7.3076923076923075 S97 65.80 132 0"/><path d="M-132 0 C-97 -71.14 -73 -47.67 0 -8.076923076923077 S97 71.14 132 0"/><path d="M-132 0 C-97 -76.03 -73 -43.35 0 -8.846153846153847 S97 76.03 132 0"/><path d="M-132 0 C-97 -80.45 -73 -38.74 0 -9.615384615384617 S97 80.45 132 0"/><path d="M-132 0 C-97 -84.35 -73 -33.9 0 -10.384615384615385 S97 84.35 132 0"/><path d="M-132 0 C-97 -87.73 -73 -28.84 0 -11.153846153846153 S97 87.73 132 0"/><path d="M-132 0 C-97 -90.54 -73 -23.59 0 -11.923076923076922 S97 90.54 132 0"/><path d="M-132 0 C-97 -92.79 -73 -18.2 0 -12.692307692307692 S97 92.79 132 0"/><path d="M-132 0 C-97 -94.45 -73 -12.7 0 -13.461538461538462 S97 94.45 132 0"/><path d="M-132 0 C-97 -95.52 -73 -7.11 0 -14.23076923076923 S97 95.52 132 0"/><path d="M-132 0 C-97 -95.98 -73 -1.48 0 -15 S97 95.98 132 0"/></g>
+    <g transform="translate(-132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g><g transform="translate(132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g>
+  </svg>
+    <h2>Another birthday.</h2><p>“This year I want to send him flowers. Do you think I’m going backwards?”</p>
+    <button type="button" data-visit-back>← Back to the flowers</button>
+  </div>
+  <div class="proof-sheet visit-sheet" data-visit-sheet hidden>
+    <div class="visit-permission" data-visit-options>
+      <small>Choose where to keep the link</small>
+      <h3 tabindex="-1">Who can reopen the pair next time?</h3>
+      <p>She meant to send her ex birthday flowers. In the end she sent them to herself.</p>
+      <div class="visit-buttons" role="group" aria-label="Simulate a sharing choice">
+      <button type="button" data-visit-choice="0" data-journal="0" data-assistant="0">This time only<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="1" data-journal="2" data-assistant="0">Journal only<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="2" data-journal="2" data-assistant="2">Journal and assistant<span aria-hidden="true">↗</span></button></div>
+    </div>
+    <div class="visit-login" data-visit-login hidden>
+      <small data-visit-label></small>
+      <div class="visit-products" role="group" aria-label="Simulate signing in again">
+        <button type="button" data-visit-as="journal" aria-pressed="false">Journal</button><button type="button" data-visit-as="assistant" aria-pressed="false">Assistant</button>
+      </div>
+      <h3 tabindex="-1" data-visit-count></h3>
+      <div data-visit-quotes hidden>
+        <div class="proof-rail"><div class="proof-quote"><small>Companion · 2025-05-02</small><blockquote>“For the first birthday after the divorce, I want to send him white bellflowers as usual.”</blockquote></div><div class="proof-quote"><small>Assistant · 2026-01-22</small><blockquote>“Halfway through the delivery address, I switched it to my office. A client asked who sent the flowers that afternoon. I said I did.”</blockquote></div></div>
+        <small>Example reply today</small><p>I wouldn’t judge that by who gets the flowers. What mattered most when you changed the address to your office? What matters this time?</p>
+      </div>
+      <div data-visit-alone hidden>
+        <p data-visit-reason></p>
+        <small>Example using only today’s message</small><p>Wanting to send flowers doesn’t tell me that. When you say “going backwards,” what time are you thinking of?</p>
+      </div>
+      <div class="visit-actions">
+        <button type="button" data-visit-reset>Choose again</button>
+        <button type="button" data-visit-remove>Unlink in Journal</button>
+      </div>
+    </div>
+    <div class="visit-foot">Replay with a fictional account. Dates mark messages. Choices stay on this page. <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/return-visit">Code ↗</a></div>
+  </div>
     </div><div class="proof-story" data-replay-story="1" hidden>
-      <div class="proof-start">
+      <div class="proof-start" data-first-intro>
         <svg class="proof-mark" aria-hidden="true" width="292" height="186" viewBox="-144 -96 288 192" fill="none" stroke="currentColor" stroke-width=".69">
     <path d="M-144 0H144M0-96V96" opacity=".34" stroke-dasharray="2 4"/>
     <path d="M-125-70h12m-6-6v12M113 70h12m-6-6v12M-125 70h12m-6-6v12M113-70h12m-6-6v12" opacity=".62"/>
@@ -210,7 +250,7 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <button type="button" aria-pressed="false" data-clue="0">Question only</button><button type="button" aria-pressed="true" data-clue="1">She cried</button><button type="button" aria-pressed="false" data-clue="2">Desk drawer</button>
         </div>
       </div>
-      <div class="proof-sheet"><div class="proof-panel" data-replay-view="0" hidden>
+      <div class="proof-sheet" data-first-sheet><div class="proof-panel" data-replay-view="0" hidden>
         <div class="proof-heading"><span>Question only</span><span>5 reads</span></div>
         <div class="proof-rail"><div class="proof-quote"><small>Journal · Result 1</small><blockquote>“This year, when we visit my partner’s grave, I promised my daughter I’d read her the letter I never sent.”</blockquote></div></div>
         <div class="proof-outcome"><h3>From the question alone</h3><p>There’s a promise, last year’s outcome and a reference to an envelope. Which two belong together?</p>
@@ -239,7 +279,8 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>Was this the letter from this year?</p><button type="button" data-verdict="confirmed">Same occasion</button>
           <button type="button" data-verdict="unknown">I’m unsure</button></div>
           <div data-replay-answer="confirmed" hidden><small>After confirmation · Example reply</small><p>You agreed neither of you would ask when to open it. Would you like to talk about the letter, or the walk together?</p>
-            <small class="proof-cost">The two dated Chinese quotes use 88 tokens. All five use 204.</small></div>
+            <small class="proof-cost">The two dated Chinese quotes use 88 tokens. All five use 204.</small>
+            <button type="button" data-visit-go>See the next visit →</button></div>
           <div data-replay-answer="unknown" hidden><small>Kept separate</small><p>Let’s keep the two quotes separate. It’s still unclear whether this year’s letter was read.</p></div>
           <button hidden type="button" data-verdict="undo">Check again ↺</button>
         <details class="proof-list"><summary>Inspect all five results</summary>
@@ -249,8 +290,47 @@ if (!check.isCurrent()) discardDraft()</code></pre>
           <p>Dates mark when a message was written. A ranking cannot establish that two records describe the same event.</p>
         </details>
       </div></div>
+      <div class="proof-start visit-intro" id="return-letter" data-visit-intro hidden>
+    <svg class="visit-bridge" aria-hidden="true" viewBox="-156 -87 312 174" width="312" height="174" fill="none" stroke="currentColor">
+    <path opacity=".33" stroke-dasharray="2 4" d="M-156 0H156M-132 -75V75M132 -75V75M0 -80V80"/>
+    <path opacity=".62" d="M-138 -66h12m-6 -6v12M126 66h12m-6 -6v12"/>
+    <g class="visit-strands" stroke-width=".69"><path d="M-132 0 C-97 95.98 -73 -1.48 0 15 S97 -95.98 132 0"/><path d="M-132 0 C-97 95.52 -73 -7.11 0 14.23076923076923 S97 -95.52 132 0"/><path d="M-132 0 C-97 94.45 -73 -12.7 0 13.461538461538462 S97 -94.45 132 0"/><path d="M-132 0 C-97 92.79 -73 -18.2 0 12.692307692307692 S97 -92.79 132 0"/><path d="M-132 0 C-97 90.54 -73 -23.59 0 11.923076923076922 S97 -90.54 132 0"/><path d="M-132 0 C-97 87.73 -73 -28.84 0 11.153846153846153 S97 -87.73 132 0"/><path d="M-132 0 C-97 84.35 -73 -33.9 0 10.384615384615385 S97 -84.35 132 0"/><path d="M-132 0 C-97 80.45 -73 -38.74 0 9.615384615384617 S97 -80.45 132 0"/><path d="M-132 0 C-97 76.03 -73 -43.35 0 8.846153846153847 S97 -76.03 132 0"/><path d="M-132 0 C-97 71.14 -73 -47.67 0 8.076923076923077 S97 -71.14 132 0"/><path d="M-132 0 C-97 65.8 -73 -51.7 0 7.3076923076923075 S97 -65.80 132 0"/><path d="M-132 0 C-97 60.04 -73 -55.4 0 6.538461538461538 S97 -60.04 132 0"/><path d="M-132 0 C-97 53.9 -73 -58.75 0 5.769230769230769 S97 -53.90 132 0"/><path d="M-132 0 C-97 47.42 -73 -61.73 0 5 S97 -47.42 132 0"/><path d="M-132 0 C-97 40.65 -73 -64.32 0 4.230769230769231 S97 -40.65 132 0"/><path d="M-132 0 C-97 33.61 -73 -66.51 0 3.4615384615384617 S97 -33.61 132 0"/><path d="M-132 0 C-97 26.36 -73 -68.27 0 2.6923076923076925 S97 -26.36 132 0"/><path d="M-132 0 C-97 18.95 -73 -69.6 0 1.923076923076923 S97 -18.95 132 0"/><path d="M-132 0 C-97 11.42 -73 -70.5 0 1.153846153846154 S97 -11.42 132 0"/><path d="M-132 0 C-97 3.81 -73 -70.94 0 0.3846153846153846 S97 -3.81 132 0"/><path d="M-132 0 C-97 -3.81 -73 -70.94 0 -0.3846153846153846 S97 3.81 132 0"/><path d="M-132 0 C-97 -11.42 -73 -70.5 0 -1.153846153846154 S97 11.42 132 0"/><path d="M-132 0 C-97 -18.95 -73 -69.6 0 -1.923076923076923 S97 18.95 132 0"/><path d="M-132 0 C-97 -26.36 -73 -68.27 0 -2.6923076923076925 S97 26.36 132 0"/><path d="M-132 0 C-97 -33.61 -73 -66.51 0 -3.4615384615384617 S97 33.61 132 0"/><path d="M-132 0 C-97 -40.65 -73 -64.32 0 -4.230769230769231 S97 40.65 132 0"/><path d="M-132 0 C-97 -47.42 -73 -61.73 0 -5 S97 47.42 132 0"/><path d="M-132 0 C-97 -53.9 -73 -58.75 0 -5.769230769230769 S97 53.90 132 0"/><path d="M-132 0 C-97 -60.04 -73 -55.4 0 -6.538461538461538 S97 60.04 132 0"/><path d="M-132 0 C-97 -65.8 -73 -51.7 0 -7.3076923076923075 S97 65.80 132 0"/><path d="M-132 0 C-97 -71.14 -73 -47.67 0 -8.076923076923077 S97 71.14 132 0"/><path d="M-132 0 C-97 -76.03 -73 -43.35 0 -8.846153846153847 S97 76.03 132 0"/><path d="M-132 0 C-97 -80.45 -73 -38.74 0 -9.615384615384617 S97 80.45 132 0"/><path d="M-132 0 C-97 -84.35 -73 -33.9 0 -10.384615384615385 S97 84.35 132 0"/><path d="M-132 0 C-97 -87.73 -73 -28.84 0 -11.153846153846153 S97 87.73 132 0"/><path d="M-132 0 C-97 -90.54 -73 -23.59 0 -11.923076923076922 S97 90.54 132 0"/><path d="M-132 0 C-97 -92.79 -73 -18.2 0 -12.692307692307692 S97 92.79 132 0"/><path d="M-132 0 C-97 -94.45 -73 -12.7 0 -13.461538461538462 S97 94.45 132 0"/><path d="M-132 0 C-97 -95.52 -73 -7.11 0 -14.23076923076923 S97 95.52 132 0"/><path d="M-132 0 C-97 -95.98 -73 -1.48 0 -15 S97 95.98 132 0"/></g>
+    <g transform="translate(-132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g><g transform="translate(132 0)"><circle class="visit-halo" r="19" stroke-width=".85"/><circle r="10" fill="var(--paper)" stroke-width=".8"/><circle r="4.7" fill="currentColor"/></g>
+  </svg>
+    <h2>She gave the letter back.</h2><p>“She put it in my hand without a word. I didn’t ask if she’d read it.”</p>
+    <button type="button" data-visit-back>← Back to the letters</button>
+  </div>
+  <div class="proof-sheet visit-sheet" data-visit-sheet hidden>
+    <div class="visit-permission" data-visit-options>
+      <small>Choose where to keep the link</small>
+      <h3 tabindex="-1">Who can reopen the pair next time?</h3>
+      <p>The letter they planned to read went into her desk. They agreed not to ask when it would be opened.</p>
+      <div class="visit-buttons" role="group" aria-label="Simulate a sharing choice">
+      <button type="button" data-visit-choice="0" data-journal="0" data-assistant="0">This time only<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="1" data-journal="2" data-assistant="0">Journal only<span aria-hidden="true">↗</span></button><button type="button" data-visit-choice="2" data-journal="2" data-assistant="2">Journal and assistant<span aria-hidden="true">↗</span></button></div>
     </div>
-    <div class="proof-note">Replay of a real search on fictional Chinese conversations, translated here. Start with five reads. Keep two leads and add a clue for up to twelve reads total. Selections stay on this page. Replies are scripted.
+    <div class="visit-login" data-visit-login hidden>
+      <small data-visit-label></small>
+      <div class="visit-products" role="group" aria-label="Simulate signing in again">
+        <button type="button" data-visit-as="journal" aria-pressed="false">Journal</button><button type="button" data-visit-as="assistant" aria-pressed="false">Assistant</button>
+      </div>
+      <h3 tabindex="-1" data-visit-count></h3>
+      <div data-visit-quotes hidden>
+        <div class="proof-rail"><div class="proof-quote"><small>Journal · 2025-05-16</small><blockquote>“This year, when we visit my partner’s grave, I promised my daughter I’d read her the letter I never sent.”</blockquote></div><div class="proof-quote"><small>Assistant · 2025-12-11</small><blockquote>“On the way she said she was a little scared. I handed her the envelope. She put it in her desk drawer at home. We agreed neither of us would ask when to open it.”</blockquote></div></div>
+        <small>Example reply today</small><p>You’d agreed not to press each other. When she placed the letter in your hand, what did you most want to say?</p>
+      </div>
+      <div data-visit-alone hidden>
+        <p data-visit-reason></p>
+        <small>Example using only today’s message</small><p>What was it like when she placed the letter in your hand?</p>
+      </div>
+      <div class="visit-actions">
+        <button type="button" data-visit-reset>Choose again</button>
+        <button type="button" data-visit-remove>Unlink in Journal</button>
+      </div>
+    </div>
+    <div class="visit-foot">Replay with a fictional account. Dates mark messages. Choices stay on this page. <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/return-visit">Code ↗</a></div>
+  </div>
+    </div>
+    <div class="proof-note" data-first-note>Replay of a real search on fictional Chinese conversations, translated here. Start with five reads. Keep two leads and add a clue for up to twelve reads total. Selections stay on this page. Replies are scripted.
       <a href="https://github.com/joyozhang333-lgtm/here-evidence-memory/tree/codex/initial-release/examples/personal-search">Reproduce ↗</a></div>
     <div class="proof-sr" aria-live="polite"></div>
   </div></section><section class="evening" id="archive" data-archive aria-labelledby="archive-title">
